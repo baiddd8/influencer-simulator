@@ -30,3 +30,6 @@
 .sheet .opt[aria-disabled=true]{opacity:.5}
 .sheet .big-p{height:150px;margin:4px auto}
 .pair{display:flex;align-items:center;gap:12px}
+/* onglet Créateurs avant 10 000 abonnés : on montre ce qui arrive et ce qu'il manque */
+.tabs small{font-size:13px;font-weight:700;opacity:.75}
+.verrou{text-align:center;display:grid;gap:8px;justify-items:center;padding:28px 12px}.verrou .pair{display:flex;opacity:.55}.verrou .pair svg{width:64px;height:64px;border-radius:50%;border:3px solid #eef3ef;margin:0 -8px}.verrou b{font-size:19px;line-height:1.25}.verrou .track{grid-column:1;width:100%;margin:6px 0 0;color:#117a46}

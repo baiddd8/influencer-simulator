@@ -115,3 +115,14 @@ test('sur SkipAd, on tourne une vidéo et on voit le temps restant comme sur un 
   assert.ok(await page.evaluate('cur().p.r') < avant - 0.2, 'taper ne raccourcit pas le montage');
   assert.deepEqual(erreurs, []);
 });
+
+test('l’onglet Créateurs de Ghosted est visible avant 10 000 abonnés, puis s’ouvre', async () => {
+  const { page, erreurs, clic } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';S.peak=6000;S.f={gf:6000,sa:0,en:0,ba:0};show('gh')");
+  await clic('[data-a="gtab:c"]');
+  assert.match(await page.locator('.verrou').innerText(), /Encore 4\s?k?/);
+  await page.evaluate("S.peak=10000;show('gh')");
+  assert.equal(await page.locator('.verrou').count(), 0);
+  assert.ok(await page.locator('[data-a^="invite:"]').count() > 0);
+  assert.deepEqual(erreurs, []);
+});
