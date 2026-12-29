@@ -81,7 +81,7 @@ function nodeStep(m,j){const q=nodeOf(m).o[j],e=q[2];if(e.r){m.log.push({me:nmx(
 const optCash=(m,o)=>o[1]<=-1e9?-enzP()*(o[1]<=-1e10?10:1):o[1]>0?(MK[m.k].ad?fee(o[1]):Math.max(5,cashR()*o[1])):o[1]<0?-Math.max(5,-cashR()*o[1]):0;
 const optFans=o=>Math.max(5+S.peak*.002,rateAll(0)*o[3]);
 function canOpt(m,i){const o=mv(m).o[i];if(!o)return false;if(m.k==='inv')return!(S.collab&&o[1]!=='no'&&o[1]!=='rude');return optCash(m,o)>=0||S.cash>=-optCash(m,o)}
-function effects(m,o){if(m.k==='inv')return({go:['+ d’abonnés','2 min 30 de tournage',...(on('sc')?['scandale : '+rkT(CR[m.c].rk)]:[])],pay:['+ d’argent et d’abonnés','− une chance sur deux de refus'],no:['− pas de vidéo ensemble'],rude:['−4 karma']})[o[1]];
+function effects(m,o){if(m.k==='inv')return({go:['Abonnés +','2 min 30 de tournage',...(on('sc')?['scandale : '+rkT(CR[m.c].rk)]:[])],pay:['Argent +','Abonnés +','− une chance sur deux de refus'],no:['− pas de vidéo ensemble'],rude:['Karma −']})[o[1]];
  const r=[],c=optCash(m,o);if(c)r.push((c<0?'−':'+')+eur(Math.abs(c)));if(o[3]>0)r.push('+'+fmt(optFans(o))+' abonnés');if(o[3]<0){const n=fans()*-o[3]/100*lossM();r.push(n<1?'mal vu':'−'+fmt(n)+' abonnés')}if(o[2])r.push((o[2]>0?'+':'−')+Math.abs(kGain(o[2])).toLocaleString('fr-FR',{maximumFractionDigits:1})+' karma');if(o[5])r.push('compromettant');return r}
 function push(m,quiet){S.msgs.unshift({id:'m'+now()+m.k,a:null,out:'',fx:'',...m});{const N=S.msgs[0],kn=who1(N);N.at=now();if(vKeys.has(N.k))N.ag=S.staff.agent?'V':'M';if(MK[N.k]?.w)Object.assign(N,{a:0,s:0,log:[],u:1});let c={},t=0;
  /* une phrase déjà dite par la même personne sort de l'historique, pour ne jamais se lire deux fois */

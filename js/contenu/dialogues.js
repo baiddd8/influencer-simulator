@@ -94,4 +94,20 @@ const step3=(v,a,b)=>v<=a?1:v<=b?2:3;
 function trend3(o){const r=[],add=(n,v,s)=>{if(v)r.push([v>0?'pos':'neg',n+' '+(v>0?'+':'−').repeat(s)])};
  add('Argent',o[1],step3(Math.abs(o[1]),30,80));add('Abonnés',o[3],o[3]>0?step3(o[3],25,55):step3(-o[3],.4,.9));{const k=kGain(o[2]);add('Karma',k,step3(Math.abs(k),3,7))};
  if(o[5])r.push(['neg','laisse une casserole']);for(const x of o[6]||'')EXT[x]&&r.push(EXT[x]);return r}
-const tchips=l=>`<span class="chips">${l.map(x=>`<i class="chip ${x[0]}">${x[1]}</i>`).join('')}</span>`;
+/* ---------- pictogrammes : abonnés, karma, argent, amitié ---------- */
+const PIC={ab:['abonnés','<circle cx="12" cy="7.600" r="4.600"/><path d="M3 21.500c0-5.600 3.700-8 9-8s9 2.400 9 8z"/>'],
+ ka:['karma','<circle cx="12" cy="12" r="9.400" fill="none" stroke="currentColor" stroke-width="1.800"/><path fill-rule="evenodd" d="M12 2.600a9.400 9.400 0 0 1 0 18.800 4.700 4.700 0 0 1 0-9.400 4.700 4.700 0 0 0 0-9.400zM12 14.900a1.800 1.800 0 1 0 .01 0z"/><circle cx="12" cy="7.300" r="1.800"/>'],
+ ar:['argent','<path fill-rule="evenodd" d="M12 1.800a10.200 10.200 0 1 0 0 20.400 10.200 10.200 0 0 0 0-20.400zm3.900 5-1.300 2.100c-2.300-1.500-4.500-.6-5.100 1.200h4.300v1.700H9.200v.9h4.600v1.700H9.500c.7 1.800 2.900 2.600 5.200 1.100l1.300 2.100c-3.900 2.500-8.300.7-9.200-3.200H5.500v-1.700h1.100v-.9H5.500v-1.700h1.300c.9-3.900 5.400-5.700 9.100-3.300z"/>'],
+ am:['amitié','<path d="M12 21.300C-1.500 12.600 4 2.700 9.300 3.900c1.300.3 2.200 1.200 2.700 2.200.5-1 1.400-1.900 2.700-2.200C20 2.700 25.500 12.600 12 21.300z"/>']};
+const pic=k=>`<svg viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="${PIC[k][0]}">${PIC[k][1]}</svg>`;
+const PICK={Abonnés:'ab',abonnés:'ab',Karma:'ka',karma:'ka',Argent:'ar','€':'ar',Amitié:'am'};
+/* « Karma ++ » devient une pastille sans chiffre, « −4 karma » une pastille avec son chiffre ; rien si le texte parle d'autre chose */
+const picT=x=>{x=String(x);let m=x.match(/^(Abonnés|Karma|Argent|Amitié)\s*([+−])[+−]*$/)||x.match(/^()([+−])\s?amitié$/);
+ if(m)return`<i class="po ${m[2]==='+'?'pos':'neg'}">${m[2]}${pic(PICK[m[1]]||'am')}</i>`;
+ m=x.match(/^(.*?)\s*([+−])\s?(\d[\d\s.,]*(?:[a-zA-Z%]{1,2}\s)?)\s?(?:d’)?(abonnés|karma|€)$/);
+ if(m&&!/[:,]/.test(m[1]))return`<i class="po ${m[2]==='+'?'pos':'neg'}">${m[1]?`<span>${m[1]}</span>`:''}${pic(PICK[m[4]])}${m[2]}${m[3].trim()}${m[4]==='€'?' €':''}</i>`;
+ m=x.match(/^([+−])\s?amitié\s*:?\s*(.*)$/);return m?`<i class="po ${m[1]==='+'?'pos':'neg'}">${m[1]}${pic('am')}<span>${m[2]}</span></i>`:''};
+const tchips=l=>`<span class="chips">${l.map(x=>picT(x[1])||`<i class="chip ${x[0]}">${x[1]}</i>`).join('')}</span>`;
+/* avant de choisir : on voit ce que ça touche, jamais combien ; « ? » quand ça peut mal tourner */
+const apercu=c=>{const l=[...new Set(c.match(/<i class="po .*?<\/i>/g)||[])];if(/risqué|tout perdre|une chance sur deux/.test(c)&&!/peu risqué/.test(c))l.push('<i class="po" role="img" aria-label="risqué">?</i>');return l.length?`<span class="pt">${l.join('')}</span>`:''};
+const LEGP=()=>`<p class="legp">${Object.keys(PIC).map(k=>`<span>${pic(k)}${PIC[k][0][0].toUpperCase()+PIC[k][0].slice(1)}</span>`).join('')}</p>`;

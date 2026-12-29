@@ -15,3 +15,14 @@ test('après une longue partie, chaque découpage retrouve toujours sa forme', (
     jeu("for(let i=0;i<150;i++)figure('lola')");
   }
 });
+
+test('les effets deviennent des pictogrammes, le reste garde ses mots', () => {
+  const jeu = chargerJeu(), p = x => jeu(`picT(${JSON.stringify(x)})`);
+  for (const [texte, image, sens, dit] of [['Karma ++', 'karma', 'pos', '+'], ['−4 karma', 'karma', 'neg', '−4'], ['−12,5 k abonnés', 'abonnés', 'neg', '−12,5 k'], ['+300 €', 'argent', 'pos', '+300 €'], ['+1,2 M €', 'argent', 'pos', '+1,2 M €'], ['− amitié', 'amitié', 'neg', '−'], ['Pif et Rigolo −6 % d’abonnés', 'abonnés', 'neg', 'Pif et Rigolo−6 %']]) {
+    const h = p(texte);
+    assert.ok(h.includes(`aria-label="${image}"`) && h.includes('po ' + sens), texte);
+    assert.equal(h.replace(/<[^>]*>/g, '').replace(/\s/g, ' '), dit);
+  }
+  for (const x of ['lance une quête', 'Goldfish interdit 3 min', 'overdose de pubs : −3 k abonnés, −3 karma', '2 min 30 de tournage']) assert.equal(p(x), '');
+  assert.ok(!/\d/.test(jeu("apercu(tchips([['pos','Karma ++'],['neg','Argent −'],['neg','très risqué']]))").replace(/<[^>]*>/g, '')));
+});
