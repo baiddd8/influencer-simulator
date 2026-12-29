@@ -91,3 +91,15 @@ test('on peut quitter et activer la monétisation avec un doigt encore posé sur
   assert.equal(await page.evaluate('R.app'), 'home');
   assert.deepEqual(erreurs, []);
 });
+
+test('sur un iPhone à encoche, le haut coloré descend jusque sous le titre', async () => {
+  const { page } = await ouvrir(partieAvancee());
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, bottom: 34 } });
+  for (const [app, fond] of [['gh', 112], ['ho', 112], ['hu', 152]]) {
+    await page.evaluate(a => show(a), app);
+    const [bas, image] = await page.evaluate(() => [document.querySelector('.head').getBoundingClientRect().bottom, getComputedStyle(document.querySelector('.screen')).backgroundImage]);
+    assert.match(image, new RegExp(`${fond + 59}px`), app);
+    assert.ok(bas <= fond + 59, `${app} : le titre dépasse`);
+  }
+});
