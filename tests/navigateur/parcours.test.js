@@ -18,7 +18,7 @@ async function ouvrir(partie) {
 }
 function partieAvancee() {
   const jeu = chargerJeu();
-  jeu("S.name='testeur';gain('gf',5e5);gain('sa',7e5);gain('en',3e5);gain('ba',1e5);S.cash=9e4;S.staff={cousin:1,stage:9,monteur:9};S.home=2;S.plq=4;S.goal=9;save()");
+  jeu("S.name='testeur';gain('gf',5e5);gain('sa',7e5);gain('en',3e5);gain('ba',1e5);S.cash=9e4;S.staff={cousin:1,stage:9,monteur:9};S.home=2;S.plq=4;S.goal=9;S.pr.fall=1;save()");
   return JSON.parse(jeu.memoire.get('influsim2'));
 }
 
@@ -57,5 +57,37 @@ test('la partie est toujours là après avoir fermé et rouvert', async () => {
   await page.reload();
   assert.equal(await page.evaluate('S.name'), 'testeur');
   assert.ok(await page.evaluate('S.cash') >= 123456);
+  assert.deepEqual(erreurs, []);
+});
+
+test('dans Goldfish, une notification ne cache pas « Activer la monétisation »', async () => {
+  const { page } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';show('gf');notify('gh','Maman','Tu dors ?')");
+  await page.waitForTimeout(500);
+  const dessus = await page.evaluate(() => {
+    const r = document.querySelector('.mon.ok .btn').getBoundingClientRect();
+    return !!document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).closest('.mon');
+  });
+  assert.ok(dessus);
+});
+
+test('on peut quitter et activer la monétisation avec un doigt encore posé sur Goldfish', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';show('gf')");
+  const cdp = await page.context().newCDPSession(page);
+  const milieu = async s => { const b = await page.locator(s).first().boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+  const deuxiemeDoigt = async cible => {
+    const a = { x: 195, y: 400, id: 1 }, b = { ...(await milieu(cible)), id: 2 };
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [a] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [a, b] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [a] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(500);
+  };
+  await deuxiemeDoigt('.mon.ok .btn');
+  assert.equal(await page.evaluate('S.mon.gf'), 1);
+  await page.evaluate("document.getElementById('modal').innerHTML='';show('gf')");
+  await deuxiemeDoigt('#homebar');
+  assert.equal(await page.evaluate('R.app'), 'home');
   assert.deepEqual(erreurs, []);
 });

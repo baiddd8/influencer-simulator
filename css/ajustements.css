@@ -103,6 +103,10 @@ button.stat{width:100%;text-align:left;min-height:46px;align-items:center}
 .gf.buzz .rec i{background:#ffd23e}.gf.viral .rec i{background:#e6002d}.gf.viral .rec span{color:#fff}
 .holding .rec i{inset:10px;border-radius:16px}.holding .rec::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:6px solid transparent;border-top-color:#ff7a1a;border-right-color:#ff7a1a;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
 .phone:has(#gf) .notifs,#phone:has(#gf) .notifs{top:calc(108px + env(safe-area-inset-top))}
+/* une notification ne recouvre jamais le bouton « Activer la monétisation » */
+#phone:has(#gf .mon.ok) .notifs{top:calc(182px + env(safe-area-inset-top))}
+/* la question sur les statistiques ne s'affiche que sur l'écran verrouillé : elle cachait la barre pour quitter */
+html:not([data-ecran=lock]) [aria-label="Mesure d'audience"]{display:none!important}
 .conv{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gsub{display:block;font:600 13px Figtree,sans-serif;color:#d8f3e2;margin-top:1px}
 .gav{width:32px;height:32px;border-radius:50%;overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;flex:none;align-self:end}.gav svg{width:100%;height:100%}.gav.no{height:0}
