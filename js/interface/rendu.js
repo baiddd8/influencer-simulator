@@ -1,8 +1,10 @@
 /* ---------- rendu ---------- */
+/* couleur tout en bas de l'écran ouvert, reprise par la page derrière le jeu */
+function fondBas(){const e=view.querySelector('.tray')||view.querySelector('.screen');if(!e)return;const c=getComputedStyle(e),l=(c.backgroundImage||'').match(/rgba?\([^)]*\)/g),b=c.backgroundColor;document.documentElement.style.setProperty('--fond',b&&!/, 0\)$|transparent/.test(b)?b:l?l[l.length-1]:view.querySelector('.wall')?SKY[S.home][3]:'#17181b')}
 function show(a,anim){R.app=a;const v=V[a];phone.style.cssText=`--bar:${v.bar};${v.s||''}`;const y=anim?0:view.querySelector('.scr,.list')?.scrollTop||0;view.innerHTML=v.h();if(anim)view.querySelector('.screen')?.classList.add('in');else{const l=view.querySelector('.scr,.list');if(l)l.scrollTop=y}
  $('homebar').hidden=a==='lock'||a==='setup';$('crack').hidden=S.gear.phone>0;$('net').textContent=['3G','4G','4G','5G','5G+','6G ?'][S.gear.phone];if(a==='en')setZone();{const c=view.querySelector('.conv');if(c)c.scrollTop=c.scrollHeight}
  if(TIP[a]&&!S.seen['t'+a]&&!(a==='gh'&&R.thread)){const h=view.querySelector('.head'),w=h.parentElement.classList.contains('screen')?h:h.parentElement;w.insertAdjacentHTML('afterend',`<button class="tip" data-a="tip:${a}"><span>${TIP[a]}</span><b>OK</b></button>`)}
- if(anim&&$('notifs').firstChild)$('notifs').firstChild.classList.toggle('mini',a!=='home');paint()}
+ if(anim&&$('notifs').firstChild)$('notifs').firstChild.classList.toggle('mini',a!=='home');fondBas();paint()}
 const mk=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 function txt(e,s){if(e.textContent!==s)e.textContent=s}
 function paint(){vaLive();

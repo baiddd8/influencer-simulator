@@ -45,6 +45,7 @@ test('toutes les applis s’ouvrent sans erreur et tiennent dans l’écran', as
     await clic(`.app[data-a="open:${app}"]`);
     await page.waitForTimeout(400);
     assert.equal(await page.evaluate('R.app'), app);
+    assert.notEqual(await page.evaluate('getComputedStyle(document.body).backgroundColor'), 'rgb(232, 85, 61)', `${app} laisse une bande orange en bas`);
     assert.ok(await page.evaluate('document.documentElement.scrollWidth') <= 390, `${app} dépasse de l'écran`);
   }
   assert.deepEqual(erreurs, []);
