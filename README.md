@@ -15,6 +15,7 @@ Pour jouer en local, ouvre `index.html` dans un navigateur.
 | `js/systemes/` | Contrats, Ratio, Vanity, messages, musique, événements |
 | `js/interface/` | Les écrans et les boutons |
 | `assets/` | Icône et polices |
+| `tests/` | Les tests, lancés par GitHub à chaque envoi |
 | `outils/assembler.js` | Recolle le tout en un seul fichier, dans `dist/` |
 
 ## À savoir
@@ -23,3 +24,16 @@ Pour jouer en local, ouvre `index.html` dans un navigateur.
 - Les fichiers partagent leurs variables et se chargent dans l'ordre de `index.html`. Un nouveau fichier doit y être ajouté au bon endroit.
 - À chaque mise en ligne, change le numéro `?v=21` partout dans `index.html`, sinon les téléphones peuvent garder d'anciens fichiers.
 - La partie est enregistrée dans le navigateur, sur le téléphone. Elle ne change pas d'adresse toute seule : il faut passer par le code des Réglages.
+
+## Tests
+
+GitHub lance les tests à chaque envoi et à chaque pull request (onglet Actions). Pour les lancer chez toi, avec Node 22 :
+
+```sh
+npm test                    # économie, sauvegarde, textes, fichiers
+npm install
+npx playwright install chromium
+npm run test:navigateur     # le jeu dans un vrai navigateur
+```
+
+Si tu changes exprès un réglage vérifié par un test (un prix, un seuil), change aussi le test.

@@ -1,0 +1,14 @@
+{
+  "name": "influencer-simulator",
+  "version": "21.0.0",
+  "private": true,
+  "description": "Jeu mobile en HTML, CSS et JavaScript.",
+  "scripts": {
+    "test": "node --test tests/unitaires/*.test.js",
+    "test:navigateur": "node --test tests/navigateur/*.test.js",
+    "assembler": "node outils/assembler.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

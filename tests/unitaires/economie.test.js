@@ -1,0 +1,63 @@
+const test = require('node:test'), assert = require('node:assert/strict');
+const { chargerJeu } = require('../charger');
+
+test('une nouvelle partie commence à zéro, avec un karma de 50', () => {
+  const jeu = chargerJeu();
+  assert.equal(jeu('fans()'), 0);
+  assert.equal(jeu('S.cash'), 0);
+  assert.equal(jeu('S.karma'), 50);
+});
+
+test('chaque employé du même poste coûte 20 % de plus', () => {
+  const jeu = chargerJeu();
+  assert.equal(jeu("price('stage')"), 90);
+  jeu("S.staff.stage=1");
+  assert.equal(jeu("price('stage')"), 108);
+});
+
+test('les applis et les logements arrivent dans un ordre croissant', () => {
+  const jeu = chargerJeu();
+  for (const liste of ['FEAT.map(f=>f[1])', 'HOME.map(h=>h[2])', 'HOME.map(h=>h[3])', 'PLQ.map(p=>p[0])', 'TIER.map(t=>t[1])', ...['phone', 'cam', 'light', 'mic', 'kit'].map(g => `GEAR.${g}.c`)]) {
+    const v = [...jeu(liste)];
+    assert.deepEqual(v, [...v].sort((a, b) => a - b), liste);
+  }
+});
+
+test('les quatre niveaux de karma changent à 25, 50 et 75', () => {
+  const jeu = chargerJeu();
+  const niveau = k => jeu(`S.karma=${k};lvl()`);
+  assert.deepEqual([0, 24, 25, 49, 50, 74, 75, 100].map(niveau), [0, 0, 1, 1, 2, 2, 3, 3]);
+});
+
+test('le karma reste entre 0 et 100', () => {
+  const jeu = chargerJeu();
+  assert.equal(jeu("karma(-500,'test');S.karma"), 0);
+  assert.equal(jeu("for(let i=0;i<200;i++)karma(50,'test');S.karma"), 100);
+});
+
+test('Goldfish ne se monétise qu’à partir de 500 abonnés', () => {
+  const jeu = chargerJeu();
+  assert.equal(jeu("gain('gf',499);monOk('gf')"), false);
+  assert.equal(jeu("gain('gf',1);monOk('gf')"), true);
+});
+
+test('le record d’abonnés ne baisse jamais', () => {
+  const jeu = chargerJeu();
+  assert.equal(jeu("gain('gf',1000);gain('gf',-600);S.peak"), 1000);
+  assert.equal(jeu('fans()'), 400);
+});
+
+test('l’équipe fait monter les abonnés avec le temps', () => {
+  const jeu = chargerJeu();
+  jeu("gain('gf',500);S.staff.stage=5");
+  const avant = jeu('fans()');
+  jeu('step(60)');
+  assert.ok(jeu('fans()') > avant);
+});
+
+test('dix heures de jeu ne produisent jamais de nombre cassé', () => {
+  const jeu = chargerJeu();
+  jeu("gain('gf',1e6);gain('sa',1e6);gain('en',1e6);gain('ba',1e6);for(const s of STAFF)S.staff[s[0]]=UNI[s[0]]?1:10;for(const p of PK)S.mon[p]=1;for(let i=0;i<600;i++)step(60)");
+  for (const x of ['fans()', 'S.cash', 'S.earned', 'S.peak', 'rateAll()', 'cashR()'])
+    assert.ok(Number.isFinite(jeu(x)) && jeu(x) >= 0, `${x} = ${jeu(x)}`);
+});
