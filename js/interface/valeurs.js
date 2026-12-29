@@ -19,10 +19,10 @@ const T={
  debt:()=>eur(S.debt),loan:()=>eur(Math.max(60,cashR()*150)),card:()=>eur(cardP()),slots:()=>`${staffN()} / ${HOME[S.home][3]} places`,
  trend:()=>`${P[S.trend.p].n} · encore ${dur(Math.max(0,(S.trend.e-now())/1000))}`,karma:()=>Math.round(S.karma)+' / 100',cg:()=>'+'+comGain()*10+' %'};
 const W={trn:()=>S.trn?100-S.trn.r/S.trn.t*100:0,pl:()=>staffN()/HOME[S.home][3]*100,col:()=>S.collab?100-S.collab.r/COLT*100:0,purse:()=>R.live?.sp==='zev'?R.live.cag/R.live.goal*100:R.live?.sp==='race'?(R.live.e-now())/700:R.live?.sp==='pix'?pxScore(R.live):R.live?.sp==='foot'?(R.live.e-now())/650:!mon('ba')?0:R.live?R.live.pool/R.live.p0*100:tired()*100,gauge:()=>R.vir>now()?(R.vir-now())/70:R.buzz>now()?(R.buzz-now())/(has('cousin',10)?120:80):R.heat,prod:()=>cur().p?100-cur().p.r/FORM[cur().p.i][1]*100:0,nxt:()=>{const p=nxtP();return p?100-p.r/FORM[p.i][1]*100:0},goal:()=>Math.min(100,(GOALS[S.goal]?.[1]()||0)*100)};
-const hq=k=>UNI[k]||k==='casting'?1:R.qty;
+const hq=()=>1;
 const CAN={off:k=>S.off[k]<5&&S.cash>=offP(k),staff:k=>S.cash>=price(k,hq(k))&&staffN()+hq(k)<=HOME[S.home][3]&&!(UNI[k]&&S.staff[k])&&!(k==='cousin'&&S.enz.st)&&!(k==='casting'&&S.staff.casting>=3),train:k=>S.staff[k]>0&&!S.trn&&tl(k)<TMAX(k)&&S.cash>=trCost(k),gear:k=>S.cash>=GEAR[k].c[S.gear[k]],home:i=>S.cash>=HOME[i][2]&&S.home==i-1,card:()=>S.cash>=cardP()&&S.cardCd<=now(),loan:()=>S.debt<=0,live:()=>S.liveCd<=now()&&!S.crisis,film:()=>S.film>0,com:()=>fans()>=1e7,ans:i=>{const m=S.msgs.find(x=>x.id===R.thread);return!m||m.a!=null||!!optsOf(m)[+i]?.can}};
 /* état temporaire, jamais sauvegardé */
-const R={app:'lock',heat:0,buzz:0,qty:1,live:null,off:null,zone:50,shot:0,sc:0,cap:0,thread:null,q:[],showing:0,nextEv:now()+4e4,rest:0,taps:[],fmt:0,vtab:'n',gtab:'m',conc:null};
+const R={app:'lock',heat:0,buzz:0,live:null,off:null,zone:50,shot:0,sc:0,cap:0,thread:null,q:[],showing:0,nextEv:now()+4e4,rest:0,taps:[],fmt:0,vtab:'n',gtab:'m',conc:null};
 const t=(k,a='')=>`<span data-t="${k}${a!==''?':'+a:''}"></span>`;
 const cost=(k,a,txt,act)=>`<button class="btn buy" data-a="${act||k}:${a}" data-can="${k}:${a}"><i data-w="buy:${k}:${a}"></i><span>${txt}</span><small data-t="wait:${k}:${a}"></small></button>`;
 /* prix d'un achat, et temps d'attente avant de pouvoir le payer */
@@ -61,6 +61,6 @@ T.hyp=()=>{const l=R.live;return!l?'':hyOn()?'HYPE TIME niveau '+l.hn+' · '+Mat
 T.shoot=()=>S.shoot?dur(Math.max(0,(S.shoot.e-now())/1e3)):'';T.spec=()=>S.spec?dur(Math.max(0,(S.spec.e-now())/1e3)):'';T.defi=()=>S.defi?'Encore '+dur(Math.max(0,(S.defi.e-now())/1e3)):'';T.codc=()=>'+'+eur(cashB()*codeV());T.deal=k=>'+'+eur(cashB()*S.deal[k]);
 T.mon=p=>fmt(S.f[p])+' / '+fmt(MON[p])+' abonnés';W.mon=p=>S.f[p]/MON[p]*100;
 /* à droite du nom de l'appli : l'argent disponible */
-const sous=()=>`<span class="sous">${t('cash')}</span>`;
-const phd=p=>head(p,P[p].n,p==='ba'?`${t('fans')} abonnés<br>${mon('ba')?t('ci','ba')+'/s':t('pf','ba')+' ici'}`:`${t('pf',p)}<br>${t('pr',p)}`);
+const sous=()=>`<em class="pas">${t('cash')}</em>`;
+const phd=p=>head(p,P[p].n,`<em class="pas">${t('pf',p)}</em>`);
 

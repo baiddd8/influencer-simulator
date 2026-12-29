@@ -161,7 +161,8 @@ test('sur Envy, rien à activer : on prend une photo et elle rejoint la grille',
   await page.locator('.obt').tap();
   await page.waitForTimeout(1100);
   assert.equal(await page.evaluate('S.pics'), avant + 1);
-  assert.equal(await page.locator('.pics>div').count(), 1);
+  await page.evaluate("document.getElementById('modal').innerHTML='';A.etab('o')");
+  assert.equal(await page.locator('.scr:not(.sort) .pics>button').count(), 1);
   assert.ok(await page.evaluate("cashP('en')") > 0, 'Envy ne rapporte rien');
   assert.deepEqual(erreurs, []);
 });
@@ -176,5 +177,15 @@ test('un appui compte même si l’écran se redessine pendant que le doigt est 
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await page.waitForTimeout(200);
   assert.equal(await page.evaluate('S.mon.sa'), 1);
+  assert.deepEqual(erreurs, []);
+});
+
+test('le fond d’écran choisi est gardé après avoir rouvert le jeu', async () => {
+  const { page, erreurs, clic } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';show('se')");
+  await clic('[data-a=fonds]');
+  await clic('[data-a="fond:7"]');
+  await page.reload();
+  assert.equal(await page.evaluate('fondE()[0]'), 'Goldfish');
   assert.deepEqual(erreurs, []);
 });
