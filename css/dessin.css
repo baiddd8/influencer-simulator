@@ -48,3 +48,6 @@ svg .tet{animation:tet 7s linear infinite}
 .fdp svg{width:100%;height:100%;border-radius:inherit}
 @media(prefers-reduced-motion:reduce){.pes.pop svg,svg .bal,svg .hel,svg .rot,svg .ven,svg .vag{animation:none}}
 .pair>svg{flex:none}
+/* ---------- Ratio : les conséquences, comme dans Ghosted ---------- */
+.rac{align-self:auto;text-align:left;max-width:none;margin-top:10px}.rac .chips{justify-content:flex-start}.sheet .rac{margin:0}
+.dra .rrs .chips{margin-top:8px}
