@@ -128,7 +128,7 @@ const WIDE='0 44 360 202.5',FACE='20 76 320 180',MINI='100 108 260 146.25',PLEIN
 const formatDe=vb=>!vb?'gf':/^0 (46|20) 360 270$/.test(vb)?'ba':'sa';
 const CHATS=[['#f2963a','#fff0d8','#c96a1e'],['#3a3f50','#fff','#5a6076'],['#b9bcc4','#fff','#8b909b']];
 /* la pièce n° l, avec toi dedans. o.mood tête · o.duo créateur invité · o.set ou o.prop événement · o.bare sans matériel ni déco */
-function room(l,o={}){{const k=o.set||String(o.prop||'').split(':')[0];if(k&&SETS[k])return setRoom(k,o)}
+function room(l,o={}){{const k=o.set||String(o.prop||'').split(':')[0];if(k&&SETS[k])return setRoom(k,o);if(o.duo===11)return setRoom('rac',o)}
  const g=o.bare?null:o.gear||S.gear;
  return ART.lieu(l,clr(),{o:av(),bouche:expr(o.mood||'smile',o.graine),fmt:formatDe(o.vb),cadre:o.vb==='86 92 190 170'?'390 250 820 732':'',
   duo:o.duo!=null?1:0,invites:o.duo!=null?[figure(CRK[o.duo])]:[],deco:!o.bare&&l===S.home?surEtagere():0,gear:g,
