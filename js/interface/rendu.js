@@ -3,7 +3,7 @@
 function fondBas(){const e=view.querySelector('.tray')||view.querySelector('.screen');if(!e)return;const c=getComputedStyle(e),l=(c.backgroundImage||'').match(/rgba?\([^)]*\)/g),b=c.backgroundColor;const f=l?l[l.length-1]:b&&!/, 0\)$|transparent/.test(b)?b:view.querySelector('.wall')?SKY[S.home][3]:'#17181b';document.documentElement.style.setProperty('--fond',f);
  const n=/rgb/.test(f)?f.match(/[\d.]+/g).slice(0,3).map(Number):[0,0,0];phone.style.setProperty('--trait',n[0]*.3+n[1]*.59+n[2]*.11>150?'#17181b':'#fff')}
 function show(a,anim){R.app=a;document.documentElement.dataset.ecran=a;const v=V[a];phone.style.cssText=`--bar:${v.bar};${v.s||''}`;const y=anim?0:view.querySelector('.scr,.list')?.scrollTop||0;view.innerHTML=v.h();if(anim)view.querySelector('.screen')?.classList.add('in');else{const l=view.querySelector('.scr,.list');if(l)l.scrollTop=y}
- $('homebar').hidden=a==='lock'||a==='setup';$('crack').hidden=S.gear.phone>0;$('net').textContent=['3G','4G','4G','5G','5G+','6G ?'][S.gear.phone];if(a==='en')setZone();{const c=view.querySelector('.conv');if(c)c.scrollTop=c.scrollHeight}
+ $('homebar').hidden=a==='lock'||a==='setup';$('crack').hidden=S.gear.phone>0;if(a==='en')setZone();{const c=view.querySelector('.conv');if(c)c.scrollTop=c.scrollHeight}
  if(TIP[a]&&!S.seen['t'+a]&&!(a==='gh'&&R.thread)){const h=view.querySelector('.head'),w=h.parentElement.classList.contains('screen')?h:h.parentElement;w.insertAdjacentHTML('afterend',`<button class="tip" data-a="tip:${a}"><span>${TIP[a]}</span><b>OK</b></button>`)}
  if(anim&&$('notifs').firstChild)$('notifs').firstChild.classList.toggle('mini',a!=='home');fondBas();paint()}
 const mk=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -19,7 +19,6 @@ function paint(){vaLive();
   for(const e of view.querySelectorAll('[data-b]')){const k=e.dataset.b,red=k==='gh'||k==='ra';txt(e,red&&n[k]?(k==='ra'?'!':String(n[k])):'');e.classList.toggle('dotb',!red&&!!n[k])}
   for(const e of view.querySelectorAll('[data-dl]'))e.style.cssText=dlS(dlP(e.dataset.dl));
   const B=busy(),K=B.map(x=>x[0]+x[1]).join(),be=$('busy');if(be.dataset.k!==K){be.dataset.k=K;be.innerHTML=B.map(x=>`<button data-a="to:${x[0]}"><b>${x[1]}</b><span data-t="${x[2]}"></span>${x[3]?`<i data-w="${x[3]}"></i>`:''}</button>`).join('')}}
- txt($('clock'),new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}));
  if(R.app==='gf'){$('gf').classList.toggle('buzz',R.buzz>now()||R.vir>now());$('gf').classList.toggle('viral',R.vir>now())}}
 function float(x,y,s,c='#fff'){const f=$('fx');if(!f||f.childElementCount>24)return;const b=document.createElement('b');b.textContent=s;b.style.cssText=`left:${x}px;top:${y}px;color:${c}`;f.append(b);setTimeout(()=>b.remove(),850)}
 function notify(k,a,b,go=k){R.q.push([k,a,b,go]);if(R.q.length>3)R.q=R.q.slice(-3);if(!R.showing)nextN()}

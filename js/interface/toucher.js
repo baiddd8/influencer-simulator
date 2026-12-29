@@ -12,8 +12,8 @@ addEventListener('pointerup',e=>{
  const d=DOIGTS.get(e.pointerId);DOIGTS.delete(e.pointerId);
  if(!d?.b||!d.b.isConnected)return;
  const dx=Math.abs(e.clientX-d.x),dy=e.clientY-d.y;
- /* la barre du bas : un appui, ou un glissement vers le haut comme sur un vrai téléphone */
- if(d.bar){if(dx<60&&dy<20)valider(d.b);return}
+ /* le bouton rond : un simple appui */
+ if(d.bar){if(dx<30&&Math.abs(dy)<30)valider(d.b);return}
  if(d.multi&&dx<14&&Math.abs(dy)<14&&!d.b.matches('.don,[data-a=cut],[data-tap],.shade'))valider(d.b);
 },true);
 addEventListener('pointercancel',e=>DOIGTS.delete(e.pointerId),true);

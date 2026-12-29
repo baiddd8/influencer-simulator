@@ -9,7 +9,7 @@ const T={
  views:()=>fmt(S.taps*37+S.f.gf*8),com:()=>fmt(S.f.gf*.4+S.taps*2),
  price:k=>eur(price(k,hq(k))),tcost:k=>eur(trCost(k)),trl:()=>S.trn?dur(S.trn.r):'',gprice:k=>eur(GEAR[k].c[S.gear[k]]),
  vg:i=>{const g=vidGain(+i);return `${dur(FORM[i][1])} · +${fmt(g.f)} abonnés${g.c?' · +'+eur(g.c):''}`},
- prem:()=>cur().p?(cur().p.r>0?`Montage… encore ${dur(cur().p.r)}. ${(cur().p.c||0)>=FORM[cur().p.i][1]*.4?'Déjà coupé au maximum.':'Tape vite ou reste appuyé pour couper !'}`:''):'',
+ ptps:()=>cur().p?mss(cur().p.r):'',prem:()=>cur().p?((cur().p.c||0)>=FORM[cur().p.i][1]*.4?'Déjà coupé au maximum. Le montage finit tout seul.':'Montage en cours. Tape sur la vidéo pour aller plus vite.'):'',
  pic:()=>S.film?'Shooter · jusqu’à +'+fmt(picGain(3)):'Stockage plein · place libre dans '+Math.ceil(FILMT()-S.filmT)+' s',
  lcd:()=>S.liveCd>now()?`Repos vocal : ${dur((S.liveCd-now())/1000)}`:mon('ba')?`Lancer un live · jusqu’à ${eur(livePool())}`:'Lancer un live pour te faire connaître',
  lv:()=>R.live?'EN DIRECT · '+fmt(R.live.v)+' spectateurs · '+Math.max(0,Math.ceil((R.live.e-now())/1000))+' s':'HORS LIGNE',
@@ -59,5 +59,7 @@ T.vie=()=>S.sj?dur(Math.max(0,(S.sj.e-now())/1e3)):'';
 T.hyp=()=>{const l=R.live;return!l?'':hyOn()?'HYPE TIME niveau '+l.hn+' · '+Math.ceil((l.hy-now())/1e3)+' s':l.hn?'Prochain Hype Time : niveau '+(l.hn+1):'Touche des emotes : Hype Time !'};W.hyp=()=>{const l=R.live;return!l?0:hyOn()?(l.hy-now())/HYS*100:l.hg||0};
 T.shoot=()=>S.shoot?dur(Math.max(0,(S.shoot.e-now())/1e3)):'';T.spec=()=>S.spec?dur(Math.max(0,(S.spec.e-now())/1e3)):'';T.defi=()=>S.defi?'Encore '+dur(Math.max(0,(S.defi.e-now())/1e3)):'';T.codc=()=>'+'+eur(cashB()*codeV());T.deal=k=>'+'+eur(cashB()*S.deal[k]);
 T.mon=p=>fmt(S.f[p])+' / '+fmt(MON[p])+' abonnés';W.mon=p=>S.f[p]/MON[p]*100;
+/* à droite du nom de l'appli : l'argent disponible */
+const sous=()=>`<span class="sous">${t('cash')}</span>`;
 const phd=p=>head(p,P[p].n,p==='ba'?`${t('fans')} abonnés<br>${mon('ba')?t('ci','ba')+'/s':t('pf','ba')+' ici'}`:`${t('pf',p)}<br>${t('pr',p)}`);
 

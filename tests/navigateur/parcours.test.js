@@ -96,10 +96,22 @@ test('sur un iPhone à encoche, le haut coloré descend jusque sous le titre', a
   const { page } = await ouvrir(partieAvancee());
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, bottom: 34 } });
-  for (const [app, fond] of [['gh', 112], ['ho', 112], ['hu', 152]]) {
+  for (const [app, fond] of [['gh', 72], ['ho', 72], ['hu', 112]]) {
     await page.evaluate(a => show(a), app);
     const [bas, image] = await page.evaluate(() => [document.querySelector('.head').getBoundingClientRect().bottom, getComputedStyle(document.querySelector('.screen')).backgroundImage]);
     assert.match(image, new RegExp(`${fond + 59}px`), app);
     assert.ok(bas <= fond + 59, `${app} : le titre dépasse`);
   }
+});
+
+test('sur SkipAd, on tourne une vidéo et on voit le temps restant comme sur un lecteur', async () => {
+  const { page, erreurs, clic } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';show('sa')");
+  await clic('.idee[data-a^="film:"]');
+  await page.waitForTimeout(500);
+  assert.match(await page.locator('.player .tps').innerText(), /^\d+:\d\d$/);
+  const avant = await page.evaluate('cur().p.r');
+  await page.locator('.player').tap();
+  assert.ok(await page.evaluate('cur().p.r') < avant - 0.2, 'taper ne raccourcit pas le montage');
+  assert.deepEqual(erreurs, []);
 });
