@@ -6,7 +6,7 @@
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 /* --haut : espace au-dessus des titres. --bas : place du bouton rond. Tous les écrans s'en servent. */
-:root{--haut:calc(10px + env(safe-area-inset-top));--bas:calc(58px + env(safe-area-inset-bottom)*.55)}
+:root{--haut:calc(10px + env(safe-area-inset-top));--bas:calc(48px + env(safe-area-inset-bottom)*.55)}
 @media(min-width:601px){:root{--haut:24px}}
 html,body{height:100%;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
 body{margin:0;background:#e8553d;color:#fff;font:16px/1.4 Figtree,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -31,7 +31,14 @@ input,textarea{font:inherit;font-size:16px;user-select:text;-webkit-user-select:
 .screen.in{animation:open .2s ease-out}
 @keyframes open{from{transform:scale(.86);opacity:0;border-radius:60px}}
 /* le bouton d'accueil : rond, on appuie dessus */
-.homebar{position:absolute;inset:auto 0 0;margin:auto;z-index:45;width:112px;height:var(--bas);display:block;touch-action:none}
-.homebar i{position:absolute;left:50%;top:6px;width:46px;height:46px;margin-left:-23px;border-radius:50%;border:3px solid var(--trait,#fff);background:#8883;transition:transform .08s,background .08s}
-.homebar:active i{transform:scale(.88);background:#8888}
-
+.homebar{position:absolute;inset:auto 0 0;margin:auto;z-index:45;width:88px;height:var(--bas);display:block;touch-action:none}
+.homebar i{position:absolute;left:50%;top:5px;width:36px;height:36px;margin-left:-18px;border-radius:50%;border:2.5px solid var(--trait,#fff);background:color-mix(in srgb,var(--fond,#17181b) 86%,transparent);transition:transform .08s,background .08s}
+.homebar:active i{transform:scale(.88);background:#888}
+/* le contenu descend jusqu'en bas de l'écran et passe sous le bouton rond : pas de bande vide derrière lui */
+.screen:has(>.list),.screen:has(>.scr){padding-bottom:0}
+.screen>.list,.screen>.scr{padding-bottom:calc(var(--bas) + 14px)}
+/* onglets */
+.ed{animation:ed .26s cubic-bezier(.3,.7,.3,1)}.eg{animation:eg .26s cubic-bezier(.3,.7,.3,1)}
+.vg{animation:vg .26s cubic-bezier(.3,.7,.3,1) forwards}.vd{animation:vd .26s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes ed{from{transform:translateX(100%)}}@keyframes eg{from{transform:translateX(-100%)}}
+@keyframes vg{to{transform:translateX(-100%)}}@keyframes vd{to{transform:translateX(100%)}}

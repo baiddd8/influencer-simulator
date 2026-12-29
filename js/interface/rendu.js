@@ -2,7 +2,13 @@
 /* couleur tout en bas de l'écran ouvert, reprise par la page derrière le jeu */
 function fondBas(){const e=view.querySelector('.tray')||view.querySelector('.screen');if(!e)return;const c=getComputedStyle(e),l=(c.backgroundImage||'').match(/rgba?\([^)]*\)/g),b=c.backgroundColor;const f=l?l[l.length-1]:b&&!/, 0\)$|transparent/.test(b)?b:view.querySelector('.wall')?SKY[S.home][3]:'#17181b';document.documentElement.style.setProperty('--fond',f);
  const n=/rgb/.test(f)?f.match(/[\d.]+/g).slice(0,3).map(Number):[0,0,0];phone.style.setProperty('--trait',n[0]*.3+n[1]*.59+n[2]*.11>150?'#17181b':'#fff')}
-function show(a,anim){R.app=a;document.documentElement.dataset.ecran=a;const v=V[a];phone.style.cssText=`--bar:${v.bar};${v.s||''}`;const y=anim?0:view.querySelector('.scr,.list')?.scrollTop||0;view.innerHTML=v.h();if(anim)view.querySelector('.screen')?.classList.add('in');else{const l=view.querySelector('.scr,.list');if(l)l.scrollTop=y}
+/* onglets : l'ancien contenu sort d'un côté, le nouveau entre de l'autre, dans le sens où l'on va */
+const ongl=()=>{const l=view.querySelector('.tabs');return l?[...l.children].findIndex(b=>b.classList.contains('on')):-1};
+function glisse(old,y,sens){const l=view.querySelector('.screen>.list');if(!old||!l)return;
+ old.querySelectorAll('[id],[data-t],[data-w],[data-a]').forEach(e=>{e.removeAttribute('id');for(const k of['t','w','a'])delete e.dataset[k]});
+ old.style.cssText=`position:absolute;left:0;right:0;top:${l.offsetTop}px;height:${l.offsetHeight}px;margin:0;pointer-events:none`;old.setAttribute('aria-hidden','true');old.className='list sort '+(sens>0?'vg':'vd');
+ l.after(old);old.scrollTop=y;l.classList.add(sens>0?'ed':'eg');setTimeout(()=>{old.remove();l.classList.remove('ed','eg')},300)}
+function show(a,anim){const tab0=anim&&R.app===a?ongl():-1,old=tab0>=0?view.querySelector('.screen>.list:not(.sort)'):null,oy=old?.scrollTop||0;R.app=a;document.documentElement.dataset.ecran=a;const v=V[a];phone.style.cssText=`--bar:${v.bar};${v.s||''}`;const y=anim?0:view.querySelector('.scr,.list')?.scrollTop||0;view.innerHTML=v.h();const tab1=tab0>=0?ongl():-1;if(tab1>=0){if(tab1!==tab0)glisse(old,oy,tab1-tab0)}else if(anim)view.querySelector('.screen')?.classList.add('in');else{const l=view.querySelector('.scr,.list');if(l)l.scrollTop=y}
  $('homebar').hidden=a==='lock'||a==='setup';$('crack').hidden=S.gear.phone>0;if(a==='en')setZone();{const c=view.querySelector('.conv');if(c)c.scrollTop=c.scrollHeight}
  if(TIP[a]&&!S.seen['t'+a]&&!(a==='gh'&&R.thread)){const h=view.querySelector('.head'),w=h.parentElement.classList.contains('screen')?h:h.parentElement;w.insertAdjacentHTML('afterend',`<button class="tip" data-a="tip:${a}"><span>${TIP[a]}</span><b>OK</b></button>`)}
  if(anim&&$('notifs').firstChild)$('notifs').firstChild.classList.toggle('mini',a!=='home');fondBas();paint()}

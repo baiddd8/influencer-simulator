@@ -126,3 +126,29 @@ test('l’onglet Créateurs de Ghosted est visible avant 10 000 abonnés, puis s
   assert.ok(await page.locator('[data-a^="invite:"]').count() > 0);
   assert.deepEqual(erreurs, []);
 });
+
+test('les onglets glissent dans le sens où l’on va, sans rejouer l’ouverture de l’appli', async () => {
+  const { page, erreurs, clic } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';show('va')");
+  const vers = async o => { await clic(`[data-a="vtab:${o}"]`); return page.evaluate("[document.querySelector('.screen>.list').className, !!document.querySelector('.screen.in')]"); };
+  await vers('n'); await page.waitForTimeout(350);
+  assert.deepEqual(await vers('c'), ['list ed', false]);
+  await page.waitForTimeout(350);
+  assert.deepEqual(await vers('a'), ['list eg', false]);
+  await page.waitForTimeout(350);
+  assert.equal(await page.locator('.screen>.list').count(), 1);
+  assert.deepEqual(erreurs, []);
+});
+
+test('sur Envy, rien à activer : on prend une photo et elle rejoint la grille', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';show('en')");
+  assert.equal(await page.locator('.mon').count(), 0);
+  const avant = await page.evaluate('S.pics');
+  await page.locator('.obt').tap();
+  await page.waitForTimeout(1100);
+  assert.equal(await page.evaluate('S.pics'), avant + 1);
+  assert.equal(await page.locator('.pics>div').count(), 1);
+  assert.ok(await page.evaluate("cashP('en')") > 0, 'Envy ne rapporte rien');
+  assert.deepEqual(erreurs, []);
+});
