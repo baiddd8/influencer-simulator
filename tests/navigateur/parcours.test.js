@@ -1,12 +1,25 @@
 // Ouvre le vrai jeu sur un écran de téléphone et vérifie les gestes essentiels.
 const test = require('node:test'), assert = require('node:assert/strict');
-const path = require('path'), { pathToFileURL } = require('url'), { chromium } = require('playwright');
+const fs = require('fs'), http = require('http'), path = require('path'), { chromium } = require('playwright');
 const { chargerJeu } = require('../charger');
-const adresse = pathToFileURL(path.join(__dirname, '../../index.html')).href;
+const racine = path.join(__dirname, '../..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2' };
+let adresse, serveur;
 
 let nav;
-test.before(async () => { nav = await chromium.launch(); });
-test.after(() => nav?.close());
+test.before(async () => {
+  // Un petit serveur, comme sur GitHub Pages : en ouvrant le fichier directement, la sauvegarde du navigateur est moins fiable.
+  serveur = http.createServer((q, r) => {
+    const f = path.join(racine, path.normalize(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+    if (!f.startsWith(racine) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+    r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });
+    r.end(fs.readFileSync(f));
+  });
+  await new Promise(ok => serveur.listen(0, '127.0.0.1', ok));
+  adresse = `http://127.0.0.1:${serveur.address().port}/`;
+  nav = await chromium.launch();
+});
+test.after(async () => { await nav?.close(); serveur?.closeAllConnections(); serveur?.close(); });
 
 async function ouvrir(partie) {
   const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
