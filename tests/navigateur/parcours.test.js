@@ -165,3 +165,16 @@ test('sur Envy, rien à activer : on prend une photo et elle rejoint la grille',
   assert.ok(await page.evaluate("cashP('en')") > 0, 'Envy ne rapporte rien');
   assert.deepEqual(erreurs, []);
 });
+
+test('un appui compte même si l’écran se redessine pendant que le doigt est posé', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';show('sa')");
+  const cdp = await page.context().newCDPSession(page);
+  const r = await page.locator('.mon.ok .btn').first().boundingBox(), p = { x: r.x + 20, y: r.y + 20, id: 1 };
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [p] });
+  await page.evaluate("show('sa')");
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForTimeout(200);
+  assert.equal(await page.evaluate('S.mon.sa'), 1);
+  assert.deepEqual(erreurs, []);
+});

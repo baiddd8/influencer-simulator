@@ -104,6 +104,7 @@ button.stat{width:100%;text-align:left;min-height:46px;align-items:center}
 .holding .rec i{inset:10px;border-radius:16px}.holding .rec::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:6px solid transparent;border-top-color:#ff7a1a;border-right-color:#ff7a1a;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
 .phone:has(#gf) .notifs,#phone:has(#gf) .notifs{top:calc(58px + var(--haut))}
 /* une notification ne recouvre jamais le bouton « Activer la monétisation » */
+@keyframes fondu{from{opacity:0}}#phone:has(#gf .mon.ok) .ntf{animation:fondu .2s}#phone:has(#gf .mon.ok) .ntf.bye{transform:none}
 #phone:has(#gf .mon.ok) .notifs{top:calc(132px + var(--haut))}
 /* la question sur les statistiques ne s'affiche que sur l'écran verrouillé : elle cachait la barre pour quitter */
 html:not([data-ecran=lock]) [aria-label="Mesure d'audience"]{display:none!important}

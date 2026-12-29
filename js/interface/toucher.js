@@ -5,13 +5,17 @@ const DOIGTS=new Map();
 let clicFait=0;
 addEventListener('pointerdown',e=>{
  const bar=e.target.closest?.('#homebar'),b=bar||e.target.closest?.('#phone [data-a]');
- DOIGTS.set(e.pointerId,{b,bar:!!bar,x:e.clientX,y:e.clientY,multi:false});
+ DOIGTS.set(e.pointerId,{b,a:b?.dataset.a,bar:!!bar,x:e.clientX,y:e.clientY,t:now(),multi:false});
  if(DOIGTS.size>1)for(const d of DOIGTS.values())d.multi=true;
 },true);
 addEventListener('pointerup',e=>{
  const d=DOIGTS.get(e.pointerId);DOIGTS.delete(e.pointerId);
- if(!d?.b||!d.b.isConnected)return;
+ if(!d?.b)return;
  const dx=Math.abs(e.clientX-d.x),dy=e.clientY-d.y;
+ /* l'écran s'est redessiné pendant l'appui : on retrouve le même bouton au même endroit */
+ if(!d.b.isConnected){if(dx>14||Math.abs(dy)>14||now()-d.t>800)return;
+  const n=[...phone.querySelectorAll('[data-a]')].find(x=>{if(x.dataset.a!==d.a)return false;const r=x.getBoundingClientRect();return d.x>=r.left&&d.x<=r.right&&d.y>=r.top&&d.y<=r.bottom});
+  if(!n||n.matches('.don,[data-a=cut],[data-tap],.shade')||$('modal').innerHTML&&!n.closest('#modal'))return;d.b=n;d.multi=true}
  /* le bouton rond : un simple appui */
  if(d.bar){if(dx<30&&Math.abs(dy)<30)valider(d.b);return}
  if(d.multi&&dx<14&&Math.abs(dy)<14&&!d.b.matches('.don,[data-a=cut],[data-tap],.shade'))valider(d.b);
