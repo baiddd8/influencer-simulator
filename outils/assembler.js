@@ -7,6 +7,7 @@ const b64 = p => lire(p).toString('base64');
 
 let css = '', js = '';
 let html = lire('index.html', 'utf8')
+  .replace('<script src="/ga.js" defer></script>\n', '')
   .replace(/<link rel="stylesheet" href="([^"]+)">\n/g, (_, p) => { css += lire(p, 'utf8'); return ''; })
   .replace(/<script src="([^"]+)"><\/script>\n/g, (_, p) => { js += lire(p, 'utf8'); return ''; });
 
