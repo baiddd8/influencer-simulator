@@ -1,16 +1,17 @@
 /* ========== BABY PISCINE : spotted, photos volées et gros PLOUF ========== */
 /* les photos volées : floues, avec un cercle rouge autour de ce qu'il faut voir */
-const tete=(x,y,h='#3a221b',c='#2fa7c4',k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-12 30c0-20 24-20 24 0z" fill="${c}"/><circle r="9" fill="#f2b48f"/><path d="M-10 1c-2-17 22-17 20 0-5-7-15-7-20 0z" fill="${h}"/></g>`;
+/* c'est vraiment toi sur les photos (pull '#e8553d'), ou quelqu'un d'autre */
+const tete=(x,y,h='#3a221b',c='#2fa7c4',k=1)=>{const t=c==='#e8553d',o=t?{...av(),...(k<1?{tenue:{...ART.HABITS[av().habit][1],p:ART.HABITS.piscine[1].p}}:{})}:0;return enPied(t?ART.interieur(ART.dessin(o,{fond:0,bouche:k<1?2:0})):figure(c==='#e0559b'?'nadege':c==='#ffd23e'?'chouquette':'mamie'),x,y+40,54)};
 const nuit='<rect width="100" height="62" fill="#243250"/><path d="M0 44h100v18H0z" fill="#39496b"/>',jour='<rect width="100" height="62" fill="#a9d5e8"/><path d="M0 44h100v18H0z" fill="#c9c2b0"/>';
-const SPOT=[
+const SPOT=()=>[
  [nuit+'<path d="M20 8h60v6H20z" fill="#ffb02e"/><path d="M24 14h52v22H24z" fill="#ffcf7a" opacity=".5"/>'+tete(38,26,'#3a221b','#e8553d')+tete(64,26,'#a8532c','#e0559b')+'<path d="M40 46h22v3H40zM50 49h3v12h-3z" fill="#fff"/><path d="M49 34h5v12h-5z" fill="#ff8a3d"/><path d="M50 34l-5-7M53 34l5-7" stroke="#fff" stroke-width="1.500"/>',51,34,15],
- [jour+'<path d="M60 4h40v40H60z" fill="#7a8a5a"/><path d="M66 12h28v8H66z" fill="#fff"/>'+'<path d="M29 32h6v15h-6zM38 32h6v15h-6z" fill="#33363d"/>'+tete(36,12,'#3a221b','#e8553d',.75)+'<path d="M28 43h7v6h-7zM38 43h7v6h-7z" fill="#fff"/><path d="M24 50h12M37 50h12" stroke="#2f6fe0" stroke-width="4"/>',36,47,13],
+ [jour+'<path d="M60 4h40v40H60z" fill="#7a8a5a"/><path d="M66 12h28v8H66z" fill="#fff"/>'+tete(36,18,'#3a221b','#e8553d',.75),36,52,11],
  [nuit+'<path d="M42 16h16v36H42z" fill="#117a46"/><path d="M39 12h22v6H39z" fill="#0f6b3e"/><circle cx="46" cy="55" r="3.500" fill="#111"/><circle cx="55" cy="55" r="3.500" fill="#111"/>',50,32,25],
  [jour+'<path d="M8 10h84l-6 12H14z" fill="#e6002d"/><path d="M22 10h12l-2 12H20zM50 10h12l1 12H50zM78 10h10l-4 12H76z" fill="#fff"/><path d="M50 38h42v14H50z" fill="#a86a1a"/><g fill="#e8553d"><circle cx="58" cy="36" r="4"/><circle cx="67" cy="36" r="4"/><circle cx="76" cy="36" r="4"/><circle cx="85" cy="36" r="4"/></g>'+tete(30,30,'#8a8f98','#c2477f'),30,30,15],
  [nuit+'<path d="M10 8h80v36H10z" fill="#e6002d"/><path d="M18 14h64v6H18z" fill="#ffd23e"/>'+tete(44,30,'#3a221b','#e8553d')+'<path d="M58 34c0-9 16-9 16 0z" fill="#d98a3a"/><path d="M57 35h18v3H57z" fill="#7cc04b"/><path d="M58 38h16v5H58z" fill="#d98a3a"/>',66,36,13],
  [jour+'<path d="M58 14h34v40H58z" fill="#fff"/><path d="M62 18h26v14H62z" fill="#8fd0ef"/>'+tete(30,28,'#3a221b','#e8553d')+'<g fill="#b98a55"><path d="M40 40h16v14H40zM42 28h12v12H42z"/></g><path d="M46 28v26" stroke="#e6d2b0" stroke-width="3"/>',48,41,17],
  [nuit+'<path d="M0 0h20v62H0zM80 0h20v62H80z" fill="#117a46"/><path d="M14 6c8 6 8 12 0 18 8 6 8 12 0 18 8 6 8 12 0 18zM86 6c-8 6-8 12 0 18-8 6-8 12 0 18-8 6-8 12 0 18z" fill="#117a46"/>'+tete(50,28,'#2f7d6b','#ffd23e')+'<rect x="57" y="34" width="9" height="15" rx="2" fill="#111"/><rect x="59" y="36" width="5" height="9" fill="#8fd0ef"/>',61,41,12]];
-const spotP=i=>{const p=SPOT[i];return`<span class="spot"><svg viewBox="0 0 100 62" aria-label="Photo volée, très floue"><g class="flou">${p[0]}</g><circle cx="${p[1]}" cy="${p[2]}" r="${p[3]}" fill="none" stroke="#ff1f3d" stroke-width="2.500"/></svg></span>`};
+const spotP=i=>{const p=SPOT()[i];return`<span class="spot"><svg viewBox="0 0 100 62" aria-label="Photo volée, très floue"><g class="flou">${p[0]}</g><circle cx="${p[1]}" cy="${p[2]}" r="${p[3]}" fill="none" stroke="#ff1f3d" stroke-width="2.500"/></svg></span>`};
 const BP=(k,x,o,say,f)=>PS(k,1,x,o,say,f);
 /* 1. vu avec une fille */
 BP('bpG',['SPOTTED 📸 {ph0}TOI. Une fille. Deux pailles, UN SEUL verre. J’ai 47 personnes qui me demandent qui c’est. Moi je dis rien. Mais je poste.'],

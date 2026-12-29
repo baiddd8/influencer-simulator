@@ -2,7 +2,7 @@
 .gf{padding-block:0}
 .gf .scene{position:absolute;inset:0;width:100%;touch-action:manipulation}
 .scene svg{width:100%;height:100%}
-.scene .me{transform-origin:180px 330px}.scene.hit .me{animation:hop .18s}
+.scene .me{transform-box:fill-box;transform-origin:50% 100%}.scene.hit .me{animation:hop .18s}
 @keyframes hop{50%{transform:scale(1.05,.95)}}
 .gf::before{content:"";position:absolute;inset:0 0 auto;height:110px;z-index:7;pointer-events:none;background:linear-gradient(#000a,#0000)}
 .gf .top{position:absolute;inset:calc(4px + var(--haut)) 16px auto;z-index:9;pointer-events:none}

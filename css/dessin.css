@@ -1,0 +1,50 @@
+/* ---------- animations des décors dessinés (js/dessin) ---------- */
+svg .bal{transform-box:fill-box;transform-origin:50% 100%;animation:bal 6s ease-in-out infinite}
+svg .bal.haut{transform-origin:50% 0}
+@keyframes bal{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+svg .cligne{animation:cli 2.2s linear infinite}
+@keyframes cli{0%,54%{opacity:1}56%,60%{opacity:.12}62%,66%{opacity:1}68%,96%{opacity:.12}98%{opacity:1}}
+svg .que{transform-box:fill-box;transform-origin:0% 100%;animation:que 2.8s ease-in-out infinite}
+@keyframes que{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(9deg)}}
+svg .cil{transform-box:fill-box;transform-origin:center;animation:cil 4.6s linear infinite}
+@keyframes cil{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+svg .dod{transform-box:fill-box;transform-origin:50% 100%;animation:dod 3.4s ease-in-out infinite}
+@keyframes dod{0%,100%{transform:scale(1,1)}50%{transform:scale(1.01,1.05)}}
+svg .bli{animation:bli 2.4s ease-in-out infinite}
+@keyframes bli{0%,100%{opacity:1}50%{opacity:.25}}
+svg .gre{animation:gre 7s linear infinite}
+@keyframes gre{0%,91%,94%,100%{opacity:1}92.5%,96%{opacity:.55}}
+svg .res{animation:res 5s ease-in-out infinite}
+@keyframes res{0%,100%{opacity:1}50%{opacity:.72}}
+svg .vag{animation:vag 4.5s ease-in-out infinite alternate}
+@keyframes vag{0%{transform:translateX(-14px)}100%{transform:translateX(14px)}}
+svg .ven{transform-box:fill-box;transform-origin:center;animation:ven 1.8s linear infinite}
+@keyframes ven{to{transform:rotate(360deg)}}
+svg .rot{transform-box:fill-box;transform-origin:center;animation:rot .16s linear infinite alternate}
+@keyframes rot{to{transform:scaleX(.25)}}
+svg .hel{animation:hel 18s linear infinite}
+@keyframes hel{0%{transform:translate(-320px,var(--h1)) scale(.6)}55%,100%{transform:translate(1900px,var(--h2)) scale(.6)}}
+svg .tet{animation:tet 7s linear infinite}
+@keyframes tet{to{transform:translate(var(--tx),var(--ty))}}
+
+/* ---------- miniatures figées ---------- */
+.im{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
+.th,.pics button,.player,.stage,.gf .scene{background:#1b1f45}
+.pics .blur .im{filter:blur(4px)}
+/* ---------- l'éditeur de personnage ---------- */
+.perso{background:var(--f);color:#17181b;padding:calc(10px + var(--haut)) 0 0;display:flex;flex-direction:column}
+.perso h2{font:900 30px/1 Rubik,sans-serif;letter-spacing:-.03em;text-align:center;margin:0;flex:none}
+.pes{flex:1 1 0;min-height:150px;overflow:hidden;padding:0;background:none}.pes svg{display:block;width:100%;height:100%}
+.pes.pop svg{animation:pepop .24s;transform-origin:50% 95%}@keyframes pepop{0%{transform:scale(1.03,.95)}50%{transform:scale(.98,1.03)}}
+.pet{flex:none;margin:0;text-align:center;font-weight:700;font-size:15px;padding:4px 16px}
+.pec{flex:none;display:flex;justify-content:space-between;padding:2px 14px 6px}.pec div{display:flex}
+.pec button{width:43px;height:44px;display:grid;place-items:center;padding:0;background:none}.pec i{display:block;width:31px;height:31px;border-radius:50%;border:3px solid #111}
+.pec .on i{box-shadow:0 0 0 3px var(--f),0 0 0 6px #111}
+.peg{flex:none;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:7px;padding:0 12px;height:min(258px,34%)}
+.peg button{position:relative;border-radius:15px;overflow:hidden;border:3px solid #0000;background:#ffffff80;min-height:0;padding:0}.peg svg{position:absolute;inset:0;width:100%;height:100%}
+.peg .on{border-color:#111;background:#fff}.peg button:active{transform:scale(.96)}
+.pef{flex:none;display:grid;grid-template-columns:1fr 1.3fr;gap:10px;padding:10px 12px calc(16px + env(safe-area-inset-bottom))}
+.setup{background:var(--f)}.seS{height:min(230px,28%);flex:none;margin:0 -24px -8px}.seS svg{width:100%;height:100%;display:block}
+.fdp svg{width:100%;height:100%;border-radius:inherit}
+@media(prefers-reduced-motion:reduce){.pes.pop svg,svg .bal,svg .hel,svg .rot,svg .ven,svg .vag{animation:none}}
+.pair>svg{flex:none}

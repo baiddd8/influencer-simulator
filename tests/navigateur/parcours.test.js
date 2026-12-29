@@ -31,13 +31,15 @@ async function ouvrir(partie) {
 }
 function partieAvancee() {
   const jeu = chargerJeu();
-  jeu("S.name='testeur';gain('gf',5e5);gain('sa',7e5);gain('en',3e5);gain('ba',1e5);S.cash=9e4;S.staff={cousin:1,stage:9,monteur:9};S.home=2;S.plq=4;S.goal=9;S.pr.fall=1;save()");
+  jeu("S.name='testeur';gain('gf',5e5);gain('sa',7e5);gain('en',3e5);gain('ba',1e5);S.cash=9e4;S.staff={cousin:1,stage:9,monteur:9};S.home=2;S.plq=4;S.goal=9;S.pr.fall=1;S.av={...AV0};save()");
   return JSON.parse(jeu.memoire.get('influsim2'));
 }
 
 test('une nouvelle partie démarre et Goldfish fait gagner des abonnés', async () => {
   const { page, erreurs, clic } = await ouvrir();
   await clic('[data-a=unlock]');
+  await clic('.perso [data-a="peH"]');
+  await clic('.perso [data-a="peO"]');
   await clic('.setup button');
   await page.waitForTimeout(4500);
   await clic('#homebar');
@@ -170,6 +172,7 @@ test('sur Envy, rien à activer : on prend une photo et elle rejoint la grille',
 test('un appui compte même si l’écran se redessine pendant que le doigt est posé', async () => {
   const { page, erreurs } = await ouvrir(partieAvancee());
   await page.evaluate("document.getElementById('modal').innerHTML='';show('sa')");
+  await page.waitForTimeout(1200); // les annonces du début redessinent l'écran
   const cdp = await page.context().newCDPSession(page);
   const r = await page.locator('.mon.ok .btn').first().boundingBox(), p = { x: r.x + 20, y: r.y + 20, id: 1 };
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [p] });
@@ -187,5 +190,36 @@ test('le fond d’écran choisi est gardé après avoir rouvert le jeu', async (
   await clic('[data-a="fond:7"]');
   await page.reload();
   assert.equal(await page.evaluate('fondE()[0]'), 'Goldfish');
+  assert.deepEqual(erreurs, []);
+});
+
+test('on crée son personnage, et il est gardé après avoir rouvert', async () => {
+  const { page, erreurs, clic } = await ouvrir();
+  await clic('[data-a=unlock]');
+  await clic('[data-a="pe:cheveux-couettes"]');
+  await clic('[data-a="pe:coul-2"]');
+  await clic('[data-a="peT"]');
+  await clic('.perso [data-a="peO"]');
+  await page.fill('#pseudo', 'moi');
+  await clic('.setup button');
+  await page.reload();
+  await clic('[data-a=unlock]');
+  assert.deepEqual(await page.evaluate(() => [S.av.cheveux, S.av.coul, R.app]), ['couettes', 2, 'home']);
+  assert.deepEqual(erreurs, []);
+});
+
+test('chaque lieu d’événement et chaque visage se dessinent sans erreur', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  const casse = await page.evaluate(() => {
+    const l = [];
+    const voir = (n, s) => { if (!s || /NaN|undefined/.test(s)) l.push(n); };
+    for (const k in ART.EV) for (const vb of [undefined, WIDE, '0 46 360 270']) voir(k, room(0, { set: k, vb, mood: 'smile' }));
+    for (let h = 0; h < 6; h++) for (const vb of [undefined, WIDE, '0 46 360 270']) voir('logement ' + h, room(h, { vb, mood: 'duck', duo: 2 }));
+    for (const k in ART.PERSOS) voir(k, visage(k));
+    for (const k in EMO) voir(k, EMO[k][2]());
+    for (const k in GSC) voir(k, gameS(k));
+    return l;
+  });
+  assert.deepEqual(casse, []);
   assert.deepEqual(erreurs, []);
 });

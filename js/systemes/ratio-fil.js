@@ -1,14 +1,14 @@
 /* ========== LE FIL DE RATIO : les créateurs écrivent eux-mêmes ==========
  Une ligne = une conversation :  auteur : texte | numéro : réponse | numéro : réponse …
  Drama : la ligne commence par  !victime effet[,autre effet]  (en % d'abonnés). S = Supérette, le média · f = un inconnu.
- Numéros : 0 Papy Manette · 1 Baby Piscine · 2 Bientôt Daniel · 3 Monsieur Sympa · 4 Maxi Concept · 5 Lola Positive · 6 Capitaine Clavier · 7 Jean-Biceps
- 8 Léo Résume · 9 Pif et Rigolo · 10 Frérot Tranquille · 11 Presse-Agrume · 12 Un œuf · 13 Banane Studio · 14 Capitaine Zéro · 15 Galva · 16 Docteur W · 17 Mister Billet · 18 Le Retraité */
+ Numéros : 0 Papy Manette · 1 Baby Piscine · 2 Chouquette · 3 Monsieur Sympa · 4 Maxi Concept · 5 Lola Positive · 6 Capitaine Clavier · 7 Jean-Biceps
+ 8 Léo Résume · 9 Pif et Rigolo · 10 Frérot Tranquille · 11 Presse-Agrume · 12 Un œuf · 13 Banane Studio · 14 Capitaine Zéro · 15 Fourchette · 16 Docteur W · 17 Mister Billet · 18 Le Retraité */
 const PLOTS=`
 !7 -8,9 5|7 : JE NE CITE PERSONNE. MAIS QUELQU’UN DE CETTE APPLI PREND L’ASCENSEUR. POUR UN ÉTAGE.|9 : on portait un canapé|7 : LE CANAPÉ AUSSI AURAIT DÛ MARCHER.|10 : force au canapé
 !4 -9,14 4|4 : Mon nouveau concept : 100 personnes dans un phare pendant 100 jours !! 🚨|14 : Tu as demandé au gardien du phare ?|4 : …il y a un GARDIEN ?|14 : Il t’écrit depuis une semaine.
 !10 -6,7 4|7 : FRÉROT TRANQUILLE A REFUSÉ MON DÉFI « 1 POMPE ». UNE. SEULE.|10 : j’étais déjà allongé frère, j’avais fait la moitié|7 : C’EST LA MOITIÉ FACILE.
 !6 -9,0 5|0 : « Capitaine Clavier » vient de dire que les jeux d’avant étaient « moches ». Je pose ma manette. Je mets mes lunettes. J’ARRIVE.|6 : j’ai dit « carrés »|0 : ON AVAIT QUATRE CARRÉS ET ON ÉTAIT HEUREUX
-!2 -5,8 4|8 : Bientôt Daniel a annoncé sa vidéo pour la 41e fois. Résumé en 90 secondes : non.|2 : Elle est au montage. Le monteur aussi.|8 : Au montage ?|2 : On ne l’a pas revu.
+!2 -5,8 4|8 : Chouquette a dit « salut les beaux gosses » 41 fois en une vidéo. La vidéo dure 40 secondes.|2 : 42 !!! T’as raté celui du début !|8 : Mes oreilles l’ont raté aussi.|2 : JE T’EN REFAIS UN, BEAU GOSSE !
 !5 -10,1 6|1 : Lola Positive, « café et bonne humeur » ??? Je l’ai VUE. Mardi. Elle a pris un THÉ. 💦|5 : Il n’y avait plus de café. 🥺|1 : ET ELLE FAISAIT LA TÊTE.|5 : IL N’Y AVAIT PLUS DE CAFÉ.
 !9 -8,8 3|9 : Trois anecdotes sur nous : 1. on s’adore 2. on partage tout 3. Pif a vendu mon vélo|8 : Je confirme la 3. J’ai acheté le vélo.|9 : …c’était censé être le mensonge
 !15 -9,14 5|15 : Jour 3 de ma traversée de la piscine municipale à la petite cuillère. Je ne lâche rien.|7 : JE SUIS LE MAÎTRE-NAGEUR AUJOURD’HUI. SORS. ON FERME.|15 : Ils l’ont fait aussi à Christophe Colomb.|14 : Non.
@@ -31,7 +31,7 @@ const PLOTS=`
 !10 -7,2 5|2 : Frérot Tranquille m’a dit que J’ÉTAIS lent. Lui. À moi.|10 : j’ai mis trois jours à te l’écrire en plus|2 : J’ai mis une semaine à le lire.|8 : Votre dispute est la plus longue de l’histoire. 11 mots.
 !13 -7,0 6|0 : Banane Studio a joué à mon jeu préféré. Ils ont mangé la notice.|13 : seulement la page 4|0 : LA PAGE 4 C’EST LES COMMANDES|13 : ah c’est pour ça
 !17 -9,8 5|8 : Mister Billet a acheté mon émission en 90 secondes. Je l’ai rachetée en 60.|17 : I forgot to read the contract 😅|8 : Résumé du contrat : tu as perdu une valise.
-!2 -6,6 3|6 : daniel devait streamer avec nous à 21 h|2 : J’arrive.|6 : c’était en mars|2 : J’arrive, je cherche mes clés.
+!2 -6,6 3|6 : chouquette a parlé dans mon micro. j’ai plus de micro|2 : JE T’EN AI ENVOYÉ 12 !!!|6 : …ils sont arrivés. merci|2 : JE PEUX LES TESTER ?
 S : On a demandé à 14 personnes si elles préfèrent Jean-Biceps ou un ascenseur. L’ascenseur gagne.|7 : L’ASCENSEUR N’A PAS DE CŒUR.|10 : il a une banquette
 S : Voici pourquoi tout le monde parle du bonnet de Papy Manette (et pourquoi vous devriez aussi)|0 : C’EST MON BONNET. IL N’Y A PAS D’HISTOIRE.|S : Le numéro 6 va vous étonner.
 !4 -8|S : Le phare de Maxi Concept est à vendre. On l’a visité. Il y a encore 12 candidats dedans.|4 : ILS SONT CENSÉS ÊTRE SORTIS|f : Bonjour, je suis candidat. Quel jour on est ?
@@ -43,14 +43,14 @@ S : Voici pourquoi tout le monde parle du bonnet de Papy Manette (et pourquoi v
 1 : Ma source me dit qu’un très GRAND créateur mange ses pâtes froides. Au lavabo. Debout.|10 : assis sur le lavabo. nuance|1 : IL AVOUE.
 1 : Je ne balance JAMAIS. Je mouille.|8 : Ça ne veut rien dire.|1 : C’est toi qui ne veux rien dire, Léo.
 1 : Deux créateurs du top 10 se sont serré la main HIER. Sept secondes. J’ai chronométré. SEPT.|7 : C’ÉTAIT UN CONCOURS.|17 : I WON
-1 : On m’a envoyé une photo de Galva. Il DORT. Dans un LIT. Sa carrière est FINIE.|15 : C’était un lit à clous.|1 : …t’es pas drôle.
+1 : On m’a envoyé une photo de Fourchette. Il DORT. Dans un LIT. Sa carrière est FINIE.|15 : C’était un lit à clous.|1 : …t’es pas drôle.
 1 : J’ai vu Papy Manette rire. Je répète. RIRE. À 14 h 12. J’ai deux témoins et un pigeon.|0 : Il y avait un pigeon ?|1 : C’est le pigeon qui m’a appelé.
 0 : J’ai lu la notice en entier. 94 pages. Il manquait la page « allumer ».
 0 : TROIS VIES. ON AVAIT TROIS VIES. Et on rangeait notre chambre avec.|10 : j’en ai une et elle est fatiguée
 0 : J’ai soufflé dans la cartouche. Ma femme m’a demandé si ça allait. Ça va TRÈS bien.
-2 : La vidéo sort bientôt.|f : tu dis ça depuis 2019|2 : Et j’ai jamais menti.
+2 : SALUT LES BEAUX GOSSES !!!|f : il est 6 h du matin|2 : SALUT LES BEAUX GOSSES DU MATIN !!!
 2 : J’ai fini l’intro.|8 : Il a fallu six ans.|2 : Elle est bien, hein.
-2 : Petit retard sur le petit retard.
+2 : Fourchette dort dans un arbre. Je lui ai crié bonne nuit. Il est tombé. Il va bien !!!
 4 : Est-ce que quelqu’un connaît quelqu’un qui a un sous-marin ? C’est pour demain.|14 : Demain ?|4 : 8 h.
 4 : J’ai dépensé 90 000 € dans une vidéo et mon chat a fait plus de vues que moi en éternuant.
 5 : Aujourd’hui j’ai souri à une dame. Elle m’a demandé ce que je vendais. 🌸
@@ -95,7 +95,7 @@ S : Ce boulanger fait des croissants carrés. La France est coupée en deux. Le
 1 : ALERTE COIFFURE chez Mister Billet. Il a changé de côté. De CÔTÉ. J’appelle tout le monde. 💦|17 : I PAID the wind
 1 : Le Retraité a allumé la lumière de son garage à 23 h 04. Elle s’est éteinte à 23 h 06. IL REVIENT. 💦|18 : Je cherchais une ampoule.
 S : On a rencontré la chaise de Capitaine Zéro. Elle n’a rien dit. Portrait.
-S : Pourquoi Bientôt Daniel est peut-être le créateur le plus honnête d’Internet|2 : Merci. Je réponds bientôt.
+S : Pourquoi Chouquette est peut-être le créateur le plus gentil d’Internet (lire en baissant le son)|2 : MERCI LES BEAUX GOSSES !!!
 10 : quelqu’un peut liker à ma place|13 : fait|10 : merci je te rends ça un jour
 11 : J’ai retrouvé ma première vidéo. On me voit chercher le bouton pendant six minutes.|0 : MOI AUSSI. HIER.
 5 : J’ai fait une liste de tout ce qui va bien. Ligne 1 : la liste. 🌸
@@ -106,7 +106,7 @@ S : Pourquoi Bientôt Daniel est peut-être le créateur le plus honnête d’I
 const VOIX={
  0:['Laissez-le tranquille. Il est jeune. Il a jamais connu la défaite sans sauvegarde.','GAME OVER. Et y a pas de « continuer ».','Merci petit. Je te prêterai une cartouche. La mauvaise.','Je note ton pseudo. Dans la notice. Page 94.'],
  1:['Moi je le crois. J’ai fouillé ses poubelles, il est clean, bébé. 💦','PLOUF. Je sors les serviettes. 💦','T’es un cœur. Je supprime une photo de toi. UNE.','Oh. OK. J’ai 340 photos de toi. Bonne nuit. 💦'],
- 2:['Je le défendrai. Bientôt.','J’ai une vidéo entière là-dessus. Elle sort bientôt.','Merci. Je te rendrai ça. Bientôt.','Tu vas le regretter. Pas tout de suite.'],
+ 2:['TOUCHEZ PAS À MON BEAU GOSSE !!!','J’ai fait une vidéo pour toi. Je crie dedans. C’est de l’amour.','MERCI ! T’ES LE PLUS BEAU DES GOSSES !','Je suis triste. Je le dis fort, mais je suis triste.'],
  3:['Je lance une cagnotte pour lui ! 😁','Je lance une cagnotte contre lui ! 😁','Merci ! Tu veux donner aussi ? 😁','Je te pardonne. Devant six caméras. 😁'],
  4:['Je vous parie 100 000 € qu’il est innocent !!','J’en fais une série en 12 épisodes. BUDGET ILLIMITÉ.','MERCI !! Je t’envoie un hélicoptère !!','Tu es exclu de mon île. Elle arrive jeudi.'],
  5:['On a tous des jours sans. Courage. 🌸','Je suis très déçue. Mais avec le sourire. 🌸','Tu es une belle personne. Je t’envoie un café. 🌸','Ce n’était pas nécessaire. Je te souhaite quand même une journée. 🌸'],
@@ -127,7 +127,7 @@ const DMOI={C:['Franchement, il n’a rien fait de mal','On a tous fait pire. Mo
 const BIMG=[
  ['J’AI LA PHOTO. Frérot Tranquille. DEBOUT. Zoomez.',10,'<rect width="100" height="62" fill="#243250"/><path d="M8 40h50v14H8z" fill="#7a8a5a"/><path d="M8 28h10v26H8z" fill="#6a794c"/><path d="M70 22h12v34H70z" fill="#7a8a5a"/><circle cx="76" cy="15" r="7" fill="#c98a62"/><path d="M69 13c1-9 13-9 14 0z" fill="#17181b"/>',76,28,20,[[10,'j’allais m’asseoir'],[7,'PREMIÈRE FOIS. JE PLEURE.']]],
  ['PHOTO EXCLUSIVE. Un pigeon a volé les frites de Jean-Biceps. Il a COURU. Le pigeon a GAGNÉ.',7,'<rect width="100" height="62" fill="#a9d5e8"/><path d="M0 46h100v16H0z" fill="#c9c2b0"/><ellipse cx="66" cy="22" rx="12" ry="7" fill="#8a8f98"/><path d="M60 18c-8-12 6-14 10-2z" fill="#6d727c"/><circle cx="78" cy="17" r="5" fill="#6d727c"/><path d="M83 17l6 2-6 2z" fill="#ffb02e"/><path d="M86 20h9l-2 10h-5z" fill="#e6002d"/><path d="M87 20v-6M90 20v-8M93 20v-6" stroke="#ffd23e" stroke-width="2"/><path d="M14 54c0-22 26-22 26 0z" fill="#ffb02e"/><circle cx="27" cy="30" r="8" fill="#e0a37c"/>',78,20,18,[[7,'IL AVAIT DES AILES. C’EST DU DOPAGE.'],[14,'Est-ce que le pigeon va bien ?']]],
- ['J’AI UNE PHOTO DE LA VIDÉO DE BIENTÔT DANIEL. ELLE EXISTE.',2,'<rect width="100" height="62" fill="#1c1d21"/><rect x="18" y="10" width="64" height="38" rx="3" fill="#2f6fe0"/><rect x="24" y="16" width="52" height="26" fill="#fff"/><path d="M30 34h40v3H30z" fill="#c9ccd2"/><path d="M30 34h2v3h-2z" fill="#e6002d"/><path d="M40 48h20v6H40z" fill="#8a8f98"/>',32,35,10,[[2,'Voilà. Elle avance.'],[8,'On voit une barre à 1 %.'],[2,'Elle AVANCE.']]],
+ ['J’AI UNE PHOTO DE CHOUQUETTE LA BOUCHE FERMÉE. ELLE EXISTE.',2,'<rect width="100" height="62" fill="#2f6fe0"/><path d="M0 44h100v18H0z" fill="#17294a"/>'+enPied(figure('chouquette',0),50,112,112),50,45,13,[[2,'JE RESPIRAIS !!!'],[8,'Quatre secondes. Record battu.'],[2,'CINQ !!!']]],
  ['Voilà ce que j’ai trouvé garé devant chez Banane Studio. Je n’ai PAS de question. Enfin si. 40.',13,'<rect width="100" height="62" fill="#a9d5e8"/><path d="M0 48h100v14H0z" fill="#8a8f98"/><path d="M18 38h64l-6-12H34z" fill="#e8553d"/><rect x="14" y="36" width="72" height="12" rx="4" fill="#e8553d"/><circle cx="30" cy="49" r="6" fill="#17181b"/><circle cx="70" cy="49" r="6" fill="#17181b"/><path d="M22 20c14 12 42 12 56-4l4 4C70 36 34 36 18 24z" fill="#ffd23e"/>',50,22,24,[[13,'c’est notre voiture de fonction'],[13,'Lolo conduit la banane'],[0,'EN MARCHE ARRIÈRE ?']]],
  ['PHOTO. Presse-Agrume. Au supermarché. Il fait la QUEUE. Comme un HUMAIN.',11,'<rect width="100" height="62" fill="#eceef1"/><path d="M0 48h100v14H0z" fill="#c9c2b0"/><g><path d="M14 56c0-20 18-20 18 0z" fill="#5b74c4"/><circle cx="23" cy="32" r="7" fill="#f0c3a4"/></g><g><path d="M42 56c0-20 18-20 18 0z" fill="#ff9a2e"/><circle cx="51" cy="32" r="7" fill="#f7cdb0"/><path d="M44 30c0-9 14-9 14 0z" fill="#6b4226"/></g><path d="M74 40h24v16H74z" fill="#6d727c"/>',51,40,18,[[11,'J’avais trois articles.'],[17,'you can BUY the store??'],[11,'Je voulais juste du beurre.']]]];
 
@@ -211,7 +211,7 @@ function drTick(dt,n){if(!on('ra'))return;const c=S.crisis;
  if(!R.drT)R.drT=Math.max(R.crCd||0,n)+rnd(...DRA.base)*6e4*Math.max(.6,Math.min(1.8,S.karma/50));
  if(n>R.drT){R.drT=0;S.dirt.length&&Math.random()<.35+S.dirt.length*.1?crStart():drStart('buzz',{b:freshI('bz',BUZZ)})}}
 /* ---------- l'écran ---------- */
-const raAv=a=>typeof a==='number'?`<span class="av">${face(a)}</span>`:a==='me'?`<span class="av"><svg viewBox="104 104 152 152" style="background:#ffd23e" aria-hidden="true">${person({h:HOOD[S.home],m:'duck'})}</svg></span>`:a==='S'?`<span class="av" style="background:#e8553d"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 26h36l-5 22H17z" fill="#fff"/><path d="M20 26 28 12M40 26 32 12" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/><path d="M24 32v10M30 32v10M36 32v10" stroke="#e8553d" stroke-width="3.500" stroke-linecap="round"/></svg></span>`:`<span class="av" style="background:${['#5b74c4','#2f7d6b','#a8532c','#7b4dff'][String(a).length%4]}">${esc(String(a)[0].toUpperCase())}</span>`;
+const raAv=a=>typeof a==='number'?`<span class="av">${face(a)}</span>`:a==='me'?`<span class="av">${moi('duck')}</span>`:a==='S'?`<span class="av" style="background:#e8553d"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 26h36l-5 22H17z" fill="#fff"/><path d="M20 26 28 12M40 26 32 12" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/><path d="M24 32v10M30 32v10M36 32v10" stroke="#e8553d" stroke-width="3.500" stroke-linecap="round"/></svg></span>`:`<span class="av" style="background:${['#5b74c4','#2f7d6b','#a8532c','#7b4dff'][String(a).length%4]}">${esc(String(a)[0].toUpperCase())}</span>`;
 const raN=a=>typeof a==='number'?CR[a].n:a==='me'?'@'+esc(S.name):a==='S'?'Supérette':esc(a);
 const ago=t=>{const s=(now()-t)/1e3;return s<60?'à l’instant':s<3600?Math.floor(s/60)+' min':s<86400?Math.floor(s/3600)+' h':Math.floor(s/86400)+' j'};
 const cnt=(p,k)=>fmt(Math.max(3,((Math.floor(p.at/10)*k)%97+10)*Math.min(400,3+(now()-p.at)/4e3)));

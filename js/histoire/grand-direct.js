@@ -1,6 +1,6 @@
 /* ========== LE GRAND DIRECT : live caritatif de Capitaine Zéro ========== */
 const baB=()=>1+(S.pr.ba||0)/100;
-const PROM=[['Je mange un piment avec Maman','MAMAN MANGE UN PIMENT ET ME DEMANDE SI J’AI MANGÉ'],['Je me teins en jaune banane','JE SUIS JAUNE. C’EST PERMANENT.'],['Je dors dans un rond-point avec Galva','UNE NUIT DANS LE ROND-POINT DE GALVA'],['Je chante « Serviette » avec un orchestre','40 VIOLONS, UN TRIANGLE ET MOI'],['Je rase la moustache de Docteur W','IL A PLEURÉ. LA MOUSTACHE AUSSI.']];
+const PROM=[['Je mange un piment avec Maman','MAMAN MANGE UN PIMENT ET ME DEMANDE SI J’AI MANGÉ'],['Je me teins en jaune banane','JE SUIS JAUNE. C’EST PERMANENT.'],['Je dors dans un rond-point avec Fourchette','UNE NUIT DANS LE ROND-POINT DE FOURCHETTE'],['Je chante « Serviette » avec un orchestre','40 VIOLONS, UN TRIANGLE ET MOI'],['Je rase la moustache de Docteur W','IL A PLEURÉ. LA MOUSTACHE AUSSI.']];
 const PAL=[12,28,48,72,100];                         /* paliers, en % de l'objectif */
 const cagM=()=>Math.max(5e4,fans()*.12);             /* objectif de la cagnotte, en euros */
 Object.assign(QST,{zev:{n:'Le Grand Direct',st:[{live:'zev'},{prom:1},{fin:1}]},

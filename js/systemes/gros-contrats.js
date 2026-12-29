@@ -54,7 +54,3 @@ function enzTick(n){const z=S.enz;
  if(z.st===3){z.next=0;enzMsg('enD'+(z.d+1));return}
  if(z.st===4){z.next=0;enzMsg('enM',z.no?1:0);return}
  if(z.st===5&&!z.f&&!(S.collab?.z)){z.next=0;enzMsg('enF')}}
-/* deux bananes de notre invention : l'une a un casque, l'autre une casquette */
-const bananes=(m='smile')=>{const f=(x,y,b)=>`<circle cx="${x}" cy="${y}" r="4.500" fill="#2b1a16"/><circle cx="${x+20}" cy="${y}" r="4.500" fill="#2b1a16"/>${m==='shock'?`<ellipse cx="${x+10}" cy="${y+20}" rx="8" ry="10" fill="#5c1420"/>`:b?`<path d="M${x} ${y+14}q10 14 20 0" fill="#fff" stroke="#5c1420" stroke-width="3"/>`:`<path d="M${x+2} ${y+17}h16" stroke="#5c1420" stroke-width="4" stroke-linecap="round"/>`}`;
- return `<g class="me"><path d="M150 118c-34 44-44 150-6 226 14 28 52 26 44 0-22-66-18-146 6-206 6-16-32-40-44-20z" fill="#ffd23e"/><path d="M150 118c-34 44-44 150-6 226-24-70-14-160 18-214z" fill="#f2b705"/><path d="M152 122l4-20 18 6-2 20z" fill="#7a4a1d"/>${f(141,200,1)}<path d="M124 196c-4-70 74-88 78-20" fill="none" stroke="#17181b" stroke-width="9"/><rect x="113" y="186" width="18" height="34" rx="8" fill="#e8553d"/>
- <path d="M232 132c36 40 48 138 14 212-12 26-50 26-44 0 18-64 12-134-14-192-6-16 32-40 44-20z" fill="#ffdf6b"/><path d="M232 132c36 40 48 138 14 212 20-70 8-156-26-204z" fill="#f2b705"/>${f(207,214,0)}<path d="M186 160c2-34 56-44 66-4z" fill="#2f7d6b"/><path d="M182 160l72-6 2 10-74 8z" fill="#1d5a4c"/></g>`};

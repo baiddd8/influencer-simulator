@@ -6,7 +6,7 @@ function conTick(n,dt){if(!open_('en'))return;if(n-S.lastPic>18e4&&S.cote>cMin()
 const cx=x=>'×'+String(x).replace('.',',');
 
 /* ---------- profil Envy : photo, chiffres, bio, et tout ce qui a été publié ---------- */
-const avatar=()=>`<svg viewBox="104 104 152 152" style="background:#ffd23e" aria-hidden="true">${person({h:HOOD[S.home],m:'smile',hat:HAT({},S.home)})}</svg>`;
+const avatar=()=>moi('smile');
 const nbA=n=>n>1?'s':'';
 function profil(){const n=cRaw(),ab=1+Object.keys(S.rel).length;
  return `<div class="scr"><div class="pro"><div class="pav">${avatar()}</div><div class="pst"><div><b>${fmt(S.pics)}</b>photo${nbA(S.pics)}</div><div><b>${fmt(S.f.en)}</b>abonné${nbA(S.f.en)}</div><div><b>${ab}</b>suivi${nbA(ab)}</div></div></div>

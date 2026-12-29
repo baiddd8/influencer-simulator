@@ -44,7 +44,7 @@ const LV=[
  {n:'Correct',min:50,g:1,fee:1,loss:1,risk:.04,yes:.8,col:'#8fe3e0',d:'Rien à te reprocher. Enfin, rien de prouvé.'},
  {n:'Irréprochable',min:75,g:1.2,fee:1.1,loss:.6,risk:0,yes:.97,col:'#ffd23e',d:'Les grandes marques t’appellent. Ta mère aussi, plus fière.'}];
 const TIER=[['Inconnu',0],['Petit compte',1000],['Créateur',10000],['Star du web',100000],['Célébrité',1e6],['Phénomène mondial',3e7]];
-const DEF=()=>({v:2,t:Date.now(),name:'',cash:0,f:{gf:0,sa:0,en:0,ba:0},peak:0,staff:{},gear:{phone:0,cam:0,light:0,mic:0,kit:0},home:0,karma:50,klog:[],dirt:[],ads:[],crisis:null,taps:0,vids:0,pics:0,lives:0,colls:0,earned:0,goal:0,msgs:[],used:{},seen:{},buffs:[],trend:{p:'gf',e:0},com:0,comN:0,debt:0,snd:1,posts:[],vlist:[],prod:null,liveCd:0,liveLog:[],film:8,filmT:0,cardCd:0,lastPost:0,answered:0,plq:0,rel:{},ccd:{},collab:null,ch:[newCh()],chA:0,cf:{},cg:{},hot:{},ab:{},sched:[],assoc:null,mood:{L:0,F:0,P:0},later:[],th:{},own:[],put:{tete:null,mur:[],table:[]},quit:[],leaks:[],leak:null,tail:[],mon:{},pr:{},deal:{},code:null,cans:0,vno:0,shoot:null,spec:null,defi:null,retard:[],hz:{a:[],b:[],ta:0,tb:0,ib:10},src:[],ech:[],vq:[],evm:null,game:null,ctm:{},riv:null,feed:[],dw:0,dl:0,vib:1,wp:0,mus:1,volM:.7,volS:.7,sj:null,sjT:0,off:{desk:0,sofa:0,scr:0,lap:0,tel:0,caf:0},offb:0,offn:0,wish:null,wl:'',stT:0,bvT:0,cat:0,vx:15,am:{},chap:{},apq:[],mi:{},ev:{},q:null,qd:{},qw:0,ft:null,lt:{},biz:{},pj:{i:0,s:-1,a:[],q:0,r:0,c:1,w:1,n0:0,e:0,l:''},stL:0,news:0,v7:1,cote:0,conN:0,rl:1,enz:{ig:0,st:0,way:'',t0:0,next:0,a:0,d:0,lost:0,kept:0,res:0,b:0,f:0,no:0,pr:0},gv:5,capN:Math.random()*400|0,lastPic:0,cons:0,tr:{},ts:{},trn:null,play:0});
+const DEF=()=>({v:2,av:null,ex:[],t:Date.now(),name:'',cash:0,f:{gf:0,sa:0,en:0,ba:0},peak:0,staff:{},gear:{phone:0,cam:0,light:0,mic:0,kit:0},home:0,karma:50,klog:[],dirt:[],ads:[],crisis:null,taps:0,vids:0,pics:0,lives:0,colls:0,earned:0,goal:0,msgs:[],used:{},seen:{},buffs:[],trend:{p:'gf',e:0},com:0,comN:0,debt:0,snd:1,posts:[],vlist:[],prod:null,liveCd:0,liveLog:[],film:8,filmT:0,cardCd:0,lastPost:0,answered:0,plq:0,rel:{},ccd:{},collab:null,ch:[newCh()],chA:0,cf:{},cg:{},hot:{},ab:{},sched:[],assoc:null,mood:{L:0,F:0,P:0},later:[],th:{},own:[],put:{tete:null,mur:[],table:[]},quit:[],leaks:[],leak:null,tail:[],mon:{},pr:{},deal:{},code:null,cans:0,vno:0,shoot:null,spec:null,defi:null,retard:[],hz:{a:[],b:[],ta:0,tb:0,ib:10},src:[],ech:[],vq:[],evm:null,game:null,ctm:{},riv:null,feed:[],dw:0,dl:0,vib:1,wp:0,mus:1,volM:.7,volS:.7,sj:null,sjT:0,off:{desk:0,sofa:0,scr:0,lap:0,tel:0,caf:0},offb:0,offn:0,wish:null,wl:'',stT:0,bvT:0,cat:0,vx:15,am:{},chap:{},apq:[],mi:{},ev:{},q:null,qd:{},qw:0,ft:null,lt:{},biz:{},pj:{i:0,s:-1,a:[],q:0,r:0,c:1,w:1,n0:0,e:0,l:''},stL:0,news:0,v7:1,cote:0,conN:0,rl:1,enz:{ig:0,st:0,way:'',t0:0,next:0,a:0,d:0,lost:0,kept:0,res:0,b:0,f:0,no:0,pr:0},gv:5,capN:Math.random()*400|0,lastPic:0,cons:0,tr:{},ts:{},trn:null,play:0});
 let S;
 const now=()=>Date.now();
 const fans=()=>PK.reduce((a,k)=>a+S.f[k],0);
@@ -158,7 +158,7 @@ const DRAMA_RK=.1,HOT=18e5;                                /* une vidéo drama a
 const CR=[
  ['Papy Manette',5000,'humour','Teste de vieux jeux en hurlant sur la notice.','#4b6a8c','#c9ccd2','#f0c3a4'],
  ['Baby Piscine',14000,'drama','Photos volées, ragots et gros PLOUF. Ses sources : un mec.','#ff5fa2','#f2d16b','#f2b48f'],
- ['Bientôt Daniel',30000,'humour','La vidéo arrive. Bientôt. Il l’a dit en 2019.','#33363d','#3a2a20','#f0c9a6'],
+ ['Chouquette',1e7,'humour','« SALUT LES BEAUX GOSSES ! » Énervant pendant deux minutes. Adorable après.','#33363d','#3a2a20','#f0c9a6'],
  ['Monsieur Sympa',400000,'sérieux','Le sourire le plus gentil d’Internet. Trop, peut-être.','#fff','#c98a4e','#f7cdb0'],
  ['Maxi Concept',120000,'défi','Ses idées coûtent une fortune. Surtout aux autres.','#ff8a3d','#5a3a22','#f2b48f'],
  ['Lola Positive',350000,'sérieux','Mode, café et bonne humeur contagieuse.','#ff8fb0','#4a2a1c','#c98a62'],
@@ -171,7 +171,7 @@ const CR=[
  ['Un œuf',1e9,'sérieux','N’a jamais rien dit. C’est sa force.','#fff','#fff','#f3e3cd'],
  ['Banane Studio',1,'humour','Enzo, Lolo, deux voix et zéro visage.','#ffd23e','#7a4a1d','#ffd23e'],
  ['Capitaine Zéro',1.3e6,'sérieux','Des lives de 54 heures pour la bonne cause.','#17294a','#3a221b','#f0c9a6'],
- ['Galva',1.5e7,'défi','Une vidéo avec lui, puis il part faire un truc absurde.','#2f7d6b','#e9bd4a','#f2b48f'],
+ ['Fourchette',1.5e7,'défi','Une vidéo avec lui, puis il part faire un truc absurde.','#2f7d6b','#e9bd4a','#f2b48f'],
  ['Docteur W',5.5e7,'drama','L’ancien. Joue tous les rôles, surtout les méchants.','#fff','#17181b','#c98a62'],
  ['Mister Billet',4.5e8,'défi','Donne des valises de billets pour des bêtises.','#4fb3e8','#6b4226','#f7cdb0'],
  ['Le Retraité',9e7,'sérieux','Une vidéo tous les trois ans. Tout s’arrête.','#5b74c4','#8a8f98','#f0c3a4']].map((c,i)=>({n:c[0],get b(){return i===3&&S.pr.fall?200:i===7&&S.pr.r7?(S.pr.r7===1?2.1e8:1.75e8):i===13?S.enz.b||1:+c[1]},get f(){return i===3&&S.pr.fall?200:S.cf[i]||+c[1]},rk:RK[i],s:c[2],d:c[3],h:c[4],hr:c[5],sk:c[6]}));

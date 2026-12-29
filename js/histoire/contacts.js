@@ -7,9 +7,7 @@ const vPre=m=>{const l=maVi(m)?OUVV:OUVM;return l[hsh(m)%l.length]};
 const fwd=(m,t,p)=>`<small class="fwd">${MK[m.k].n}${MK[m.k].ty?' · '+MK[m.k].ty:''}</small> ${t}`;
 const vAv=()=>`<span class="av" style="overflow:hidden">${mug('agent')}</span>`;
 /* visages des deux abonnées qui comptent */
-const bust=(b,o)=>`<svg viewBox="104 104 152 152" style="background:${b}" aria-hidden="true">${person(o)}</svg>`;
-const LUNE=()=>bust('#c9cdf0',{h:'#3b3f8f',hr:'#22304f',sk:'#f2d0b8',m:'smile',hat:'<path d="M220 128a17 17 0 1 0 15 25 14 14 0 0 1-15-25z" fill="#ffd23e"/><path d="M122 200c-6 30-4 60 2 84M238 200c6 30 4 60-2 84" stroke="#22304f" stroke-width="18" stroke-linecap="round" fill="none"/>'});
-const BRIG=()=>bust('#e4d8ea',{h:'#7a5a8c',hr:'#b9bcc4',sk:'#f0c6a8',m:'duck',hat:'<circle cx="180" cy="112" r="20" fill="#b9bcc4"/><g fill="none" stroke="#7a1f2b" stroke-width="5"><circle cx="158" cy="186" r="17"/><circle cx="202" cy="186" r="17"/><path d="M175 186h10"/></g>'});
+const LUNE=()=>visage('lune'),BRIG=()=>visage('brigitte');
 MK.fan1.img=LUNE;MK.hate.img=BRIG;
 /* ---------- amitié avec les créateurs ---------- */
 Object.assign(EXT,{f:['pos','Amitié +'],e:['neg','Amitié −']});
@@ -202,7 +200,7 @@ AP(14,[
   ['Prendre l’argent','L’argent n’a pas d’odeur','Si. Ça sent la moquette de casino.',70,-8,0,'La cause a eu son argent. Le chat a eu un doute.','e']]]]);
 AP(15,[
  ['FRÈRE, la vidéo ! On a sauté d’un pont en chantant et j’ai DÉJÀ oublié ! Là, je pars traverser un lac à dos de vache. Je te raconte ?',[
-  ['Demander des nouvelles de la vache','La vache est d’accord ?','Elle s’appelle Sylvie. Elle est plus motivée que moi.',0,3,0,'Sylvie a fini première. Galva dort encore sur la rive.','f'],
+  ['Demander des nouvelles de la vache','La vache est d’accord ?','Elle s’appelle Sylvie. Elle est plus motivée que moi.',0,3,0,'Sylvie a fini première. Fourchette dort encore sur la rive.','f'],
   ['Demander des images','Envoie des images, je poste !','Tiens ! Désolé, il y a surtout mon pouce et Sylvie.',0,0,26,'Le pouce a sa page de fans. Sylvie aussi, plus grande.'],
   ['Parier sur son échec','20 € que tu tombes au milieu','TENU ! …C’est froid, un lac.',35,-3,0,'Il est tombé. Sylvie est venue le chercher. Tu as gagné 20 €, sans gloire.','e']]],
  ['',[
@@ -212,7 +210,7 @@ AP(15,[
  ['Mec, je suis en haut du truc. Le sommet que je préparais depuis deux ans. Et je pensais que je serais content. C’est très beau. C’est très haut. Et y a personne.',[
   ['Rester au téléphone','Raconte-moi ce que tu vois','Un nuage qui ressemble à ta tête. En mieux coiffé.',0,6,0,'Quatre heures d’appel, à 8 % de batterie. Il est redescendu en parlant.','f'],
   ['Faire monter tes abonnés avec lui','Bouge pas, on est 200 000 avec toi en live','DEUX CENT… COUCOU ! Y A DE L’ÉCHO ! C’EST VOUS, L’ÉCHO ?',0,3,38,'200 000 personnes ont crié à leur fenêtre. Il a juré avoir entendu.','f'],
-  ['Demander s’il a mis le logo du partenaire','T’as pensé à planter le drapeau du sponsor ?','…Ouais. Il est là. Il flotte bien.',75,-7,0,'Le sponsor est ravi. Galva a coupé le téléphone, et regardé tout seul.','e']]]]);
+  ['Demander s’il a mis le logo du partenaire','T’as pensé à planter le drapeau du sponsor ?','…Ouais. Il est là. Il flotte bien.',75,-7,0,'Le sponsor est ravi. Fourchette a coupé le téléphone, et regardé tout seul.','e']]]]);
 AP(16,[
  ['MOUHAHA. Notre œuvre est en ligne. Le docteur est satisfait. Le docteur a aussi joué la voisine, le chien et la porte. Qui as-tu préféré ?',[
   ['La porte','La porte. Une performance bouleversante.','Enfin quelqu’un qui COMPREND. J’ai grincé avec le ventre.',0,3,0,'Il t’a envoyé la porte. Dédicacée. Des deux côtés.','f'],

@@ -24,11 +24,9 @@ const propS=code=>{const[t,v]=String(code||'').split(':');return PROPS[t]?PROPS[
 /* ce que tes contrats laissent sur ton bureau */
 const deskS=()=>(S.deal.cb?'<g transform="translate(14 292)"><rect width="20" height="38" rx="4" fill="#c62828"/><path d="M11 6l-6 14h6l-2 12 8-16h-6z" fill="#fff"/><rect x="24" y="8" width="18" height="30" rx="4" fill="#c62828"/></g>':S.deal.am?'<g transform="translate(12 288)"><rect y="8" width="36" height="36" rx="5" fill="#e0559b"/><rect x="-2" width="40" height="11" rx="4" fill="#fff"/><text x="18" y="32" font-size="11" font-weight="900" text-anchor="middle" fill="#fff">AMEN</text></g>':'');
 /* ---------- photos Envy qui montrent la mission ---------- */
-const HOOD=['#e8553d','#2f7d6b','#ffd23e','#ff4f6d','#fff','#ffb02e'];
 const MCAP={livre:['Le livre. En vrai. Il pèse son poids.','Je lis. Enfin, je tiens.','Couverture validée par Maman'],marque:['Oh, tiens, mon produit','Posé là par hasard, 14 fois','Il me suit partout']};
-const MBG={livre:'#f3d9c5',marque:'#dff1e6',resto:'#ffe0c2',esport:'#1b2750'};
-const scOk=i=>typeof i==='number'?!!SC[i]:/^(M:[a-z]+\d?(:\d{1,3})?|C[0-3])$/.test(i);
-const scX=i=>i[0]==='C'?catSc(i):SETS[i.split(':')[1]]?`<svg width="100" height="100" viewBox="50 46 260 260" preserveAspectRatio="xMidYMid slice">${setRoom(i.split(':')[1],{prop:i.slice(2)}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`:`<rect width="100" height="100" fill="${MBG[i.split(':')[1]]||'#e6e9ee'}"/><path d="M0 80h100v20H0z" fill="#0001"/><g transform="translate(-24 -6) scale(.29)">${person({h:HOOD[S.home],m:'smile'})}</g><g transform="translate(53 23) scale(.42)">${propS(i.slice(2))}</g>`;
+const scOk=i=>typeof i==='number'?SC.includes(i):/^(M:[a-z]+\d?(:\d{1,3})?|C[0-3])$/.test(i);
+const scX=i=>i[0]==='C'?ART.photoChat(+i[1],clr(),CHATS[(S.cat||1)-1]):setRoom(i.split(':')[1],{prop:i.slice(2),mood:'smile',graine:i,vb:'photo',cadre:'350 0 900 900'});
 const nextSc=()=>{const m=misOf('en');if(m)return 'M:'+misCode(m.x);if(S.evm&&now()-S.evm.t<24e5&&SETS[S.evm.k]&&Math.random()<.22)return'M:'+S.evm.k;if(S.cat&&Math.random()<.25)return'C'+(Math.random()*4|0);const o=typeof R.sc==='number'?R.sc:0;return(o+1+(Math.random()*4|0))%SC.length};
 const fixSc=()=>{const m=misOf('en'),c=String(R.sc);if(m?c!=='M:'+misCode(m.x):c[0]==='M'||R.sc==null)R.sc=nextSc();return''};
 const picn=i=>typeof i==='number'?PICN[i]:i[0]==='C'?CATN[S.cat]+'. '+CATCAP[S.pics%6]:(l=>l[S.pics%l.length])(MCAP[i.split(':')[1]]||['En plein travail']);

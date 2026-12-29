@@ -6,8 +6,8 @@ Object.assign(QST,{
  mai:{n:'La maison des créateurs',st:[{j:'en',n:2,th:'mai',f:()=>S.mi.maien||0,t:'Montre la maison : prends 2 photos sur Envy.'},{msg:'maB'},{j:'sa',n:2,th:'mai',f:()=>S.mi.maisa||0,t:'Tournez à la chaîne : 2 vidéos sur SkipAd.'},{msg:'maC'},{fin:1}]}});
 QST.pix.st.unshift({msg:'pxG'});QST.zev.st.unshift({msg:'zvG'});QST.tro.st.splice(1,0,{msg:'tqG'});
 Object.assign(MNAME,{clb:'Le club des petits',mai:'La maison'});
-Object.assign(MTIT,{clb:['JE TESTE LES JEUX DE PAPY (IL CRIE PENDANT)','DANIEL M’A AIDÉ. LA VIDÉO EST QUAND MÊME SORTIE.'],mai:['24 H DANS LA MÊME MAISON (PERSONNE NE PARTAGE LE WIFI)','QUI A FINI LE LAIT ? L’ENQUÊTE EN 11 PARTIES']});
-Object.assign(MCAP,{mai:['La maison. Vue du seul angle rangé.','Quatre créateurs, une salle de bain']});MBG.mai='#d8ecd2';
+Object.assign(MTIT,{clb:['JE TESTE LES JEUX DE PAPY (IL CRIE PENDANT)','CHOUQUETTE FAIT LE SON (MES VOISINS ONT DÉMÉNAGÉ)'],mai:['24 H DANS LA MÊME MAISON (PERSONNE NE PARTAGE LE WIFI)','QUI A FINI LE LAIT ? L’ENQUÊTE EN 11 PARTIES']});
+Object.assign(MCAP,{mai:['La maison. Vue du seul angle rangé.','Quatre créateurs, une salle de bain']});
 PROPS.mai=()=>'<path d="M50 8 6 46h12v44h64V46h12z" fill="#e8553d"/><path d="M18 46h64v44H18z" fill="#fff3d6"/><path d="M40 62h20v28H40z" fill="#8a5a2b"/><rect x="24" y="54" width="12" height="12" fill="#8fd0ef"/><rect x="64" y="54" width="12" height="12" fill="#8fd0ef"/>';
 PROPS.clb=()=>'<path d="M50 88C-10 48 24 4 50 30c26-26 60 18 0 58z" fill="#e2475b"/><text x="50" y="60" font-size="26" font-weight="900" text-anchor="middle" fill="#fff">50k</text>';
 Object.assign(QE,{
@@ -48,19 +48,19 @@ GQ('chC',...gImm,mImm,G('G:On a voté. Il dort chez tout le monde et il ne paie 
  ['Wifi','Wifi. Parce qu’il disparaît tout le temps.',G('p:Et il est lent, le matin.','v:J’avais dit : PAS un nom d’Internet.'),0,3,0,'Wifi capte surtout près du radiateur.'],
  ['Monsieur Croquette','Monsieur Croquette',G('G:Monsieur. Très bien. Il aime qu’on le respecte.','p:Bonjour, Monsieur.'),0,3,0,'Monsieur Croquette t’a serré la patte. Une fois.']],(m,g)=>{S.cat=g+1;if(S.q?.k==='cha')qNext()});
 /* 3. le club des petits */
-const gClb=['g-clb','Moins de 50k, gros cœur'],mClb=['Papy Manette','Baby Piscine','Bientôt Daniel'];
-GQ('clA',...gClb,mClb,G('S:Papy Manette a créé le groupe','P:ON EST TOUS PETITS. ENSEMBLE ON EST UN MOYEN.','b:Parle pour toi mon chou, je suis en pleine ascension 💦','D:moi j’explose bientôt','P:JE PROPOSE UN PACTE. MÊME CÉLÈBRES, ON RESTE COPAINS. QUI SIGNE ?'),[
- ['Promettre pour de vrai','Je signe. Même à un milliard.',G('P:JE LE NOTE SUR LE FRIGO','D:moi aussi ! je signe bientôt','React:🤝'),0,4,0,'Le papier est sur le frigo de Papy. Il y restera longtemps.','Q'],
+const gClb=['g-clb','Moins de 50k, gros cœur'],mClb=['Papy Manette','Baby Piscine','Chouquette'];
+GQ('clA',...gClb,mClb,G('S:Papy Manette a créé le groupe','P:ON EST TOUS PETITS. ENSEMBLE ON EST UN MOYEN.','b:Parle pour toi mon chou, je suis en pleine ascension 💦','D:SALUT LES BEAUX GOSSES !!!','b:…Il a 10 millions d’abonnés, lui.','P:IL A DIT BONJOUR. IL RESTE.','P:JE PROPOSE UN PACTE. MÊME CÉLÈBRES, ON RESTE COPAINS. QUI SIGNE ?'),[
+ ['Promettre pour de vrai','Je signe. Même à un milliard.',G('P:JE LE NOTE SUR LE FRIGO','D:JE SIGNE AUSSI ! JE SIGNE DEUX FOIS !','React:🤝'),0,4,0,'Le papier est sur le frigo de Papy. Il y restera longtemps.','Q'],
  ['Signer en croisant les doigts','Je signe ! (à peu près)',G('b:J’AI VU TES DOIGTS. PLOUF.','P:QUELS DOIGTS'),0,-3,16,'Baby a la photo de tes doigts croisés. Il la garde.','Q'],
- ['Demander ce que ça rapporte','Et on gagne quoi, avec ce pacte ?',G('P:DES COPAINS.','D:et des autocollants. bientôt.'),20,-1,0,'Il y a vraiment eu des autocollants. Tu as vendu les tiens.','Q']],(m,g)=>{S.pr.clb=[3,1,2][g];qStart('clb')});
-GQ('clB',...gClb,mClb,G('P:J’AI GAGNÉ 11 ABONNÉS. J’AI APPELÉ LES 11.','b:Moi 200. J’ai dit que tu pleurais en vidéo. Ça a aidé.','D:moi 0 mais ma vidéo n’est pas encore sortie','P:ON FÊTE ÇA ? J’AI DU CIDRE DE 1998'),[
- ['Venir boire le cidre','J’apporte les verres',G('P:ET UNE PERCEUSE. LE BOUCHON RÉSISTE.','D:j’arrive !','React:🥂'),0,4,0,'Daniel est arrivé trois jours après. Vous étiez encore là.'],
+ ['Demander ce que ça rapporte','Et on gagne quoi, avec ce pacte ?',G('P:DES COPAINS.','D:ET DES AUTOCOLLANTS ! J’en ai 11 000 !'),20,-1,0,'Il y a vraiment eu des autocollants. Tu as vendu les tiens.','Q']],(m,g)=>{S.pr.clb=[3,1,2][g];qStart('clb')});
+GQ('clB',...gClb,mClb,G('P:J’AI GAGNÉ 11 ABONNÉS. J’AI APPELÉ LES 11.','b:Moi 200. J’ai dit que tu pleurais en vidéo. Ça a aidé.','D:MOI 90 000 DEPUIS CE MATIN ! C’est bien ou pas ?','P:ON FÊTE ÇA ? J’AI DU CIDRE DE 1998'),[
+ ['Venir boire le cidre','J’apporte les verres',G('P:ET UNE PERCEUSE. LE BOUCHON RÉSISTE.','D:J’ARRIVE LES BEAUX GOSSES !','React:🥂'),0,4,0,'Chouquette est venu avec 40 chouquettes. Il en a mangé 38. Il a pleuré pour les 2 autres.'],
  ['Fêter ça en vidéo','On ouvre le cidre en direct',G('b:Je filme le plafond, au cas où.','P:RECULEZ'),0,1,24,'Le bouchon n’est jamais redescendu.'],
  ['Vendre le cidre','1998 ? C’est une bouteille de collection',G('P:C’EST UNE BOUTEILLE DE JUS OUBLIÉE, MON GRAND.','b:PLOUF.'),30,-3,0,'Quelqu’un l’a achetée. On ne l’a pas revu.']],()=>{if(S.q?.k==='clb')qNext()});
 STORY.clA=[12,()=>S.peak>=6e3&&open_('sa')&&qNew('clb'),1];
 /* des heures plus tard, la promesse revient */
-GQ('clC',...gClb,mClb,G('S:Papy Manette a épinglé un message','P:J’AI RANGÉ MON FRIGO. J’AI RETROUVÉ LE PAPIER.','D:quel papier','P:« MÊME CÉLÈBRES, ON RESTE COPAINS. » IL Y A TA SIGNATURE.','b:Il a des millions d’abonnés, Papy. Il ne répond plus aux petits.','P:MOI JE PENSE QU’IL VA RÉPONDRE.'),[
- ['Tenir ta promesse','Je suis là. Samedi, chez Papy. Je ramène tout.',G('P:JE LE SAVAIS. BABY, TU ME DOIS 5 €.','b:…Je pleure. Ne le dites à personne. Je m’en charge.','D:samedi ? je pars maintenant'),-40,9,0,'Le cidre de 1998 était encore meilleur. Même le jus.'],
+GQ('clC',...gClb,mClb,G('S:Papy Manette a épinglé un message','P:J’AI RANGÉ MON FRIGO. J’AI RETROUVÉ LE PAPIER.','D:LE PAPIER AVEC UN CŒUR ? C’EST MOI LE CŒUR !','P:« MÊME CÉLÈBRES, ON RESTE COPAINS. » IL Y A TA SIGNATURE.','b:Il a des millions d’abonnés, Papy. Il ne répond plus aux petits.','P:MOI JE PENSE QU’IL VA RÉPONDRE.'),[
+ ['Tenir ta promesse','Je suis là. Samedi, chez Papy. Je ramène tout.',G('P:JE LE SAVAIS. BABY, TU ME DOIS 5 €.','b:…Je pleure. Ne le dites à personne. Je m’en charge.','D:SAMEDI !!! J’APPORTE FOURCHETTE ! IL DESCEND D’UN PYLÔNE !'),-40,9,0,'Le cidre de 1998 était encore meilleur. Même le jus.'],
  ['Les inviter dans une énorme vidéo','Samedi, on tourne. Tous les quatre. Sur ma chaîne.',G('P:DEVANT TOUS CES GENS ? JE METS LA CRAVATE DE BOSS.','b:PLOUF. PLOUF PLOUF PLOUF.'),0,4,45,'« ON S’ÉTAIT PROMIS » : ta vidéo la plus partagée de l’année.'],
  ['Répondre par ton assistant','Bonjour, ceci est une réponse automatique',G('P:…BONJOUR, RÉPONSE AUTOMATIQUE.','S:Papy Manette a retiré le message épinglé'),60,-10,0,'Le papier n’est plus sur le frigo.']],(m,g)=>{for(const i of[0,1,2])S.am[i]=g===2?0:Math.max(2,S.am[i]||0);m.fx=[m.fx,g===2?'− amitié avec les trois':'+ amitié : les trois sont tes amis'].filter(Boolean).join(' · ')});
 une('clC',()=>S.qd.clb&&S.peak>=6e6);
