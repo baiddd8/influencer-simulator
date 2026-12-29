@@ -249,14 +249,5 @@ EQ('lectrice','Une lectrice',2,{cheveux:'long',peau:'#8d5a3b',coul:['#fff','#ffd
 EQ('joueur1','Joueur',4,{cheveux:'clavier',peau:'#f0c9a6',coul:['#fff','#2f6fe0','#2b2b33','#ffd23e','#17181b','#dfe4ec'],tenue:PERSOS.clavier.o.tenue});
 EQ('joueur2','Joueuse',5,{cheveux:'couettes',peau:'#c98a62',coul:['#fff','#2f6fe0','#2b2b33','#ffd23e','#e08a3c','#dfe4ec'],tenue:PERSOS.clavier.o.tenue});
 EQ('client','Une cliente',2,{cheveux:'lola',peau:'#f7cdb0',coul:['#fff','#4b6a8c','#5d8fd0','#ffd23e','#e08a3c','#ffc93c'],tenue:ten(PANT('W'),BASKET('W','T'),SWEAT())});
-/* --- les objets portés, gagnés dans la déco : posés sur le visage, ils vont avec toutes les coiffures --- */
 SIGNE.oeuf={n:'Rien',m:J.large,y:D('M212 232H212.1','N',26),b:[],s:[]};
-const TETE={
- g1:CHEVEUX.clavier[1].f.slice(2),
- m1:[['M132 160H280L272 244C250 262 166 262 146 244ZM320 160H468L454 244C434 262 350 262 328 244Z','plat','#ff4f8f',.55],['M132 160H280L272 244C250 262 166 262 146 244ZM320 160H468L454 244C434 262 350 262 328 244Z','k',19],['M132 160H280L272 244C250 262 166 262 146 244ZM320 160H468L454 244C434 262 350 262 328 244Z','m',10],['M280 176H320','k',12],['M168 178L156 214M188 178L172 226M356 178L344 214M376 178L360 226','w',7]],
- v1:[['M92 196L140 190M460 190L508 196','k',44],['M92 196L140 190M460 190L508 196','a',32],['M134 138H466C482 180 478 250 452 270C420 286 360 282 338 252C326 230 274 230 262 252C240 282 180 286 148 270C122 250 118 180 134 138Z','plat','#bfeaff',.4],['M134 138H466C482 180 478 250 452 270C420 286 360 282 338 252C326 230 274 230 262 252C240 282 180 286 148 270C122 250 118 180 134 138Z','k',28],['M134 138H466C482 180 478 250 452 270C420 286 360 282 338 252C326 230 274 230 262 252C240 282 180 286 148 270C122 250 118 180 134 138Z','a',17],['M160 164L148 206M184 162L166 226','w',8]],
- h1:[[ov(300,248,36),'#e6002d'],LU(288,234,9)],
- d1:CHEVEUX.biceps[1].f.slice(1),
- s1:LUNR(52,48,10),
- r1:NOIRES};
-return{PT,M,D,ov,pt,bl,LU,RO,re,etoile,mel,dessin,perso,PERSOS,SIGNE,EMO,COUL,PEAU,CHEVEUX,HABITS,ACC,ORDRE,VUE,TETE}})();
+return{PT,M,D,ov,pt,bl,LU,RO,re,etoile,mel,dessin,perso,PERSOS,SIGNE,EMO,COUL,PEAU,CHEVEUX,HABITS,ACC,ORDRE,VUE}})();

@@ -6,7 +6,7 @@ const PEN={casquette:'Casquette',couettes:'Couettes',bonnet:'Bonnet',hoodie:'Swe
 const avOk=a=>a&&typeof a==='object'?{cheveux:PEK.cheveux.includes(a.cheveux)?a.cheveux:'casquette',habit:PEK.habit.includes(a.habit)?a.habit:'hoodie',coul:[0,1,2,3].includes(+a.coul)?+a.coul:0,peau:[0,1,2,3].includes(+a.peau)?+a.peau:1,lunettes:a.lunettes?1:0,boucles:a.boucles?1:0,soleil:a.soleil?1:0}:null;
 /* toutes les têtes que ton personnage sait faire : 8 au début, puis celles des influenceurs dépassés */
 const mesTetes=()=>[...ART.EMO.slice(0,8).map((_,i)=>i),...S.ex],teteN=t=>typeof t==='number'?ART.EMO[t].n:ART.SIGNE[t].n+' (comme '+ART.PERSOS[t==='rigolo'?'pif':t].n+')';
-const peS=()=>ART.dessin(enTenue(),{bouche:expr(R.peT??6),vb:'-80 -120 760 1040'});
+const peS=()=>ART.dessin(av(),{bouche:expr(R.peT??6),vb:'-80 -120 760 1040'});
 const peB=()=>{const p=(k,i,st,on,n)=>`<button data-a="pe:${k}-${i}" class="${on?'on':''}" aria-pressed="${on}" aria-label="${n} ${i+1}"><i style="background:${st}"></i></button>`,a=av();
  return`<div>${ART.PEAU.map((x,i)=>p('peau',i,x,a.peau===i,'Peau')).join('')}</div><div>${ART.COUL.map((x,i)=>p('coul',i,`linear-gradient(135deg,${x[1]} 0 50%,${x[0]} 50%)`,a.coul===i,'Couleurs')).join('')}</div>`};
 const peG=()=>{const a=av(),v=(k,x,on,o,vb)=>`<button data-a="pe:${k}-${x}" class="${on?'on':''}" aria-pressed="${!!on}" aria-label="${PEN[x]}">${ART.dessin({...a,boucles:0,lunettes:0,soleil:0,...o},{vb,fond:0,bouche:6,at:'preserveAspectRatio="xMidYMid slice"'})}</button>`;

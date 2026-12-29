@@ -67,7 +67,7 @@ const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(ty
  b.ads=(d.ads||[]).map(x=>num(x,0)).slice(-12);b.liveLog=(d.liveLog||[]).map(x=>num(x,0)).slice(-12);
  for(const q of['cf','cg','hot','ab'])for(const k in d[q]||{})if(CR[k])b[q][k]=num(d[q][k],0);
  const em=x=>SK[x.k]?{n:String(x.n||'').slice(0,20).replace(/[<>&]/g,''),k:x.k,f:num(x.f,0),at:num(x.at,0),q:num(x.q,1)}:null;b.quit=(d.quit||[]).map(em).filter(Boolean).slice(0,20);b.leaks=(d.leaks||[]).map(em).filter(Boolean).slice(0,20);
- b.own=[...new Set(d.own||[])].filter(x=>DK[x]);for(const k in d.th||{})if(THN[k])b.th[k]=num(d.th[k],0);{const p=d.put||{},ok=(x,s)=>DK[x]?.[1]===s&&b.own.includes(x);b.put={tete:ok(p.tete,'tete')?p.tete:null,mur:(p.mur||[]).slice(0,2).map(x=>ok(x,'mur')?x:null),table:(p.table||[]).slice(0,2).map(x=>ok(x,'table')?x:null)}}
+ b.own=[...new Set(d.own||[])].filter(x=>DK[x]);for(const k in d.th||{})if(THN[k])b.th[k]=num(d.th[k],0);{const p=d.put||{},ok=(x,s)=>DK[x]?.[1]===s&&b.own.includes(x);b.put={mur:(p.mur||[]).slice(0,2).map(x=>ok(x,'mur')?x:null),table:(p.table||[]).slice(0,2).map(x=>ok(x,'table')?x:null)}}
  for(const x of STAFF){const k=x[0],n=b.staff[k]||0;b.tr[k]=n?Math.min(TMAX(k),Math.floor(num(d.tr?.[k],0))):0;b.ts[k]=n?num(d.ts?.[k],0):0;
   /* anciennes parties : les doublons d'une personne unique deviennent des niveaux de formation */
   if(UNI[k]&&n>1){if(!d.tr)b.tr[k]=Math.min(10,Math.round((n-1)*.7));b.staff[k]=1}if(k==='casting')b.staff[k]=Math.min(3,n)}

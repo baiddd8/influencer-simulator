@@ -6,6 +6,6 @@ const raceC=()=>S.q?.k==='rac'?S.q.c:S.pr.r7===1?7:11;
 /* qui est là avec toi, deux personnes au maximum */
 const AVEC_TOI={zev:()=>['zero','lola'],foo:()=>(S.ft?.l||[0,5]).slice(0,2).map(i=>i==='M'?'maman':CRK[i]),pix:()=>['clavier','papy'],tub:()=>['nadege','titouan'],mam:()=>['mamie','maman'],gra:()=>['maman'],cha:()=>['gardien','voisine'],clb:()=>['papy','piscine'],mai:()=>['lola','maxi'],livre:()=>['lecteur','lectrice'],resto:()=>['chef','client'],esport:()=>['joueur1','joueur2'],tro:()=>['presse','fourchette'],rac:()=>[CRK[raceC()]],cin:()=>['fourchette','frerot']};
 function setRoom(k,o){let l=AVEC_TOI[k]?.()||[];if(o.duo!=null)l=[CRK[o.duo],...l.filter(x=>x!==CRK[o.duo])].slice(0,2);
- return ART.scene(k,clr(),{arg:k==='rac'?raceC():+(String(o.prop||'').split(':')[1]||S.pj.a?.[0]||0),o:enTenue(),bouche:expr(o.mood||'smile',o.graine),fmt:formatDe(o.vb),cadre:o.cadre||'',invites:l.map(x=>figure(x))})}
+ return ART.scene(k,clr(),{arg:k==='rac'?raceC():+(String(o.prop||'').split(':')[1]||S.pj.a?.[0]||0),o:av(),bouche:expr(o.mood||'smile',o.graine),fmt:formatDe(o.vb),cadre:o.cadre||'',invites:l.map(x=>figure(x))})}
 /* le décor à utiliser maintenant sur une appli : la mission ou la quête en cours */
 const setNow=ap=>{const m=misOf(ap);const k=m?m.x.th||(m.q?S.q.k:''):'';return SETS[k]?k:''};

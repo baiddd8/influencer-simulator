@@ -8,7 +8,7 @@ const EMO={
  pleure:['ta tête qui pleure',()=>1,()=>moi(3,'#8fd0ef')],
  rage:['ta tête furieuse',()=>1,()=>moi(4,'#ffb08a')],
  malin:['ta tête de malin',()=>1,()=>moi(5,'#c8f04b')],
- star:['ta tête avec des lunettes',()=>S.plq>=2,()=>portrait(ART.interieur(ART.dessin({...av(),plus:ART.TETE.r1},{fond:0,bouche:1})),'#ffb02e')],
+ star:['ta tête avec des lunettes',()=>S.plq>=2,()=>portrait(ART.interieur(ART.dessin({...av(),soleil:1},{fond:0,bouche:1})),'#ffb02e')],
  lampe:['la lampe du début',()=>1,()=>bx('#fff3c4',PROD.light[0])],
  mum:['Maman',()=>1,()=>visage('maman')],
  enzo:['Enzo',()=>!!S.staff.cousin||S.enz.st>0,()=>mug('cousin')],
