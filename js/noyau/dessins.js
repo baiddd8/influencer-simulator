@@ -136,11 +136,11 @@ function room(l,o={}){{const k=o.set||String(o.prop||'').split(':')[0];if(k&&SET
 /* les miniatures : la même image, mais figée et gardée en mémoire, pour ne pas ralentir les listes */
 const IMGS=new Map();
 function vignette(cle,f){if(typeof Blob==='undefined'||!URL.createObjectURL)return f();let u=IMGS.get(cle);if(!u){u=URL.createObjectURL(new Blob([f()],{type:'image/svg+xml'}));IMGS.set(cle,u);if(IMGS.size>60){const[k,v]=IMGS.entries().next().value;IMGS.delete(k);URL.revokeObjectURL(v)}}return`<img class="im" src="${u}" alt="" decoding="sync" draggable="false">`}
-const mini=(l,o)=>vignette(JSON.stringify([l,o,av(),S.cat,S.q?.c,S.ft?.l]),()=>room(l,o));
+const mini=(l,o)=>vignette(JSON.stringify([S.pr.px,l,o,av(),S.cat,S.q?.c,S.ft?.l]),()=>room(l,o));
 
 /* photos Envy : 0 à 5, sinon C (le chat) ou M (la mission en cours) */
 const SC=[0,1,2,3,4,5];
-const scene=i=>vignette(JSON.stringify([i,av(),S.cat,S.ft?.l]),()=>typeof i==='number'?ART.photo(i,clr(),joueur(7)):scX(i));
+const scene=i=>vignette(JSON.stringify([S.pr.px,i,av(),S.cat,S.ft?.l]),()=>typeof i==='number'?ART.photo(i,clr(),joueur(7)):scX(i));
 const PICN=['#nofilter (3 filtres)','Petit dej simple, 41 €','Bureau du jour','Je pars. Encore.','Pause bien méritée','Il a son propre agent'];
 const SKY=[['#ff9d73','#ffd9a0','#2f7d86','#1d5560'],['#ffc04d','#ffe7a8','#c65f3d','#8d3f2b'],['#5fb0c9','#d8f0ea','#c65f3d','#74352a'],['#f2738c','#ffc9a3','#1f6a70','#123f4b'],['#2fa7c4','#ffe9b8','#ff9a6b','#c25344'],['#16204a','#e8795a','#24346d','#0d1431']];
 /* fonds d'écran : [nom, ciel, soleil, colline du fond, bas de l'écran, motif]. Les six premiers suivent les logements */
