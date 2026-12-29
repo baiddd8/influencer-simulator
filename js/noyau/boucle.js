@@ -66,6 +66,8 @@ const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(ty
  b.klog=(d.klog||[]).map(x=>({w:String(x.w).slice(0,90),d:Math.round(+x.d*10)/10||0})).slice(0,8);
  b.ads=(d.ads||[]).map(x=>num(x,0)).slice(-12);b.liveLog=(d.liveLog||[]).map(x=>num(x,0)).slice(-12);
  for(const q of['cf','cg','hot','ab'])for(const k in d[q]||{})if(CR[k])b[q][k]=num(d[q][k],0);
+ /* Chouquette a pris la place d'un tout petit créateur : son ancien nombre d'abonnés ne compte plus */
+ if(b.cf[2]<1e6)delete b.cf[2];
  const em=x=>SK[x.k]?{n:String(x.n||'').slice(0,20).replace(/[<>&]/g,''),k:x.k,f:num(x.f,0),at:num(x.at,0),q:num(x.q,1)}:null;b.quit=(d.quit||[]).map(em).filter(Boolean).slice(0,20);b.leaks=(d.leaks||[]).map(em).filter(Boolean).slice(0,20);
  b.own=[...new Set(d.own||[])].filter(x=>DK[x]);for(const k in d.th||{})if(THN[k])b.th[k]=num(d.th[k],0);{const p=d.put||{},ok=(x,s)=>DK[x]?.[1]===s&&b.own.includes(x);b.put={mur:(p.mur||[]).slice(0,2).map(x=>ok(x,'mur')?x:null),table:(p.table||[]).slice(0,2).map(x=>ok(x,'table')?x:null)}}
  for(const x of STAFF){const k=x[0],n=b.staff[k]||0;b.tr[k]=n?Math.min(TMAX(k),Math.floor(num(d.tr?.[k],0))):0;b.ts[k]=n?num(d.ts?.[k],0):0;
@@ -80,7 +82,6 @@ const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(ty
  for(const P of PJ)if(d.biz?.[P.k])b.biz[P.k]=Math.min(1,num(d.biz[P.k],0));if(d.pj){const p=d.pj,i=Math.max(0,Math.min(PJ.length,num(p.i,0)|0)),m=PJ[i]?.st.length||0;b.pj={i,s:Math.max(-1,Math.min(m-1,num(p.s,-1)|0)),a:(p.a||[]).map(x=>Math.min(2,Math.max(0,+x||0))).slice(0,6),q:num(p.q,0),r:Math.min(.5,num(p.r,0)),c:Math.min(4,num(p.c,1)),w:Math.min(5,num(p.w,1)),n0:num(p.n0,0),e:num(p.e,0),l:clean2(p.l)||'',win:num(p.win,0),los:num(p.los,0),h:Math.min(2,num(p.h,0)|0),hi:Math.min(2,num(p.hi,0)|0)}}
  for(const k of['cans','vno','stL','news'])b[k]=num(d[k],0);for(const k in d.pr||{})if(/^[a-z]{2,4}$/.test(k))b.pr[k]=num(d.pr[k],0);for(const k in DEALN)if(d.deal?.[k])b.deal[k]=Math.min(.25,num(d.deal[k],0));for(const k in d.lt||{})if(STORY[k])b.lt[k]=num(d.lt[k],0);
  if(d.code)b.code={l:Math.min(5,Math.max(0,num(d.code.l,0)|0)),p:num(d.code.p,0)};if(d.shoot&&(['pa','q'].includes(d.shoot.k)||SPN[d.shoot.k]))b.shoot={st:SETS[d.shoot.st]?d.shoot.st:undefined,t:clean(d.shoot.t),k:['pa','q'].includes(d.shoot.k)?d.shoot.k:+d.shoot.k,e:num(d.shoot.e,0),f:num(d.shoot.f,0),c:num(d.shoot.c,0)};if(d.spec&&SPN[d.spec.t])b.spec={t:+d.spec.t,e:num(d.spec.e,0)};if(d.defi)b.defi={e:num(d.defi.e,0),v:Math.min(520,num(d.defi.v,0)),w:d.defi.w?1:0};
- b.retard=(d.retard||[]).filter(x=>CON[x.s]).map(x=>({i:2,s:x.s,t:String(x.t).replace(/[<>]/g,'').slice(0,90),ch:num(x.ch,0),at:num(x.at,0)})).slice(0,3);
  b.sched=(d.sched||[]).filter(x=>CR[x.i]).map(x=>({i:+x.i,at:num(x.at,0)})).slice(0,20);
  for(const k in d.rel||{})if(CR[k])b.rel[k]=num(d.rel[k],0);for(const k in d.ccd||{})if(CR[k])b.ccd[k]=num(d.ccd[k],0);
  for(const k in d.used||{})if(/^[a-zA-Z0-9]{1,12}$/.test(k))b.used[k]=num(d.used[k],0);

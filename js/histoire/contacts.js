@@ -43,18 +43,18 @@ AP(1,[
   ['Lui dire de flouter','Floute son visage, au moins','Flouté. On dirait toi, du coup.',0,-2,24,'Tout le monde a cru que c’était toi. Tu as reçu des fleurs.'],
   ['Lui racheter la photo','Je te la rachète, et on n’en parle plus','Vendu. Tu es bizarre, mais t’es un ange.',-50,5,0,'Tu l’as effacée. Il a demandé à te suivre « en ami ».','f']]]]);
 AP(2,[
- ['ELLE EST SORTIE ! Notre vidéo ! Tu te rends compte ? J’ai sorti une vidéo ! …C’était la première depuis 2019. Je fais quoi, maintenant ?',[
-  ['En prévoir une deuxième','On prépare la prochaine ?','Oui ! Bientôt. …Tu vois, c’est revenu tout seul.',0,2,0,'Il a ouvert un dossier « Vidéo 2 ». Il est vide. Mais il est ouvert.','f'],
-  ['Fêter ça en live','On fête ça en direct ! Un gâteau !','Un gâteau ! Je le fais ! Il sera prêt bientôt.',0,0,24,'Le live a duré 6 heures. Le gâteau est toujours « bientôt ».'],
-  ['Le charrier','Rendez-vous en 2033, alors','Ha. Oui. Sûrement. (il a noté la date)',0,-3,16,'Il a vraiment noté la date.','e']]],
+ ['SALUT BEAU GOSSE !!! ELLE EST EN LIGNE ! J’ai crié si fort que mon voisin s’est abonné ! ON EN REFAIT UNE QUAND ?',[
+  ['Dire oui tout de suite','Demain ! Même heure, même volume','OUIIII ! Je dors devant ta porte pour ne pas être en retard !',0,3,0,'Il a vraiment dormi devant ta porte. Il avait apporté des chouquettes pour l’immeuble.','f'],
+  ['Fêter ça en live','On fête ça en direct ? Avec un gâteau ?','UN GÂTEAU ! JE SOUFFLE LES BOUGIES D’ICI !',0,0,24,'Il a soufflé. Dans le micro. 40 000 personnes ont enlevé leur casque.'],
+  ['Lui demander de baisser le son','La prochaine, tu peux la faire en chuchotant ?','oui pardon (c’est écrit petit, mais je le crie)',0,-3,16,'Il a chuchoté onze secondes. Il était tout pâle.','e']]],
  ['',[
-  ['Demander ce qui bloque','Pourquoi « bientôt », en vrai ?','Parce que tant qu’elle n’est pas sortie, elle est parfaite.',0,4,0,'Vous n’avez rien dit pendant une minute. Une vraie minute.','f'],
-  ['Proposer de monter à sa place','Envoie-moi tes rushs, je les monte','Il y a 4 000 heures. Je t’ai mis un petit mot dans chaque dossier.',0,1,18,'Tu en as sauvé 40 secondes. Elles sont superbes.','f'],
-  ['Lui louer son matériel','Si tu ne tournes pas, tu me loues ta caméra ?','Elle est encore dans la boîte. Je la gardais pour la bonne vidéo.',40,-4,0,'Tu as cassé le scellé. Il a regardé ailleurs.','e']]],
- ['J’ai une date. Une vraie. Je sors LE film demain à 18 h. J’ai peur. Tu peux être là ?',[
-  ['Être à côté de lui à 18 h','Je serai là à 17 h 30','18 h 04. Elle est en ligne. J’ai cliqué MOI-MÊME.',0,5,0,'C’était un film de 11 minutes sur son grand-père. Tu n’as pas fait de blague.','f'],
-  ['L’annoncer partout','Je préviens tout Internet','TOUT Internet ? À 18 h ? D’accord. …19 h ?',0,2,36,'Sorti à 23 h 58. Le bon jour. Un exploit national.','f'],
-  ['Parier qu’il ne le fera pas','J’ai parié 50 € que tu ne le feras pas','…Je la sors MAINTENANT.',30,-3,12,'Il l’a sortie à 9 h du matin, par colère. Tu as perdu le pari. Tu l’avais placé des deux côtés.']]]]);
+  ['Lui demander pourquoi il crie','Pourquoi tu cries tout le temps, en vrai ?','Parce qu’au début, personne ne répondait à mon bonjour. Alors je l’ai dit plus fort.',0,4,0,'Tu lui as dit bonjour. Il a mis trois minutes à répondre. C’est son record de silence.','f'],
+  ['Lui faire enregistrer ta sonnerie','Tu peux me faire ma sonnerie de téléphone ?','SALUT BEAU GOSSE, TÉLÉPHOOONE !!! …J’en ai fait 60, tu choisis !',0,1,18,'Ton téléphone a sonné dans le métro. Le wagon entier a dit bonjour.','f'],
+  ['Louer sa voix à une alarme','Une marque d’alarmes cherche un cri…','UN CRI ? MOI ? C’est pour aider les gens ?',40,-4,0,'Tu as touché l’argent. Lui, il croit que c’était pour un hôpital.','e']]],
+ ['Beau gosse… Fourchette est monté en haut d’une grue pour mon anniversaire. Il ne sait plus descendre. Je fais quoi ?',[
+  ['Venir l’aider','J’arrive. J’apporte une échelle.','MERCI ! Prends-en quatre ! C’est une GRANDE grue !',0,5,0,'Vous avez mangé le gâteau là-haut, à trois. Très belle vue. Très petit gâteau.','f'],
+  ['Filmer le sauvetage','Personne ne bouge, je prends ma caméra','IL A DIT « PERSONNE NE BOUGE », FOURCHETTE !',0,-1,36,'14 millions de vues. Fourchette est redescendu pour les compter.'],
+  ['Lui dire de crier plus fort','Crie-lui les instructions, il entendra','FOURCHETTE ! LE PIED GAUCHE ! …L’AUTRE GAUCHE !',0,2,12,'Il est descendu. Trois autres grutiers aussi, par politesse.','f']]]]);
 AP(3,[
  ['Merci pour cette vidéo, vraiment. J’ai reçu tellement d’amour. Et tellement de dons. Surtout des dons. Tu veux un sourire ?',[
   ['Demander où vont les dons','C’est super ! Ils vont où, les dons ?','À la cause. …La cause est très contente.',0,3,0,'Il a souri plus longtemps que nécessaire. Tu l’as remarqué.'],
