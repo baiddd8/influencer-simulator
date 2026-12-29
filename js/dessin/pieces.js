@@ -9,13 +9,13 @@ let LUM=NEON[0],nd=0;
 /* e : force de la lumière reçue */
 const lit=(c,e=1)=>{const L=rgb(LUM);return hex(rgb(c).map((v,i)=>v*(.2+.8*L[i]/255)*e*.92+L[i]*.05))};
 const X='#14121c',LG_=6;
-const f=(d,c,e=1,w=LG_)=>{const i='d'+(++nd);return`<clipPath id="${i}"><path d="${d}"/></clipPath><g clip-path="url(#${i})"><path d="${d}" fill="${lit(c,e*.66)}"/><path d="${d}" fill="${lit(c,e)}" transform="translate(-12 -10)"/></g>`+(w?`<path d="${d}" fill="none" stroke="${X}" stroke-width="${w}"/>`:'')};
+const f=(d,c,e=1,w=LG_)=>{const i='zd'+(++nd);return`<clipPath id="${i}"><path d="${d}"/></clipPath><g clip-path="url(#${i})"><path d="${d}" fill="${lit(c,e*.66)}"/><path d="${d}" fill="${lit(c,e)}" transform="translate(-12 -10)"/></g>`+(w?`<path d="${d}" fill="none" stroke="${X}" stroke-width="${w}"/>`:'')};
 const a_=(d,c,e=1)=>`<path d="${d}" fill="${lit(c,e)}"/>`,n_=(d,w=4,c=X)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`,v_=(d,c,o=1)=>`<path d="${d}" fill="${c}" fill-opacity="${o}"/>`;
 const B=(x,y,w,h,r=0)=>r?`M${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${x+r}Q${x} ${y+h} ${x} ${y+h-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`:`M${x} ${y}H${x+w}V${y+h}H${x}Z`;
 const tx=(t,x,y,s,c=X,r=0,e='')=>`<text x="${x}" y="${y}" font-family="system-ui,-apple-system,sans-serif" font-weight="900" font-size="${s}" text-anchor="middle" fill="${c}" ${r?`transform="rotate(${r} ${x} ${y})"`:''} ${e}>${t}</text>`;
 /* tube néon et halo */
 const neon=(d,w=12)=>[[w*5,.13],[w*3,.22],[w*1.9,.45]].map(([k,o])=>`<path d="${d}" fill="none" stroke="${LUM}" stroke-width="${k}" stroke-opacity="${o}"/>`).join('')+`<path d="${d}" fill="none" stroke="${LUM}" stroke-width="${w}"/><path d="${d}" fill="none" stroke="#fff" stroke-width="${w*.45}"/>`;
-const halo=(x,y,r,o=.6,ry=r)=>{const i='h'+(++nd);return`<radialGradient id="${i}"><stop offset="0" stop-color="${LUM}" stop-opacity="${o}"/><stop offset=".5" stop-color="${LUM}" stop-opacity="${o*.38}"/><stop offset="1" stop-color="${LUM}" stop-opacity="0"/></radialGradient><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${ry}" fill="url(#${i})"/>`};
+const halo=(x,y,r,o=.6,ry=r)=>{const i='zh'+(++nd);return`<radialGradient id="${i}"><stop offset="0" stop-color="${LUM}" stop-opacity="${o}"/><stop offset=".5" stop-color="${LUM}" stop-opacity="${o*.38}"/><stop offset="1" stop-color="${LUM}" stop-opacity="0"/></radialGradient><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${ry}" fill="url(#${i})"/>`};
 const cone=(d,o=.2)=>v_(d,LUM,o);
 
 /* --- la caméra : une par appli --- */
@@ -36,8 +36,8 @@ const re_=(x,y,w,h)=>`M${x} ${y}L${x+w} ${y}L${x+w} ${y+h}L${x} ${y+h}Z`,cer=(x,
 const pave=(a0,a1,b0,b1,h0,h1,c,e=1)=>f(pol([[a1,b0,h0],[a1,b1,h0],[a1,b1,h1],[a1,b0,h1]]),c,.72*e)+f(pol([[a0,b1,h0],[a1,b1,h0],[a1,b1,h1],[a0,b1,h1]]),c,.96*e)+(h1<OE?f(pol([[a0,b0,h1],[a1,b0,h1],[a1,b1,h1],[a0,b1,h1]]),c,1.12*e):'');
 const FA=4.4,FB=3.05;
 /* la boîte : plafond, deux murs, sol, et les ombres dans le coin */
-const boite=(c,s,{pl=c,lames=.34,plinthes='#ffffff',murA='',murB='',eA=.6,eB=.42,plaf=.26}={})=>{const H=F_M.ht,g=(x1,x2,o)=>{const i='g'+(++nd);return[`<linearGradient id="${i}" gradientUnits="userSpaceOnUse" x1="${x1}" x2="${x2}" y1="0" y2="0"><stop offset="0" stop-color="#070613" stop-opacity="${o}"/><stop offset="1" stop-color="#070613" stop-opacity="0"/></linearGradient>`,`url(#${i})`]};
- const A=pol([[0,0,0],[FA,0,0],[FA,0,H],[0,0,H]]),B_=pol([[0,0,0],[0,FB,0],[0,FB,H],[0,0,H]]),[x0,y0]=P3(0,0,0),l=P3(FA,0,0),r=P3(0,FB,0),S=`M${l.join(' ')}L${x0} ${y0}L${r.join(' ')}L${r[0]} 4000L${l[0]} 4000Z`,i='s'+(++nd),ga=g(x0,x0-F_M.f*.42,.5),gb=g(x0,x0+F_M.f*.3,.45);
+const boite=(c,s,{pl=c,lames=.34,plinthes='#ffffff',murA='',murB='',eA=.6,eB=.42,plaf=.26}={})=>{const H=F_M.ht,g=(x1,x2,o)=>{const i='zg'+(++nd);return[`<linearGradient id="${i}" gradientUnits="userSpaceOnUse" x1="${x1}" x2="${x2}" y1="0" y2="0"><stop offset="0" stop-color="#070613" stop-opacity="${o}"/><stop offset="1" stop-color="#070613" stop-opacity="0"/></linearGradient>`,`url(#${i})`]};
+ const A=pol([[0,0,0],[FA,0,0],[FA,0,H],[0,0,H]]),B_=pol([[0,0,0],[0,FB,0],[0,FB,H],[0,0,H]]),[x0,y0]=P3(0,0,0),l=P3(FA,0,0),r=P3(0,FB,0),S=`M${l.join(' ')}L${x0} ${y0}L${r.join(' ')}L${r[0]} 4000L${l[0]} 4000Z`,i='zs'+(++nd),ga=g(x0,x0-F_M.f*.42,.5),gb=g(x0,x0+F_M.f*.3,.45);
  return`<rect x="-3000" y="-3000" width="8000" height="8000" fill="${lit(pl,plaf)}"/>`+a_(A,c,eA)+(murA||'')+a_(B_,c,eB)+(murB||'')+ga[0]+gb[0]+`<path d="${A}" fill="${ga[1]}"/><path d="${B_}" fill="${gb[1]}"/>`
  +(plinthes?a_(pol([[0,0,0],[FA,0,0],[FA,0,.12],[0,0,.12]]),plinthes,.62)+a_(pol([[0,0,0],[0,FB,0],[0,FB,.12],[0,0,.12]]),plinthes,.44)+n_(lig([0,0,.12],[FA,0,.12])+lig([0,0,.12],[0,FB,.12]),4):'')
  +`<clipPath id="${i}"><path d="${S}"/></clipPath><path d="${S}" fill="${lit(s,.5)}"/><g clip-path="url(#${i})">${lames?n_(Array.from({length:12},(_,k)=>lig([0,k*.3+.3,0],[5,k*.3+.3,0])).join(''),4,lit(s,lames)):''}</g>`
@@ -47,10 +47,10 @@ const refl=(o=.5)=>{const[x,y]=P3(.9,.7,0);return halo(x,y,F_M.f*.75,o,F_M.f*.2)
 const bande=(h=F_M.ht-.1,w=11)=>neon(lig([0,0,h],[FA,0,h])+lig([0,0,h],[0,FB,h]),w);
 const haloA=(x,y,r,o)=>{const[p,q]=P3(x/100,0,y/100);return halo(p,q,r*F_M.f/300,o)},haloB=(x,y,r,o)=>{const[p,q]=P3(0,x/100,y/100);return halo(p,q,r*F_M.f/300,o)};
 const V=(g,s,b=s)=>F_M.k==='gf'?g:F_M.k==='sa'?s:b;               /* une valeur par appli */
-const vitre=(a,c1='#1a1c3c',c2='#5a5f9c')=>{const i='n'+(++nd);return`<linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lit(c1,.8)}"/><stop offset="1" stop-color="${lit(c2,.95)}"/></linearGradient><path d="${a}" fill="url(#${i})"/>`};
+const vitre=(a,c1='#1a1c3c',c2='#5a5f9c')=>{const i='zn'+(++nd);return`<linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lit(c1,.8)}"/><stop offset="1" stop-color="${lit(c2,.95)}"/></linearGradient><path d="${a}" fill="url(#${i})"/>`};
 /* couleurs « à moitié » éclairées : pour les objets qu'on doit reconnaître du premier coup */
 const mi=(c,k=.42,e=1)=>mel(lit(c,1.12*e),k,rgb(c).map(v=>v*e));
-const q_=(d,c,k=.42,w=5,e=1)=>{const i='q'+(++nd);return`<clipPath id="${i}"><path d="${d}"/></clipPath><g clip-path="url(#${i})"><path d="${d}" fill="${mi(c,k,.68*e)}"/><path d="${d}" fill="${mi(c,k,e)}" transform="translate(-7 -6)"/></g>`+(w?`<path d="${d}" fill="none" stroke="${X}" stroke-width="${w}"/>`:'')};
+const q_=(d,c,k=.42,w=5,e=1)=>{const i='zq'+(++nd);return`<clipPath id="${i}"><path d="${d}"/></clipPath><g clip-path="url(#${i})"><path d="${d}" fill="${mi(c,k,.68*e)}"/><path d="${d}" fill="${mi(c,k,e)}" transform="translate(-7 -6)"/></g>`+(w?`<path d="${d}" fill="none" stroke="${X}" stroke-width="${w}"/>`:'')};
 const p_=(d,c,k=.42,e=1)=>`<path d="${d}" fill="${mi(c,k,e)}"/>`,l_=(d,c,w=4,k=.42,e=1)=>`<path d="${d}" fill="none" stroke="${mi(c,k,e)}" stroke-width="${w}"/>`;
 const gp=(x,y,k,s,cl='')=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})">${cl?`<g class="${cl}">${s}</g>`:s}</g>`;
 /* rectangle arrondi en couples de points, pour pouvoir le coucher sur n'importe quel plan */
@@ -167,14 +167,14 @@ const LIEUX=[
  +gp(dp[0],dp[1],dz,v_(ov(0,2,150,20),'#070613',.45)+n_('M-104 0L104 -214M104 0L-104 -214',21)+l_('M-104 0L104 -214M104 0L-104 -214','#d6a468',11,.35)+q_(B(-122,-8,244,14,6),'#c98e54',.35)+q_(B(-112,-430,18,216,6),'#d6a468',.35)+q_(B(94,-430,18,216,6),'#d6a468',.35)+q_('M-110 -422C-50 -410 50 -410 110 -422V-326C50 -314 -50 -314 -110 -326Z','#e8483a',.45)+l_('M-96 -408C-40 -398 40 -398 96 -408M-96 -340C-40 -328 40 -328 96 -340','#ffffff',4,.3)+q_('M-112 -230C-50 -214 50 -214 112 -230L106 -196C50 -182 -50 -182 -106 -196Z','#e8483a',.45)+q_(B(-134,-300,52,16,8),'#d6a468',.35)+q_(B(82,-300,52,16,8),'#d6a468',.35)+(AVEC?`<g class="chat" transform="translate(0 -214) scale(.84)">`+chat('boule')+'</g>':''))
  +refl(.45)}},
 /* 5. la villa : grande lune, plusieurs palmiers, vagues, et un vrai flamant gonflable */
-{n:'Villa à crédit',d:'La piscine sert surtout aux miniatures.',f:()=>{const H=F_M.ht*100-28,S=surA(re_(14,16,430,H-16)),i='b'+(++nd),u=F_M.f/900;
+{n:'Villa à crédit',d:'La piscine sert surtout aux miniatures.',f:()=>{const H=F_M.ht*100-28,S=surA(re_(14,16,430,H-16)),i='zb'+(++nd),u=F_M.f/900;
  const m=P3(V(.72,.62),0,V(2.42,1.95)),hy=P3(1,0,.98)[1],R=V(104,96);
  const pal=(a,h,k,o,d)=>{const[x,y]=P3(a,0,h);return palmier(x,y,k*u,o,d)};
  const vag=(y,n,w,o,d)=>`<path class="vag" style="animation-delay:-${d}s" d="${Array.from({length:14},(_,q)=>`M${-500+q*n*2.4+(d*37)%90} ${y}q${n*.25} ${-w} ${n*.5} 0t${n*.5} 0`).join('')}" fill="none" stroke="#fff" stroke-opacity="${o}" stroke-width="${5*u+1}"/>`;
  const fa=V(.66,.7),b=V(1.0,.9,.86),fp=P3(fa,b,0),fk=ech(fa,b)/430;
  return boite('#ffd3ba','#e9e2d6',{plinthes:'',lames:.38,eB:.46})
  +`<clipPath id="${i}"><path d="${S}"/></clipPath>`+vitre(S,'#15173a','#6b6fc0')+`<g clip-path="url(#${i})">`+[[.2,2.9],[1.3,2.75],[1.7,2.9],[1.55,2.2],[.24,2.0],[1.15,2.95]].map(([a,h],q)=>{const[p,r]=P3(a,0,V(h,h-.42));return`<path class="bli" style="animation-delay:-${q*.7}s" d="${etoile(p,r,8)}" fill="#fff"/>`}).join('')
- +(()=>{const g='l'+(++nd);return`<radialGradient id="${g}"><stop offset=".3" stop-color="#fff6cf" stop-opacity=".55"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient><circle cx="${m[0]}" cy="${m[1]}" r="${R*2.1}" fill="url(#${g})"/>`})()+v_(ov(m[0],m[1],R),'#fff6cf')+v_(`M${m[0]+R*.3} ${m[1]-R*.95}C${m[0]+R*1.3} ${m[1]-R*.6} ${m[0]+R*1.3} ${m[1]+R*.7} ${m[0]+R*.1} ${m[1]+R}C${m[0]+R*.9} ${m[1]+R*.5} ${m[0]+R*.9} ${m[1]-R*.4} ${m[0]+R*.3} ${m[1]-R*.95}Z`,'#e9d596')+[[-.4,-.35,.2],[.15,.1,.26],[-.35,.4,.15],[.3,-.5,.13],[-.65,.05,.1]].map(([x,y,r])=>v_(ov(m[0]+x*R,m[1]+y*R,r*R),'#ecd9a0')+`<path d="M${m[0]+(x-r)*R} ${m[1]+y*R}a${r*R},${r*R},0,0,1,${2*r*R},0" fill="none" stroke="#d3bd7c" stroke-width="4"/>`).join('')
+ +(()=>{const g='zl'+(++nd);return`<radialGradient id="${g}"><stop offset=".3" stop-color="#fff6cf" stop-opacity=".55"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient><circle cx="${m[0]}" cy="${m[1]}" r="${R*2.1}" fill="url(#${g})"/>`})()+v_(ov(m[0],m[1],R),'#fff6cf')+v_(`M${m[0]+R*.3} ${m[1]-R*.95}C${m[0]+R*1.3} ${m[1]-R*.6} ${m[0]+R*1.3} ${m[1]+R*.7} ${m[0]+R*.1} ${m[1]+R}C${m[0]+R*.9} ${m[1]+R*.5} ${m[0]+R*.9} ${m[1]-R*.4} ${m[0]+R*.3} ${m[1]-R*.95}Z`,'#e9d596')+[[-.4,-.35,.2],[.15,.1,.26],[-.35,.4,.15],[.3,-.5,.13],[-.65,.05,.1]].map(([x,y,r])=>v_(ov(m[0]+x*R,m[1]+y*R,r*R),'#ecd9a0')+`<path d="M${m[0]+(x-r)*R} ${m[1]+y*R}a${r*R},${r*R},0,0,1,${2*r*R},0" fill="none" stroke="#d3bd7c" stroke-width="4"/>`).join('')
  /* mer */
  +a_(`M-900 ${hy}H2400V${hy+900}H-900Z`,'#3f7fd0',.62)+n_(`M-900 ${hy}H2400`,5)+[0,1,2,3,4].map(q=>`<path class="vag" style="animation-delay:-${q*.9}s" d="M${m[0]-R*(.75-q*.09)} ${hy+(16+q*20)*u}H${m[0]+R*(.75-q*.12)}" fill="none" stroke="#fff6cf" stroke-opacity="${.9-q*.13}" stroke-width="${9*u}"/>`).join('')+vag(hy+22*u,90*u,8*u,.4,0)+vag(hy+52*u,120*u,11*u,.55,1.4)+vag(hy+88*u,150*u,14*u,.7,2.6)
  +a_(surA('M0 46C60 58 120 44 180 56C260 70 340 52 444 62L444 0L0 0Z'),'#e8cf9a',.66)
@@ -190,7 +190,7 @@ const LIEUX=[
   return`<path d="${AN+QU+TE}" fill="${X}" stroke="${X}" stroke-width="13"/><path d="${CO}" fill="none" stroke="${X}" stroke-width="67"/>`
   +q_('M186 -326C222 -330 244 -304 238 -268C236 -254 226 -250 220 -262C212 -276 200 -280 182 -278Z','#ffffff',.5)+q_('M240 -290C246 -268 238 -244 226 -248C220 -254 220 -264 220 -270Z','#22252b',.2,4)
   +`<path d="${AN+QU+TE}" fill="${C}"/><path d="${CO}" fill="none" stroke="${C}" stroke-width="54"/>`
-  +(()=>{const i='z'+(++nd);return`<clipPath id="${i}"><path d="${AN}"/></clipPath><path clip-path="url(#${i})" d="M-190 -60C-120 6 120 6 190 -60V20H-190Z" fill="${mi('#e0609c',.5,.9)}"/>`})()
+  +(()=>{const i='zz'+(++nd);return`<clipPath id="${i}"><path d="${AN}"/></clipPath><path clip-path="url(#${i})" d="M-190 -60C-120 6 120 6 190 -60V20H-190Z" fill="${mi('#e0609c',.5,.9)}"/>`})()
   +`<path d="M136 -90C184 -112 178 -166 150 -194" fill="none" stroke="${mi('#e0609c',.5,.9)}" stroke-width="13"/>`
   +p_(ov(-8,-88,100,27),'#8a3a72',.35)+p_('M-104 -80C-66 -58 50 -58 88 -80C64 -100 -78 -100 -104 -80Z','#5a2a5c',.3)+n_(ov(-8,-88,100,27),5)
   +v_('M-152 -84C-142 -106 -122 -116 -100 -120C-118 -104 -128 -92 -134 -76C-138 -66 -156 -70 -152 -84Z','#fff',.75)+`<path d="M98 -236C96 -262 108 -286 130 -296" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="9"/>`
@@ -199,7 +199,7 @@ const LIEUX=[
 
  +refl(.5)+bande(F_M.ht-.08,10)}},
 /* 6. la tour : une vraie ville, un hélico, et le setup du futur */
-{n:'Tour de ton empire',d:'42 étages. Personne ne sait ce que font 38 d’entre eux.',cam:{gf:{hz:398,ht:2.8},sa:{cx:1492},ba:{cx:1500}},f:()=>{const H=F_M.ht*100,A=surA(re_(0,0,440,H)),B_=surB(re_(0,0,300,H)),i='t'+(++nd),u=F_M.f/900;
+{n:'Tour de ton empire',d:'42 étages. Personne ne sait ce que font 38 d’entre eux.',cam:{gf:{hz:398,ht:2.8},sa:{cx:1492},ba:{cx:1500}},f:()=>{const H=F_M.ht*100,A=surA(re_(0,0,440,H)),B_=surB(re_(0,0,300,H)),i='zt'+(++nd),u=F_M.f/900;
  const m=P3(V(1.6,1.2),0,V(2.12,2.32)),R=62*u+8,bas=F_M.hz+300*u;
  const T=['antenne','gradins','','dome','fleche','citerne','biseau'],C=['#3a4488','#4a55a0','#2f3870','#574a9c'];
  const loin=Array.from({length:38},(_,k)=>re(F_M.cx-2100*u+k*86*u,bas-(210+(k*97)%190)*u,70*u,900)).join('');
@@ -252,7 +252,7 @@ function vue(L,i,c,{o,bouche=0,fmt='gf',at='',minou=0,invites=[],duo=0,deco,gear
  let x=px+300*pk,y=py+200*pk,k=pk;if(duo&&!g){x=w*.31;y=520;k=1.16}
  const P=duo&&!g?[[w*.69,520,1.16]]:g?[[158,560,.62],[742,560,.62],[610,410,.5],[300,400,.5]]:[[222,600,.86],[1378,600,.86],[1126,370,.8],[474,370,.8]];
  const inv=invites.map((s,q)=>P[q]?pose(teinte(s),...P[q],'inv'):'').reverse().join('');
- const moi=o?halo(x,y+60*k,440*k,.34)+pose(teinte(interieur(dessin({...o,coul:o.coul??c},{fond:0,bouche}))),x,y,k,'me'):'',v='v'+(++nd);
+ const moi=o?halo(x,y+60*k,440*k,.34)+pose(teinte(interieur(dessin({...o,coul:o.coul??c},{fond:0,bouche}))),x,y,k,'me'):'',v='zv'+(++nd);
  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${cadre||`0 0 ${w} ${h}`}" preserveAspectRatio="xMidYMid slice" ${at} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--h1:${i===5?V(150,150):0}px;--h2:${i===5?V(70,60):0}px;--tx:${V(232,150,163)}px;--ty:-4px">${L.f()}${deco&&!(g&&i===5)?etagere(deco):''}<radialGradient id="${v}" cx=".5" cy=".5" r=".75"><stop offset=".5" stop-color="#070613" stop-opacity="0"/><stop offset="1" stop-color="#070613" stop-opacity=".5"/></radialGradient><rect width="${w}" height="${h}" fill="url(#${v})"/>${gear?materiel(gear,i):''}${inv}${moi}${typeof devant==='function'?devant():devant}${L.d2?L.d2():''}</svg>`}
 /* photo carrée de 600 × 600, sans perso obligatoire */
 const photoS=(c,d,w=600)=>{LUM=NEON[c]||c;nd++;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${w}" preserveAspectRatio="xMidYMid slice" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d()}</svg>`};
