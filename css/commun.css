@@ -1,0 +1,22 @@
+/* pièces communes aux applis */
+.head{display:flex;align-items:center;gap:10px;padding:6px 16px 10px}
+.head svg{width:34px;height:34px;border-radius:9px;flex:none}
+.head h2{font:var(--hf,800 23px Figtree);letter-spacing:-.02em;flex:1}
+.head span{font-weight:700;font-size:14px;text-align:right;line-height:1.25;font-variant-numeric:tabular-nums}
+.list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 24px;scrollbar-width:none}
+.list::-webkit-scrollbar{display:none}
+.list h3{font-size:17px;margin:20px 0 8px}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--l,#0001)}
+.row p{font-size:14px;color:var(--s,#5c606b);line-height:1.3}
+.row .n{font:900 22px Rubik,sans-serif;min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
+.btn{background:var(--a);color:var(--ai,#fff);font-weight:800;border-radius:13px;min-height:44px;padding:8px 14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn[aria-disabled=true]{background:var(--d,#e3e5e9);color:var(--di,#6a6e78)}
+.btn.big{width:100%;min-height:54px;font-size:17px;border-radius:17px}
+.note{font-size:14px;color:var(--s,#5c606b)}
+.seg{display:flex;gap:6px}.seg button{min-height:44px;padding:0 14px;border-radius:12px;font-weight:800;background:var(--d,#e3e5e9);color:var(--di,#4b4f59)}
+.seg .on{background:var(--a);color:var(--ai,#fff)}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.fx b{position:absolute;font:900 24px Rubik,sans-serif;transform:translate(-50%,-50%);animation:up .85s ease-out forwards;text-shadow:0 2px 6px #0007}
+@keyframes up{to{transform:translate(-50%,-150px) scale(1.15);opacity:0}}
+
