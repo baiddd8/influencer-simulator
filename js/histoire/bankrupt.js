@@ -20,7 +20,7 @@ const PJ=[
   ['Utiliser un tampon',{r:.02,k:-3},'Quatre minutes montre en main. Le tampon a sa propre file d’attente.'],
   ['Lire un extrait à voix haute',{f:1.5,q:-1},'Page 12 : « Voilà. » Silence. Puis une ovation.']]},
  {fin:1}],
- end:p=>({r:.05+p.r+Math.max(0,p.q)*.01,f:4+p.q,k:0,d:'pj1',h:p.q>=3?'Un vrai succès':'Numéro 1 des ventes, rayon « divers »',x:p.q>=3?'Des gens l’ont lu. Exprès. Une prof l’a mis au programme, puis elle s’est excusée.':'Il cale déjà des tables dans toute la France. Mais il s’est vendu.'})},
+ end:p=>({r:.05+p.r+Math.max(0,p.q)*.01,f:4+p.q,k:0,h:p.q>=3?'Un vrai succès':'Numéro 1 des ventes, rayon « divers »',x:p.q>=3?'Des gens l’ont lu. Exprès. Une prof l’a mis au programme, puis elle s’est excusée.':'Il cale déjà des tables dans toute la France. Mais il s’est vendu.'})},
 {k:'resto',n:'Ouvrir un restaurant',s:'Tout le monde te dit que c’est une mauvaise idée. Tout le monde.',at:5e5,st:[
  {t:'Un associé te jure que « la bouffe, ça marche toujours ». Quel concept ?',o:[
   ['Des burgers à ton nom',{f:1,q:1},'Le « Double Toi » fait 14 étages. Personne n’a la bouche.'],
@@ -43,7 +43,7 @@ const PJ=[
   ['Rembourser tout le monde',{k:12,f:1,x:.35},'Tu as remboursé jusqu’aux serviettes. Les gens applaudissent dans la rue.'],
   ['Accuser la météo',{f:3,k:-6,d:'accusé la météo pour la fermeture de ton restaurant'},'Météo-France a répondu. Calmement. Avec des graphiques.']]},
  {fin:1}],
- end:p=>({r:0,f:0,k:0,d:'pj2',h:'Le restaurant a fermé',x:'Il était condamné depuis le début, comme tous les restaurants d’influenceurs. Mais tu sais maintenant <b>lire un devis</b> : ta prochaine boîte te coûtera <b>25 % de moins</b>.'})},
+ end:p=>({r:0,f:0,k:0,h:'Le restaurant a fermé',x:'Il était condamné depuis le début, comme tous les restaurants d’influenceurs. Mais tu sais maintenant <b>lire un devis</b> : ta prochaine boîte te coûtera <b>25 % de moins</b>.'})},
 {k:'marque',n:'Lancer ta marque',s:'Docteur W connaît un agent. L’agent connaît une usine.',at:8e6,st:[
  {t:'L’agent pose trois échantillons sur la table. Que vends-tu ?',o:[
   ['Une boisson',{r:.08,q:1,z:1},'Goût « succès ». Ça ressemble à de la pêche.'],
@@ -62,7 +62,7 @@ const PJ=[
   ['Laisser monter le manque',{f:5,k:-5},'Une étagère vide a fait 9 millions de vues.'],
   ['Vendre les cartons vides',{r:.14,k:-10,d:'vendu des cartons vides à tes propres fans'},'« Édition air ». Épuisée aussi.']]},
  {fin:1}],
- end:p=>({r:.2+p.r+Math.max(0,p.q)*.02,f:5+p.q,k:0,d:'pj3',h:'Ta marque est en rayon',x:'Entre les éponges et les piles, à hauteur de genou. C’est la meilleure place : celle des enfants.'})},
+ end:p=>({r:.2+p.r+Math.max(0,p.q)*.02,f:5+p.q,k:0,h:'Ta marque est en rayon',x:'Entre les éponges et les piles, à hauteur de genou. C’est la meilleure place : celle des enfants.'})},
 {k:'esport',n:'Monter ton équipe d’e-sport',s:'Capitaine Clavier est prévenu. Il a ri. Longtemps.',at:8e7,st:[
  {t:'Sur quel jeu ton équipe va-t-elle s’entraîner ?',o:[
   ['Cabane Royale',{q:1,r:.05,z:2},'Ton équipe construit une cabane en 0,4 seconde. Elle ne sait pas en sortir.'],
@@ -81,13 +81,7 @@ const PJ=[
  {w:180,t:'Entraînement intensif. On n’entend que des clics et un micro-ondes.'},
  {m:1},
  {fin:1}],
- end:p=>({r:.35+p.r+Math.max(0,p.q)*.02,f:8,k:3,d:'pj4',h:'Champion !',x:'Capitaine Clavier t’a tendu la coupe, puis il l’a reprise, puis il te l’a vraiment donnée. Ton empire est complet : un livre, une marque, une équipe… et un restaurant fermé.'})}];
-/* objets gagnés pour ta déco */
-DECO.unshift(['pj1','table','enzo','Ton livre','<rect x="6" y="4" width="46" height="52" rx="3" fill="#c4242f"/><path d="M12 4v52" stroke="#0003" stroke-width="4"/><circle cx="32" cy="24" r="10" fill="#ffd23e"/><path d="M20 42h24M24 49h16" stroke="#fff" stroke-width="3"/>'],
-['pj2','mur','enzo','Néon « FERMÉ »','<rect y="20" width="80" height="38" rx="8" fill="#17181b"/><rect x="4" y="24" width="72" height="30" rx="5" fill="none" stroke="#ff4f6d" stroke-width="3"/><text x="40" y="46" font-size="18" font-weight="900" text-anchor="middle" fill="#ff8fa3">FERMÉ</text>'],
-['pj3','table','enzo','Ton produit','<path d="M16 14h28v38c0 4-28 4-28 0z" fill="#2fbf71"/><rect x="20" y="4" width="20" height="11" rx="2" fill="#17181b"/><rect x="16" y="24" width="28" height="16" fill="#fff"/><path d="M22 32h16" stroke="#2fbf71" stroke-width="4"/>'],
-['pj4','table','enzo','Coupe d’e-sport','<path d="M14 6h36v14c0 12-8 18-18 18s-18-6-18-18z" fill="#ffd23e"/><path d="M14 10H5c0 10 4 14 11 15M50 10h9c0 10-4 14-11 15" fill="none" stroke="#ffd23e" stroke-width="4"/><path d="M28 38h8v9h10v8H18v-8h10z" fill="#d99a00"/>']);
-for(const d of DECO.slice(0,4))DK[d[0]]=d;
+ end:p=>({r:.35+p.r+Math.max(0,p.q)*.02,f:8,k:3,h:'Champion !',x:'Capitaine Clavier t’a tendu la coupe, puis il l’a reprise, puis il te l’a vraiment donnée. Ton empire est complet : un livre, une marque, une équipe… et un restaurant fermé.'})}];
 /* les matchs contre Capitaine Clavier : l'indice annonce leur tactique, chaque tactique en bat une */
 const TAC=[['Attaquer d’entrée','Vous foncez en hurlant.'],['Défendre et attendre','Vous vous cachez derrière une chaise.'],['Ruser','Vous faites semblant d’avoir perdu la connexion.']];
 /* indices : 0 = ils foncent (il faut défendre), 1 = ils attendent (il faut ruser), 2 = ils rusent (il faut attaquer) */
@@ -104,8 +98,8 @@ function pjNext(t){S.pj.s++;S.pj.l=t||'';pjInit();if(R.app==='pj')show('pj')}
 function pjChips(e){const r=[];const a=(v,n,s)=>v&&r.push([v>0?'pos':'neg',n+' '+(v>0?'+':'−').repeat(s)]);a(e.r,'Revenus',e.r>.07?3:e.r>.03?2:1);a(e.f,'Abonnés',e.f>=4?3:e.f>=2?2:1);if(e.k){const k=kGain(e.k);a(k,'Karma',step3(Math.abs(k),3,7))}a(e.q,'Qualité',Math.min(3,Math.abs(e.q)));
  if(e.c)r.push(e.c>1?['neg','plus cher']:['pos','moins cher']);if(e.w)r.push(e.w>1?['neg','plus long']:['pos','plus rapide']);if(e.x)r.push(['neg','Argent − −']);if(e.d)r.push(['neg','laisse une casserole']);
  if(e.z===1&&(S.deal.am||S.deal.cb))r.push(['neg','perd ton contrat '+(S.deal.am?'Amen':'Cardiac')]);if(e.z===2&&S.code)r.push(EXT.V);return tchips(r.length?r:[['','sans conséquence']])}
-function pjEnd(){evt(pjc().k);const P=pjc(),p=S.pj,e=P.end(p),f=fans()*e.f/100;if(e.r)S.biz[P.k]=Math.min(1,e.r);if(P.k==='resto')S.pr.lec=1;if(f>0)spread(f);if(e.k)karma(e.k,P.n);if(!S.own.includes(e.d)){S.own.push(e.d);place(e.d)}chime();
- S.pj={i:p.i+1,s:-1,a:[],q:0,r:0,c:1,w:1,n0:0,e:0,l:''};show('pj');sheet(`<div class="conf">${mk(28,i=>`<i style="left:${i*3.6}%;background:${pick(['#ffd23e','#c8f04b','#e8553d'])};animation-delay:${rnd(0,.9).toFixed(2)}s"></i>`)}</div><h2>${e.h}</h2><p>${e.x}</p><div>${e.r?`<div class="stat"><span>Revenus, pour toujours</span><b>+${Math.round(S.biz[P.k]*100)} %</b></div>`:''}${f>0?`<div class="stat"><span>Abonnés</span><b>+${fmt(f)}</b></div>`:''}<div class="stat"><span>Dans ta déco</span><b>${DK[e.d][3]}</b></div></div><button class="btn big" data-a="shut">${P.k==='resto'?'Plus jamais':'Au projet suivant'}</button>`);save()}
+function pjEnd(){evt(pjc().k);const P=pjc(),p=S.pj,e=P.end(p),f=fans()*e.f/100;if(e.r)S.biz[P.k]=Math.min(1,e.r);if(P.k==='resto')S.pr.lec=1;if(f>0)spread(f);if(e.k)karma(e.k,P.n);chime();
+ S.pj={i:p.i+1,s:-1,a:[],q:0,r:0,c:1,w:1,n0:0,e:0,l:''};show('pj');sheet(`<div class="conf">${mk(28,i=>`<i style="left:${i*3.6}%;background:${pick(['#ffd23e','#c8f04b','#e8553d'])};animation-delay:${rnd(0,.9).toFixed(2)}s"></i>`)}</div><h2>${e.h}</h2><p>${e.x}</p><div>${e.r?`<div class="stat"><span>Revenus, pour toujours</span><b>+${Math.round(S.biz[P.k]*100)} %</b></div>`:''}${f>0?`<div class="stat"><span>Abonnés</span><b>+${fmt(f)}</b></div>`:''}</div><button class="btn big" data-a="shut">${P.k==='resto'?'Plus jamais':'Au projet suivant'}</button>`);save()}
 function pjTick(n){const p=S.pj,P=pjc();if(!P||!on('pj'))return;
  if(p.s<0){if(pjOpen()&&!S.seen['p'+p.i]){S.seen['p'+p.i]=1;if(p.i)notify('pj','Nouveau projet : '+P.n,P.s);if(R.app==='pj')show('pj')}return}
  const x=pjs();if(x.j&&x.f()-p.n0>=x.n){notify('pj',P.n,'Étape terminée. La suite t’attend.');pjNext()}else if(x.w&&n>=p.e){notify('pj',P.n,'C’est prêt. La suite t’attend.');pjNext()}}

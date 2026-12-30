@@ -81,7 +81,7 @@ const chat=(pose,[c,b,z]=CHAT)=>{const T=(d,w)=>`<path d="${d}" fill="none" stro
  return v_(ov(0,0,96,14),'#070613',.4)+`<g class="que">`+T('M44 -14C120 -4 140 -50 116 -84',22)+'</g>'+O('M-70 -4C-92 -70 -58 -150 0 -154C58 -150 92 -70 70 -4C40 8 -40 8 -70 -4Z',c,6)+R('M0 -140V-112M-22 -122L-18 -98M22 -122L18 -98M0 -92V-70')+tete(-194,1);
 };
 const poseChat=(pose,a,b,h,k=1)=>{const[x,y]=P3(a,b,h);return`<g class="chat">`+gp(x,y,ech(a,b)/430*k,chat(pose))+'</g>'};
-let AVEC=0,RANG=0;                                                       /* le chat est-il là ? */
+let AVEC=0;                                                      /* le chat est-il là ? */
 const siChat=(...x)=>AVEC?poseChat(...x):'';
 const LIEUX=[
 /* 1. la chambre : LED, affiche scotchée, fenêtre, et un lit pas fait du tout */
@@ -146,10 +146,10 @@ const LIEUX=[
   +(()=>{const[p,q]=P3(.4,.72,.5),z=ech(.4,.72)/430;return gp(p,q,z,q_('M-70 -4C-84 -50 -78 -110 -58 -138C-20 -126 30 -132 66 -148C84 -104 82 -44 68 -6C24 -14 -30 -10 -70 -4Z','#ffb02e',.45)+l_('M-52 -112L58 -122M-64 -76L70 -84M-66 -40L70 -48','#ffffff',7,.35))})()
   +q_(doux([[.02,1.62,.92],[.3,1.6,.93],[.34,1.62,.62],[.62,1.6,.48],[.94,1.58,.46],[.96,1.64,.2],[.96,1.86,.16],[.95,1.94,.44],[.6,1.96,.5],[.34,1.98,.66],[.3,1.96,.93],[.02,1.94,.93]]),'#ff7a5a',.4)+l_(lig([.95,1.66,.3],[.95,1.92,.26])+pli([.3,1.7,.93],[.4,1.72,.5],[.94,1.7,.47])+pli([.3,1.86,.93],[.4,1.88,.5],[.94,1.86,.47]),'#ffe3c4',6,.35)})()+siChat('boule',V(.64,.68),V(1.5,1.14),.47,V(.8,.86))
  /* la plante */
- +(RANG?'':gp(p[0],p[1],z,v_(ov(10,2,130,20),'#070613',.45)+q_(ov(0,-6,96,16),'#a8543a',.42)
+ +gp(p[0],p[1],z,v_(ov(10,2,130,20),'#070613',.45)+q_(ov(0,-6,96,16),'#a8543a',.42)
   +q_('M-78 -150L-60 -14C-40 -2 40 -2 60 -14L78 -150Z','#cf6f4a',.42)+l_('M-73 -112L-50 -92L-27 -112L-4 -92L19 -112L42 -92L70 -112','#ffe3c4',8,.4)+l_('M-68 -72C-30 -62 30 -62 68 -72M-65 -56C-30 -46 30 -46 65 -56','#a8543a',5,.4)+[[-40,-36],[-10,-28],[22,-38],[44,-30],[-54,-84],[52,-86],[4,-76],[-24,-128],[30,-126]].map(([x,y])=>p_(ov(x,y,3.5,2.5),'#8f4630',.4)).join('')+q_('M-88 -182H88L82 -146C40 -134 -40 -134 -82 -146Z','#dc7d55',.42)+p_(ov(0,-180,78,11),'#4a2f20',.3)
   +`<g class="bal">`+l_('M-8 -180C-30 -250 -70 -290 -116 -306M6 -180C10 -270 0 -340 -14 -396M14 -180C40 -250 84 -300 130 -330M0 -180C-20 -230 -60 -250 -110 -236M12 -180C40 -220 90 -236 132 -214','#2f7d4a',9,.3)
-  +feuille(-110,-300,.82,-58,'#2f9a56',.85)+feuille(126,-324,.86,48,'#2f9a56',.85)+feuille(-14,-386,1.02,-6,'#45b56a')+feuille(-104,-236,.66,-96,'#45b56a',.95)+feuille(128,-216,.7,84,'#45b56a',.95)+feuille(38,-290,.74,24,'#57c47a')+feuille(-46,-282,.7,-28,'#57c47a')+'</g>'))+refl(.42)}},
+  +feuille(-110,-300,.82,-58,'#2f9a56',.85)+feuille(126,-324,.86,48,'#2f9a56',.85)+feuille(-14,-386,1.02,-6,'#45b56a')+feuille(-104,-236,.66,-96,'#45b56a',.95)+feuille(128,-216,.7,84,'#45b56a',.95)+feuille(38,-290,.74,24,'#57c47a')+feuille(-46,-282,.7,-28,'#57c47a')+'</g>')+refl(.42)}},
 /* 4. le loft : quatre gros projecteurs, une caméra sur pied */
 {n:'Loft-studio',d:'Tout est open space. Même les voisins.',f:()=>{const H=F_M.ht,hr=H-V(.4,.2);
  const spots=[.32,1.02,1.72].map((a,i)=>{const[x,y]=P3(a,.42,hr),z=ech(a,.42)/330,[px,py]=P3(a+.06,0,1.35),R=ech(a,0);
@@ -226,18 +226,12 @@ const LIEUX=[
  +(()=>{const k0=V(.78,.5),k1=V(1.3,1.0);return f(pol([[k0,.46,.765],[k1,.46,.765],[k1,.62,.765],[k0,.62,.765]]),'#22252b')+[0,1,2].map(q=>`<path d="${lig([k0+.03,.49+q*.05,.77],[k1-.03,.49+q*.05,.77])}" stroke="${['#ff5a8a','#ffd23e',LUM][q]}" stroke-width="6" stroke-dasharray="9 5" stroke-linecap="butt"/>`).join('')+(()=>{const[p,q]=P3(k0-.12,.54,.77);return q_(ov(p,q,15,9),'#33363d',.2,4)+v_(ov(p,q-3,4,3),LUM)})()})()+siChat('boule',V(.19,.16),.42,.77,V(.8,.8))
 }}];
 /* les animations (plante, vagues, hélico, chat…) sont dans css/dessin.css */
-/* ===== LE MATÉRIEL ET LA DÉCO GAGNÉE : une étagère sur pieds, au fond à gauche ===== */
+/* ===== LE MATÉRIEL ===== */
 /* couche un petit dessin plat (en unités) sur un plan b = constante : coin haut gauche en (a,h), s = mètres par unité */
 const plat=(a,b,h,s,d)=>{const o=P3(a,b,h),x=P3(a-s*70,b,h),y=P3(a,b,h-s*70),r=v=>v.toFixed(4);
  return`<g transform="matrix(${r((x[0]-o[0])/70)} ${r((x[1]-o[1])/70)} ${r((y[0]-o[0])/70)} ${r((y[1]-o[1])/70)} ${o[0]} ${o[1]})">${d}</g>`};
 /* anciens dessins à plat : un trait noir autour, et la lumière de la pièce */
 const cerne=(d,w=4,k=.55)=>`<g stroke="${X}" stroke-width="${w}" stroke-linejoin="round" paint-order="stroke">${k?d.replace(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b/gi,h=>h===X?h:mi(h.length<5?'#'+[...h.slice(1)].map(q=>q+q).join(''):h,k)):d}</g>`;
-/* mur, table : [dessin, vient d'arriver] ou rien ; plaques : dessins de 26 × 40 */
-const etagere=({mur=[],table=[],plaques=[]})=>{if(!mur.some(Boolean)&&!table.some(Boolean)&&!plaques.length)return'';
- const a1=V(1.9,3.0),L_=V(.62,.94),a0=a1-L_,b0=.03,b1=.3,hs=V([.93,1.42,1.92],[.86,1.36,1.86]),m=(d,x,b,h,s)=>d?plat(x,b,h,s,`<g class="${d[1]?'nw':''}">${cerne(d[0])}</g>`):'',mt=(x,y)=>n_(lig([x,y,0],[x,y,hs[2]+.02]),15)+n_(lig([x,y,0],[x,y,hs[2]+.02]),6,lit('#8b93a8'));
- const pas=L_/2,sm=(pas-.05)/76,st=(pas-.06)/64,n=plaques.length,sp=Math.min(.0068,(L_-.04)/(n*31));
- const pl=h=>pave(a0-.02,a1+.02,b0,b1,h-.045,h,'#b98a55',1.15);
- return mt(a0,b0)+mt(a1,b0)+pl(hs[0])+[0,1].map(i=>m(table[i],a1-i*pas-.02,.16,hs[0]+st*56,st)).join('')+pl(hs[1])+[0,1].map(i=>m(mur[i],a1-i*pas-.02,.16,hs[1]+sm*84,sm)).join('')+pl(hs[2])+plaques.map((d,i)=>plat(a1-.03-i*31*sp,.16,hs[2]+sp*40,sp,cerne(d,3))).join('')+mt(a0,b1)+mt(a1,b1)};
 /* lampe en anneau, caméra et micro, selon le matériel acheté */
 const lampe=(x,y,r,b)=>n_(`M${x} ${y+r}V${b}`,20)+l_(`M${x} ${y+r}V${b}`,'#6b7180',9,.2)+`<circle cx="${x}" cy="${y}" r="${r*2.1}" fill="#fff" fill-opacity=".09"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${X}" stroke-width="${r*.5+11}"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${mi('#ffffff',.75)}" stroke-width="${r*.5}"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="${r*.2}"/>`+q_(re(x-r*.17,y-r*.34,r*.34,r*.68),'#22252b',.3,5);
 const camera=(x,y,k)=>gp(x,y,k,n_('M0 -170L-84 60M0 -170L84 60M0 -170V60',20)+l_('M0 -170L-84 60M0 -170L84 60M0 -170V60','#6b7180',9,.2)+q_(B(-88,-300,170,122,14),'#4a4f5c',.25,6)+q_(B(-70,-330,96,30,10),'#33363d',.2,5)+q_(ov(6,-238,50),'#22252b',.2,6)+q_(ov(6,-238,34),'#2f6fb0',.4,5)+v_(ov(-6,-252,9),'#fff',.9)+`<path class="bli" d="${ov(62,-280,8)}" fill="#ff2a3d"/>`);
@@ -248,15 +242,15 @@ const interieur=s=>s.replace(/^<svg[^>]*>|<\/svg>$/g,'');
 const teinte=(s,k=.14)=>s.replace(/#[0-9a-f]{6}\b/gi,x=>x==='#111111'?x:mel(x,k,rgb(lit(x,1.1))));
 const pose=(s,x,y,k,cl)=>`<ellipse cx="${x}" cy="${y+692*k}" rx="${320*k}" ry="${34*k}" fill="#070613" fill-opacity=".5"/><g class="${cl}"><g transform="translate(${(x-300*k).toFixed(1)} ${(y-200*k).toFixed(1)}) scale(${k})">${s}</g></g>`;
 /* o : options du perso · invites : dessins déjà faits (repère d'un perso) · duo : l'invité est au premier plan, à côté */
-function vue(L,i,c,{o,bouche=0,fmt='gf',at='',minou=0,invites=[],duo=0,deco,gear,devant='',cadre}={}){AVEC=minou;CHAT=minou||ROUX;RANG=deco?1:0;LUM=L.neon||NEON[c]||c;F_M={...FMT[fmt],...(L.cam?.[fmt]||{})};nd++;const{w,h,p:[px,py,pk]}=F_M,g=fmt==='gf';
+function vue(L,i,c,{o,bouche=0,fmt='gf',at='',minou=0,invites=[],duo=0,gear,devant='',cadre}={}){AVEC=minou;CHAT=minou||ROUX;LUM=L.neon||NEON[c]||c;F_M={...FMT[fmt],...(L.cam?.[fmt]||{})};nd++;const{w,h,p:[px,py,pk]}=F_M,g=fmt==='gf';
  let x=px+300*pk,y=py+200*pk,k=pk;if(duo&&!g){x=w*.31;y=520;k=1.16}
  const P=duo&&!g?[[w*.69,520,1.16]]:g?[[134,1010,.74],[766,1010,.74]]:[[222,600,.86],[1378,600,.86],[1126,370,.8],[474,370,.8]];
  const inv=invites.map((s,q)=>P[q]?pose(teinte(s),...P[q],'inv'):'').reverse().join('');
  const moi=o?halo(x,y+60*k,440*k,.34)+pose(teinte(interieur(dessin({...o,coul:o.coul??c},{fond:0,bouche}))),x,y,k,'me'):'',v='zv'+(++nd);
- return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${cadre||`0 0 ${w} ${h}`}" preserveAspectRatio="xMidYMid slice" ${at} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--h1:${i===5?V(150,150):0}px;--h2:${i===5?V(70,60):0}px;--tx:${V(232,150,163)}px;--ty:-4px">${L.f()}${deco&&!(g&&i===5)?etagere(deco):''}<radialGradient id="${v}" cx=".5" cy=".5" r=".75"><stop offset=".5" stop-color="#070613" stop-opacity="0"/><stop offset="1" stop-color="#070613" stop-opacity=".5"/></radialGradient><rect width="${w}" height="${h}" fill="url(#${v})"/>${gear?materiel(gear,i):''}${inv}${moi}${typeof devant==='function'?devant():devant}${L.d2?L.d2():''}</svg>`}
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${cadre||`0 0 ${w} ${h}`}" preserveAspectRatio="xMidYMid slice" ${at} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--h1:${i===5?V(150,150):0}px;--h2:${i===5?V(70,60):0}px;--tx:${V(232,150,163)}px;--ty:-4px">${L.f()}<radialGradient id="${v}" cx=".5" cy=".5" r=".75"><stop offset=".5" stop-color="#070613" stop-opacity="0"/><stop offset="1" stop-color="#070613" stop-opacity=".5"/></radialGradient><rect width="${w}" height="${h}" fill="url(#${v})"/>${gear?materiel(gear,i):''}${inv}${moi}${typeof devant==='function'?devant():devant}${L.d2?L.d2():''}</svg>`}
 /* photo carrée de 600 × 600, sans perso obligatoire */
 const photoS=(c,d,w=600)=>{LUM=NEON[c]||c;nd++;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${w}" preserveAspectRatio="xMidYMid slice" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d()}</svg>`};
 const lieu=(i,c,x)=>vue(LIEUX[i],i,c,x);
 /* la même teinte, pour redessiner seulement le perso sans refaire la pièce */
 const moiSeul=(c,o,bouche)=>{LUM=NEON[c]||c;return teinte(interieur(dessin({...o,coul:o.coul??c},{fond:0,bouche})))};
-return{lieu,vue,photoS,LIEUX,NEON,moiSeul,interieur,cerne,X,P3,f,a_,n_,v_,l_,p_,q_,B,neon,halo,cone,pol,lig,surA,surB,surP,re_,cer,pave,boite,refl,bande,haloA,haloB,V,vitre,mi,lit,gp,rr,ech,palmier,immeuble,chat,poseChat,plat,etagere,FA,FB,cadre:()=>F_M}})());
+return{lieu,vue,photoS,LIEUX,NEON,moiSeul,interieur,cerne,X,P3,f,a_,n_,v_,l_,p_,q_,B,neon,halo,cone,pol,lig,surA,surB,surP,re_,cer,pave,boite,refl,bande,haloA,haloB,V,vitre,mi,lit,gp,rr,ech,palmier,immeuble,chat,poseChat,plat,FA,FB,cadre:()=>F_M}})());

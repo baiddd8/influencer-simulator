@@ -57,13 +57,6 @@ button.stat{width:100%;text-align:left;min-height:46px;align-items:center}
 .brand{grid-template-columns:72px 1fr;justify-items:stretch;align-items:end;gap:12px}.brand svg{width:72px;height:72px}
 .newt{position:absolute;top:43px;left:50%;transform:translateX(-50%);background:#1463c4;color:#fff;border-radius:9px;padding:1px 7px;font-size:13px;font-weight:800;text-shadow:none;white-space:nowrap;z-index:2}
 .home .grid{min-height:0}.dock:has(.app:only-child){grid-template-columns:1fr!important}.dock:has(.app:nth-child(2):last-child){grid-template-columns:1fr 1fr!important}
-.sheet:has(.live-room){display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;height:88%}.live-room{flex:none;height:clamp(190px,40%,300px);overflow:hidden;background:#ddd}.dscroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 20px 16px;display:flex;flex-direction:column;gap:12px}.dfoot{flex:none;padding:10px 20px calc(26px + env(safe-area-inset-bottom))}.live-room svg{width:100%;height:100%}
-.live-room .nw{animation:appear .35s}@keyframes appear{from{opacity:0}40%{opacity:.35}to{opacity:1}}
-.objs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
-.objs button{border:3px solid #0000;background:#eef0f3;border-radius:16px;padding:6px 3px;display:grid;justify-items:center;align-content:start;gap:4px;font-size:13px;font-weight:700;line-height:1.15;min-height:96px;transition:transform .1s}
-.objs button:active{transform:scale(.94)}.objs svg{width:52px;height:52px}.objs button{position:relative}.objs .on{border-color:#17181b;background:#dfe6ee}.objs .on::after{content:"✓";position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;background:#17181b;color:#fff;font-size:14px;line-height:24px}
-.dhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.dhead .btn{--a:#e3e5e9;--ai:#17181b}
-.card button.pic{display:block;width:100%;position:relative}.card .pic em{position:absolute;right:10px;bottom:10px;background:#fff;color:#17181b;border-radius:13px;padding:11px 14px;font-style:normal;font-weight:800;box-shadow:0 2px 8px #0005}
 .catg{margin:0 16px 8px;padding:9px 13px 10px;border-radius:16px;background:#f1f2f4;flex:none}.catg b{font-size:17px}.catg>div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .catg .key{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;font-weight:700;margin-top:5px}.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:5px}
 .sheet.keep{animation:none}

@@ -22,7 +22,7 @@
 .film{display:flex;gap:4px;justify-content:center;margin:9px 16px 0}.film i{width:24px;height:15px;border-radius:3px;background:#f0dcd6}.film i.on{background:#2d0f22}
 .purse{margin:9px 12px 0;height:26px;border-radius:7px;background:#322b42;position:relative;overflow:hidden;font-weight:800;font-size:14px;flex:none}
 .purse i{position:absolute;inset:0 auto 0 0;background:#8a6a00}.purse span{position:relative;display:block;text-align:center;line-height:26px}
-.case{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;background:#5b3a24;border-radius:18px;padding:16px 10px;color:#ffeeda;text-align:center;font-size:13px;font-weight:700}
+.case{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;background:#fff;border-radius:18px;padding:16px 10px;color:var(--i);text-align:center;font-size:13px;font-weight:700}
 .case svg{height:62px;margin:0 auto 5px}
 .goal.bad{background:#c4242f;color:#fff}.goal.bad small{color:#ffd9db}.goal.bad em{background:#fff;color:#a01620}
 .sheet .opt{background:#eef0f3;border-radius:16px;padding:12px 14px;text-align:left;min-height:44px}.sheet .opt b{display:block}.sheet .opt span{font-size:14px;color:#4b4f59;display:block;line-height:1.35}

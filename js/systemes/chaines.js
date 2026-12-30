@@ -15,7 +15,7 @@ const logo=(d)=>`<svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" he
 const chName=c=>c.n||'@'+S.name;
 function ideas(c){const k=cat(c)||(lean(c).t?lean(c).k:null),n=k?RING.indexOf(k):0,l=k?[k,RING[(n+(Math.random()<.5?1:3))%4],RING[(n+2)%4]]:shuffle(RING).slice(0,3);c.id=l.map(s=>({s,t:fresh('id'+RING.indexOf(s),IDEA[s])}))}
 /* chaque vidéo tire la chaîne vers son style ; les anciennes comptent de moins en moins */
-function learn(c,s){theme(s,2);const a=cat(c);for(const k in c.x)c.x[k]*=.85;c.x[s]+=1;c.bv++;const b=cat(c);if(!c.k&&b&&a!==b)notify('sa','Ta chaîne devient : '+STY[b],'Ce style y rapporte 30 % de plus, le style opposé 30 % de moins.');if(on('brand')&&c.br&&c.bv===BRV)notify('sa',chName(c)+' a pris un coup de vieux','Rafraîchis son image pour retrouver 10 %.')}
+function learn(c,s){const a=cat(c);for(const k in c.x)c.x[k]*=.85;c.x[s]+=1;c.bv++;const b=cat(c);if(!c.k&&b&&a!==b)notify('sa','Ta chaîne devient : '+STY[b],'Ce style y rapporte 30 % de plus, le style opposé 30 % de moins.');if(on('brand')&&c.br&&c.bv===BRV)notify('sa',chName(c)+' a pris un coup de vieux','Rafraîchis son image pour retrouver 10 %.')}
 const stt=c=>{const k=cat(c);return k?STY[k]:'Sans style'};
 const bestCh=s=>{const i=S.ch.findIndex(c=>cat(c)===s);return i<0?0:i};
 const slot=()=>SUB[S.ch.length-1];

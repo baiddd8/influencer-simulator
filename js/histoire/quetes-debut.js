@@ -11,10 +11,10 @@ Object.assign(MCAP,{mai:['La maison. Vue du seul angle rangé.','Quatre créateu
 PROPS.mai=()=>'<path d="M50 8 6 46h12v44h64V46h12z" fill="#e8553d"/><path d="M18 46h64v44H18z" fill="#fff3d6"/><path d="M40 62h20v28H40z" fill="#8a5a2b"/><rect x="24" y="54" width="12" height="12" fill="#8fd0ef"/><rect x="64" y="54" width="12" height="12" fill="#8fd0ef"/>';
 PROPS.clb=()=>'<path d="M50 88C-10 48 24 4 50 30c26-26 60 18 0 58z" fill="#e2475b"/><text x="50" y="60" font-size="26" font-weight="900" text-anchor="middle" fill="#fff">50k</text>';
 Object.assign(QE,{
- mam:()=>['Mamie est virale','Elle a soufflé 82 bougies et dit : « C’est qui, le monsieur avec la lampe ? » Le monsieur, c’est toi. La vidéo a fait dix fois tes scores habituels.',12,60,3,null],
- cha:q=>q.v?[`Bienvenue, ${CATN[S.cat]||'le chat'} !`,'Il vit chez toi, maintenant. Il passera dans tes vidéos quand il en aura envie, et parfois sur Envy.',10,60,5,null]:['Mauvais coupable','Le chat était ailleurs. Il est rentré tout seul, avec une saucisse, et il t’a regardé de haut. Il se perdra sûrement encore.',4,30,0,null],
- clb:()=>['Le club est né','Trois créateurs, une promesse et 14 autocollants. Ils ont tous parlé de toi.',9,70,3,null],
- mai:q=>['La maison ferme',['Tout le monde a pleuré. Puis tout le monde a cherché ses chaussettes.','Vous avez rendu les clés. Le propriétaire a demandé ce qu’était « cette odeur ». Personne ne sait.'][q.v?0:1],8,180,3,null]});
+ mam:()=>['Mamie est virale','Elle a soufflé 82 bougies et dit : « C’est qui, le monsieur avec la lampe ? » Le monsieur, c’est toi. La vidéo a fait dix fois tes scores habituels.',12,60,3],
+ cha:q=>q.v?[`Bienvenue, ${CATN[S.cat]||'le chat'} !`,'Il vit chez toi, maintenant. Il passera dans tes vidéos quand il en aura envie, et parfois sur Envy.',10,60,5]:['Mauvais coupable','Le chat était ailleurs. Il est rentré tout seul, avec une saucisse, et il t’a regardé de haut. Il se perdra sûrement encore.',4,30,0],
+ clb:()=>['Le club est né','Trois créateurs, une promesse et 14 autocollants. Ils ont tous parlé de toi.',9,70,3],
+ mai:q=>['La maison ferme',['Tout le monde a pleuré. Puis tout le monde a cherché ses chaussettes.','Vous avez rendu les clés. Le propriétaire a demandé ce qu’était « cette odeur ». Personne ne sait.'][q.v?0:1],8,180,3]});
 /* 1. Mamie */
 const gFam=['g-fam','Famille ❤️ (ne pas quitter)'],mFam=['Maman','Enzo','Mamie'];
 GQ('mmA',...gFam,mFam,G('S:Maman t’a ajouté au groupe','M:Coucou mes amours ! Samedi, Mamie a 82 ans ! On lui offre quoi ? 🎂','m:JE SUIS DANS LE GROUPE','M:Oh. Bonjour Maman.','E:UN QUAD','E:mamie tu veux un quad','m:QU’EST CE QU’UN QUAD','M:Mon chéri, tu as une idée ?'),[
