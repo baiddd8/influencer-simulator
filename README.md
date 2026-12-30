@@ -23,7 +23,7 @@ Pour jouer en local, ouvre `index.html` dans un navigateur.
 
 - Pour changer un prix ou un seuil, commence par `js/noyau/economie.js`.
 - Les fichiers partagent leurs variables et se chargent dans l'ordre de `index.html`. Un nouveau fichier doit y être ajouté au bon endroit.
-- À chaque mise en ligne, change le numéro `?v=91` partout dans `index.html`, sinon les téléphones peuvent garder d'anciens fichiers.
+- À chaque mise en ligne, change le numéro `?v=92` partout dans `index.html`, sinon les téléphones peuvent garder d'anciens fichiers.
 - La partie est enregistrée dans le navigateur, sur le téléphone. Elle ne change pas d'adresse toute seule : il faut passer par le code des Réglages.
 
 ## Tests

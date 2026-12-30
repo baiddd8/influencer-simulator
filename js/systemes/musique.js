@@ -74,6 +74,13 @@ const GameMusic = (() => {
       tone('sawtooth', c[[0, 2, 1, 2][s % 4]] + (s % 8 > 5 ? 24 : 12), t, six * 1.3, .04, 2400);
       if (s % 4 === 0) kick(t); if (s % 4 === 2) hiss(t, .05, .07, 8000);
     }
+    if (vite > 1) { // canette : batterie qui pousse et petite montée à chaque fin de mesure, sur le même palier
+      if (s % 4 === 0) kick(t);
+      hiss(t, .03, s % 2 ? .035 : .06, 8500);
+      if (s === 4 || s === 12) hiss(t, .13, .15, 1800);
+      if (s % 2 === 0) tone('triangle', c[0] - 12 + (s % 4 ? 12 : 0), t, six * 1.4, .16, 1100);
+      if (s >= 12) tone('triangle', c[(s - 12) % c.length] + 12, t, six * 1.2, .07, 4000);
+    }
     if (T.layers) return layered(T, s, bar, six, c, t);
     if (T.kick[s] === 'x') kick(t);
     if (T.snare[s] === 'x') hiss(t, .16, .2, 1500);
