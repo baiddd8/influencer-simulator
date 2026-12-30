@@ -141,15 +141,13 @@ const GLF={
   for(let t=0;t<GLNON&&R.gl===g&&!g.stop&&!g.non;t+=100){if(t===GLNON-700){const d=$('gld'),p=phone.getBoundingClientRect(),r=e.querySelector('.oui').getBoundingClientRect(),z=p.width/phone.offsetWidth||1;d.style.left=(r.left-p.left+r.width/2)/z+'px';d.style.top=(r.top-p.top+r.height/2)/z+'px'}await attend(100)}
   e.remove();if(R.gl!==g||g.stop)return;if(g.non){glDit(pick(['D’accord. Je voulais voir ta tête.','Bien. Je note qu’on garde tout le monde.','Tu es trop gentil. Je l’écris dans mon rapport.']));return attend(900)}
   R.fx={k,q:1,L:tl(k),t:now(),n:nom,f:Math.max(5,Math.round(fans()*Math.random()**2*.18))};A.fired('dem');g.ko=(g.ko||0)+1;g.vire=nom;g.drh=9;await glAie(nom+' fait ses cartons. De rien.')},
- /* Glaude 2 seulement : il a une idée, et ton téléphone la subit */
- async de(){const g=R.gl;if(!gl2()||R.app==='lock')return;glDit(pick(['J’ai lu que le haut était surfait.','Et si on regardait autrement ?','Je teste une nouveauté. Personne ne l’a demandée.']),1);if(!calme.matches)view.animate([{transform:'none'},{transform:'rotate(180deg)',offset:.2},{transform:'rotate(180deg)',offset:.8},{transform:'none'}],{duration:1500,easing:'ease-in-out'});g.ko=(g.ko||0)+1;beep(300,.2,'triangle');await attend(2100)},
  async ev(){if(!on('ev')||!await glVa('ev','Je visite des maisons. J’aime les murs.'))return;await attend(600)}};
 
 /* ---------- la session ---------- */
 async function glLance(){const g=R.gl={t0:now(),f:0,c:0,k:0};R.q=[];hideN();const e=document.createElement('div');e.id='gla';e.innerHTML=`<div class="glb">${glTete(1)}<p><b id="glt">Laisse-moi faire.</b><i><u id="glu" style="animation:none;width:0;transition:width .8s"></u></i></p><button data-a="glstop">Stop</button></div><div id="gld"></div>`;phone.append(e);chime();await attend(900);
  /* d'abord le travail, dans l'ordre. Entre deux, de temps en temps, une bêtise sur Ratio ou Ghosted. Et sans chance, il passe par Humbled */
  S.buffs.push({k:'gl',p:'*',m:GLBUFF,e:now()+12e4});
- const be=()=>Math.random()<.65?[pick(['ra','gh'])]:[],ch=R.glR??GLR,l=['gf','sa',...be(),'en','ba',...(gl2()?['de']:[]),pick(['ra','gh']),...((R.glH??Math.random())<.04+(ch-GLR)*.6?['hu']:[])];
+ const be=()=>Math.random()<.65?[pick(['ra','gh'])]:[],ch=R.glR??GLR,l=['gf','sa',...be(),'en','ba',pick(['ra','gh']),...((R.glH??Math.random())<.04+(ch-GLR)*.6?['hu']:[])];
  for(let i=0;i<l.length&&R.gl===g&&!g.stop;i++){const u=$('glu');if(u)u.style.width=(i+.6)/l.length*100+'%';await GLF[l[i]]();await attend(60)}
  if(R.gl===g)glPlante()}
 async function glPlante(){const g=R.gl;g.fin=1;R.gl=null;R.tb=null;S.buffs=S.buffs.filter(b=>b.k!=='gl');$('gla')?.remove();if(R.live?.gl)endLive();
@@ -158,11 +156,15 @@ async function glPlante(){const g=R.gl;g.fin=1;R.gl=null;R.tb=null;S.buffs=S.buf
  /* la casserole est choisie tout de suite : fermer le jeu ne l'efface pas */
  const b=GLB[freshI('glb',GLB)];if(!S.dirt.some(d=>d.w===b[0])){S.dirt.unshift({w:b[0],t:now()});S.dirt.length=Math.min(6,S.dirt.length)}
  feed(b[1],b[2],{rp:[['me','Ce n’était pas moi. C’était Glaude.'],[fanN(),'c’est qui, Glaude ?']]});R.glb=S.glx=b[0];R.gln=bilan;save();glPanne()}
-/* il a raté : on le dit tout de suite, sans écran à part. Fermer le jeu ne l'efface pas */
-function glPanne(){show('home',1);beep(180,.3,'square',.05);sheet(`<div class="glr">${glTete(2)}<div><h2>Pendant ce temps…</h2></div></div><div class="glk"><small>Glaude a</small><b>${R.glb}.</b></div>${tchips(R.gln||[])}<button class="btn big" data-a="glok">${S.peak>=DRA.min&&!S.crisis?'Voir le drama':'Oh non'}</button>`)}
+/* reste affichée tant qu'on n'a pas redémarré, même si on quitte le jeu */
+function glPanne(){show('home');const e=document.createElement('div');e.id='glx';e.innerHTML=`${glTete(2)}${'<b>ERREUR</b>'.repeat(3)}<span>Glaude a touché à tout. Puis à autre chose.</span><button data-a="glboot">Redémarrer le téléphone</button>`;phone.append(e);for(const h of[180,140,110])setTimeout(()=>beep(h,.35,'square',.05),(180-h)*9)}
+/* le téléphone redémarre, puis on découvre les dégâts */
+async function glBoot(){const e=$('glx');if(!e||e.dataset.b)return;e.dataset.b=1;e.className='boot';e.innerHTML=`${glTete(2)}<i><u></u></i><span>Désinstallation de Glaude…</span>`;await attend(1700);e.remove();const w=R.glb;show('ra',1);
+ sheet(`<div class="glr">${glTete(2)}<div><h2>Pendant ce temps…</h2></div></div><div class="glk"><small>Glaude a</small><b>${w}.</b></div>${tchips(R.gln||[])}<button class="btn big" data-a="glok">${S.peak>=DRA.min&&!S.crisis?'Voir le drama':'Oh non'}</button>`)}
 Object.assign(A,{
  glaude(f){if(f!==1){if(!CAN.glaude())return no(S.crisis?'Pas en plein drama. Même Glaude refuse.':R.live?'Finis ton live d’abord.':'');S.cash-=glPrix()}R.glR=glRisque();S.glh=glChaud()+1;S.glT=now();S.glCd=now()+GLCD;closeS();R.sf=R.tf=null;glLance()},
  glstop(){if(R.gl){R.gl.stop=1;const g=R.gl;setTimeout(()=>{if(R.gl===g)glPlante()},R.fast?0:500)}},
+ glboot(){glBoot()},
  glnon(){if(R.gl){R.gl.non=1;beep(880,.08)}},
  glok(){closeS();if(R.glb&&!S.crisis&&S.peak>=DRA.min)drStart('moi',{w:R.glb,h:34,mx:34});R.glb=S.glx='';show('ra');save()}});
 CAN.glaude=()=>S.cash>=glPrix()&&!(S.glCd>now())&&!S.crisis&&!R.live&&!R.gl;

@@ -66,3 +66,17 @@
 #canb svg{width:24px;height:40px}#canb p{margin:0;font-size:15px;line-height:1.2}#canb i{display:block;height:7px;border-radius:4px;background:#ffffff2e;overflow:hidden;margin-top:5px}#canb u{display:block;height:100%;border-radius:4px;background:#ffd23e;transition:width .25s linear}
 #canb span{font:900 20px Rubik,sans-serif;font-variant-numeric:tabular-nums}#canb.fin u{background:#ff5a4d}#canb.fin span{color:#ff9d93}
 .phone.can .glb{bottom:calc(66px + env(safe-area-inset-bottom,0px)*.55)}
+
+/* la panne de Glaude */
+#glx{position:absolute;inset:0;z-index:58;background:#12081f;color:#ff5470;display:grid;align-content:center;justify-items:center;gap:2px;text-align:center}
+#glx :is(svg,img){width:130px;height:130px;margin-bottom:14px;animation:glx .12s steps(2) infinite}
+#glx b{font:900 58px/1 Rubik,sans-serif;animation:glx .16s steps(2) infinite}
+#glx b:nth-of-type(2){animation-delay:.05s;color:#7ff0e0}
+#glx b:nth-of-type(3){animation-delay:.1s;color:#fff}
+#glx span{margin-top:16px;color:#c9c2ea;font-weight:600}
+@keyframes glx{0%{transform:translate(-5px,2px)}100%{transform:translate(5px,-3px) skewX(-6deg)}}
+#glx button{margin-top:34px;min-height:54px;padding:0 26px;border-radius:16px;background:#fff;color:#12081f;font-weight:800;font-size:17px}
+#glx.boot :is(svg,img){animation:none}
+#glx.boot i{width:190px;height:9px;border-radius:5px;background:#ffffff2e;overflow:hidden}
+#glx.boot u{display:block;height:100%;background:#7ff0e0;animation:glb2 1.6s linear forwards}
+@media (prefers-reduced-motion:reduce){#glx :is(svg,img),#glx b,.glb :is(svg,img){animation:none}}

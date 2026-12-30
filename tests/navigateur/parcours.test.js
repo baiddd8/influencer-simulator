@@ -252,8 +252,10 @@ test('Glaude prend le téléphone, publie, plante et rend la main', async () => 
   assert.ok(await page.evaluate('R.gl.f') > 0, 'Glaude ne publie rien');
   await page.evaluate('R.glR=1');
   await page.locator('[data-a=glstop]').tap();
-  await page.waitForSelector('[data-a=glok]', { timeout: 9000 });
+  await page.waitForSelector('#glx', { timeout: 9000 });
   await page.reload();
+  await page.waitForSelector('#glx', { timeout: 9000 });
+  await page.locator('[data-a=glboot]').tap({ timeout: 9000 });
   await page.locator('[data-a=glok]').tap({ timeout: 9000 });
   assert.ok(await page.evaluate('!!S.crisis'), 'pas de drama après la panne');
   assert.equal(await page.locator('#gla').count(), 0);
@@ -322,7 +324,7 @@ test('Glaude trop chaud veut virer quelqu’un, et on peut dire non', async () =
   assert.equal(await page.evaluate('S.staff.stage'), 3, 'viré malgré le non');
   /* deuxième session, sans l'arrêter cette fois */
   await page.waitForFunction('!R.gl', null, { timeout: 12000 });
-  await page.evaluate("document.getElementById('modal').innerHTML='';glLance();0");
+  await page.evaluate("document.getElementById('modal').innerHTML='';document.getElementById('glx')?.remove();glLance();0");
   await page.waitForSelector('.gldr', { timeout: 12000 });
   await page.waitForFunction('S.staff.stage===2', null, { timeout: 9000 });
   assert.equal(await page.evaluate('S.quit.length'), 1);
