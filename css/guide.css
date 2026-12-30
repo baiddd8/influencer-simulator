@@ -1,18 +1,19 @@
 /* ========== LE DÉBUT DU JEU : la bulle d'Enzo, la batterie, l'œuf ========== */
-/* la bulle a sa place à elle, au-dessus du bouton rond : les écrans remontent, rien n'est caché */
-.phone.gui{--bas:calc(var(--rond) + var(--gui,130px) + 10px)}.phone.gui .homebar{height:var(--rond)}
-#gui{position:absolute;z-index:45;left:10px;right:10px;bottom:calc(var(--rond) + 4px);display:grid;grid-template-columns:52px 1fr 32px;gap:10px 11px;align-items:center;background:#fff;color:#17181b;border-radius:24px;padding:12px;box-shadow:0 10px 34px #0007;animation:gui .28s cubic-bezier(.2,1.4,.5,1)}
-@keyframes gui{from{transform:translateY(40px) scale(.94);opacity:0}}
-#gui .gqui :is(svg,img){width:52px;height:52px;border-radius:50%;display:block}
-#gui p{margin:0;font-size:16.500px;line-height:1.28;font-weight:600;text-wrap:pretty}
-#gui .gux{width:44px;height:44px;margin:-10px -10px 0 -6px;align-self:start;font-size:24px;line-height:1;color:#6a6f7a}
-#gui .btn{grid-column:1/-1;min-height:48px;border-radius:15px;background:#17181b;color:#fff;font-size:16.500px;font-weight:800}
+/* une notification tombe toujours du même endroit, avec la même taille */
+.phone:has(#gf) .notifs,#phone:has(#gf) .notifs,#phone:has(#gf .mon.ok) .notifs{top:var(--haut)}
+.ntf>:is(svg,img):first-child{border-radius:12px}@keyframes gui{from{transform:translateY(-130%)}}
+.gux{width:44px;height:44px;font-size:23px;line-height:1;color:#6a6f7a}
+/* le lien sous un message d'Enzo */
+.gua{display:grid;grid-template-columns:50px 1fr auto;gap:12px;align-items:center;width:min(100%,310px);background:#fff;border-radius:18px;padding:11px 12px;margin:8px 0}.gua>svg{width:50px;height:50px;border-radius:12px}.gua b{display:block;font-size:16.500px;line-height:1.2}.gua small{font-size:14px;color:#55615a}
+.gub{min-height:44px;padding:0 18px;border-radius:22px;background:#117a46;color:#fff;font-weight:800;font-size:15.500px}.conv .bub+.gub{display:block;margin:8px 0}
+.gur{width:30px;height:30px;margin-right:24px;border-radius:50%;background:radial-gradient(#fff 56%,#0000 58%),conic-gradient(#117a46 var(--p,0%),#d5ddd8 0)}
+/* pendant le premier chapitre, seul Ghosted a une pastille */
+.phone[data-gd]:not([data-gd="10"]) .badge.dotb{display:none}
 /* ce qu'il faut toucher brille */
 @keyframes brille{50%{box-shadow:0 0 0 7px #ffd23e66;transform:scale(1.04)}}
 .phone[data-gd="4"] .mon.ok .btn{animation:brille 1.1s ease-in-out infinite;box-shadow:0 0 0 3px #ffd23e}
 /* la jauge et ses bonus attendent la fin du premier chapitre */
-.phone:is([data-gd="1"],[data-gd="2"],[data-gd="3"],[data-gd="4"],[data-gd="5"],[data-gd="6"],[data-gd="7"],[data-gd="8"]) .gf .gauge{display:none}
-.dock:not(:has(.app)){display:none}
+.phone[data-gd]:not([data-gd="10"]) .gf .gauge{display:none}
 /* mauvais matériel, mauvaise image */
 .flou .in-sa .vid .th>*,.flou .in-sa .player .scene>*{filter:blur(2.500px)}
 .sombre .in-en #sfi,.sombre .in-en #sfs{filter:brightness(.42)}
@@ -24,20 +25,33 @@
 #pan button{width:210px;height:210px;margin-top:26px;border-radius:50%;background:#59d08a;color:#06251a;display:grid;align-content:center;gap:4px;box-shadow:0 14px 0 #2c7a50;touch-action:none}#pan button span{font:900 27px Rubik,sans-serif}#pan button small{font-size:15px;font-weight:700}#pan button:active{transform:translateY(9px);box-shadow:0 5px 0 #2c7a50}
 .pam{display:grid;gap:10px;justify-items:center}.pam b{font:900 44px Rubik,sans-serif}.pam small{font-size:16px;color:#b4b8c1}.pam i{width:170px;height:7px;border-radius:4px;background:#ffffff2e;overflow:hidden;margin-top:14px}.pam u{display:block;height:100%;background:#fff;animation:glb2 1.8s linear forwards}
 
-/* l'œuf : une vidéo du fil */
-.oeu{background:linear-gradient(#ffc93c,#e09a12 62%,#8a5400)!important}.oef{position:absolute;inset:6% 0 auto;display:grid;justify-items:center}.oef svg{height:78vh;max-height:680px;width:auto;display:block}
-.oeu .low{background:linear-gradient(transparent,#2b1a00d9 45%);padding-top:60px;gap:4px}.oeu .low p{margin:0}
+/* le choix de la langue */
+.lng{display:grid!important;align-content:center;justify-items:center;gap:16px;padding-inline:26px}.lng>svg{width:112px;height:112px;border-radius:28px;margin-bottom:34px}.lng .btn{width:100%;min-height:70px;font-size:23px;font-weight:900;--a:#fff;--ai:#17181b}
+.lgr .seg{margin:0;min-width:190px}
+/* l'œuf : des vidéos du fil, qu'on fait défiler */
+.oeu{background:#17181b!important}.oef{position:absolute;inset:0}.oef>svg{width:100%;height:100%;display:block}.oef.monte{animation:oem .3s ease-out}.oef.baisse{animation:oeb .3s ease-out}@keyframes oem{from{transform:translateY(100%)}}@keyframes oeb{from{transform:translateY(-100%)}}
+.oeu .low{background:linear-gradient(transparent,#120d06e0 55%);padding:90px 84px 34px 18px;display:grid;justify-items:start;gap:6px}.oeu .low>b{font-size:19px}.oeu .low p{margin:0;min-height:0;font-size:16.500px}
+.oec{display:inline-flex;gap:8px;align-items:center;background:#17181b;color:#fff;font-style:normal;font-weight:900;font-size:16px;border-radius:14px;padding:7px 13px}.oec svg{width:24px;height:17px}.v1 .oec{font-size:22px;padding:9px 16px;border-radius:17px}.v1 .oec svg{width:32px;height:22px}.v2 .oec{font-size:29px;padding:11px 19px;border-radius:20px;background:#ffd23e;color:#17181b}.v2 .oec svg{width:42px;height:29px;filter:brightness(.25)}
+.oeu .rail{pointer-events:auto;z-index:11;bottom:40px;gap:18px}.oeu .rail>*{display:grid;justify-items:center;gap:3px;width:68px;text-align:center;line-height:1.15;font-weight:800;color:#fff;text-shadow:0 1px 4px #000b}.oeu .rail svg{width:38px;height:38px}
+.oeu .rail .vise svg{animation:bouge 1.6s ease-in-out infinite}@keyframes bouge{0%,60%,100%{transform:none}70%{transform:scale(1.2) rotate(-8deg)}82%{transform:scale(1.2) rotate(8deg)}}
+.oen{position:absolute;z-index:12;left:50%;bottom:2px;width:64px;height:44px;margin-left:-32px;display:grid;place-items:center}.oen svg{width:26px;height:15px;animation:oen 1.5s ease-in-out infinite}@keyframes oen{50%{transform:translateY(-7px)}}
+.oex{position:absolute;inset:0;z-index:20;background:#0005}.oek{position:absolute;z-index:21;left:0;right:0;bottom:0;background:#fff;color:#17181b;border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));display:grid;gap:13px;animation:oek .26s ease-out}@keyframes oek{from{transform:translateY(40%)}}
+.oeh{text-align:center;font-size:16px}.oek>.gux{position:absolute;right:16px;top:16px}
+.oel{display:grid;grid-template-columns:36px 1fr;gap:10px;text-align:left;text-shadow:none}.oel :is(svg,img,i){width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}.oel p{margin:0!important;min-height:0!important;font-size:15.500px;line-height:1.3}.oel small{display:block;font-size:13px;color:#61656f;font-weight:600}.oel.rep{margin-left:46px}
+.oei{display:grid;grid-template-columns:1fr 44px;align-items:center;min-height:52px;border-radius:26px;background:#eef0f3;padding:4px 4px 4px 18px;text-align:left;font-size:16.500px;font-weight:600}.oei i{width:44px;height:44px;border-radius:50%;background:#e6273c;display:grid;place-items:center}.oei svg{width:22px;height:22px}
+.oea{display:grid;gap:11px;text-align:center;background:#eef0f3;border-radius:20px;padding:16px}.oek .btn{--a:#17181b;--ai:#fff;width:100%;min-height:56px}
 .oec{display:inline-flex;gap:6px;align-items:center;background:#2b1a00;color:#fff;font-style:normal;font-weight:800;font-size:14px;border-radius:12px;padding:5px 10px}.oec svg{width:20px;height:14px}
 .oes{font-size:14px;opacity:.9}.oep{height:3px;border-radius:2px;background:#ffffff4d;overflow:hidden;margin:10px 0 14px}.oep i{display:block;height:100%;background:#fff;animation:oep 9s linear infinite}@keyframes oep{from{width:0}to{width:100%}}
-.oeu .btn{--a:#fff;--ai:#17181b;width:100%;min-height:60px;font-size:20px}
 /* appli tout juste installée : une pastille bleue devant son nom, comme sur un vrai téléphone */
 .phone[data-gd] .app .newt{display:none}.phone[data-gd] .app.vise>span:not(.newt,.badge)::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#2f8cff;margin-right:5px;vertical-align:1px}
-@media(prefers-reduced-motion:reduce){#gui,#bat,.mon.ok .btn{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#gui,#bat,.rail .vise,.mon.ok .btn{animation:none!important}}
 
-/* tout premier accueil : une seule appli, au milieu */
-.home:has(.fans[hidden]){justify-content:center}.home:has(.fans[hidden]) .grid:not(.dock){grid-template-columns:1fr}.home:has(.fans[hidden]) .app{font-size:19px;gap:12px}.home:has(.fans[hidden]) .app :is(svg,img){width:118px;height:118px;border-radius:30px;animation:brille 1.2s ease-in-out infinite}
+/* tout premier accueil : le même que les autres, mais Goldfish brille et porte une pastille */
+.home .fans[hidden]{display:block!important;visibility:hidden}.dock:not(:has(.app)){min-height:94px}
+.home:has(.fans[hidden]) [data-a="open:gf"]>:is(svg,img):first-child{animation:brille 1.1s ease-in-out infinite;box-shadow:0 0 0 3px #ffd23e}
+.home:has(.fans[hidden]) [data-a="open:gf"]::after{content:"1";position:absolute;top:-7px;left:calc(50% + 17px);min-width:23px;height:23px;border-radius:12px;background:#e6273c;color:#fff;font:800 14px/23px Figtree,sans-serif;text-shadow:none;text-align:center}
 /* la première conversation : pas encore de karma ni de légende */
 .phone:is([data-gd="1"],[data-gd="2"],[data-gd="3"]) :is(.tray .q,.legp){display:none}
 /* au bout de la barre d'objectif, toujours lui */
 .phone[data-gd] .goal:not(.bad) .track{margin-right:24px}.phone[data-gd] .goal:not(.bad){position:relative}.phone[data-gd] .goal:not(.bad)::after{content:"";position:absolute;right:15px;bottom:9px;width:15px;height:19px;border-radius:50% 50% 48% 48%/62% 62% 40% 40%;background:#f3e3cd;border:2px solid #1c1d21}
-.phone:is([data-gd="1"],[data-gd="2"],[data-gd="3"],[data-gd="4"],[data-gd="5"],[data-gd="6"],[data-gd="7"],[data-gd="8"]) .tabs:has([data-a^="gtab"]){display:none}
+.phone[data-gd]:not([data-gd="10"]) .tabs:has([data-a^="gtab"],[data-a^="vtab"]){display:none}

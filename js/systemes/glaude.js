@@ -5,7 +5,7 @@
    Chaque utilisation ajoute 10 points de risque. Il en perd 10 toutes les 20 minutes de repos.
    R.gl : la session en cours */
 const GLR=.5,GLP_=.1,GLREP=12e5,GLMX=.8,GLCD=6e5,GLP=3e4;
-const glOn=()=>S.peak>=GLP&&(!S.gd||!!S.seen.gl||on('ba')&&S.lives>0&&S.play>S.gdN&&!R.gu),glPrix=()=>Math.max(40,cashR()*180);
+const glOn=()=>S.peak>=GLP&&(!S.gd||!!S.seen.gl||on('ba')&&S.lives>0&&S.play>S.gdN),glPrix=()=>Math.max(40,cashR()*180);
 /* S.glh : utilisations récentes, S.glT : la dernière fois. Le risque va de 50 à 80 %. Le chiffre reste caché : on montre son humeur */
 const glChaud=()=>Math.max(0,(S.glh||0)-Math.floor((now()-(S.glT||0))/GLREP)),glRisque=()=>Math.min(GLMX,GLR+GLP_*glChaud());
 /* un petit robot à nous, avec ses humeurs : content, occupé, en panne */
