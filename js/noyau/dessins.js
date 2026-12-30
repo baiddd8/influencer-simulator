@@ -44,7 +44,10 @@ const portrait=(x,b,vb='10 -125 580 580')=>`<svg viewBox="${vb}" style="backgrou
 /* un portrait est dessiné une fois, puis gardé comme image : une page avec dix visages passe de milliers de tracés à dix images.
    Le dessin est exactement le même. Les plus anciens sont oubliés au-delà de 120 */
 const PVS=new Map();
-function gardeP(cle,f){if(typeof Blob==='undefined'||!URL.createObjectURL)return f();let u=PVS.get(cle);if(u)PVS.delete(cle);else u=URL.createObjectURL(new Blob([f().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')],{type:'image/svg+xml'}));
+/* certains aperçus (l'appli Claude, par exemple) interdisent les images gardées en mémoire : on essaie une fois, et sinon on dessine directement */
+let blobOk=typeof Blob!=='undefined'&&!!URL.createObjectURL;
+if(blobOk&&typeof Image==='function'){const e=new Image(),u=URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'],{type:'image/svg+xml'}));e.onload=()=>URL.revokeObjectURL(u);e.onerror=()=>{blobOk=false;if(R.app&&S?.name!==undefined&&!$('modal').innerHTML)show(R.app)};e.src=u}
+function gardeP(cle,f){if(!blobOk)return f();let u=PVS.get(cle);if(u)PVS.delete(cle);else u=URL.createObjectURL(new Blob([f().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')],{type:'image/svg+xml'}));
  PVS.set(cle,u);if(PVS.size>120){const[k,v]=PVS.entries().next().value;PVS.delete(k);URL.revokeObjectURL(v)}return`<img class="pv" src="${u}" alt="" decoding="sync" draggable="false">`}
 const visage=(k,e)=>gardeP(k+'|'+(e??''),()=>portrait(figure(k,e),ART.PERSOS[k].o.coul[0],CADRE[k]));
 const moi=(m='smile',b)=>{const x=expr(m,m);return gardeP('moi'+JSON.stringify([av(),x,b||clr()]),()=>portrait(joueur(x),b||ART.COUL[clr()][0]))};
@@ -107,7 +110,7 @@ function room(l,o={}){{const k=o.set||String(o.prop||'').split(':')[0];if(k&&SET
   minou:S.cat&&(o.cat??catNow())?CHATS[S.cat-1]:0,devant:!o.bare&&o.vb&&l===S.home&&(S.deal.cb||S.deal.am)?`<g transform="translate(270 -500) scale(4.2)">${ART.cerne(deskS(),3)}</g>`:''})}
 /* les miniatures : la même image, mais figée et gardée en mémoire, pour ne pas ralentir les listes */
 const IMGS=new Map();
-function vignette(cle,f){if(typeof Blob==='undefined'||!URL.createObjectURL)return f();let u=IMGS.get(cle);if(!u){u=URL.createObjectURL(new Blob([f()],{type:'image/svg+xml'}));IMGS.set(cle,u);if(IMGS.size>60){const[k,v]=IMGS.entries().next().value;IMGS.delete(k);URL.revokeObjectURL(v)}}return`<img class="im" src="${u}" alt="" decoding="sync" draggable="false">`}
+function vignette(cle,f){if(!blobOk)return f();let u=IMGS.get(cle);if(!u){u=URL.createObjectURL(new Blob([f()],{type:'image/svg+xml'}));IMGS.set(cle,u);if(IMGS.size>60){const[k,v]=IMGS.entries().next().value;IMGS.delete(k);URL.revokeObjectURL(v)}}return`<img class="im" src="${u}" alt="" decoding="sync" draggable="false">`}
 const mini=(l,o)=>vignette(JSON.stringify([S.pr.px,l,o,av(),S.cat,S.q?.c,S.ft?.l]),()=>room(l,o));
 
 /* photos Envy : 0 à 5, sinon C (le chat) ou M (la mission en cours) */
