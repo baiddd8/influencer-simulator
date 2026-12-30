@@ -174,3 +174,17 @@ test('bras de fer : il faut taper vite, et c’est plus dur après une pause', (
   assert.equal(match(4.6), false);
   assert.equal(match(7), true);
 });
+
+test('Glaude : une casserole sur deux au début, le risque monte si on insiste et redescend au repos', () => {
+  const jeu = chargerJeu(null, { t: 1.8e12, graine: 3 });
+  jeu("S=DEF();S.name='t';S.peak=1e6;S.f.gf=1e6;S.mon.gf=1;S.cash=1e9;notify=show=()=>{}");
+  assert.equal(jeu('glRisque()'), .5);
+  jeu('glLance=()=>{};A.glaude()');
+  assert.equal(jeu('CAN.glaude()'), false);
+  assert.ok(jeu('glRisque()') > .6);
+  jeu('for(let i=0;i<9;i++){S.glCd=0;A.glaude()}');
+  assert.equal(jeu('glRisque()'), .8);
+  jeu('S.glT-=20*GLREP');
+  assert.equal(jeu('glRisque()'), .5);
+  assert.ok(jeu('S.cash') < 1e9);
+});

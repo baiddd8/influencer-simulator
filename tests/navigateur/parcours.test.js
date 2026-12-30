@@ -243,3 +243,21 @@ test('l’équipe travaille toute seule dans chaque appli, et on peut monter plu
   assert.ok(await page.evaluate('R.live&&R.live.c') > 0, 'le modérateur ne ramasse rien');
   assert.deepEqual(erreurs, []);
 });
+
+test('Glaude prend le téléphone, publie, plante et rend la main', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';S.crisis=null;storyTick=()=>{};S.cash=1e9;show('ho');A.glaude();R.glR=0");
+  await page.waitForTimeout(6000);
+  assert.ok(await page.locator('#gla').count() === 1, 'Glaude ne tient pas le téléphone');
+  assert.ok(await page.evaluate('R.gl.f') > 0, 'Glaude ne publie rien');
+  await page.evaluate('R.glR=1');
+  await page.locator('[data-a=glstop]').tap();
+  await page.waitForSelector('#glx', { timeout: 9000 });
+  await page.reload();
+  await page.waitForSelector('#glx', { timeout: 9000 });
+  await page.locator('[data-a=glboot]').tap({ timeout: 9000 });
+  await page.locator('[data-a=glok]').tap({ timeout: 9000 });
+  assert.ok(await page.evaluate('!!S.crisis'), 'pas de drama après la panne');
+  assert.equal(await page.locator('#gla').count() + await page.locator('#glx').count(), 0);
+  assert.deepEqual(erreurs, []);
+});
