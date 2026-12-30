@@ -30,7 +30,7 @@ function sfTap(){const f=R.sf;if(!sfOn())return;f.v=Math.min(.85,Math.max(0,f.v)
 function sfBoucle(t){R.sfR=0;const f=R.sf,im=$('sfi');if(!f||R.app!=='en'||!im){R.sf=null;return}if(!f.run)return;
  const dt=Math.min(.05,(t-R.sfL)/1e3);R.sfL=t;f.t+=dt;f.v-=1.95*dt;f.x+=f.v*dt;if(f.x<0){f.x=0;f.v=0}if(f.x>1){f.x=1;f.v=0}
  const z=sfZone(f),w=sfW(),d=f.x-z,a=Math.abs(d);if(f.t>.5)f.ok+=dt*(a<=w?1:a<=w*1.7?.35:0);
- sfVue(d,Math.max(0,a-w*.6));const k=$('sfk'),q=$('sfz');if(k){k.style.bottom=f.x*100+'%';q.style.bottom=(z-w)*100+'%';q.style.height=w*200+'%';q.classList.toggle('in',a<=w)}
+ sfVue(d,Math.max(0,a-w));const k=$('sfk'),q=$('sfz');if(k){k.style.bottom=f.x*100+'%';q.style.bottom=(z-w)*100+'%';q.style.height=w*200+'%';q.classList.toggle('in',a<=w)}
  const b=document.querySelector(`#sfs i:nth-child(${f.ph+1}) u`);if(b)b.style.width=Math.min(100,f.t/SFT*100)+'%';
  if(f.t>=SFT){f.run=0;f.res[f.ph]=Math.min(1,f.ok/(SFT-.5));return sfApres()}
  R.sfR=requestAnimationFrame(sfBoucle)}
@@ -38,9 +38,11 @@ function sfBoucle(t){R.sfR=0;const f=R.sf,im=$('sfi');if(!f||R.app!=='en'||!im){
 const sfTr=(x,ang,zo,flou)=>`transform:translateX(${x.toFixed(1)}%) rotate(${ang.toFixed(1)}deg) scale(${zo.toFixed(3)});${flou>.15?`filter:blur(${flou.toFixed(1)}px)`:''}`;
 const sfSg=c=>String(c).endsWith(':0')?-1:1;                    /* le raté penche du même côté que le selfie, sinon il ne se voit pas */
 const sfR=p=>p.r||(p.q<1?[(p.s.length*7+String(p.c).length)%5/10,.05]:[1,1]);
-const sfPho=(p,k=1)=>{const r=sfR(p),a=1-r[0],g=sfSg(p.s),ang=a*13;return`<div class="pho" style="${sfTr(a*3.5*g,ang*g,(r[2]==null?1.06:r[2]>=.5?1.32:1.75)+ang*.024,(1-r[1])*5*k)}">${scene(p.s)}</div>`};
+/* une étape réussie (affichée en vert) ne laisse aucun défaut ; une étape ratée se voit toujours */
+const sfDf=x=>x==null||x>=.5?0:.3+.7*(.5-x)/.5;
+const sfPho=(p,k=1)=>{const r=sfR(p),a=sfDf(r[0]),g=sfSg(p.s),ang=a*13;return`<div class="pho" style="${sfTr(a*3.5*g,ang*g,(r[2]==null?1.06:r[2]>=.5?1.32:1.75)+ang*.024,sfDf(r[1])*5*k)}">${scene(p.s)}</div>`};
 /* l'image montre le réglage en direct : penchée, floue ou mal zoomée tant que le trait est hors de la zone */
-function sfVue(d=0,e=0){const f=R.sf,im=$('sfi');if(!im)return;const r=f?.res||[],raté=i=>r[i]==null?0:1-r[i],ph=f?.run?f.ph:-1,
+function sfVue(d=0,e=0){const f=R.sf,im=$('sfi');if(!im)return;const r=f?.res||[],raté=i=>sfDf(r[i]),ph=f?.run?f.ph:-1,
  ang=ph===0?d*32:raté(0)*13*sfSg(R.sc),flou=ph===1?e*26:ph===0?0:raté(1)*5,zo=ph===2?1.32+d*.9:r[2]==null?1.06:r[2]>=.5?1.32:1.75;
  im.style.transform=`translateX(${(ph===0?d*40:raté(0)*12*sfSg(R.sc)).toFixed(1)}px) rotate(${ang.toFixed(1)}deg) scale(${(zo+Math.abs(ang)*.024+(ph===0?Math.abs(d)*.25:0)).toFixed(3)})`;im.style.filter=flou>.15?`blur(${flou.toFixed(1)}px)`:''}
 function sfApres(){const f=R.sf,s=f.res[f.ph];beep(s>=.65?880:s>=.4?560:220,.1);sfVue();

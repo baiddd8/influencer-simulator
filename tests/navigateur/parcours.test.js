@@ -268,9 +268,10 @@ test('une photo ratée reste ratée quand on l’ouvre', async () => {
   await page.reload();
   await page.evaluate("document.getElementById('modal').innerHTML='';storyTick=()=>{};R.etab='o';show('en')");
   const style = s => page.locator(s).first().getAttribute('style');
-  assert.match(await style('.pics .pho'), /rotate\(11\.7deg\).*blur/);
+  assert.match(await style('.pics .pho'), /rotate\(11\.2deg\).*blur/);
+  assert.doesNotMatch(await page.evaluate("sfPho({s:S.posts[0].s,q:1.5,r:[.6,.55]})"), /blur|rotate\(-?[1-9]/, 'une étape en vert doit s’afficher nette');
   await page.evaluate('A.photo(0)');
-  assert.match(await style('.gph .pho'), /rotate\(11\.7deg\).*blur\(4\.5px\)/);
+  assert.match(await style('.gph .pho'), /rotate\(11\.2deg\).*blur\(4\.3px\)/);
   assert.deepEqual(erreurs, []);
 });
 
