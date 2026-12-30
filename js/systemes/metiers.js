@@ -23,7 +23,7 @@ const auV=(L=tl('monteur'))=>.5+.06*L,                     /* part rapportée pa
 /* Numéro 7 travaille pour l'appli en tendance ; les autres pour la leur */
 const netK=k=>k==='algo'&&S.trend.e>now()&&S.trend.p!=='ba'&&open_(S.trend.p)?S.trend.p:SK[k][3];
 /* production d'un métier, par seconde : des abonnés, ou des euros pour Basement */
-const prodA=k=>{const s=SK[k],n=S.staff[k]||0,p=netK(k),v=n*s[5]*(UNI[k]?1:mile(n))*trM(k)*(1+(S.offb||0))*gearM(p);return p==='ba'?mon('ba')?v*baB()*(1+dealV()+codeV()):0:v*glob()*buff(p)};
+const prodA=k=>{const s=SK[k],n=S.staff[k]||0,p=netK(k),v=n*s[5]*(UNI[k]?1:mile(n))*trM(k)*(1+(S.offb||0))*gearM(p);return p==='ba'?mon('ba')||k==='agent'?v*baB()*(1+dealV()+codeV()):0:v*glob()*buff(p)};
 /* la part des revenus qui attend un geste de l'équipe de Basement */
 const teamA=()=>mon('ba')?teamC()*(1+dealV()+codeV()):0;
 /* l'équipe a besoin d'un patron : si tu ne touches à rien pendant 3 minutes, elle travaille moitié moins */
@@ -99,8 +99,8 @@ const GESL={
  casting:'Invite un créateur et organise la collab. Évite les créateurs risqués.',
  mini:'Choisit une idée et sa miniature pour tes monteurs libres. Tes choix rapportent plus.',
  modo:'Ramasse les dons pendant tes lives. Sans live, ses dons t’attendent.',
- cm:'Répond aux commentaires, et aux messages simples de Ghosted si tu ne le fais pas. Tes réponses rapportent plus.',
- agent:'Signe les bons sponsos si tu ne réponds pas. Jamais les louches.',
+ cm:'Répond aux messages simples de Ghosted si tu ne le fais pas. Tes réponses rapportent plus.',
+ agent:'Signe les bons sponsos de Ghosted si tu ne réponds pas. Jamais les louches.',
  ferme:'Remplit toute seule la jauge ×2 de Goldfish.',
  algo:'Pousse l’appli qui est en tendance.'};
 /* ce qu'une formation change dans le geste : [nom, valeur selon le niveau] */

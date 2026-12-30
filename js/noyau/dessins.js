@@ -77,7 +77,7 @@ function conseil(){const pl=staffN()<HOME[S.home][3],L=[];
  return o||(!pl&&S.home<5&&(S.trn||!L.length)?{ev:1}:L.sort((a,b)=>a.c-b.c)[0]||(S.trn?{f:1}:null))}
 const consK=x=>x?[x.k,x.h,x.ev,x.f,x.c<=S.cash].join():'';
 const consH=x=>!x?'':x.f?'':x.ev?`<span class="ava">${icon('ev')}</span><p><b>Plus de place</b>Il te faut un logement plus grand.</p><button class="btn" data-a="to:ev">Voir</button>`
- :`<span class="ava">${mug(x.k)}</span><p><b>${x.h?'Recrute':'Forme'} : ${EMN[x.k]}</b>${x.v?'Tes montages s’entassent':P[x.p].n+' en a besoin'}</p>${x.h?cost('staff',x.k,t('price',x.k)):`<button class="btn" data-a="emp:${x.k}">Former</button>`}`;
+ :`<span class="ava">${mug(x.k)}</span><p><b>${x.h?'Recrute':'Forme'} : ${EMN[x.k]}</b>${x.v?'Tes montages s’entassent':emNom(x.k)+' en a besoin'}</p>${x.h?cost('staff',x.k,t('price',x.k)):`<button class="btn" data-a="emp:${x.k}">Former</button>`}`;
 /* ce que la prochaine formation va changer */
 const apresF=k=>{const L=tl(k),r=(t,x,y)=>`<div><span>${t}</span><b>${x} <i>→</i> <em>${y}</em></b></div>`;
  return`<div class="apf"><h3>Après la formation</h3>${GESF[k]?r(GESF[k][0],GESF[k][1](L),GESF[k][1](L+1)):''}${GESN[k]?r('Gain '+GESN[k],gesV(k,L),gesV(k,L+1)):''}${(b=>!b?'':`<p class="pkb ${b[0]===L+1?'':'no'}"><i></i><span>${b[0]===L+1?'':`Niveau ${b[0]}, `}${b[0]===L+1?b[1]:b[1][0].toLowerCase()+b[1].slice(1)}</span></p>`)(PERK[k].find(p=>p[0]>L))}</div>`};

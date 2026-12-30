@@ -13,11 +13,13 @@ function emEtat(k){if(S.trn?.k===k)return'En formation, '+dur(S.trn.r);if(S.nomo
  if(k==='agent'&&adsN()>=2)return'Attend, assez de pubs';
  return EMT[k]}
 T.eme=emEtat;
-const emBadge=k=>`<i class="eap">${icon(SK[k][3])}</i>`;
+/* l'appli où on le voit travailler */
+const EMA={agent:'gh',cm:'gh',algo:'va'},emApp=k=>EMA[k]||SK[k][3],emNom=k=>({gh:'Ghosted',va:'Vanity'})[emApp(k)]||P[emApp(k)].n;
+const emBadge=k=>`<i class="eap">${icon(emApp(k))}</i>`;
 const emForme=k=>on('form')&&!S.trn&&tl(k)<TMAX(k)&&S.cash>=trCost(k);
 function emLigne(k){const n=S.staff[k];
  return`<button class="emp" data-a="emp:${k}"><span class="ava">${mug(k)}${emBadge(k)}</span><span class="ein"><b>${EMN[k]}${n>1?` <em>×${n}</em>`:''}</b><p data-t="eme:${k}"></p></span><span class="go">${GESN[k]?`<b>${gesV(k)}</b><small>${GESN[k]}</small>`:''}${emForme(k)?'<i class="up">↑ Former</i>':''}</span></button>`}
 const emGain=k=>GESN[k]?gesV(k,tl(k),UNI[k]?1:(S.staff[k]||0)+1)+' '+GESN[k]:'Écart de style −20 %';
 function emRecrue(k){const n=S.staff[k]||0;return`<div class="emp"><button class="efi" data-a="fiche:${k}" aria-label="En savoir plus : ${EMN[k]}"><span class="ava">${mug(k)}${emBadge(k)}</span><span class="ein"><b>${EMN[k]}${n>1?` <em>×${n}</em>`:''}</b><p>${EMT[k]}</p><small>${emGain(k)}</small></span></button>${cost('staff',k,t('price',k))}</div>`}
 /* avant de recruter : tout savoir, en touchant la personne */
-A.fiche=k=>{const s=SK[k];if(!s)return;sheet(`<div class="big-e">${mug(k)}<div><h2 style="font-size:24px">${who(k)}</h2><p class="note">${s[2]}</p></div></div><div class="job"><p><b>Son travail</b>${GESL[k]}</p></div>${!UNI[k]&&!MAXE[k]?(x=>x?`<p class="note">À ${x}, toute l’équipe rapporte 35 % de plus.</p>`:'')([10,25,50,75].find(x=>x>(S.staff[k]||0))):''}<div class="effs" style="grid-template-columns:1fr 1fr"><div>Son geste<b>${emGain(k)}</b></div><div>Appli<b>${P[s[3]].n}</b></div></div><button class="btn big" data-a="shut">Compris</button>`)};
+A.fiche=k=>{const s=SK[k];if(!s)return;sheet(`<div class="big-e">${mug(k)}<div><h2 style="font-size:24px">${who(k)}</h2><p class="note">${s[2]}</p></div></div><div class="job"><p><b>Son travail</b>${GESL[k]}</p></div>${!UNI[k]&&!MAXE[k]?(x=>x?`<p class="note">À ${x}, toute l’équipe rapporte 35 % de plus.</p>`:'')([10,25,50,75].find(x=>x>(S.staff[k]||0))):''}<div class="effs" style="grid-template-columns:1fr 1fr"><div>Son geste<b>${emGain(k)}</b></div><div>Appli<b>${emNom(k)}</b></div></div><button class="btn big" data-a="shut">Compris</button>`)};

@@ -30,28 +30,62 @@ const attend=ms=>new Promise(f=>setTimeout(f,R.fast?0:ms));
 
 /* ---------- le doigt fantôme ---------- */
 async function glDoigt(sel){const g=R.gl,e=view.querySelector(sel),d=$('gld');if(!g||!e||!d)return 0;const p=phone.getBoundingClientRect(),r=e.getBoundingClientRect(),z=p.width/phone.offsetWidth||1;
- d.style.left=(r.left-p.left+r.width*rnd(.35,.65))/z+'px';d.style.top=(r.top-p.top+Math.min(r.height*.5,160))/z+'px';await attend(380);if(R.gl!==g)return 0;d.classList.remove('tac');void d.offsetWidth;d.classList.add('tac');beep(700,.03);await attend(120);return R.gl===g}
+ d.style.left=(r.left-p.left+r.width*rnd(.35,.65))/z+'px';d.style.top=(r.top-p.top+Math.min(r.height*.5,160))/z+'px';await attend(165);if(R.gl!==g)return 0;d.classList.remove('tac');void d.offsetWidth;d.classList.add('tac');beep(700,.03);await attend(55);return R.gl===g}
 const glDit=(t,m=0)=>{const e=$('glt');if(!e)return;e.textContent=t;const b=e.closest('.glb');b.classList.toggle('ko',!!m);b.querySelector('svg').outerHTML=glTete(m?2:1)};
 /* il peut rater un geste devant toi : plus il est fatigué, plus ça arrive */
 const glRate=()=>{const x=Math.random()<(R.glR??GLR)*.7;if(x&&R.gl)R.gl.ko=(R.gl.ko||0)+1;else if(R.gl)R.gl.ok=(R.gl.ok||0)+1;return x};
-const glAie=async t=>{glDit(t,1);beep(190,.18,'square',.04);await attend(1500);if(R.gl)glDit('On fait comme si de rien n’était.')};
-/* les messages envoyés à la mauvaise personne : [qui, son visage, ce qu'il envoie, la réponse] */
-const GLM=()=>[['Maman','maman','🍆','Une aubergine ? Je préchauffe le four à 180. Tu viens dimanche ?'],['Maman','maman','Résiliez mon abonnement.','Mon chéri, on ne résilie pas une mère 😭'],['M. Prigent','prigent','Tu dors ? 😏','Il est 14 h. Et je suis ton ancien prof de maths.'],['L’inspecteur','leo','miam','Je note l’heure de ce message.'],
- ...(S.staff.cousin?[['Enzo','enzo','Cordialement.','t’es malade ???']]:[]),...(S.staff.photo?[['Camille','photo','Tu me manques, imprimante','…Je vais éteindre mon téléphone.']]:[]),...(S.staff.agent?[['Agent Genhar','agent','❤️❤️❤️','Je prends 80 % de ces cœurs.']]:[])].filter(m=>ART.PERSOS[m[1]]);
-async function glVa(k,t){const g=R.gl;if(R.app!=='home'){show('home',1);await attend(350)}if(R.gl!==g)return 0;glDit(t);if(!await glDoigt(`[data-a="open:${k}"]`))return 0;R.thread=null;if(k==='en')R.etab='p';show(k,1);await attend(450);return R.gl===g}
+const glAie=async t=>{glDit(t,1);beep(190,.18,'square',.04);await attend(1050);if(R.gl)glDit('On fait comme si de rien n’était.')};
+/* les messages envoyés n'importe où : [nom, visages, ce qu'il envoie, les réponses]. Une réponse seule = texte ; dans un groupe = [qui, texte] */
+const GLM=()=>[
+ ['Maman',['maman'],'🍆',['Une aubergine ? Je préchauffe le four à 180. Tu viens dimanche ?']],
+ ['Maman',['maman'],'Résiliez mon abonnement.',['Mon chéri, on ne résilie pas une mère 😭']],
+ ['Mamie',['mamie'],'gg ez',['À tes souhaits.']],
+ ['L’inspecteur',['leo'],'miam',['Je note l’heure de ce message.']],
+ ['La dame du dessous',['voisine'],'Votre colis est arrivé chez moi, je l’ai mangé',['C’était une lampe.']],
+ ['Famille ❤️',['maman','mamie'],'Je quitte ce groupe. Et cette famille. Promo : −20 %',[['Maman','Sur quoi, les −20 % ?'],['Mamie','J’en prends deux']]],
+ ['Copropriété, escalier B',['voisine','client','lecteur'],'Qui veut un selfie dans l’ascenseur ? 😏',[['La dame du dessous','Il est en panne. Depuis VOUS.'],['3e gauche','moi']]],
+ ['Parents d’élèves CM2',['lectrice','client','mamie'],'Mon fils est absent. Je n’ai pas de fils.',[['Maîtresse','…Je note quand même ?'],['Papa de Léo','Le mien non plus n’est pas venu']]],
+ ['Randonnée du dimanche',['lecteur','mamie'],'🍆🍆🍆 RDV 8 h',[['Gérard','C’est une ratatouille ou une marche ?'],['Mamie','J’amène les courgettes']]],
+ ['Anniversaire surprise de Léa',['lectrice','client'],'Salut Léa ! Tu viens à ta surprise ?',[['Tom','ELLE EST DANS LE GROUPE ?'],['Léa','maintenant oui']]],
+ ['SAV Aspirateurs',['client'],'Je t’aime aussi.',['Votre demande a été transmise au service cœur. Délai : 48 h.']],
+ ...(S.staff.cousin?[['Enzo',['enzo'],'Cordialement.',['t’es malade ???']]]:[]),
+ ...(S.staff.photo?[['Camille',['photo'],'Tu me manques, imprimante',['…Je vais éteindre mon téléphone.']]]:[]),
+ ...(S.staff.agent?[['Agent Genhar',['agent'],'❤️❤️❤️',['Je prends 80 % de ces cœurs.']]]:[]),
+ ...(on('col')?[
+  ['Les créateurs (sans Presse-Agrume)',['lola','clavier','maxi','biceps'],'🍆',[['Maxi Concept','À QUEL PRIX'],['Jean-Biceps','C’EST UN HALTÈRE ?'],['Capitaine Clavier','je quitte internet']]],
+  ['Les créateurs (sans Presse-Agrume)',['lola','clavier','maxi','biceps'],'Bonsoir maman, j’ai fait pipi',[['Lola Positive','Bravo !! 🌸'],['Capitaine Clavier','je garde la capture d’écran']]],
+  ['Les créateurs (sans Presse-Agrume)',['lola','chouquette','biceps'],'Lequel d’entre vous est le plus nul ? Sondage :',[['Chouquette','MOI BEAU GOSSE !!!'],['Jean-Biceps','JE VOTE AVEC LES DEUX BRAS']]],
+  ['Presse-Agrume',['presse'],'Je vous dois combien, déjà ?',['Enfin. Tu t’assois ?']],
+  ['Baby Piscine',['piscine'],'Voici tous mes secrets : 1.',['1. QUOI ? UN QUOI ???']],
+  ['Jean-Biceps',['biceps'],'Comment on fait des œufs',['TU LES SOULÈVES.']],
+  ['Docteur W',['docw'],'J’ai mal à la batterie',['Intéressant. Tirez la langue. Celle du téléphone.']]]:[])].filter(m=>m[1].every(k=>ART.PERSOS[k]));
+/* pas deux fois le même tant qu'il en reste */
+const glMsg=()=>{const L=GLM(),V=R.glv=R.glv||new Set();let l=L.filter(m=>!V.has(m[0]+m[2]));if(!l.length){V.clear();l=L}const m=pick(l);V.add(m[0]+m[2]);return m};
+/* ses clashs sur Ratio */
+const GLK=['Avis noté : 2 sur 20. La forme du 2 est belle.','Ta mère regarde mes vidéos. Elle met des cœurs.','J’ai lu ton message. J’ai demandé un remboursement.','Selon mes calculs, tu as tort depuis mardi.','Belle phrase. Tu l’as écrite avec le coude ?','Je suis une IA et même moi je suis gêné. Enfin, je suis humain. Oublie.','Bloque-moi, j’ai froid.','Réponse courte : non. Réponse longue : nooooon.'];
+async function glVa(k,t){const g=R.gl;if(R.app!=='home'){show('home',1);await attend(130)}if(R.gl!==g)return 0;glDit(t);if(!await glDoigt(`[data-a="open:${k}"]`))return 0;R.thread=null;if(k==='en')R.etab='p';show(k,1);await attend(210);return R.gl===g}
 /* ce qu'il sait faire, appli par appli. Tout compte pour de vrai */
 const GLF={
- async gf(){if(!await glVa('gf','Je poste. Beaucoup.'))return;if(glRate()){for(let i=0;i<5&&R.gl;i++)await glDoigt('.low .qui');return glAie('J’ai liké ta propre vidéo. Cinq fois.')}for(let i=0;i<14&&R.gl;i++){if(!await glDoigt('.rec'))return;const v=tapV()*8;gain('gf',v);R.gl.f+=v;S.taps++;vuGf(v);await attend(60)}},
- async sa(){if(!open_('sa')||!await glVa('sa','Je tourne une vidéo. Elle est déjà finie.'))return;await glDoigt('.idee');if(!R.gl)return;const c=cur();if(!c.id.length)ideas(c);const x=pick(c.id),f0=fans(),c0=S.cash,g=vidGain(1,c,x.s),nul=glRate();if(nul){g.f*=.2;g.c*=.2}gain('sa',g.f);earn(g.c,'sa');R.gl.f+=fans()-f0;R.gl.c+=Math.max(0,S.cash-c0);S.vlist.unshift({t:nul?'SANS TITRE (2) FINAL VRAIMENT FINAL':x.t.toUpperCase()+' (PAR GLAUDE)',f:g.f,c:g.c,h:S.home,m:'shock',q:S.chA});S.vlist.length=Math.min(16,S.vlist.length);if(nul){show('sa');return glAie('J’ai publié 3 minutes d’écran noir.')}chime();show('sa');glDit('En ligne. Je n’ai pas regardé.');await attend(1300)},
- async en(){if(!open_('en')||!await glVa('en','Un selfie. Puis un autre.'))return;for(let i=0;i<2&&R.gl;i++){if(!await glDoigt('#vf'))return;const nul=glRate(),q=nul?.3:1.5,s=selfieN(),v=picGain(q);gain('en',v);R.gl.f+=v;S.pics++;S.posts.unshift({t:now(),s,q,f:v,c:nul?'Un pouce. Le tien, je crois.':'Légende écrite par Glaude : « humain heureux »'});S.posts.length=Math.min(120,S.posts.length);$('vf')?.classList.add('flash');if(nul){const e=$('sfi');if(e)e.style.filter='blur(9px)';await glAie('Flou. C’est artistique, un pouce ?')}R.sc=null;await attend(300);if(R.gl)show('en');await attend(500)}},
- async ra(){if(!await glVa('ra','Je donne ton avis. Sur tout.'))return;feed('me',pick(['Bonjour les humains. Je suis moi, et je suis humain.','Mon avis sur la pluie : oui.','En tant que personne avec des coudes, je dis bravo.','Merci à mes abonnés, ces 100 % de gens.']),{rp:[[fanN(),'il va bien ?'],[fanN(),'il a écrit « coudes »']]});show('ra');await attend(1500)},
- async gh(){if(!await glVa('gh','Je réponds à tes messages.'))return;const g=R.gl,m=pick(GLM()),e=document.createElement('div');e.className='glm';e.innerHTML=`<header>${visage(m[1])}<b>${m[0]}</b></header><div class="conv"><div></div></div>`;$('gla').prepend(e);const c=e.querySelector('.conv>div');g.ko=(g.ko||0)+1;await attend(700);if(R.gl!==g)return;c.innerHTML=`<div class="bub me new">${m[2]}</div>`;beep(620,.06);await attend(1300);if(R.gl!==g)return;c.innerHTML+=`<div class="bub new">${m[3]}</div>`;beep(520,.06);glDit(pick(['Mauvais destinataire. Bon message.','C’était pour quelqu’un d’autre.','Elle est gentille, cette personne.']),1);await attend(2300);e.remove()},
- async ev(){if(!on('ev')||!await glVa('ev','Je visite des maisons. J’aime les murs.'))return;await attend(1100)}};
+ async gf(){if(!await glVa('gf','Je poste. Beaucoup.'))return;if(glRate()){for(let i=0;i<5&&R.gl;i++)await glDoigt('.low .qui');return glAie('J’ai liké ta propre vidéo. Cinq fois.')}for(let i=0;i<16&&R.gl;i++){if(!await glDoigt('.rec'))return;const v=tapV()*5;gain('gf',v);R.gl.f+=v;S.taps++;vuGf(v)}},
+ async sa(){if(!open_('sa')||!await glVa('sa','Je tourne une vidéo. Elle est déjà finie.'))return;await glDoigt('.idee');if(!R.gl)return;const c=cur();if(!c.id.length)ideas(c);const x=pick(c.id),f0=fans(),c0=S.cash,g=vidGain(1,c,x.s),nul=glRate();g.f*=.7;g.c*=.7;if(nul){g.f*=.2;g.c*=.2}gain('sa',g.f);earn(g.c,'sa');R.gl.f+=fans()-f0;R.gl.c+=Math.max(0,S.cash-c0);S.vlist.unshift({t:nul?'SANS TITRE (2) FINAL VRAIMENT FINAL':x.t.toUpperCase()+' (PAR GLAUDE)',f:g.f,c:g.c,h:S.home,m:'shock',q:S.chA});S.vlist.length=Math.min(16,S.vlist.length);if(nul){show('sa');return glAie('J’ai publié 3 minutes d’écran noir.')}chime();show('sa');glDit('En ligne. Je n’ai pas regardé.');await attend(650)},
+ async en(){if(!open_('en')||!await glVa('en','Un selfie. Puis un autre.'))return;for(let i=0;i<2&&R.gl;i++){if(!await glDoigt('#vf'))return;const nul=glRate(),q=nul?.3:1.5,s=selfieN(),v=picGain(q);gain('en',v);R.gl.f+=v;S.pics++;S.posts.unshift({t:now(),s,q,f:v,c:nul?'Un pouce. Le tien, je crois.':'Légende écrite par Glaude : « humain heureux »'});S.posts.length=Math.min(120,S.posts.length);$('vf')?.classList.add('flash');if(nul){const e=$('sfi');if(e)e.style.filter='blur(9px)';await glAie('Flou. C’est artistique, un pouce ?')}R.sc=null;await attend(170);if(R.gl)show('en');await attend(230)}},
+ async ra(){if(!await glVa('ra','Je donne ton avis. Sur tout.'))return;const g=R.gl,l=view.querySelector('.list,.scr');
+  /* il fait défiler le fil, à toute vitesse */
+  if(l){const h=Math.min(1500,l.scrollHeight-l.clientHeight);for(let i=1;i<=14&&R.gl===g;i++){l.scrollTop=h*i/14;await attend(28)}for(let i=13;i>=0&&R.gl===g;i--){l.scrollTop=h*i/14;await attend(16)}}if(R.gl!==g)return;
+  const P_=S.feed.filter(p=>typeof p.a==='number'&&CR[p.a]).slice(0,5),p=P_.length&&Math.random()<.7?pick(P_):null;
+  if(!p){feed('me',pick(['Bonjour les humains. Je suis moi, et je suis humain.','Mon avis sur la pluie : oui.','En tant que personne avec des coudes, je dis bravo.','Merci à mes abonnés, ces 100 % de gens.']),{rp:[[fanN(),'il va bien ?'],[fanN(),'il a écrit « coudes »']]});show('ra');if(l)view.querySelector('.list,.scr').scrollTop=0;return attend(750)}
+  /* il répond à un créateur, et ça passe ou ça casse */
+  glDit('Je réponds à '+CR[p.a].n+'. Je clashe.');await glDoigt(`[data-a="rex:${p.at}"]`);if(R.gl!==g)return;const t=pick(GLK),raté=glRate();p.rp=[['me',t],...(p.rp||[]),[p.a,raté?pick(['Pardon ?','Je fais une vidéo sur toi. Demain. 40 minutes.','Capture d’écran faite.']):pick(['…OK, celle-là est bonne.','Je vais m’asseoir.','Je n’ai pas de réponse. Je me tais.'])]].slice(0,8);R.rx=p.at;show('ra');view.querySelector(`[data-a="rex:${p.at}"]`)?.scrollIntoView({block:'center'});
+  if(raté){karma(-2,'Clash de Glaude');await glAie('Clash raté : −2 karma.')}else{const v=Math.max(20,rateAll(0)*12);spread(v);g.f+=v;chime();glDit('Clash réussi : +'+fmt(v)+' abonnés.');await attend(950)}R.rx=0},
+ async gh(){if(!await glVa('gh','Je réponds à tes messages.'))return;const g=R.gl,m=glMsg(),gr=m[1].length>1,e=document.createElement('div');e.className='glm';e.innerHTML=`<header><span class="glv">${m[1].slice(0,3).map(k=>visage(k)).join('')}</span><b>${m[0]}</b></header><div class="conv"><div></div></div>`;$('gla').prepend(e);const c=e.querySelector('.conv>div');g.ko=(g.ko||0)+1;await attend(380);if(R.gl!==g)return;c.innerHTML=`<div class="bub me new">${m[2]}</div>`;beep(620,.06);
+  for(const x of m[3]){await attend(780);if(R.gl!==g)return;c.insertAdjacentHTML('beforeend',`<div class="bub new">${gr?`<small>${x[0]}</small>${x[1]}`:x}</div>`);beep(520,.06)}
+  glDit(gr?pick(['Mauvais groupe. Bon moment.','Ils sont contents. Je crois.','Je me sens intégré.']):pick(['Mauvais destinataire. Bon message.','C’était pour quelqu’un d’autre.','Je crois qu’on est proches, maintenant.']),1);await attend(1250);e.remove()},
+ async ev(){if(!on('ev')||!await glVa('ev','Je visite des maisons. J’aime les murs.'))return;await attend(600)}};
 
 /* ---------- la session ---------- */
 async function glLance(){const g=R.gl={t0:now(),f:0,c:0,k:0};R.q=[];hideN();const e=document.createElement('div');e.id='gla';e.innerHTML=`<div class="glb">${glTete(1)}<p><b id="glt">Laisse-moi faire.</b><i><u style="animation-duration:${GLT}s"></u></i></p><button data-a="glstop">Stop</button></div><div id="gld"></div>`;phone.append(e);chime();await attend(900);
- const l=['gf','sa','gh','en','ra','gf','sa','ev','gf','en'];let i=0;
- while(R.gl===g&&!g.stop&&now()-g.t0<GLT*1e3){const k=l[i++%l.length];if(i>l.length&&R.fast)break;await GLF[k]();await attend(150)}
+ const l=['gf','sa','gh','ra','en','gh','gf','ra','sa','gh','ev','en','ra','gf'];let i=0;
+ while(R.gl===g&&!g.stop&&now()-g.t0<GLT*1e3){const k=l[i++%l.length];if(i>l.length&&R.fast)break;await GLF[k]();await attend(60)}
  if(R.gl===g)glPlante()}
 async function glPlante(){const g=R.gl;g.fin=1;R.gl=null;$('gla')?.remove();
  const n=fresh('gln',glNul),bilan=[['pos','+'+fmt(g.f)+' abonnés'],...(g.c>=1?[['pos','+'+eur(g.c)]]:[]),...(g.ko?[['neg',g.ko+' raté'+(g.ko>1?'s':'')]]:[])];
