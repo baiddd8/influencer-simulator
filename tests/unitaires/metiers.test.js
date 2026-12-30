@@ -149,3 +149,14 @@ test('un déménagement ne change pas le décor des vidéos déjà tournées', (
   jeu('finish(S.mt[0],1)');
   assert.equal(jeu('S.vlist[0].h'), 1);
 });
+
+test('une collab passe aussi par un monteur libre, avant tes autres vidéos', () => {
+  const jeu = chargerJeu();
+  jeu(partie(1e5, { monteur: 1 }) + "startCol(0,'humour','c');mtAdd({i:1,t:'a',s:'humour'})");
+  assert.equal(jeu('S.collab.mo'), 1);
+  assert.equal(jeu('mtMoi().length'), 1);
+  assert.equal(jeu('mtLibre()'), 0);
+  jeu('colEnd(1)');
+  passer(jeu, 1);
+  assert.equal(jeu('S.mt[0].mo'), 1);
+});

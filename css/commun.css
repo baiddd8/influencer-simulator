@@ -1,6 +1,6 @@
 /* pièces communes aux applis */
 .head{display:flex;align-items:center;gap:10px;padding:6px 16px 10px}
-.head svg{width:34px;height:34px;border-radius:9px;flex:none}
+.head :is(svg,img){width:34px;height:34px;border-radius:9px;flex:none}
 .head h2{font:var(--hf,800 23px Figtree);letter-spacing:-.02em;flex:1}
 .head span{font-weight:700;font-size:14px;text-align:right;line-height:1.25;font-variant-numeric:tabular-nums}
 .list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 24px;scrollbar-width:none}

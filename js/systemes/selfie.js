@@ -21,7 +21,7 @@ const sfDessin=c=>{const[,l,t,g,p]=c.split(':'),fond=SFD[l]?SFD[l]():(s=>s.repla
 
 /* ---------- le mini-jeu ---------- */
 const SFT=3.2,SFN=['Cadre','Netteté','Zoom'];
-const sfW=()=>has('photo',6)?.2:.145;                       /* demi-largeur de la zone verte */
+const sfW=()=>S.gear.cam>2?.18:.155;                       /* demi-largeur de la zone verte : un bon appareil aide */
 const sfOn=()=>!!R.sf&&R.sf.run;
 function sfPhase(ph){const f=R.sf;Object.assign(f,{ph,run:1,t:0,ok:0,x:.32,v:0,g:Math.random()*6});R.sfL=performance.now();if(!R.sfR)R.sfR=requestAnimationFrame(sfBoucle)}
 const sfZone=f=>.52+.25*Math.sin(f.t*1.15+f.g)+.05*Math.sin(f.t*3.1);

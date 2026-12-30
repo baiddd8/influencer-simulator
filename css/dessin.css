@@ -33,30 +33,30 @@ svg .tet{animation:tet 7s linear infinite}
 /* ---------- l'éditeur de personnage ---------- */
 .perso{background:var(--f);color:#17181b;padding:calc(10px + var(--haut)) 0 0;display:flex;flex-direction:column}
 .perso h2{font:900 30px/1 Rubik,sans-serif;letter-spacing:-.03em;text-align:center;margin:0;flex:none}
-.pes{flex:1 1 0;min-height:150px;overflow:hidden;padding:0;background:none}.pes svg{display:block;width:100%;height:100%}
-.pes.pop svg{animation:pepop .24s;transform-origin:50% 95%}@keyframes pepop{0%{transform:scale(1.03,.95)}50%{transform:scale(.98,1.03)}}
+.pes{flex:1 1 0;min-height:150px;overflow:hidden;padding:0;background:none}.pes :is(svg,img){display:block;width:100%;height:100%}
+.pes.pop :is(svg,img){animation:pepop .24s;transform-origin:50% 95%}@keyframes pepop{0%{transform:scale(1.03,.95)}50%{transform:scale(.98,1.03)}}
 .pet{flex:none;margin:0;text-align:center;font-weight:700;font-size:15px;padding:4px 16px}
 .pec{flex:none;display:flex;justify-content:space-between;padding:2px 14px 6px}.pec div{display:flex}
 .pec button{width:43px;height:44px;display:grid;place-items:center;padding:0;background:none}.pec i{display:block;width:31px;height:31px;border-radius:50%;border:3px solid #111}
 .pec .on i{box-shadow:0 0 0 3px var(--f),0 0 0 6px #111}
 .peg{flex:none;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:74px;overflow-y:auto;scrollbar-width:none;gap:7px;padding:0 12px;height:min(258px,34%)}
-.peg button{position:relative;border-radius:15px;overflow:hidden;border:3px solid #0000;background:#ffffff80;min-height:0;padding:0}.peg svg{position:absolute;inset:0;width:100%;height:100%}
+.peg button{position:relative;border-radius:15px;overflow:hidden;border:3px solid #0000;background:#ffffff80;min-height:0;padding:0}.peg :is(svg,img){position:absolute;inset:0;width:100%;height:100%}
 .peg .on{border-color:#111;background:#fff}.peg button:active{transform:scale(.96)}
 .pef{flex:none;display:grid;grid-template-columns:1fr 1.3fr;gap:10px;padding:10px 12px calc(16px + env(safe-area-inset-bottom))}
-.setup{background:var(--f)}.seS{height:min(230px,28%);flex:none;margin:0 -24px -8px}.seS svg{width:100%;height:100%;display:block}
-.fdp svg{width:100%;height:100%;border-radius:inherit}
-@media(prefers-reduced-motion:reduce){.pes.pop svg,svg .bal,svg .hel,svg .rot,svg .ven,svg .vag{animation:none}}
-.pair>svg{flex:none}
+.setup{background:var(--f)}.seS{height:min(230px,28%);flex:none;margin:0 -24px -8px}.seS :is(svg,img){width:100%;height:100%;display:block}
+.fdp :is(svg,img){width:100%;height:100%;border-radius:inherit}
+@media(prefers-reduced-motion:reduce){.pes.pop :is(svg,img),svg .bal,svg .hel,svg .rot,svg .ven,svg .vag{animation:none}}
+.pair>:is(svg,img){flex:none}
 /* ---------- Ratio : les conséquences, comme dans Ghosted ---------- */
 .rac{align-self:auto;text-align:left;max-width:none;margin-top:10px}.rac .chips{justify-content:flex-start}.sheet .rac{margin:0}
 .dra .rrs .chips{margin-top:8px}
 /* ---------- pastilles à pictogramme ---------- */
 .po{display:inline-flex;align-items:center;gap:4px;min-height:25px;border-radius:99px;padding:3px 9px 3px 8px;font:800 14px/1 Figtree,sans-serif;background:#e4e7ec;color:#3b404b;white-space:nowrap}
-.po svg{width:15px;height:15px;flex:none;display:block}.po.pos{background:#d3f3df;color:#0c5c34}.po.neg{background:#ffdcdc;color:#96141d}
+.po :is(svg,img){width:15px;height:15px;flex:none;display:block}.po.pos{background:#d3f3df;color:#0c5c34}.po.neg{background:#ffdcdc;color:#96141d}
 .po span{white-space:normal}.chips{align-items:center}
 .ansb{display:flex;align-items:center;justify-content:space-between;gap:10px}.pt{display:inline-flex;gap:5px;flex:none}.pt .po{gap:2px;padding:0 7px 0 6px;font-weight:900;font-size:16px}
 .ansb .chips{flex:none;margin:0!important}
-.legp{display:flex;justify-content:space-between;margin:0 2px 2px}.tray>.legp{font-size:12.5px}.legp span{display:inline-flex;align-items:center;gap:4px}.legp svg{width:14px;height:14px}
+.legp{display:flex;justify-content:space-between;margin:0 2px 2px}.tray>.legp{font-size:12.5px}.legp span{display:inline-flex;align-items:center;gap:4px}.legp :is(svg,img){width:14px;height:14px}
 .chip{border-radius:99px;font-size:14px;line-height:1.2;padding:4px 10px}
 /* le chat qui griffe : une patte après l'autre */
 .gr1,.gr2{animation:griffe .56s ease-in-out infinite}.gr2{animation-delay:-.28s}@keyframes griffe{50%{transform:translateY(46px)}}
@@ -64,8 +64,9 @@ svg .grc{transform-box:fill-box;transform-origin:50% 100%;animation:grc .56s eas
 @media(prefers-reduced-motion:reduce){.gr1,.gr2,svg .grc{animation:none}}
 
 /* tenues pas encore débloquées */
-.peg .verr{position:relative}.peg .verr svg{filter:brightness(.25) saturate(0);opacity:.55}.peg .verr span{position:absolute;inset:auto 4px 6px;font:800 13px/1.15 Figtree,sans-serif;color:#17181b;background:#ffffffe6;border-radius:9px;padding:4px 3px;text-align:center}
+.peg .verr{position:relative}.peg .verr :is(svg,img){filter:brightness(.25) saturate(0);opacity:.55}.peg .verr span{position:absolute;inset:auto 4px 6px;font:800 13px/1.15 Figtree,sans-serif;color:#17181b;background:#ffffffe6;border-radius:9px;padding:4px 3px;text-align:center}
 
 /* Ratio : la conséquence, juste là où on vient de toucher */
 .drr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;border-radius:15px;padding:11px 14px;margin:12px 0 4px;animation:drr .35s cubic-bezier(.2,1.5,.4,1)}.drr b{font-size:18px}.drr em{font:900 21px Rubik,sans-serif;font-style:normal}.drr.g{background:#1f8a4c}.drr.b{background:#b3261e}.drr .rac{grid-column:1/-1;margin-top:5px}@keyframes drr{from{transform:scale(.9);opacity:0}}
 .rp .drr{color:#fff;margin:9px 0 6px}.drr.o{background:#a8480c}.drr .rac{color:#fff;font-size:15px}
+.pv{display:block;-webkit-user-drag:none;pointer-events:none}

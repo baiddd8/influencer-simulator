@@ -59,24 +59,28 @@ const UNI={cousin:'Enzo',photo:'Camille',agent:'Agent Genhar',algo:'Numéro 7'};
 const TMAX=k=>UNI[k]?10:5;                                 /* niveaux de formation */
 const tl=k=>S.staff[k]?S.tr[k]||0:0;
 /* une personne unique remplace toute une équipe : elle part plus haut et progresse plus fort */
-const trM=(k,L=tl(k))=>(UNI[k]?2.4*1.36**L:1+.16*L)*(S.trn?.k===k?.5:1);
+const trM=(k,L=tl(k))=>(UNI[k]?2.4*1.36**L:1+.16*L)*perM(k,L)*(S.trn?.k===k?.5:1);
 const trCost=(k,L=tl(k))=>UNI[k]?Math.ceil(SK[k][4]*.9*1.85**L):Math.ceil(price(k)*(1.2+L));
 const trTime=(k,L=tl(k))=>UNI[k]?20+14*L:45+45*L;          /* secondes */
 /* ce que la formation débloque : [niveau, bonus] */
+/* un bonus améliore toujours le geste de la personne elle-même, jamais le tien */
 const PERK={
- cousin:[[3,'Appui long : 3 vidéos par seconde au lieu de 2'],[6,'La jauge de Goldfish monte 40 % plus vite'],[10,'Le bonus ×2 de Goldfish dure 4 s de plus']],
- stage:[[3,'Chaque clic rapporte 20 % d’abonnés en plus'],[5,'Encore 30 % d’abonnés en plus par clic']],
+ cousin:[[3,'Ses vidéos rapportent 25 % de plus'],[6,'Ses vidéos rapportent 50 % de plus'],[10,'Ses vidéos rapportent le double']],
+ stage:[[3,'Leurs vidéos rapportent 20 % de plus'],[5,'Leurs vidéos rapportent 50 % de plus']],
  monteur:[[3,'Montages 15 % plus courts'],[5,'Montages 30 % plus courts']],
- photo:[[3,'2 photos de plus avant que le stockage soit plein'],[6,'Selfies : zone verte plus large'],[10,'Une place libérée toutes les 20 s au lieu de 30']],
- casting:[[3,'Les créateurs acceptent plus souvent (+10 points)'],[5,'Risque de scandale en collab réduit d’un quart']],
- mini:[[3,'Vidéos SkipAd : 10 % d’abonnés en plus'],[5,'Vidéos SkipAd : 25 % d’abonnés en plus']],
- modo:[[3,'Dons des lives : +15 %'],[5,'Ton public se fatigue deux fois moins vite']],
- cm:[[3,'Tu perds 15 % d’abonnés en moins à chaque erreur'],[5,'Tu perds 30 % d’abonnés en moins à chaque erreur']],
- agent:[[3,'Contrats de pub : +15 %'],[6,'Contrats de pub : +30 %'],[10,'Une pub de plus avant l’overdose']],
- ferme:[[3,'Gains hors ligne : +10 %'],[5,'Gains hors ligne : +25 %']],
- algo:[[3,'Les tendances rapportent ×1,7 au lieu de ×1,5'],[6,'L’algorithme te favorise plus souvent'],[10,'Plus aucun ralentissement surprise']]};
-const has=(k,L)=>tl(k)>=L||k==='cousin'&&S.enz.kept>=L;
-const lossM=()=>(S.pr.ft?.8:1)*LV[lvl()].loss*(has('cm',5)?.7:has('cm',3)?.85:1);
+ photo:[[3,'2 photos de plus dans le stockage'],[6,'Ses photos rapportent 30 % de plus'],[10,'Le stockage se remplit en 20 s au lieu de 30']],
+ casting:[[3,'Les créateurs acceptent plus souvent'],[5,'Un scandale de collab sur quatre évité']],
+ mini:[[3,'Ses idées rapportent 10 % de plus'],[5,'Ses idées rapportent 20 % de plus']],
+ modo:[[3,'Dons des lives 15 % plus gros'],[5,'Ses dons rapportent 25 % de plus']],
+ cm:[[3,'Ses réponses rapportent 20 % de plus'],[5,'Ses réponses rapportent 50 % de plus']],
+ agent:[[3,'Pubs payées 15 % de plus'],[6,'Pubs payées 30 % de plus'],[10,'Une pub de plus sans agacer personne']],
+ ferme:[[3,'Jauge remplie 15 % plus vite'],[5,'Jauge remplie 30 % plus vite']],
+ algo:[[3,'Tendances ×1,7 au lieu de ×1,5'],[6,'L’algorithme te favorise plus souvent'],[10,'Plus aucun ralentissement surprise']]};
+/* les bonus qui augmentent ce que rapporte le geste : [niveau, multiplicateur] */
+const PERM={cousin:[[3,1.25],[6,1.5],[10,2]],stage:[[3,1.2],[5,1.5]],photo:[[6,1.3]],modo:[[5,1.25]],cm:[[3,1.2],[5,1.5]]};
+const perM=(k,L)=>(PERM[k]||[]).reduce((a,[n,m])=>L>=n?m:a,1);
+const has=(k,L)=>tl(k)>=L;
+const lossM=()=>(S.pr.ft?.8:1)*LV[lvl()].loss*.9;
 const yesP=()=>Math.min(.99,LV[lvl()].yes+(has('casting',3)?.1:0));
 const mile=n=>1.35**[10,25,50,75].filter(x=>n>=x).length;
 const regul=()=>now()-S.lastPost<3e5?1.2:1;            /* publier souvent accélère la croissance */
@@ -103,7 +107,7 @@ const dealV0=()=>Object.values(S.deal).reduce((a,x)=>a+x,0);
 const dealV=()=>dealV0()+Object.values(S.biz).reduce((a,x)=>a+x,0);
 const cashB=()=>PK.reduce((a,p)=>a+cashP(p),0);
 const cashR=()=>cashB()*(1+dealV()+codeV());
-const tapV=()=>(has('stage',5)?1.5:has('stage',3)?1.2:1)*(.5*1.4**S.gear.phone*glob()*buff('gf')+rateAll()*.1);
+const tapV=()=>(1+.05*(S.enz.kept||0))*(.5*1.4**S.gear.phone*glob()*buff('gf')+rateAll()*.12);
 const tapC=()=>!mon('gf')?0:.012+cashR()*.003;
 const price=(k,n=1)=>UNI[k]?SK[k][4]:k==='casting'?900*5**(S.staff.casting||0):Math.ceil(SK[k][4]*1.2**(S.staff[k]||0)*(1.2**n-1)/.2);
 /* format, durée s, abonnés mini, € mini */
@@ -129,7 +133,7 @@ const COL=[['Jaune','#ffd23e',['humour']],['Orange','#ff8a3d',['humour','défi']
 const brs=(c,d=c)=>{const k=cat(c);return[d.br&&k&&COL[d.co][2].includes(k)?1:0,d.br&&k&&LOGO[d.lg][1]===k?1:0,d.br&&d.bv<BRV?1:0]};
 const brand=c=>1+.1*brs(c).reduce((a,x)=>a+x,0);
 const brP=()=>Math.max(15,cashR()*60);
-const vidGain=(i,ch=cur(),s=null)=>{const m=(ch===S.ch[0]?1:SUBK)*brand(ch)*(s?fit(ch,s):1);return{f:Math.max(FORM[i][2]*gearM('sa')*glob(),rate('sa',0)*FORM[i][1]*.13)*buff('sa')*m*(s==='drama'?1.2:1)*(has('mini',5)?1.25:has('mini',3)?1.1:1),c:!mon('sa')?0:Math.max(FORM[i][3],cashR()*FORM[i][1]*.03)*m*(s==='sérieux'?1.2:1)}};
+const vidGain=(i,ch=cur(),s=null)=>{const m=(ch===S.ch[0]?1:SUBK)*brand(ch)*(s?fit(ch,s):1);return{f:Math.max(FORM[i][2]*gearM('sa')*glob(),rate('sa',0)*FORM[i][1]*.13)*buff('sa')*m*(s==='drama'?1.2:1)*1.08,c:!mon('sa')?0:Math.max(FORM[i][3],cashR()*FORM[i][1]*.03)*m*(s==='sérieux'?1.2:1)}};
 /* une vidéo SkipAd paie un tiers à la sortie, le reste petit à petit */
 const NOW_=.35,LAST=[360,1200,3600];                      /* durée de vie d'une vidéo : 6 min, 20 min, 1 h */
 const tailR=()=>S.tail.reduce((a,x)=>x.e>now()?{f:a.f+x.f,c:a.c+x.c}:a,{f:0,c:0});
@@ -143,7 +147,7 @@ const COTM=[1,1.25,1.5,1.9],COTN=[0,.06,.12,.18],CV=[0,42,55,70]; /* CV : offre 
 const FILM=()=>3+S.gear.phone+(has('photo',3)?2:0),FILMT=()=>has('photo',10)?20:30;                                     /* stockage : 3 photos au début, 8 avec le meilleur téléphone, 1 place libérée toutes les 30 s */
 const picGain=q=>Math.max(20*gearM('en')*glob()*buff('en'),rate('en')*3)*q;
 const LIVE_S=40,LIVE_CD=240;
-const tired=()=>Math.max(.25,(has('modo',5)?.87:.75)**S.liveLog.filter(t=>now()-t<18e5).length);   /* chaque live récent rapporte 25 % de moins */
+const tired=()=>Math.max(.25,(.78)**S.liveLog.filter(t=>now()-t<18e5).length);   /* chaque live récent rapporte 25 % de moins */
 const livePool=()=>!mon('ba')?0:Math.max(45,cashR()*90)*baB()*buff('ba')*tired()*(has('modo',3)?1.15:1);        /* plafond de dons d'un live */
 const liveRate=()=>baB()*Math.max(3*glob(),rateAll(0)*.05)*tired();
 const cardP=()=>Math.max(12,cashR()*150);
@@ -160,7 +164,7 @@ function lose(pct){let n=0;for(const p of PK){const x=S.f[p]*Math.min(.5,pct/100
    et une absence ne rapporte jamais plus de 20 % d'abonnés (la moitié du temps = la moitié du plafond) */
 const OFFA={gf:[.2,1],sa:[.15,12],en:[.12,3],ba:[0,1]},OFF_MAX=.2;
 const offW=(p,h)=>OFFA[p][0]*OFFA[p][1]*(1-Math.exp(-h/OFFA[p][1]));   /* heures de travail normal que vaut l'absence */
-function idle(sec){const H=HOME[S.home][4],h=Math.min(sec/3600,H),b=has('ferme',5)?1.25:has('ferme',3)?1.1:1,x=1+dealV()+codeV(),d={};
+function idle(sec){const H=HOME[S.home][4],h=Math.min(sec/3600,H),b=1,x=1+dealV()+codeV(),d={};
  const g=PK.map(p=>[p,rate(p,0)*3600*offW(p,h)*b]),k=Math.min(1,Math.max(20,fans()*OFF_MAX)*b*h/H/Math.max(1e-9,g.reduce((a,q)=>a+q[1],0)));
  for(const p of PK)d[p]=cashP(p)*x*3600*offW(p,h)*b;for(const[p,v]of g)gain(p,v*k);for(const p of PK)earn(d[p],'');
  S.filmT+=sec;while(S.filmT>=FILMT()&&S.film<FILM()){S.filmT-=FILMT();S.film++}if(S.film>=FILM())S.filmT=0;return d}

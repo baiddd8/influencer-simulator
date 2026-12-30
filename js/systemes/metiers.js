@@ -17,7 +17,8 @@ const auV=(L=tl('monteur'))=>.5+.06*L,                     /* part rapportée pa
  AUCM=.75,                                                 /* une réponse du community manager rapporte moins que la tienne */
  auC=(L=tl('cm'))=>Math.max(45,240*.8**L),                 /* secondes avant que le community manager réponde */
  auA=(L=tl('agent'))=>.6+.03*L,auAt=(L=tl('agent'))=>Math.max(60,300*.85**L), /* part du prix, secondes avant de signer */
- auF=(L=tl('ferme'),n=S.staff.ferme||1)=>Math.min(12,(2.5+.8*L)*(1+.1*(n-1)));  /* jauge de Goldfish, en % par seconde */
+ auB=(L=tl('mini'))=>L>=5?1.2:L>=3?1.1:1,                    /* ce que ses idées rapportent en plus */
+ auF=(L=tl('ferme'),n=S.staff.ferme||1)=>Math.min(14,(2.5+.8*L)*(1+.1*(n-1))*(L>=5?1.3:L>=3?1.15:1));  /* jauge de Goldfish, en % par seconde */
 
 /* Numéro 7 travaille pour l'appli en tendance ; les autres pour la leur */
 const netK=k=>k==='algo'&&S.trend.e>now()&&S.trend.p!=='ba'&&open_(S.trend.p)?S.trend.p:SK[k][3];
@@ -38,7 +39,7 @@ const libreE=()=>!$('modal').innerHTML;
 /* ---------- Goldfish : le bouton s'enfonce tout seul ---------- */
 function vuGf(v){if(R.app!=='gf'||!v)return;const b=view.querySelector('.rec');if(b){b.classList.add('auto');setTimeout(()=>b.classList.remove('auto'),160)}float(phone.clientWidth/2+rnd(-95,95),phone.clientHeight-rnd(150,215),'+'+fmt(v,1),'#bfe3ff')}
 /* la ferme à clics remplit la jauge, et lance le bonus ×2 */
-function auHeat(dt,n){if(!auto('ferme')||R.buzz>n||R.vir>n||R.rest>n)return 0;R.heat=Math.min(100,R.heat+auF()*dt);if(R.heat>=100){R.heat=0;R.buzz=n+(has('cousin',10)?12e3:8e3);R.rest=n+3e4}return 1}
+function auHeat(dt,n){if(!auto('ferme')||R.buzz>n||R.vir>n||R.rest>n)return 0;R.heat=Math.min(100,R.heat+auF()*dt);if(R.heat>=100){R.heat=0;R.buzz=n+9e3;R.rest=n+3e4}return 1}
 
 /* ---------- SkipAd ---------- */
 function auVid(){const q=S.ch.map((_,i)=>[S.mt.filter(p=>p.q===i).length,i]).sort((a,b)=>a[0]-b[0])[0][1],c=S.ch[q];if(!c.id.length)ideas(c);let l=c.id.filter(x=>x.s!=='drama'||cat(c)==='drama');if(!l.length)l=c.id;
@@ -47,7 +48,10 @@ function auVid(){const q=S.ch.map((_,i)=>[S.mt.filter(p=>p.q===i).length,i]).sor
 /* ---------- Envy ---------- */
 function auPhoto(){const L=tl('photo'),r=Math.random(),q=r<auP()?3:r<1-auR()?1.5:.3,s=selfieN(),f=picGain(q)*AUPV;S.film--;S.pics++;gain('en',f);const v=f+rel('photo');S.lastPic=now();
  if(q>1&&S.cote<15+3.5*L)cote(q===3?3:1.2);S.posts.unshift({t:now(),s,q,f:v,c:picn(s)});S.posts.length=Math.min(120,S.posts.length);
- if(R.app==='en'&&$('res')&&!R.sf){$('res').textContent=who('photo')+' : '+(q===3?'photo parfaite':q>1?'jolie photo':'photo floue')+' +'+fmt(v)}}
+ if(R.app==='en'&&$('res')&&!R.sf)auMontre(S.posts[0],who('photo')+' : '+(q===3?'photo parfaite':q>1?'jolie photo':'photo ratée')+' +'+fmt(v))}
+/* sur Envy, on la voit travailler : flash, sa photo, sa tête dans le coin, puis ton prochain selfie revient */
+function auMontre(p,t){const i=$('sfi'),v=$('vf');if(!i||!v)return;const x=i.innerHTML,c=$('res').textContent;i.innerHTML=sfPho(p);v.classList.remove('flash');void v.offsetWidth;v.classList.add('flash');$('res').textContent=t;const m=document.createElement('span');m.className='aut';m.innerHTML=visage('photo');v.append(m);beep(900,.05);
+ setTimeout(()=>{m.remove();if($('sfi')!==i||R.sf)return;i.innerHTML=x;$('res').textContent=c},2200)}
 /* ---------- Basement ---------- */
 function auDon(){const l=R.live,e=view.querySelector('#stage .don'),h=mon('ba');let v;if(h){v=l.pool*.02*(.5+.08*tl('modo'));l.pool-=v;earn(v,'ba');v+=rel('modo',.12);l.c+=v}else{v=Math.max(1,liveRate());gain('ba',v);l.f+=v}
  if(R.app==='ba'&&e){float(parseFloat(e.style.left)/100*$('stage').clientWidth,parseFloat(e.style.top)/100*$('stage').clientHeight,'+'+(h?eur(v):fmt(v)),'#bfe3ff');e.remove()}}
@@ -71,7 +75,7 @@ function autoTick(dt,n=now()){const T=R.au=R.au||{},due=k=>{if(!auto(k)){T[k]=un
  if(due('cm'))rel('cm');if(due('algo'))rel('algo');if(due('agent'))rel('agent');
  if(R.live&&!R.live.sp&&due('modo'))auDon();
  /* les monteurs libres prennent tes vidéos d'abord. S'il en reste, la miniaturiste leur choisit une idée */
- if(open_('sa')&&mtMoi().length&&mtLibre()>0){mtPrend();if(R.app==='sa'&&libreE())show('sa')}
+ if(open_('sa')&&mtAttend()&&mtLibre()>0){mtPrend();if(R.app==='sa'&&libreE())show('sa')}
  if(open_('sa')&&R.live?.sp!=='zev'&&S.staff.mini&&mtLibre()>0&&due('monteur'))auVid();
  if(auto('photo')&&open_('en')&&S.film>=FILM()&&!R.sf&&due('photo'))auPhoto();
  if(on('col')&&!S.collab&&!S.crisis&&due('casting'))auCol();
@@ -85,7 +89,7 @@ const sec=s=>s<10?fmt(s,1)+' s':dur(s).replace(' min 00',' min'),pct=x=>Math.rou
 const GESN={cousin:'par vidéo',stage:'par vidéo',ferme:'par clic',monteur:'par vidéo',mini:'par vidéo',photo:'par photo',modo:'par don',cm:'par réponse',agent:'par appel',algo:'par coup'};
 const gesT=(k,L)=>k==='photo'?Math.max(FILMT(),auT(k,L)):k==='monteur'||k==='mini'?FORM[1][1]*vT()/Math.max(1,Math.min(MTEQ,mtNb())):auT(k,L);
 const gesG=(k,L=tl(k),n=S.staff[k]||1)=>{const s=SK[k],v=n*s[5]*(UNI[k]?1:mile(n))*trM(k,L)*gearM(s[3])*(s[3]==='ba'?1:glob())*gesT(k,L);return k==='modo'?Math.max(v,livePool()*.02*(.5+.08*L)):v};
-const gesV=(k,L,n)=>'+'+(SK[k][3]==='ba'?eur(gesG(k,L,n)):fmt(gesG(k,L,n)));
+const gesV=(k,L,n)=>'+'+(SK[k][3]==='ba'?eur(gesG(k,L,n)):(v=>fmt(v,v<20?1:0))(gesG(k,L,n)));
 /* l'explication complète, sur sa fiche et au recrutement */
 const GESL={
  cousin:'Poste sur Goldfish à ta place.',

@@ -41,8 +41,13 @@ const enPied=(x,X,Y,h)=>`<g transform="translate(${X-300*h/950} ${Y-898*h/950}) 
 /* portraits */
 const CADRE={banane:'-110 -80 830 830',pif:'-80 70 760 760',oeuf:'-20 -150 640 640'};
 const portrait=(x,b,vb='10 -125 580 580')=>`<svg viewBox="${vb}" style="background:${b}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x}</svg>`;
-const visage=(k,e)=>portrait(figure(k,e),ART.PERSOS[k].o.coul[0],CADRE[k]);
-const moi=(m='smile',b)=>portrait(joueur(m,m),b||ART.COUL[clr()][0]);
+/* un portrait est dessiné une fois, puis gardé comme image : une page avec dix visages passe de milliers de tracés à dix images.
+   Le dessin est exactement le même. Les plus anciens sont oubliés au-delà de 120 */
+const PVS=new Map();
+function gardeP(cle,f){if(typeof Blob==='undefined'||!URL.createObjectURL)return f();let u=PVS.get(cle);if(u)PVS.delete(cle);else u=URL.createObjectURL(new Blob([f().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')],{type:'image/svg+xml'}));
+ PVS.set(cle,u);if(PVS.size>120){const[k,v]=PVS.entries().next().value;PVS.delete(k);URL.revokeObjectURL(v)}return`<img class="pv" src="${u}" alt="" decoding="sync" draggable="false">`}
+const visage=(k,e)=>gardeP(k+'|'+(e??''),()=>portrait(figure(k,e),ART.PERSOS[k].o.coul[0],CADRE[k]));
+const moi=(m='smile',b)=>{const x=expr(m,m);return gardeP('moi'+JSON.stringify([av(),x,b||clr()]),()=>portrait(joueur(x),b||ART.COUL[clr()][0]))};
 const arrow=i=>{const a=R.snap?.[i],f=CR[i].f;if(hot(i))return '<i class="dn">scandale </i>';return !a||Math.abs(f/a-1)<2e-4?'':f>a?'<i class="up">▲ </i>':'<i class="dn">▼ </i>'};
 const thumb=(i,j)=>`<svg viewBox="66 112 228 128" aria-hidden="true"><rect x="0" y="0" width="400" height="430" fill="${['#ffd23e','#2fa7c4','#e8553d','#7b2fb5'][(i+j)%4]}"/><g transform="translate(${[0,-50,50,-20][j]} ${[0,14,14,0][j]})">${crea(i,[2,1,7,4][j])}</g></svg>`;
 const relT=(a,b)=>['+ même style','styles voisins','− styles opposés'][far(a,b)];
@@ -75,15 +80,12 @@ const consH=x=>!x?'':x.f?'':x.ev?`<span class="ava">${icon('ev')}</span><p><b>Pl
  :`<span class="ava">${mug(x.k)}</span><p><b>${x.h?'Recrute':'Forme'} : ${EMN[x.k]}</b>${x.v?'Tes montages s’entassent':P[x.p].n+' en a besoin'}</p>${x.h?cost('staff',x.k,t('price',x.k)):`<button class="btn" data-a="emp:${x.k}">Former</button>`}`;
 /* ce que la prochaine formation va changer */
 const apresF=k=>{const L=tl(k),r=(t,x,y)=>`<div><span>${t}</span><b>${x} <i>→</i> <em>${y}</em></b></div>`;
- return`<div class="apf"><h3>Après la formation</h3>${GESF[k]?r(GESF[k][0],GESF[k][1](L),GESF[k][1](L+1)):''}${GESN[k]?r('Gain '+GESN[k],gesV(k,L),gesV(k,L+1)):''}</div>`};
+ return`<div class="apf"><h3>Après la formation</h3>${GESF[k]?r(GESF[k][0],GESF[k][1](L),GESF[k][1](L+1)):''}${GESN[k]?r('Gain '+GESN[k],gesV(k,L),gesV(k,L+1)):''}${(b=>!b?'':`<p class="pkb ${b[0]===L+1?'':'no'}"><i></i><span>${b[0]===L+1?'':`Niveau ${b[0]}, `}${b[0]===L+1?b[1]:b[1][0].toLowerCase()+b[1].slice(1)}</span></p>`)(PERK[k].find(p=>p[0]>L))}</div>`};
 /* fiche d'un employé ou d'une équipe */
-function empSheet(k,keep){const s=SK[k],n=S.staff[k]||0,L=tl(k),mx=TMAX(k),busyT=S.trn?.k===k;if(!n)return closeS();const nm=[10,25,50,75].find(x=>x>n);
- sheet(`<div class="big-e">${mug(k)}<div><h2 style="font-size:24px">${who(k)}${n>1?' ×\u00a0'+n:''}</h2><p class="note">${UNI[k]?s[1]:s[2]}</p></div></div>
- <div class="effs">${GESN[k]?`<div>${GESN[k][0].toUpperCase()+GESN[k].slice(1)}<b>${gesV(k)}</b></div>`:`<div>Écart de style<b>−${Math.round(.2*n*100)} %</b></div>`}<div>Réseau<b>${P[s[3]].n}</b></div><div>Niveau<b>${L} / ${mx}</b></div></div>${lvBar(k)}
- <div class="job"><p><b>Son travail</b>${GESL[k]}</p>${PAUSE.has(k)?`<button class="btn" data-a="nomo:${k}" aria-pressed="${!!S.nomo[k]}">${S.nomo[k]?'Reprendre':'Pause'}</button>`:''}</div>
- ${!on('form')?'<p class="note">La formation s’ouvre à 100 abonnés.</p>':busyT?`<div class="trn" style="margin:0"><b>En formation</b><br>Encore <span data-t="trl"></span>. Production divisée par deux.<i data-w="trn"></i></div>`:L>=mx?'<p><b>Niveau maximum.</b> Il n’y a plus rien à apprendre ici.</p>':`${apresF(k)}<button class="btn big buy" style="--a:#1463c4" data-a="train:${k}" data-can="train:${k}"><i data-w="buy:train:${k}"></i><span>Former${n>1?' l’équipe':''} · ${eur(trCost(k))}</span><small data-t="wait:train:${k}"></small></button><p class="note">Dure ${dur(trTime(k)).replace(' min 00',' min')}, production divisée par deux pendant ce temps.</p>`}
- <details class="pks"><summary>Bonus de formation</summary>${PERK[k].map(p=>`<div class="perk ${L>=p[0]?'on':''}"><b>${L>=p[0]?'✓ Actif':'Niveau '+p[0]}</b><span>${p[1]}</span></div>`).join('')}${!UNI[k]&&nm&&!MAXE[k]?`<div class="perk"><b>À ${nm}</b><span>Toute l’équipe produit 35 % de plus</span></div>`:''}</details>
- ${on('fire')?`<button class="btn big" style="--a:#ffe3e3;--ai:#96141d" data-a="fire:${k}">Se séparer${UNI[k]?' '+deN(who(k)):n>1?' de quelqu’un':''}</button>`:''}<button class="btn big" style="--a:#e3e5e9;--ai:#17181b" data-a="shut">Fermer</button>`,keep);paint()}
+function empSheet(k,keep){const s=SK[k],n=S.staff[k]||0,L=tl(k),mx=TMAX(k),busyT=S.trn?.k===k;if(!n)return closeS();
+ sheet(`<div class="big-e"><span class="ava">${mug(k)}${emBadge(k)}</span><div><h2 style="font-size:24px">${who(k)}${n>1?' ×\u00a0'+n:''}</h2><p>${GESL[k]}</p></div></div>${on('form')?lvBar(k):''}
+ ${!on('form')?'<p class="note">La formation s’ouvre à 100 abonnés.</p>':busyT?`<div class="trn" style="margin:0"><b>En formation</b><br>Encore <span data-t="trl"></span>, à mi-temps.<i data-w="trn"></i></div>`:L>=mx?`<p><b>Au maximum.</b>${GESN[k]?` ${gesV(k)} ${GESN[k]}.`:''}</p>`:`${apresF(k)}<button class="btn big buy" style="--a:#1463c4" data-a="train:${k}" data-can="train:${k}"><i data-w="buy:train:${k}"></i><span>Former${n>1?' l’équipe':''} · ${eur(trCost(k))}</span><small data-t="wait:train:${k}"></small></button><p class="note" style="text-align:center">${dur(trTime(k)).replace(' min 00',' min')} de formation, à mi-temps.</p>`}
+ ${PAUSE.has(k)?`<button class="btn big" style="--a:#e8effa;--ai:#1463c4" data-a="nomo:${k}" aria-pressed="${!!S.nomo[k]}">${S.nomo[k]?'Reprendre le travail':'Mettre en pause'}</button>`:''}<button class="btn big" style="--a:#e3e5e9;--ai:#17181b" data-a="shut">Fermer</button>${on('fire')?`<button class="lirg" style="color:#96141d" data-a="fire:${k}">Se séparer${UNI[k]?' '+deN(who(k)):n>1?' de quelqu’un':''}</button>`:''}`,keep);paint()}
 const FIRE=q=>q===1?2:Math.ceil(q*1.6);
 const crea=(i,e)=>petit(figure(CRK[i],e));
 const face=i=>visage(CRK[i]);
