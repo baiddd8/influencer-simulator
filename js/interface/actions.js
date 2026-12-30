@@ -83,6 +83,8 @@ const A={
  
  vtab(k){R.vtab=k;show('va',1)},gtab(k){R.gtab=k;show('gh',1)},creators(){if(!on('col'))return no('Les créateurs te répondront à 10 000 abonnés.');R.thread=null;R.gtab='c';show('gh',1)},
  off(k){if(OFF[k])offBuy(k)},
+ /* lien collé par un employé : ouvre Hoarder sur le bon produit */
+ voir(k){if(!OFF[k])return;A.open('ho');const e=$('o-'+k);if(!e)return;e.scrollIntoView({block:'center'});e.classList.add('vu')},
  stuopen(){R.gtab='m';const m=S.msgs.find(x=>x.k==='stu');A.open('gh');if(m)A.thread(m.id)},
  rea(i){const m=S.msgs.find(x=>x.id===R.thread);if(!m||m.k!=='spa'||m.r!=null||R.anim)return;m.r=+i;if(!isV(m)){S.enz.ig=Math.max(0,S.enz.ig-1);for(const x of S.msgs)if(esM(x)&&x.r==null)x.ig=1}m.log=[{me:REAC[i][0],rep:isV(m)?fresh('rev'+i,REACV[i]):fresh('rea'+i,REAC[i][1])}];if(+i<2&&!isV(m)){S.buffs.push({k:'enz',p:'gf',m:1.2,e:now()+6e4});m.ctx='Enzo est gonflé à bloc : Goldfish ×1,2 pendant 1 min.'}beep(740,.08);playTalk(m);show('gh')},
  nextm(){const cu=S.msgs.find(x=>x.id===R.thread),h=cu&&headOf(who1(cu));if(h&&h.a==null)return openT(h);const m=S.msgs.find(x=>x.a==null);if(m)A.thread(headOf(who1(m)).id);else A.back()},
@@ -114,7 +116,7 @@ const A={
   const df=fans()-F,dk=Math.round((S.karma-k0)*10)/10;p.b='Bilan : '+(df<0?'−':'+')+fmt(Math.abs(df))+' abonnés'+(dk?', '+kSg(dk):'')+', '+x;beep(j==='K'?300:740,.1);show('ra');save()},
  aveu(i){const d=S.dirt[+i];if(!d)return;S.dirt=S.dirt.filter(x=>x!==d);const l=lose(1.2);karma(2,'Casserole avouée');feed('me','Je préfère vous le dire moi-même : j’ai '+d.w+'. Voilà.',{rp:reacs(2,[],.85),e:'−'+fmt(l)+' abonnés, affaire réglée'});beep(740,.1);show('ra');save()},
  leave(){if(!CAN.com())return no('Pour manquer à quelqu’un, il faut 10 M d’abonnés.');sheet(`<h2>« Je fais une pause. »</h2><p>Écran noir, texte blanc, faute d’accord. Tu repars de zéro avec +${(S.com+comGain())*10} % pour toujours sur les abonnés et les revenus.</p><button class="btn big" data-a="leave2">Disparaître, puis revenir</button><button class="btn big" style="--a:#e3e5e9;--ai:#17181b" data-a="shut">Je reste</button>`)},
- leave2(){if(!CAN.com())return;const g=comGain(),n=DEF();Object.assign(n,{name:S.name,wp:S.wp,com:S.com+g,comN:S.comN+1,snd:S.snd,vib:S.vib,mus:S.mus,volM:S.volM,volS:S.volS,goal:S.goal,answered:S.answered,used:S.used,rel:S.rel,cat:S.cat,off:S.off,offb:S.offb,offn:S.offn,wish:S.wish,wl:S.wl,am:S.am,chap:S.chap,pj:S.pj,biz:S.biz,pr:S.pr,mi:S.mi,dw:S.dw,dl:S.dl});R.live=null;R.q=[];hideN();S=n;trend();closeS();save();show('home',1);notify('va','Comeback n° '+S.comN,`Bonus permanent : +${S.com*10} %. Tout le monde t’attendait. Enfin, 0 personne, mais motivée.`)},
+ leave2(){if(!CAN.com())return;const g=comGain(),n=DEF();Object.assign(n,{name:S.name,jr:S.jr,wp:S.wp,com:S.com+g,comN:S.comN+1,snd:S.snd,vib:S.vib,mus:S.mus,volM:S.volM,volS:S.volS,goal:S.goal,answered:S.answered,used:S.used,rel:S.rel,cat:S.cat,off:S.off,offb:S.offb,offn:S.offn,wish:S.wish,wl:S.wl,am:S.am,chap:S.chap,pj:S.pj,biz:S.biz,pr:S.pr,mi:S.mi,dw:S.dw,dl:S.dl});R.live=null;R.q=[];hideN();S=n;trend();closeS();save();show('home',1);notify('va','Comeback n° '+S.comN,`Bonus permanent : +${S.com*10} %. Tout le monde t’attendait. Enfin, 0 personne, mais motivée.`)},
  shut:closeS,shade(_,ev){if(ev.target.classList.contains('shade'))closeS()},
  vib(){S.vib=S.vib?0:1;R.vT=0;beep(700);vibre(2);save();show('se')},
  mus(){S.mus=S.mus?0:1;musTick();GameMusic.wake();beep(700);save();show('se')},

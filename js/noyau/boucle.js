@@ -5,11 +5,12 @@ function away(sec){S.lastPic=now();S.conN=Math.max(S.conN||0,now()+9e4);
  /* les vidéos en ligne ont continué de rapporter */
  for(const x of S.tail){const d=Math.max(0,(Math.min(now(),x.e)-(now()-sec*1e3))/1e3);S.tf=(S.tf||0)+x.f*d;S.tc=(S.tc||0)+x.c*d}
  const f0=fans(),c0=S.cash;let v=0;S.buffs=[];if(S.crisis)silence(1);drift(Math.min(300,sec/20|0));ranks(1);
- idle(sec);
+ const d=idle(sec);d.sa+=S.tc||0;
  gain('sa',S.tf||0);earn(S.tc||0,'');delete S.tf;delete S.tc;
  if(S.trn){S.trn.r-=sec;if(S.trn.r<=0)trEnd(1)}
  if(mtTick(sec,1))v=1;
- return{s:sec,f:fans()-f0,c:Math.max(0,S.cash-c0),v}}
+ return{s:sec,f:fans()-f0,c:Math.max(0,S.cash-c0),v,d}}
+const absT=o=>{const l=PK.filter(p=>o.d?.[p]>=1).sort((a,b)=>o.d[b]-o.d[a]).map(p=>P[p].n+' '+eur(o.d[p]));return(l.join(', ')||'Presque rien. Surprenant.')+(mon('ba')?'. Pas de live, donc rien sur Basement.':'')};
 let last=now(),saveT=0,donT=0,chatT=0;
 function tick(){const n=now();let dt=(n-last)/1000;last=n;musTick();if(dt<=0||!S.name)return paint();
  if(dt>90){if(R.live)endLive();const o=away(dt);notify('va','Pendant ton absence',`+${fmt(o.f)} abonnés, +${eur(o.c)}`)}else step(dt)
@@ -24,6 +25,7 @@ S.buffs=S.buffs.filter(b=>b.e>n);
  {const g=GOALS[S.goal];if(g&&R.gn!==S.goal&&g[1]()>=1){R.gn=S.goal;if(R.app!=='home')notify('va','Objectif : +'+eur(g[2]),'Touche pour encaisser','claim')}}
  while(S.plq<PLQ.length&&S.peak>=PLQ[S.plq][0]){const p=PLQ[S.plq++];chime();if(S.plq>2)S.news=2;if(!R.live)sheet(`<div class="conf">${mk(28,i=>`<i style="left:${i*3.6}%;background:${pick(['#ffd23e','#e8553d','#2fa7c4','#ff4f6d'])};animation-delay:${rnd(0,.9).toFixed(2)}s"></i>`)}</div><h2>${fmt(p[0])} abonnés !</h2><svg class="big-p" viewBox="-1 -1 28 42" aria-hidden="true">${plaque(S.plq-1)}</svg><p><b>${p[1]}</b> est à toi. Tes revenus gagnent 3 %, pour toujours.</p><button class="btn big" data-a="shut">Je la mérite</button>`);else notify('ev',p[1],'Nouvelle récompense : +3 % de revenus, pour toujours.')}
  {const x=S.later.findIndex(q=>q.at<=n);if(x>=0&&!S.crisis){const q=S.later.splice(x,1)[0],w=MK[q.k].n;if(q.t==='R'){if(Math.random()<.75){const v=Math.max(20,cashR()*110);earn(v);chime();notify('gh',w+' s’en souvient','Ils reviennent avec un vrai contrat : +'+eur(v))}else notify('gh',w,'Finalement, ils n’ont pas donné suite.')}else{const v=Math.min(S.cash,Math.max(30,cashR()*170));S.cash-=v;notify('gh',w,'Le délai est passé, avec des intérêts : −'+eur(v))}}}
+ if(S.name&&serTick())notify('va',...serT());
  if(S.name){exTick();storyTick(n);pjTick(n);qTick(n);apTick(n);stuTick(n);echTick(n);vqTick(n);ctTick(n);vieTick(n)}if(dt<=90){conTick(n,dt);ignTick(dt)}if(S.name&&n-(R.born||n)>4e3)enzTick(n);if(S.enz.st===2&&CR[B].f>fans()*1.02){S.enz.st=3;enzMsg('enO')}
  if(S.trn&&dt<=90){S.trn.r-=dt;if(S.trn.r<=0)trEnd()}
  if(dt<=90){drTick(dt,n);hzTick(dt)}
@@ -68,7 +70,10 @@ const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(ty
  const em=x=>SK[x.k]?{n:String(x.n||'').slice(0,20).replace(/[<>&]/g,''),k:x.k,f:num(x.f,0),at:num(x.at,0),q:num(x.q,1)}:null;b.quit=(d.quit||[]).map(em).filter(Boolean).slice(0,20);b.leaks=(d.leaks||[]).map(em).filter(Boolean).slice(0,20);
  for(const x of STAFF){const k=x[0],n=b.staff[k]||0;b.tr[k]=n?Math.min(TMAX(k),Math.floor(num(d.tr?.[k],0))):0;b.ts[k]=n?num(d.ts?.[k],0):0;
   /* anciennes parties : les doublons d'une personne unique deviennent des niveaux de formation */
-  if(UNI[k]&&n>1){if(!d.tr)b.tr[k]=Math.min(10,Math.round((n-1)*.7));b.staff[k]=1}if(k==='casting')b.staff[k]=Math.min(3,n)}
+  if(UNI[k]&&n>1){if(!d.tr)b.tr[k]=Math.min(10,Math.round((n-1)*.7));b.staff[k]=1}
+  /* anciennes parties : les employés en trop sont remboursés */
+  if(n>(MAXE[k]||n)){if(k==='monteur')for(let i=MAXE[k];i<Math.min(n,80);i++)R.remb=(R.remb||0)+x[4]*1.2**i;b.staff[k]=MAXE[k]}}
+ if(R.remb)b.cash+=R.remb;b.jr={d:num(d.jr?.d,0),n:Math.min(SMAX,Math.floor(num(d.jr?.n,0))),r:num(d.jr?.r,0)};
  if(d.trn&&b.staff[d.trn.k])b.trn={k:d.trn.k,r:num(d.trn.r,1),t:num(d.trn.t,60)||60};
  for(const k in b.mood)b.mood[k]=num(d.mood?.[k],0);b.later=(d.later||[]).filter(x=>MK[x.k]&&/^[RN]$/.test(x.t)).map(x=>({k:x.k,t:x.t,at:num(x.at,0)})).slice(0,20);
  for(const k in b.enz)b.enz[k]=k==='way'?(ENZ.voies[d.enz?.way]?d.enz.way:''):num(d.enz?.[k],0);b.enz.st=Math.min(6,b.enz.st|0);
@@ -91,14 +96,14 @@ const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(ty
  const ST=x=>STY[x]?x:null,gp=(p,s0)=>p&&FORM[p.i]?{i:+p.i,r:num(p.r,1),c:num(p.c,0),t:String(p.t).slice(0,90),s:ST(p.s)||s0,au:p.au?1:undefined,vr:p.vr?1:undefined,st:SETS[p.st]?p.st:undefined,th:p.th&&scOk('M:'+p.th)?p.th:undefined,d:CR[p.d]?+p.d:undefined}:null;
  if(Array.isArray(d.ch)&&d.ch.length)b.ch=d.ch.slice(0,3).map((c,i)=>{const n=newCh(i?ST(c.k)||'humour':null,String(c.n||'').slice(0,18));n.co=COL[c.co]?+c.co:0;n.lg=LOGO[c.lg]?+c.lg:0;n.br=c.br?1:0;n.bv=num(c.bv,0);n.f=num(c.f,0);for(const k in n.x)n.x[k]=num(c.x?.[k],0);return n});
  const mt=Array.isArray(d.mt)?d.mt:[...(d.ch||[]).map((c,q)=>c?.p&&{...c.p,q}),d.prod&&{...d.prod,q:0}].filter(Boolean);   /* anciennes parties : une vidéo par chaîne */
- b.mt=mt.slice(0,8).map((p,i)=>{const x=gp(p,'humour');return x&&{...x,id:i+1,q:b.ch[p.q|0]?p.q|0:0}}).filter(Boolean);b.mtn=b.mt.length;
+ b.mt=mt.slice(0,MTMOI+MTEQ).map((p,i)=>{const x=gp(p,'humour');return x&&{...x,id:i+1,q:b.ch[p.q|0]?p.q|0:0}}).filter(Boolean);b.mtn=b.mt.length;
  b.chA=b.ch[b.chA|0]?b.chA|0:0;if(P[d.trend?.p])b.trend={p:d.trend.p,e:num(d.trend.e,0)};
  S=b;last=now();/* partie d'avant la mémoire : rien d'ancien ne remonte, et la mission en cours garde son avancée */if(!d.ev){for(const k in EVW)if(EVW[k]())S.ev[k]=2;}if(d.sjT===undefined)for(const v of VIE)if(v[1]())S.seen['w'+v[0]]=1;if(!d.mi){const o={sa:S.vids,en:S.pics,ba:S.lives},mg=(x,q)=>{if(!x?.j)return;const c=d.ev?num(d.th?.[x.th+x.j],0):o[x.j];S.mi[x.th+x.j]=Math.max(0,Math.min(x.n,Math.ceil(c-q.n0-.02)));q.n0=0};mg(pjs(),S.pj);mg(qs(),S.q)}if(!d.rl){for(const k of['sa','en','ba'])delete S.seen['t'+k];if(open_('en')&&!d.cote)S.cote=Math.min(40,S.pics*2+(S.staff.photo?15:0))}for(const f of FEAT)if(on(f[0])){S.seen['f'+f[0]]=1;if(d.gv!==5)S.seen['o'+f[0]]=1}
  if(d.gv!==5){S.gv=5;const x=GOALS.findIndex(g=>g[1]()<1);S.goal=x<0?GOALS.length:x}}
 function start(h){let d=null;try{d=JSON.parse(localStorage.getItem('influsim2'))}catch{}if(h?.S&&(!d||h.S.t>=d.t))d=h.S;
  if(d?.v===2)adopt(d);else try{R.old=String(JSON.parse(localStorage.getItem('influsim1'))?.name||'').slice(0,18)}catch{}
  if(!S.trend.e)trend();
- const s=(now()-S.t)/1000;if(S.name&&s>60)R.off=away(s);
+ const s=(now()-S.t)/1000;if(S.name){R.ser=serTick();if(s>60)R.off=away(s);if(R.remb)notify('hu','Monteurs : 5 maximum','Les autres sont remboursés : +'+eur(R.remb))}
  if(h?.app&&V[h.app]&&S.name){R.app=h.app;show(h.app)}else show('lock');last=now();save();setInterval(tick,200)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.name)save()});addEventListener('pagehide',()=>{if(S.name)save()});
 start({});

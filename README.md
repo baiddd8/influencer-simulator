@@ -13,7 +13,7 @@ Pour jouer en local, ouvre `index.html` dans un navigateur.
 | `js/noyau/` | Les réglages (`economie.js`), les outils, les dessins, la boucle du jeu et la sauvegarde |
 | `js/contenu/` | Les textes, les dialogues, les marques, les décors |
 | `js/histoire/` | Enzo, les créateurs, les projets, les quêtes |
-| `js/systemes/` | Contrats, Ratio, Vanity, messages, musique, événements, `metiers.js` (le geste de chaque employé) et `montage.js` (la file de montage) |
+| `js/systemes/` | Contrats, Ratio, Vanity, messages, musique, événements, `metiers.js` (le geste de chaque employé) , `montage.js` (la file de montage) et `serie.js` (le bonus de régularité) |
 | `js/interface/` | Les écrans et les boutons |
 | `assets/` | Icône et polices |
 | `tests/` | Les tests, lancés par GitHub à chaque envoi |
@@ -23,7 +23,7 @@ Pour jouer en local, ouvre `index.html` dans un navigateur.
 
 - Pour changer un prix ou un seuil, commence par `js/noyau/economie.js`.
 - Les fichiers partagent leurs variables et se chargent dans l'ordre de `index.html`. Un nouveau fichier doit y être ajouté au bon endroit.
-- À chaque mise en ligne, change le numéro `?v=53` partout dans `index.html`, sinon les téléphones peuvent garder d'anciens fichiers.
+- À chaque mise en ligne, change le numéro `?v=54` partout dans `index.html`, sinon les téléphones peuvent garder d'anciens fichiers.
 - La partie est enregistrée dans le navigateur, sur le téléphone. Elle ne change pas d'adresse toute seule : il faut passer par le code des Réglages.
 
 ## Tests

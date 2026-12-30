@@ -63,9 +63,9 @@ const prodK=k=>{const s=SK[k];return k==='casting'?`écarts de style −${Math.r
 const TEW={gf:3,sa:4,en:.4,ba:1.2};
 function conseil(){const pl=staffN()<HOME[S.home][3],L=[];
  /* les montages s'entassent : un monteur d'abord */
- if(pl&&mtV()<1&&(S.staff.monteur||0)<MTEQ&&S.peak>=SK.monteur[6]&&S.cash>=price('monteur'))return{p:'sa',k:'monteur',h:1,c:price('monteur'),v:1};
+ if(pl&&mtV()<1&&!plein('monteur')&&S.peak>=SK.monteur[6]&&S.cash>=price('monteur'))return{p:'sa',k:'monteur',h:1,c:price('monteur'),v:1};
  for(const s of STAFF){const k=s[0],n=S.staff[k]||0;if(S.peak<s[6]||!open_(s[3]))continue;
-  if(pl&&k!=='casting'&&!(UNI[k]&&n)&&!(k==='cousin'&&S.enz.st))L.push({p:s[3],k,h:1,c:price(k),g:1/(price(k)+S.cash*.1)});
+  if(pl&&k!=='casting'&&!plein(k)&&!(UNI[k]&&n)&&!(k==='cousin'&&S.enz.st))L.push({p:s[3],k,h:1,c:price(k),g:1/(price(k)+S.cash*.1)});
   if(n&&on('form')&&!S.trn&&tl(k)<TMAX(k))L.push({p:s[3],k,h:0,c:trCost(k),g:.25*n/(trCost(k)+S.cash*.1)})}
  const w=p=>STAFF.reduce((a,s)=>s[3]===p?a+teP(s[0]):a,0)/TEW[p],v=x=>x.g/(.5+w(x.p)),o=L.filter(x=>x.c<=S.cash).sort((a,b)=>v(b)-v(a))[0];
  return o||(!pl&&S.home<5&&(S.trn||!L.length)?{ev:1}:L.sort((a,b)=>a.c-b.c)[0]||(S.trn?{f:1}:null))}
@@ -81,7 +81,7 @@ function empSheet(k,keep){const s=SK[k],n=S.staff[k]||0,L=tl(k),mx=TMAX(k),busyT
  <div class="effs"><div>Production<b>${prodK(k)}</b></div><div>Réseau<b>${P[s[3]].n}</b></div><div>Niveau<b>${L} / ${mx}</b></div></div>${lvBar(k)}
  <div class="job"><p><b>Son travail</b>${GESL[k]}</p>${PAUSE.has(k)?`<button class="btn" data-a="nomo:${k}" aria-pressed="${!!S.nomo[k]}">${S.nomo[k]?'Reprendre':'Pause'}</button>`:''}</div>
  ${!on('form')?'<p class="note">La formation s’ouvre à 100 abonnés.</p>':busyT?`<div class="trn" style="margin:0"><b>En formation</b><br>Encore <span data-t="trl"></span>. Production divisée par deux.<i data-w="trn"></i></div>`:L>=mx?'<p><b>Niveau maximum.</b> Il n’y a plus rien à apprendre ici.</p>':`${apresF(k)}<button class="btn big buy" style="--a:#1463c4" data-a="train:${k}" data-can="train:${k}"><i data-w="buy:train:${k}"></i><span>Former${n>1?' l’équipe':''} · ${eur(trCost(k))}</span><small data-t="wait:train:${k}"></small></button><p class="note">Dure ${dur(trTime(k)).replace(' min 00',' min')}, production divisée par deux pendant ce temps.</p>`}
- <div><b>Bonus de formation</b>${PERK[k].map(p=>`<div class="perk ${L>=p[0]?'on':''}"><b>${L>=p[0]?'✓ Actif':'Niveau '+p[0]}</b><span>${p[1]}</span></div>`).join('')}${!UNI[k]&&nm&&k!=='casting'?`<div class="perk"><b>À ${nm}</b><span>Toute l’équipe produit 35 % de plus</span></div>`:''}</div>
+ <div><b>Bonus de formation</b>${PERK[k].map(p=>`<div class="perk ${L>=p[0]?'on':''}"><b>${L>=p[0]?'✓ Actif':'Niveau '+p[0]}</b><span>${p[1]}</span></div>`).join('')}${!UNI[k]&&nm&&!MAXE[k]?`<div class="perk"><b>À ${nm}</b><span>Toute l’équipe produit 35 % de plus</span></div>`:''}</div>
  ${on('fire')?`<button class="btn big" style="--a:#ffe3e3;--ai:#96141d" data-a="fire:${k}">Se séparer${UNI[k]?' '+deN(who(k)):n>1?' de quelqu’un':''}</button>`:''}<button class="btn big" style="--a:#e3e5e9;--ai:#17181b" data-a="shut">Fermer</button>`,keep);paint()}
 const FIRE=q=>q===1?2:Math.ceil(q*1.6);
 const crea=(i,e)=>petit(figure(CRK[i],e));

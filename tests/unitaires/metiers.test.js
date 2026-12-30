@@ -85,3 +85,22 @@ test('sans patron pendant 3 minutes, l’équipe travaille moitié moins', () =>
   jeu('S.pot={};R.toi=now()-4*6e4;pots(10)');
   assert.ok(Math.abs(jeu('S.pot.modo') / avec - .5) < .01);
 });
+
+test('jamais plus de cinq monteurs, et les parties qui en avaient plus sont remboursées', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';S.home=5;S.cash=1e9;S.peak=1e6;S.staff.monteur=5");
+  assert.equal(jeu("CAN.staff('monteur')"), false);
+  const vieux = chargerJeu({ ...JSON.parse(jeu('JSON.stringify(DEF())')), name: 't', staff: { monteur: 12 }, cash: 0, t: Date.now() });
+  assert.equal(vieux('S.staff.monteur'), 5);
+  assert.ok(vieux('S.cash') > 0);
+});
+
+test('le lien collé dans le groupe ouvre le produit demandé', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';S.peak=5e5;S.staff={stage:3,monteur:1,photo:1};S.wish={k:'caf',at:0,g:0};stu([...WISH.caf[0],lienS('caf')])");
+  assert.match(jeu('gHtml(S.msgs[0].tx)'), /data-a="voir:caf"/);
+  assert.match(jeu('demC()'), /id="o-caf"/);
+  assert.doesNotMatch(jeu('gTxt(S.msgs[0].tx)'), /caf:/);
+  jeu('S.off.caf=1');
+  assert.match(jeu('gHtml(S.msgs[0].tx)'), /Livré/);
+});

@@ -44,7 +44,7 @@ const LV=[
  {n:'Correct',min:50,g:1,fee:1,loss:1,risk:.04,yes:.8,col:'#8fe3e0',d:'Rien à te reprocher. Enfin, rien de prouvé.'},
  {n:'Irréprochable',min:75,g:1.2,fee:1.1,loss:.6,risk:0,yes:.97,col:'#ffd23e',d:'Les grandes marques t’appellent. Ta mère aussi, plus fière.'}];
 const TIER=[['Inconnu',0],['Petit compte',1000],['Créateur',10000],['Star du web',100000],['Célébrité',1e6],['Phénomène mondial',3e7]];
-const DEF=()=>({v:2,mt:[],mtn:0,pot:{},nomo:{},av:null,ex:[],t:Date.now(),name:'',cash:0,f:{gf:0,sa:0,en:0,ba:0},peak:0,staff:{},gear:{phone:0,cam:0,light:0,mic:0,kit:0},home:0,karma:50,klog:[],dirt:[],ads:[],crisis:null,taps:0,vids:0,pics:0,lives:0,colls:0,earned:0,goal:0,msgs:[],used:{},seen:{},buffs:[],trend:{p:'gf',e:0},com:0,comN:0,debt:0,snd:1,posts:[],vlist:[],prod:null,liveCd:0,liveLog:[],film:8,filmT:0,cardCd:0,lastPost:0,answered:0,plq:0,rel:{},ccd:{},collab:null,ch:[newCh()],chA:0,cf:{},cg:{},hot:{},ab:{},sched:[],assoc:null,mood:{L:0,F:0,P:0},later:[],quit:[],leaks:[],leak:null,tail:[],mon:{},pr:{},deal:{},code:null,cans:0,vno:0,shoot:null,spec:null,defi:null,retard:[],hz:{a:[],b:[],ta:0,tb:0,ib:10},src:[],ech:[],vq:[],evm:null,game:null,ctm:{},riv:null,feed:[],dw:0,dl:0,vib:1,wp:0,mus:1,volM:.7,volS:.7,sj:null,sjT:0,off:{desk:0,sofa:0,scr:0,lap:0,tel:0,caf:0},offb:0,offn:0,wish:null,wl:'',stT:0,bvT:0,cat:0,vx:15,am:{},chap:{},apq:[],mi:{},ev:{},q:null,qd:{},qw:0,ft:null,lt:{},biz:{},pj:{i:0,s:-1,a:[],q:0,r:0,c:1,w:1,n0:0,e:0,l:''},stL:0,news:0,v7:1,cote:0,conN:0,rl:1,enz:{ig:0,st:0,way:'',t0:0,next:0,a:0,d:0,lost:0,kept:0,res:0,b:0,f:0,no:0,pr:0},gv:5,capN:Math.random()*400|0,lastPic:0,cons:0,tr:{},ts:{},trn:null,play:0});
+const DEF=()=>({v:2,mt:[],mtn:0,pot:{},nomo:{},jr:{d:0,n:0,r:0},av:null,ex:[],t:Date.now(),name:'',cash:0,f:{gf:0,sa:0,en:0,ba:0},peak:0,staff:{},gear:{phone:0,cam:0,light:0,mic:0,kit:0},home:0,karma:50,klog:[],dirt:[],ads:[],crisis:null,taps:0,vids:0,pics:0,lives:0,colls:0,earned:0,goal:0,msgs:[],used:{},seen:{},buffs:[],trend:{p:'gf',e:0},com:0,comN:0,debt:0,snd:1,posts:[],vlist:[],prod:null,liveCd:0,liveLog:[],film:8,filmT:0,cardCd:0,lastPost:0,answered:0,plq:0,rel:{},ccd:{},collab:null,ch:[newCh()],chA:0,cf:{},cg:{},hot:{},ab:{},sched:[],assoc:null,mood:{L:0,F:0,P:0},later:[],quit:[],leaks:[],leak:null,tail:[],mon:{},pr:{},deal:{},code:null,cans:0,vno:0,shoot:null,spec:null,defi:null,retard:[],hz:{a:[],b:[],ta:0,tb:0,ib:10},src:[],ech:[],vq:[],evm:null,game:null,ctm:{},riv:null,feed:[],dw:0,dl:0,vib:1,wp:0,mus:1,volM:.7,volS:.7,sj:null,sjT:0,off:{desk:0,sofa:0,scr:0,lap:0,tel:0,caf:0},offb:0,offn:0,wish:null,wl:'',stT:0,bvT:0,cat:0,vx:15,am:{},chap:{},apq:[],mi:{},ev:{},q:null,qd:{},qw:0,ft:null,lt:{},biz:{},pj:{i:0,s:-1,a:[],q:0,r:0,c:1,w:1,n0:0,e:0,l:''},stL:0,news:0,v7:1,cote:0,conN:0,rl:1,enz:{ig:0,st:0,way:'',t0:0,next:0,a:0,d:0,lost:0,kept:0,res:0,b:0,f:0,no:0,pr:0},gv:5,capN:Math.random()*400|0,lastPic:0,cons:0,tr:{},ts:{},trn:null,play:0});
 let S;
 const now=()=>Date.now();
 const fans=()=>PK.reduce((a,k)=>a+S.f[k],0);
@@ -53,6 +53,8 @@ const lvl=()=>S.karma>=75?3:S.karma>=50?2:S.karma>=25?1:0;
 const tier=(f=fans())=>{let i=0;while(TIER[i+1]&&f>=TIER[i+1][1])i++;return i};
 const staffN=()=>STAFF.reduce((a,s)=>a+(S.staff[s[0]]||0),0)+S.quit.reduce((a,x)=>a+x.q,0);   /* une démission en cours occupe encore sa place */
 /* personnes qui n'existent qu'en un seul exemplaire, et leur prénom */
+/* certains métiers ont un nombre maximum. Mesuré par simulation : au-delà de 5 monteurs, on ne gagne presque plus de temps */
+const MAXE={monteur:5,casting:3},plein=k=>(S.staff[k]||0)>=(MAXE[k]||Infinity);
 const UNI={cousin:'Enzo',photo:'Camille',agent:'Agent Genhar',algo:'Numéro 7'};
 const TMAX=k=>UNI[k]?10:5;                                 /* niveaux de formation */
 const tl=k=>S.staff[k]?S.tr[k]||0:0;
@@ -80,7 +82,7 @@ const mile=n=>1.35**[10,25,50,75].filter(x=>n>=x).length;
 const regul=()=>now()-S.lastPost<3e5?1.2:1;            /* publier souvent accélère la croissance */
 /* le poids d'un métier dans l'équipe : une personne = 1, chaque niveau de formation ajoute un quart */
 const teP=k=>(S.staff[k]||0)*(1+.25*tl(k));
-const glob=()=>1.12**S.home*(1+.1*S.com)*LV[lvl()].g*regul()*drM()*(S.mood.L>now()?.7:1);
+const glob=()=>1.12**S.home*(1+.1*S.com)*LV[lvl()].g*regul()*serM()*drM()*(S.mood.L>now()?.7:1);
 const gearM=p=>{const k=Object.keys(GEAR).find(k=>GEAR[k].p===p);return k?1.25**S.gear[k]:1};
 const buff=p=>Math.min(3,S.buffs.reduce((m,b)=>b.e>now()&&(b.p==='*'||b.p===p)?m*b.m:m,1)*(S.trend.p===p&&S.trend.e>now()?(has('algo',3)?1.7:1.5):1));
 const raw=p=>STAFF.reduce((a,s)=>s[3]===p?a+(S.staff[s[0]]||0)*s[5]*(UNI[s[0]]?1:mile(S.staff[s[0]]||0))*trM(s[0]):a,0)*(1+(S.offb||0));
@@ -152,13 +154,16 @@ const comGain=()=>Math.floor((fans()/1e7)**.4);
 function earn(c,k='pub'){if(k)src(k,c);S.earned+=c;if(S.debt>0){const r=Math.min(S.debt,c/2);S.debt-=r;c-=r}S.cash+=c}
 function gain(p,n){S.f[p]+=n;const t=fans();if(t>S.peak)S.peak=t}
 function lose(pct){let n=0;for(const p of PK){const x=S.f[p]*Math.min(.5,pct/100);S.f[p]-=x;n+=x}for(const c of S.ch)c.f*=1-Math.min(.5,pct/100);return n}
-/* quand le jeu est fermé : l'équipe travaille à 10 %, pendant les heures permises par le logement,
-   et ne peut pas rapporter plus de 20 % d'abonnés par absence (la moitié du temps = la moitié du plafond) */
-const OFF_R=.1,OFF_MAX=.2;
-function idle(sec){const h=HOME[S.home][4]*3600,t=Math.min(sec,h),b=has('ferme',5)?1.25:has('ferme',3)?1.1:1,q=t*OFF_R*b/60,
-  lim=Math.max(20,fans()*OFF_MAX)*b*t/h,k=Math.min(1,lim/Math.max(1e-9,rateAll(0)*q*60));
- for(let i=0;i<60;i++){for(const p of PK)gain(p,rate(p,0)*q*k);earn(cashR()*q,'')}
- S.filmT+=sec;while(S.filmT>=FILMT()&&S.film<FILM()){S.filmT-=FILMT();S.film++}if(S.film>=FILM())S.filmT=0}
+/* quand le jeu est fermé, chaque appli vit à son rythme : [force au départ, durée de vie en heures].
+   Goldfish retombe en deux ou trois heures, Envy en une demi-journée, SkipAd baisse très lentement.
+   Basement, c'est du direct : sans live, rien. Le logement fixe le nombre d'heures payées,
+   et une absence ne rapporte jamais plus de 20 % d'abonnés (la moitié du temps = la moitié du plafond) */
+const OFFA={gf:[.2,1],sa:[.15,12],en:[.12,3],ba:[0,1]},OFF_MAX=.2;
+const offW=(p,h)=>OFFA[p][0]*OFFA[p][1]*(1-Math.exp(-h/OFFA[p][1]));   /* heures de travail normal que vaut l'absence */
+function idle(sec){const H=HOME[S.home][4],h=Math.min(sec/3600,H),b=has('ferme',5)?1.25:has('ferme',3)?1.1:1,x=1+dealV()+codeV(),d={};
+ const g=PK.map(p=>[p,rate(p,0)*3600*offW(p,h)*b]),k=Math.min(1,Math.max(20,fans()*OFF_MAX)*b*h/H/Math.max(1e-9,g.reduce((a,q)=>a+q[1],0)));
+ for(const p of PK)d[p]=cashP(p)*x*3600*offW(p,h)*b;for(const[p,v]of g)gain(p,v*k);for(const p of PK)earn(d[p],'');
+ S.filmT+=sec;while(S.filmT>=FILMT()&&S.film<FILM()){S.filmT-=FILMT();S.film++}if(S.film>=FILM())S.filmT=0;return d}
 /* les abonnés et l'argent de l'équipe attendent un geste : voir systemes/metiers.js */
 function step(dt,b=1){if(b){pots(dt);autoTick(dt)}else for(const p of PK)gain(p,rate(p,b)*dt);if(b&&dt<=90){for(const p of PK)src(p,(cashP(p)-(p==='ba'&&mon('ba')?teamC():0))*dt);const B=cashB()-(mon('ba')?teamC():0),z=bizV();src('pj',B*z*dt);src('pub',(cashR()-teamA()-B*(1+z))*dt)}earn((cashR()-(b?teamA():0))*dt,'');if(b){const x=tailR();gain('sa',x.f*dt);earn(x.c*dt,'sa')}
  if(S.crisis&&b)lose(S.crisis.h*DRA.perte*dt);                                 /* un drama à 50° coûte environ 0,9 % par minute */

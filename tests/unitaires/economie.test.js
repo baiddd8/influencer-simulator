@@ -86,3 +86,21 @@ test('les bonnes marques paient mieux avec la notoriété, les louches non', () 
   for (const k of ['form', 'land', 'mob', 'rug', 'casi']) assert.equal(prix(5e7, k), 1, k);
   assert.ok(jeu("['form','land','mob','rug','casi'].every(k=>MK[k])"));
 });
+
+test('absence : SkipAd dure, Goldfish retombe vite, Basement ne rapporte rien', () => {
+  const jeu = chargerJeu();
+  const heures = (p, a, b) => jeu(`offW('${p}',${b})-offW('${p}',${a})`);
+  assert.ok(heures('gf', 5, 6) < heures('gf', 0, 1) * .02);
+  assert.ok(heures('sa', 5, 6) > heures('sa', 0, 1) * .6);
+  assert.equal(heures('ba', 0, 6), 0);
+  assert.equal(jeu("S=DEF();S.home=5;for(const p of PK){gain(p,1e5);S.mon[p]=1}S.staff.modo=5;idle(36e3).ba"), 0);
+});
+
+test('la série monte chaque jour, un jour raté retire un cran', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();serTick()");
+  const jour = saut => jeu(`S.jr.d=jourN()-${saut};serTick();S.jr.n`);
+  assert.deepEqual([jour(1), jour(1), jour(1), jour(2), jour(1)], [2, 3, 4, 3, 4]);
+  assert.equal(jour(40), 1);
+  assert.equal(jeu('serTick()'), 0);
+});

@@ -1,7 +1,7 @@
 /* ========== MONTAGE : une seule file, sur SkipAd ==========
    S.mt contient toutes les vidéos en cours de montage ; une collab (S.collab) et un tournage spécial (S.shoot) comptent aussi.
    Une personne s'occupe d'une vidéo : toi, plus un par monteur. S'il y a plus de vidéos que de personnes, tout ralentit. */
-const MTMOI=3,MTEQ=3;                                      /* vidéos à toi en même temps, vidéos lancées par les monteurs */
+const MTMOI=3,MTEQ=MAXE.monteur;                                      /* vidéos à toi en même temps, vidéos lancées par les monteurs */
 const mtMoi=()=>S.mt.filter(p=>!p.au);
 const mtNb=()=>S.nomo.monteur?0:S.staff.monteur||0;                /* monteurs au travail */
 const mtMain=()=>1+mtNb();                   /* personnes qui montent */

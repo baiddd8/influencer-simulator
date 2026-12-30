@@ -93,7 +93,7 @@ const GES={
 const GESL={
  cousin:'Poste sur Goldfish à ta place.',
  stage:'Poste sur Goldfish à ta place.',
- monteur:'Chacun monte une vidéo SkipAd à ta place. Les tiennes rapportent plus.',
+ monteur:'Chacun monte une vidéo SkipAd à ta place. Les tiennes rapportent plus. 5 monteurs maximum.',
  photo:'Prend une photo sur Envy quand ton stockage est plein.',
  casting:'Invite un créateur et organise la collab. Évite les créateurs risqués.',
  mini:'Choisit l’idée et la miniature des vidéos lancées par ton monteur.',

@@ -30,13 +30,13 @@ const gl=x=>nmx(x||'').split('<br>').map(l=>{const q=l.match(/^<b>([^<]+) :<\/b>
 const gFace=w=>{const i=w==='Enzo'?-1:CR.findIndex(c=>c.n===w);return`<span class="gav">${i>=0?face(i):PASS[w]?visage(PASS[w]):STK[w]&&w!=='Enzo'?mug(STK[w]):w==='Enzo'?visage('enzo'):bFace(w==='Lolo'?1:0)}</span>`};
 /* les deux bananes, une par une */
 const bFace=i=>portrait(figure('banane'),'#ff9dbd',i?'262 160 380 380':'-10 110 380 380');
-const gTxt=x=>{const l=gl(x).filter(q=>q[0]!=='React'&&q[0]!=='Groupe').at(-1);return l?l[0]+' : '+l[1]:''};
+const gTxt=x=>{const l=gl(x).filter(q=>!/^(React|Groupe|Lien)$/.test(q[0])).at(-1);return l?l[0]+' : '+l[1]:''};
 /* n lignes visibles, puis « untel écrit » si ty ; nw : la dernière ligne vient d'arriver */
-function gHtml(x,n=99,ty,nw){const L=gl(x);let o='',p='';L.slice(0,n).forEach(([w,t],i)=>{const a=nw&&i===n-1?' new':'';if(w==='React')return;if(w==='Groupe'){o+=`<p class="gsys${a}">${t}</p>`;p='';return}const f=w!==p,e=L[i+1]?.[0]!==w||i===n-1;o+=`<div class="grow${a}">${e?gFace(w):'<span class="gav no"></span>'}<div>${f?`<b class="gn ${w}">${w}</b>`:''}<div class="bub">${t}</div></div></div>`;p=w});
- const t=ty&&L[n];if(t&&!/React|Groupe/.test(t[0]))o+=`<div class="grow new">${gFace(t[0])}<div><b class="gn ${t[0]}">${t[0]} écrit…</b><div class="bub dots"><i></i><i></i><i></i></div></div></div>`;return o}
+function gHtml(x,n=99,ty,nw){const L=gl(x);let o='',p='';L.slice(0,n).forEach(([w,t],i)=>{const a=nw&&i===n-1?' new':'';if(w==='React')return;if(w==='Lien'){o+=lienH(t);p='';return}if(w==='Groupe'){o+=`<p class="gsys${a}">${t}</p>`;p='';return}const f=w!==p,e=L[i+1]?.[0]!==w||i===n-1;o+=`<div class="grow${a}">${e?gFace(w):'<span class="gav no"></span>'}<div>${f?`<b class="gn ${w}">${w}</b>`:''}<div class="bub">${t}</div></div></div>`;p=w});
+ const t=ty&&L[n];if(t&&!/React|Groupe|Lien/.test(t[0]))o+=`<div class="grow new">${gFace(t[0])}<div><b class="gn ${t[0]}">${t[0]} écrit…</b><div class="bub dots"><i></i><i></i><i></i></div></div></div>`;return o}
 const gReact=(x,n=99)=>{const q=gl(x).slice(0,n).find(l=>l[0]==='React');return q?`<i class="grea">${q[1]}</i>`:''};
 /* fait arriver les lignes une par une ; renvoie le temps total */
-function gPlay(x,go,t){gl(x).forEach(([w,tx],i)=>{const sy=/React|Groupe/.test(w);setTimeout(()=>go(i,1),t);t+=sy?420:380+Math.min(900,tx.length*16);setTimeout(()=>{if(go(i+1,0)&&!sy)beep(w==='Lolo'?520:620,.05)},t);t+=160});return t}
+function gPlay(x,go,t){gl(x).forEach(([w,tx],i)=>{const sy=/React|Groupe|Lien/.test(w);setTimeout(()=>go(i,1),t);t+=sy?420:380+Math.min(900,tx.length*16);setTimeout(()=>{if(go(i+1,0)&&!sy)beep(w==='Lolo'?520:620,.05)},t);t+=160});return t}
 const turns0=m=>m.log?m.log:m.a!=null?[talk(m)]:[],turns=m=>vKeys.has(m.k)?turns0(m).map((t,j)=>({...t,rep:t.rep&&(t.dit?t.rep:relR(m,t.rep,j))})):turns0(m);
 const lastLine=m=>{const l=turns(m).at(-1),c=m.a!=null&&!m.log?talk(m).ctx:m.ctx;return(isG(m)&&l?.rep?gTxt(l.rep):l?.rep)||c||'Vu'};
 const say=(k)=>fresh('nm'+k,NM_[k]);
