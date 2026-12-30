@@ -16,14 +16,14 @@ const mtV=()=>Math.min(1,mtMain()/Math.max(1,mtN()));      /* vitesse de chaque 
 const mtPlein=()=>mtMoi().length>=MTMOI&&mtLibre()<=0;
 /* la vidéo affichée en grand : celle que tu as touchée, sinon la tienne, sinon la première */
 const mtSel=()=>S.mt.find(p=>p.id===R.mv)||mtMoi()[0]||S.mt[0]||null;
-function mtAdd(o){const i=o.i??R.fmt,p={id:(S.mtn=(S.mtn||0)+1),q:S.chA,c:0,h:S.home,...o,i,r:FORM[i][1]*vT()};S.mt.push(p);if(!o.au){R.mv=p.id;mtPrend()}return p}
+function mtAdd(o){const i=o.i??R.fmt,p={id:(S.mtn=(S.mtn||0)+1),q:0,c:0,h:S.home,...o,i,r:FORM[i][1]*vT()};S.mt.push(p);if(!o.au){R.mv=p.id;mtPrend()}return p}
 /* fait avancer tous les montages de `sec` secondes */
 function mtTick(sec,loin){const v=mtV();let fini=0;for(const p of[...S.mt]){p.r-=sec*v;if(p.r<=0){finish(p,loin||p.au&&R.app!=='sa');fini=1}}if(S.collab){S.collab.r-=sec*v;if(S.collab.r<=0)colEnd(loin)}return fini}
 /* temps réel restant, en comptant le ralentissement */
 const mtR=r=>r/mtV();
 
 /* ---------- l'affichage ---------- */
-const mtQui=p=>S.ch.length>1?chName(S.ch[p.q]||S.ch[0]):'Par toi';
+const mtQui=()=>'Par toi';
 function mtHaut(){const p=mtSel(),n=mtN(),c=S.collab,z=S.shoot,v=mtV(),eq=mtLeurs().slice(0,Math.max(0,mtNb()-(c?.mo?1:0)));if(!n&&!mtNb())return'';
  const grand=p?`<button class="player" data-a="cut" aria-label="Accélérer le montage"><div class="scene">${room(p.h??S.home,{mood:'shock',graine:p.t,vb:FACE,duo:p.d,prop:p.th,set:p.st})}</div><span class="tps" data-t="ptps"></span><i class="fil"><i data-w="prod"></i></i></button><div class="tit"><b>${esc(p.t)}</b><p class="note" data-t="prem"></p></div>`:'';
  const li=(img,t,q,tt,ww,a)=>`<${a?`button data-a="${a}"`:'div'} class="mtr"><div class="th">${img}</div><div><b>${esc(t)}</b><span class="note">${q} · <span data-t="${tt}"></span></span><i class="fil"><i data-w="${ww}"></i></i></div></${a?'button':'div'}>`;

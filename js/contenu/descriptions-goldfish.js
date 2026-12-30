@@ -202,9 +202,9 @@ const NM=['xX_Tartine_Xx','JeanMich67','lune.sombre','PatéEnCroûte','Kev1n','m
 const NC=['#ffd23e','#7fe9ff','#ff8fb0','#a5e88f','#ff9d5c'];
 const GOALS=[
  ['Poste 15 vidéos sur Goldfish',()=>S.taps/15,15],
- [()=>S.comN?'Recrute quelqu’un sur Humbled':'Recrute ton petit cousin sur Humbled',()=>S.comN?staffN():S.staff.cousin||0,10],
+ ['Recrute ton petit cousin sur Humbled',()=>S.staff.cousin||0,10],
  ['Réponds à ton premier message sur Ghosted',()=>S.answered,15],
- [()=>S.comN?'Forme quelqu’un sur Humbled':'Forme ton petit cousin sur Humbled',()=>S.comN?Object.values(S.tr).reduce((a,x)=>a+x,0):S.tr.cousin||0,15],
+ ['Forme ton petit cousin sur Humbled',()=>S.tr.cousin||0,15],
  ['Achète un nouveau téléphone sur Hoarder',()=>S.gear.phone,25],
  ['Active la monétisation de Goldfish : 500 abonnés',()=>mon('gf')?1:Math.min(.95,S.f.gf/MON.gf),25],
  ['Installe SkipAd en gagnant des abonnés',()=>S.peak/1000,30],
@@ -226,7 +226,7 @@ const GOALS=[
  ['Emménage dans l’appart en briques',()=>S.home/2,6000],
  ['Décroche la plaque d’or : 1 million d’abonnés',()=>S.peak/1e6,15000],
  ['Ouvre un restaurant avec Bankrupt',()=>S.pj.i>1?1:S.pj.i<1?0:Math.max(0,S.pj.s)/PJ[1].st.length,20000,'pj'],
- ['Ouvre ta première sous-chaîne',()=>S.ch.length-1,12000],
+ ['(ancien objectif, gardé pour ne pas décaler les parties)',()=>0,1],
  ['Tourne avec 6 créateurs différents',()=>Object.keys(S.rel).length/6,25000],
  ['Emménage dans le loft-studio',()=>S.home/3,60000],
  ['Plaque de diamant : 10 millions d’abonnés',()=>S.peak/1e7,120000],
@@ -237,3 +237,6 @@ const GOALS=[
  ['Dépasse Presse-Agrume',()=>fans()/CR[11].f,1.2e6],
  ['Installe-toi dans ta tour',()=>S.home/5,3e6],
  ['Détrône Un œuf et deviens n° 1 mondial',()=>fans()/CR[12].f,2e7]];
+/* objectifs sautés sans être montrés : ceux d'Enzo dès qu'il n'est plus là, et l'ancien objectif des sous-chaînes */
+const GSAUT=[[1,()=>enzPas()],[3,()=>enzPas()],[25,()=>1]];
+function goalSuit(){while(GSAUT.some(([i,f])=>i===S.goal&&f()))S.goal++}

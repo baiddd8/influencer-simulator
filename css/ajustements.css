@@ -36,11 +36,6 @@ details{margin-top:14px}summary{min-height:44px;display:flex;align-items:center;
 .crew{display:grid;justify-items:center;gap:0}.fire{min-width:48px;min-height:44px;font-size:13px;font-weight:800;color:#a3202b;text-decoration:underline;text-underline-offset:3px}
 .up{color:#8ff0b5;font-style:normal}.dn{color:#ff9d94;font-style:normal}
 .risk{font-weight:800}.risk.r0{color:#0c6b3d}.risk.r1{color:#8a5a00}.risk.r2{color:#b3202b}
-.chs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:2px 16px 8px;flex:none}
-.chs button{min-height:74px;border-radius:16px;background:#f1f2f4;display:grid;justify-items:center;align-content:center;gap:3px;font-size:13px;font-weight:700;color:#4b4f59;position:relative;padding:5px 3px}
-.chs button.on{background:#17181b;color:#fff}.chs :is(svg,img){width:38px;height:38px;border-radius:50%}.chs span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 3px}
-.chs em{position:absolute;top:5px;right:7px;width:14px;height:14px;border-radius:50%;background:#ffd23e;border:2px solid #17181b}
-.chs .plus{width:38px;height:38px;border-radius:50%;border:2px dashed #9297a3;display:grid;place-items:center;font-size:22px;line-height:1}
 .chh{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:10px 0 4px}
 .lean{height:10px;border-radius:5px;overflow:hidden;display:flex;background:#e3e5e9;margin-top:5px}.lean i{height:100%}
 .pickr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pickr.c6{grid-template-columns:repeat(6,1fr)}

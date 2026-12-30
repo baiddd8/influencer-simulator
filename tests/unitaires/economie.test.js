@@ -196,10 +196,21 @@ test('à la deuxième partie, Enzo a sa chaîne : on ne peut plus l’embaucher,
     assert.equal(jeu("CAN.staff('cousin')"), false);
     jeu('S.peak=100');
     assert.equal(jeu("['rtA','rtB','rtC'].filter(ripe).join()"), msg);
-    assert.ok(!/cousin/.test(jeu('GOALS[1][0]()')));
+    for (const g of [1, 3, 25]) assert.ok(jeu(`S.goal=${g};goalSuit();S.goal`) > g, 'objectif dépassé encore affiché');
+    assert.ok(jeu('CR[B].f') >= 2e5, 'Banane Studio manque au classement');
   }
   const vieux = chargerJeu(null, { t: 1.8e12, graine: 5 });
   vieux("S=DEF();S.name='t';S.av={...AV0};S.comN=1;S.staff.cousin=1;S.cash=0;const d=JSON.parse(JSON.stringify(S));adopt(d)");
   assert.equal(vieux('S.staff.cousin'), 0);
   assert.equal(vieux('S.cash'), 15);
+});
+
+test('les versions : une base commune, puis des écarts à partir de la partie N', () => {
+  const jeu = chargerJeu();
+  const lu = n => jeu(`S=DEF();S.comN=${n - 1};selon({1:'a',2:'b',4:'d'})`);
+  assert.equal([1, 2, 3, 4, 9].map(lu).join(''), 'abbdd');
+  jeu("S=DEF();S.peak=100;S.lt={}");
+  for (const [n, m] of [[1, ''], [2, 'rtC'], [3, 'rtD'], [4, 'rtF'], [7, 'rtF']])
+    assert.equal(jeu(`S.comN=${n - 1};['rtA','rtB','rtC','rtD','rtF'].filter(ripe).join()`), m);
+  assert.equal(jeu("S.comN=2;retour();S.feed.length>1&&RETD().length"), 3);
 });

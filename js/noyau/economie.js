@@ -19,7 +19,7 @@ const STAFF=[
  ['ferme','Ferme à clics','400 téléphones dans un hangar.','gf',500000,1500,1e7],
  ['algo','Ex-ingénieur de l’algorithme','Il sait des choses.','sa',1.4e6,700,5e7]];
 /* ordre d'arrivée des mécaniques : clé, abonnés requis, icône, titre, explication */
-const FEAT=[['gh',60,'gh','Ghosted','On t’écrit ! Tes réponses comptent.'],['form',100,'hu','la formation','Forme ton équipe : elle gagne plus et débloque des bonus.'],['ho',150,'ho','Hoarder','Achète un meilleur téléphone.'],['ra',500,'ra','Ratio','Tous les dramas. Bientôt les tiens.'],['sa',1000,'sa','SkipAd','Des vidéos qui rapportent longtemps.'],['ev',2000,'ev','Oxybed','Quitte la chambre, agrandis l’équipe.'],['va',3500,'va','Vanity','Ta réputation et le classement mondial.'],['en',5000,'en','Envy','De belles photos pour attirer les marques.'],['col',10000,'gh','les créateurs','Tourne avec eux, depuis Ghosted.'],['fire',18000,'hu','les départs','Tu peux te séparer d’un employé.'],['pj',20000,'pj','Bankrupt','Lance ta première boîte. Ta grande aventure commence.'],['ba',30000,'ba','Basement','De l’argent en direct, depuis ton sous-sol.'],['brand',50000,'sa','le branding','Donne une image à ta chaîne.'],['sc',100000,'va','les scandales des autres','Choisis bien avec qui tu tournes.'],['sub',1e6,'sa','les sous-chaînes','Un deuxième style, en parallèle.'],['com',1e6,'va','la pause','Disparais pour mieux revenir.']];
+const FEAT=[['gh',60,'gh','Ghosted','On t’écrit ! Tes réponses comptent.'],['form',100,'hu','la formation','Forme ton équipe : elle gagne plus et débloque des bonus.'],['ho',150,'ho','Hoarder','Achète un meilleur téléphone.'],['ra',500,'ra','Ratio','Tous les dramas. Bientôt les tiens.'],['sa',1000,'sa','SkipAd','Des vidéos qui rapportent longtemps.'],['ev',2000,'ev','Oxybed','Quitte la chambre, agrandis l’équipe.'],['va',3500,'va','Vanity','Ta réputation et le classement mondial.'],['en',5000,'en','Envy','De belles photos pour attirer les marques.'],['col',10000,'gh','les créateurs','Tourne avec eux, depuis Ghosted.'],['fire',18000,'hu','les départs','Tu peux te séparer d’un employé.'],['pj',20000,'pj','Bankrupt','Lance ta première boîte. Ta grande aventure commence.'],['ba',30000,'ba','Basement','De l’argent en direct, depuis ton sous-sol.'],['brand',50000,'sa','le branding','Donne une image à ta chaîne.'],['sc',100000,'va','les scandales des autres','Choisis bien avec qui tu tournes.'],['com',1e6,'va','la pause','Disparais pour mieux revenir.']];
 const FK=Object.fromEntries(FEAT.map(f=>[f[0],f]));
 const on=k=>!FK[k]||S.peak>=FK[k][1];
 const SK=Object.fromEntries(STAFF.map(s=>[s[0],s]));
@@ -114,12 +114,11 @@ const tapC=()=>!mon('gf')?0:.012+cashR()*.003;
 const price=(k,n=1)=>UNI[k]?SK[k][4]:k==='casting'?900*5**(S.staff.casting||0):Math.ceil(SK[k][4]*1.2**(S.staff[k]||0)*(1.2**n-1)/.2);
 /* format, durée s, abonnés mini, € mini */
 const FORM=[['Vlog filmé debout',30,8,2],['Défi 24 heures',180,55,10],['Documentaire de 4 h',1200,400,55]];
-/* chaînes SkipAd : la 1re est la tienne, les autres sont des sous-chaînes [abonnés requis, prix] */
-const SUB=[[1e6,15000],[1e7,200000]],SUBK=.35;    /* une vidéo de sous-chaîne rapporte 35 % d'une vidéo principale */
+/* ta chaîne SkipAd (S.ch[0]) */
 const newCh=(k=null,n='')=>({k,n,co:0,lg:0,br:0,bv:0,x:{'humour':0,'défi':0,'sérieux':0,'drama':0},f:0,p:null,id:[]});
-const cur=()=>S.ch[S.chA]||S.ch[0];
+const cur=()=>S.ch[0];
 const lean=c=>{const e=Object.entries(c.x).sort((a,b)=>b[1]-a[1]),t=e.reduce((a,x)=>a+x[1],0);return{k:e[0][0],p:t?e[0][1]/t:0,t}};
-/* catégorie : fixée pour une sous-chaîne, dessinée par les dernières vidéos pour la chaîne principale */
+/* catégorie : dessinée par les dernières vidéos */
 const cat=c=>{if(c.k)return c.k;const l=lean(c);return l.t>=2.2&&l.p>=.5?l.k:null};
 /* les styles forment un cercle : humour, défi, drama, sérieux. Distance 0 = même style, 1 = voisin, 2 = opposé */
 const RING=['humour','défi','drama','sérieux'];
@@ -135,7 +134,7 @@ const COL=[['Jaune','#ffd23e',['humour']],['Orange','#ff8a3d',['humour','défi']
 const brs=(c,d=c)=>{const k=cat(c);return[d.br&&k&&COL[d.co][2].includes(k)?1:0,d.br&&k&&LOGO[d.lg][1]===k?1:0,d.br&&d.bv<BRV?1:0]};
 const brand=c=>1+.1*brs(c).reduce((a,x)=>a+x,0);
 const brP=()=>Math.max(15,cashR()*60);
-const vidGain=(i,ch=cur(),s=null)=>{const m=(ch===S.ch[0]?1:SUBK)*brand(ch)*(s?fit(ch,s):1);return{f:Math.max(FORM[i][2]*gearM('sa')*glob(),rate('sa',0)*FORM[i][1]*.13)*buff('sa')*m*(s==='drama'?1.2:1)*1.08,c:!mon('sa')?0:Math.max(FORM[i][3],cashR()*FORM[i][1]*.03)*m*(s==='sérieux'?1.2:1)}};
+const vidGain=(i,ch=cur(),s=null)=>{const m=brand(ch)*(s?fit(ch,s):1);return{f:Math.max(FORM[i][2]*gearM('sa')*glob(),rate('sa',0)*FORM[i][1]*.13)*buff('sa')*m*(s==='drama'?1.2:1)*1.08,c:!mon('sa')?0:Math.max(FORM[i][3],cashR()*FORM[i][1]*.03)*m*(s==='sérieux'?1.2:1)}};
 /* une vidéo SkipAd paie un tiers à la sortie, le reste petit à petit */
 const NOW_=.35,LAST=[360,1200,3600];                      /* durée de vie d'une vidéo : 6 min, 20 min, 1 h */
 const tailR=()=>S.tail.reduce((a,x)=>x.e>now()?{f:a.f+x.f,c:a.c+x.c}:a,{f:0,c:0});

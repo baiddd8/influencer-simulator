@@ -1,5 +1,5 @@
 /* ---------- actions ---------- */
-function pay(){const g=GOALS[S.goal];S.cash+=g[2];S.earned+=g[2];src('pj',g[2]);S.goal++;R.gn=-1;chime()}
+function pay(){const g=GOALS[S.goal];S.cash+=g[2];S.earned+=g[2];src('pj',g[2]);S.goal++;goalSuit();R.gn=-1;chime()}
 function virEnd(){if(R.virS){notify('gf','Vidéo virale : +'+fmt(R.virS)+' abonnés','Internet passe déjà à autre chose.');R.virS=0}}
 /* tes têtes sur Goldfish : dessinées une fois, gardées prêtes, puis simplement échangées. Au plus 14, pour ne pas remplir la mémoire */
 const TPR=new Map();
@@ -52,12 +52,9 @@ const A={
  /* mettre un employé en pause */
  nomo(k){if(!PAUSE.has(k))return;S.nomo[k]=S.nomo[k]?0:1;beep(S.nomo[k]?300:700,.08);save();if($('modal').innerHTML)empSheet(k,1);else show(R.app)},
  reid(){ideas(cur());beep(600,.04);show('sa')},
- chan(i){S.chA=+i;release();beep(600,.04);show('sa',1)},
- newch(){const q=slot();if(!q)return;if(S.peak<q[0])return no('Prochaine sous-chaîne à '+fmt(q[0])+' abonnés.');const k=Object.keys(STY).find(x=>!S.ch.some(c=>cat(c)===x))||'humour';R.brY=0;R.br={i:null,k,n:pick(CHN[k]),co:0,lg:0};brSheet()},
- branding(){const c=cur();R.brY=0;R.br={i:S.chA,n:chName(c),co:c.co,lg:c.lg};brSheet()},
- brk(k){brKeep();const old=CHN[R.br.k]?.includes(R.br.n);R.br.k=k;if(old||!R.br.n)R.br.n=pick(CHN[k]);brSheet(1)},
+ branding(){const c=cur();R.brY=0;R.br={i:0,n:chName(c),co:c.co,lg:c.lg};brSheet()},
  brc(i){brKeep();R.br.co=+i;beep(600,.04);brSheet(1)},brl(i){brKeep();R.br.lg=+i;beep(600,.04);brSheet(1)},
- brok(){brKeep();const b=R.br,nw=b.i==null,c=nw?null:S.ch[b.i],q=slot();if(nw&&(!q||S.peak<q[0]))return closeS();const cost=nw?q[1]:c.br?brP():0;if(S.cash<cost)return no('Pas assez d’argent : il faut '+eur(cost)+'.');S.cash-=cost;const x=nw?newCh(b.k):c;x.n=(b.n.trim()||(nw?pick(CHN[b.k]):'')).slice(0,18);if(!nw&&b.i===0&&x.n==='@'+S.name)x.n='';x.co=b.co;x.lg=b.lg;x.br=1;x.bv=0;if(nw){S.ch.push(x);S.chA=S.ch.length-1}closeS();chime();notify('sa',nw?chName(x)+' est en ligne':'Nouvelle image adoptée',nw?'Lance sa première vidéo : elle tourne en même temps que les autres.':'Image : +'+Math.round((brand(x)-1)*100)+' % sur cette chaîne.');show('sa',1)},
+ brok(){brKeep();const b=R.br,x=cur(),cost=x.br?brP():0;if(S.cash<cost)return no('Pas assez d’argent : il faut '+eur(cost)+'.');S.cash-=cost;x.n=b.n.trim().slice(0,18);if(x.n==='@'+S.name)x.n='';x.co=b.co;x.lg=b.lg;x.br=1;x.bv=0;closeS();chime();notify('sa','Nouvelle image adoptée','Image : +'+Math.round((brand(x)-1)*100)+' % sur ta chaîne.');show('sa',1)},
  cut(_,ev){const p=mtSel();if(!p)return;if((p.c||0)>=FORM[p.i][1]*.4)return float(195,150,'Tout est déjà coupé');p.c=(p.c||0)+.3;p.r-=.3;beep(700,.03);const r=phone.getBoundingClientRect();float((ev.clientX||200)-r.left,(ev.clientY||200)-r.top,'−0,3 s');const z=view.querySelector('.player .scene');hop(z);if(p.r<=0){if(!R.auto)R.fin=now()+450;finish(p)}else paint()},
  monet(p){if(!monOk(p))return;S.mon[p]=1;chime();show(p);sheet(`<div class="conf">${mk(24,i=>`<i style="left:${i*4.2}%;background:${pick(['#ffd23e','#2fbf71','#fff'])};animation-delay:${rnd(0,.7).toFixed(2)}s"></i>`)}</div><div class="mico">${icon(p)}</div><h2 style="text-align:center">${P[p].n} est monétisé</h2><p style="text-align:center">${MOND[p]}</p><button class="btn big" data-a="shut">Enfin de l’argent</button>`);save()},
  golive(){if(!CAN.live())return no(S.crisis?'Pas pendant une crise. Ton agent a débranché la box.':'');const p0=livePool();S.lastPost=now();R.live={e:now()+LIVE_S*1e3,v:Math.max(3,S.f.ba**.8*.3),f:0,c:0,p0,pool:p0,th:misOf('ba')?misCode(misOf('ba').x):undefined,gm:misOf('ba')?undefined:gameK()||undefined};chime();show('ba')},
