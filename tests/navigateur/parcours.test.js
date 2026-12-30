@@ -38,17 +38,44 @@ function partieAvancee() {
 test('une nouvelle partie démarre et Goldfish fait gagner des abonnés', async () => {
   const { page, erreurs, clic } = await ouvrir();
   await clic('[data-a=unlock]');
+  assert.equal(await page.locator('.home .app').count(), 1, 'une seule appli au début');
+  await clic('.app[data-a="open:gf"]');
+  await clic('[data-a=mieux]');
+  await clic('.setup .btn.big');
   await clic('.perso [data-a="peH"]');
   await clic('.perso [data-a="peO"]');
-  await clic('.setup .btn.big');
-  await page.waitForTimeout(4500);
-  await clic('#homebar');
-  await clic('.app[data-a="open:gf"]');
+  assert.equal(await page.evaluate('R.app'), 'gf');
   const abonnes = () => page.evaluate('S.f.gf');
   const avant = await abonnes();
   const zone = await page.locator('[data-tap]').first().boundingBox();
   for (let i = 0; i < 5; i++) { await page.touchscreen.tap(zone.x + zone.width / 2, zone.y + zone.height / 2); await page.waitForTimeout(80); }
   assert.ok(await abonnes() > avant, 'les appuis ne rapportent rien');
+  assert.deepEqual(erreurs, []);
+});
+
+test('le premier chapitre avance étape par étape, sans jamais bloquer', async () => {
+  const { page, erreurs, clic } = await ouvrir();
+  const bulle = () => page.waitForSelector('#gui [data-a=gugo]', { timeout: 9000 });
+  await page.evaluate("R.fast=1;S.name='lea';S.av={...AV0};S.taps=20;S.f.gf=S.peak=200;show('gf');0");
+  const installer = async k => { await bulle(); await clic('[data-a=gugo]'); await page.waitForFunction(`R.app==='home'&&gOn('${k}')&&!R.dl`, null, { timeout: 9000 }); await clic(`.app.vise[data-a="open:${k}"]`); };
+  await installer('gh'); await page.evaluate("A.thread(S.msgs[0].id);0");
+  await page.waitForFunction("R.app==='gh'&&!R.anim&&document.querySelector('[data-a=\"answer:0\"]')");
+  await clic('[data-a="answer:0"]');
+  await page.waitForFunction('S.gd===3', null, { timeout: 12000 });
+  await installer('hu'); await clic('[data-a="staff:cousin"]');
+  await page.waitForFunction('S.gd===4');
+  await page.evaluate("gFin();show('gf');0"); await bulle(); await clic('[data-a=gugo]'); await clic('[data-a="monet:gf"]');
+  await page.evaluate('closeS();0'); await page.waitForFunction('S.gd===5');
+  await page.evaluate('S.play+=60;0');
+  await page.waitForSelector('[data-pan]');
+  const z = await page.locator('[data-pan]').boundingBox();
+  for (let i = 0; i < 17; i++) await page.touchscreen.tap(z.x + z.width / 2, z.y + z.height / 2);
+  await page.waitForFunction('S.gd===6&&!R.pan'); await installer('ho');
+  await page.evaluate('S.cash=500;paint();0'); await clic('[data-a="gear:phone"]');
+  await page.waitForFunction('S.gd===7'); await page.evaluate('S.play+=30;0');
+  await installer('sa'); await clic('[data-a^="film:"]');
+  await page.evaluate('finish(S.mt[0]);0'); await page.waitForFunction('S.gd===8');
+  await clic('#homebar'); await page.evaluate('S.play+=300;0'); await page.waitForFunction('S.gd===9');
   assert.deepEqual(erreurs, []);
 });
 
@@ -199,12 +226,14 @@ test('le fond d’écran choisi est gardé après avoir rouvert le jeu', async (
 test('on crée son personnage, et il est gardé après avoir rouvert', async () => {
   const { page, erreurs, clic } = await ouvrir();
   await clic('[data-a=unlock]');
+  await clic('.app[data-a="open:gf"]');
+  await clic('[data-a=mieux]');
+  await page.fill('#pseudo', 'moi');
+  await clic('.setup .btn.big');
   await clic('[data-a="pe:cheveux-couettes"]');
   await clic('[data-a="pe:coul-2"]');
   await clic('[data-a="peT"]');
   await clic('.perso [data-a="peO"]');
-  await page.fill('#pseudo', 'moi');
-  await clic('.setup .btn.big');
   await page.reload();
   await clic('[data-a=unlock]');
   assert.deepEqual(await page.evaluate(() => [S.av.cheveux, S.av.coul, R.app]), ['couettes', 2, 'home']);

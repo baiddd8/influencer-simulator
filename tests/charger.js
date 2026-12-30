@@ -55,6 +55,8 @@ function chargerJeu(sauvegarde, horloge) {
   vm.createContext(monde);
   for (const f of scripts) vm.runInContext(fs.readFileSync(path.join(racine, f), 'utf8'), monde, { filename: f });
   const jeu = code => vm.runInContext(code, monde);
+  // les tests partent d'une partie sans guide : les applis s'ouvrent selon les abonnés. Le guide a ses propres tests
+  jeu('S.gd=0');
   jeu.memoire = memoire;
   return jeu;
 }

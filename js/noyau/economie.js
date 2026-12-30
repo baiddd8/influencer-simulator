@@ -21,7 +21,8 @@ const STAFF=[
 /* ordre d'arrivée des mécaniques : clé, abonnés requis, icône, titre, explication */
 const FEAT=[['gh',60,'gh','Ghosted','On t’écrit ! Tes réponses comptent.'],['form',100,'hu','la formation','Forme ton équipe : elle gagne plus et débloque des bonus.'],['ho',150,'ho','Hoarder','Achète un meilleur téléphone.'],['ra',500,'ra','Ratio','Tous les dramas. Bientôt les tiens.'],['sa',1000,'sa','SkipAd','Des vidéos qui rapportent longtemps.'],['ev',2000,'ev','Oxybed','Quitte la chambre, agrandis l’équipe.'],['va',3500,'va','Vanity','Ta réputation et le classement mondial.'],['en',5000,'en','Envy','De belles photos pour attirer les marques.'],['col',10000,'gh','les créateurs','Tourne avec eux, depuis Ghosted.'],['fire',18000,'hu','les départs','Tu peux te séparer d’un employé.'],['pj',20000,'pj','Bankrupt','Lance ta première boîte. Ta grande aventure commence.'],['ba',30000,'ba','Basement','De l’argent en direct, depuis ton sous-sol.'],['brand',50000,'sa','le branding','Donne une image à ta chaîne.'],['sc',100000,'va','les scandales des autres','Choisis bien avec qui tu tournes.'],['com',1e6,'va','la pause','Disparais pour mieux revenir.']];
 const FK=Object.fromEntries(FEAT.map(f=>[f[0],f]));
-const on=k=>!FK[k]||S.peak>=FK[k][1];
+/* S.gd : pendant la première partie, c'est Enzo qui fait arriver les applis (voir js/systemes/guide.js). Sinon, le nombre d'abonnés suffit */
+const GDF=9,on=k=>!FK[k]||(S.gd?!!S.seen['f'+k]:S.peak>=FK[k][1]);
 const SK=Object.fromEntries(STAFF.map(s=>[s[0],s]));
 const GEAR={
  phone:{n:'Smartphone',e:'Clics ×1,4, réseau plus rapide',c:[79,249,599,999,1799],t:['Brick 3','Kaboom A1','Kaboom Note (ne pas charger la nuit)','Smug 16','Smug 17 Pro','Smug 17 Ultra Pro Max']},
@@ -44,13 +45,13 @@ const LV=[
  {n:'Correct',min:50,g:1,fee:1,loss:1,risk:.04,yes:.8,col:'#8fe3e0',d:'Rien à te reprocher. Enfin, rien de prouvé.'},
  {n:'Irréprochable',min:75,g:1.2,fee:1.1,loss:.6,risk:0,yes:.97,col:'#ffd23e',d:'Les grandes marques t’appellent. Ta mère aussi, plus fière.'}];
 const TIER=[['Inconnu',0],['Petit compte',1000],['Créateur',10000],['Star du web',100000],['Célébrité',1e6],['Phénomène mondial',3e7]];
-const DEF=()=>({v:2,tours:{},mt:[],mtn:0,pot:{},nomo:{},jr:{d:0,n:0,r:0},der:{},bil:{t:{},C:[0,0],K:[0,0],V:[0,0],P:0,F:0},hab:[],sw:'',rec:null,resto:null,cri:{nx:1200,cr:null,pen:{}},ret:null,glh:0,glT:0,glCd:0,glx:'',pbC:0,pbG:0,mam:0,mamT:0,av:null,ex:[],t:Date.now(),name:'',cash:0,f:{gf:0,sa:0,en:0,ba:0},peak:0,staff:{},gear:{phone:0,cam:0,light:0,mic:0,kit:0},home:0,karma:50,klog:[],dirt:[],ads:[],crisis:null,taps:0,vids:0,pics:0,lives:0,colls:0,earned:0,goal:0,msgs:[],used:{},seen:{},buffs:[],trend:{p:'gf',e:0},com:0,comN:0,debt:0,snd:1,posts:[],vlist:[],prod:null,liveCd:0,liveLog:[],film:8,filmT:0,cardCd:0,lastPost:0,answered:0,plq:0,rel:{},ccd:{},collab:null,ch:[newCh()],chA:0,cf:{},cg:{},hot:{},ab:{},sched:[],assoc:null,mood:{L:0,F:0,P:0},later:[],quit:[],leaks:[],leak:null,tail:[],mon:{},pr:{},deal:{},code:null,cans:0,vno:0,shoot:null,spec:null,defi:null,retard:[],hz:{a:[],b:[],ta:0,tb:0,ib:10},src:[],ech:[],vq:[],evm:null,game:null,ctm:{},riv:null,feed:[],dw:0,dl:0,vib:1,wp:0,mus:1,volM:.7,volS:.7,sj:null,sjT:0,off:{desk:0,sofa:0,scr:0,lap:0,tel:0,caf:0},offb:0,offn:0,wish:null,wl:'',stT:0,bvT:0,cat:0,vx:15,am:{},chap:{},apq:[],mi:{},ev:{},q:null,qd:{},qw:0,ft:null,lt:{},biz:{},pj:{i:0,s:-1,a:[],q:0,r:0,c:1,w:1,n0:0,e:0,l:''},stL:0,news:0,v7:1,cote:0,conN:0,rl:1,enz:{ig:0,st:0,way:'',t0:0,next:0,a:0,d:0,lost:0,kept:0,res:0,b:0,f:0,no:0,pr:0},gv:5,capN:Math.random()*400|0,lastPic:0,cons:0,tr:{},ts:{},trn:null,play:0});
+const DEF=()=>({v:2,tours:{},mt:[],mtn:0,pot:{},nomo:{},jr:{d:0,n:0,r:0},der:{},bil:{t:{},C:[0,0],K:[0,0],V:[0,0],P:0,F:0},hab:[],sw:'',rec:null,resto:null,cri:{nx:1200,cr:null,pen:{}},ret:null,glh:0,glT:0,glCd:0,glx:'',pbC:0,pbG:0,mam:0,mamT:0,av:null,ex:[],t:Date.now(),name:'',cash:0,f:{gf:0,sa:0,en:0,ba:0},peak:0,staff:{},gear:{phone:0,cam:0,light:0,mic:0,kit:0},home:0,karma:50,klog:[],dirt:[],ads:[],crisis:null,taps:0,vids:0,pics:0,lives:0,colls:0,earned:0,goal:0,msgs:[],used:{},seen:{},buffs:[],trend:{p:'gf',e:0},com:0,comN:0,debt:0,snd:1,posts:[],vlist:[],prod:null,liveCd:0,liveLog:[],film:8,filmT:0,cardCd:0,lastPost:0,answered:0,plq:0,rel:{},ccd:{},collab:null,ch:[newCh()],chA:0,cf:{},cg:{},hot:{},ab:{},sched:[],assoc:null,mood:{L:0,F:0,P:0},later:[],quit:[],leaks:[],leak:null,tail:[],mon:{},pr:{},deal:{},code:null,cans:0,vno:0,shoot:null,spec:null,defi:null,retard:[],hz:{a:[],b:[],ta:0,tb:0,ib:10},src:[],ech:[],vq:[],evm:null,game:null,ctm:{},riv:null,feed:[],dw:0,dl:0,vib:1,wp:0,mus:1,volM:.7,volS:.7,sj:null,sjT:0,off:{desk:0,sofa:0,scr:0,lap:0,tel:0,caf:0},offb:0,offn:0,wish:null,wl:'',stT:0,bvT:0,cat:0,vx:15,am:{},chap:{},apq:[],mi:{},ev:{},q:null,qd:{},qw:0,ft:null,lt:{},biz:{},pj:{i:0,s:-1,a:[],q:0,r:0,c:1,w:1,n0:0,e:0,l:''},stL:0,news:0,v7:1,cote:0,conN:0,rl:1,enz:{ig:0,st:0,way:'',t0:0,next:0,a:0,d:0,lost:0,kept:0,res:0,b:0,f:0,no:0,pr:0},gv:5,gd:0,gdT:0,gdN:0,gok:{},capN:Math.random()*400|0,lastPic:0,cons:0,tr:{},ts:{},trn:null,play:0});
 let S;
 /* le mode bêta accélère le temps : il ajoute un décalage à l'heure */
 let decal=0;
 const now=()=>Date.now()+decal;
 const fans=()=>PK.reduce((a,k)=>a+S.f[k],0);
-const open_=p=>S.peak>=P[p].u;
+const open_=p=>S.gd?p==='gf'||on(p):S.peak>=P[p].u;
 const lvl=()=>S.karma>=75?3:S.karma>=50?2:S.karma>=25?1:0;
 const tier=(f=fans())=>{let i=0;while(TIER[i+1]&&f>=TIER[i+1][1])i++;return i};
 const staffN=()=>STAFF.reduce((a,s)=>a+(S.staff[s[0]]||0),0)+S.quit.reduce((a,x)=>a+x.q,0);   /* une démission en cours occupe encore sa place */
@@ -104,7 +105,7 @@ const teamC=()=>baB()*raw('ba')*gearM('ba');
 /* abonnés à avoir SUR l'appli pour pouvoir activer sa monétisation */
 const MON={gf:500,sa:1000,en:2000,ba:200};
 /* Envy n'a rien à activer : ce sont les marques qui paient, dès que l'appli est installée */
-const mon=p=>p==='en'?open_('en'):!!S.mon[p],monOk=p=>open_(p)&&!mon(p)&&S.f[p]>=MON[p];
+const mon=p=>p==='en'?open_('en'):!!S.mon[p],monS=p=>p==='gf'&&S.gd?150:MON[p],monOk=p=>open_(p)&&!mon(p)&&S.f[p]>=monS(p);
 const baseCash=p=>(p==='ba'?open_('ba')?fans():0:S.f[p])**.66*P[p].c*1.7*1.06**S.home*(1+.1*S.com)*(1+.03*S.plq);
 const cashP=p=>mon(p)?baseCash(p)+(p==='ba'?teamC():0):0;
 /* contrats longs et code créateur : une part en plus de tout ce que rapportent les applis */

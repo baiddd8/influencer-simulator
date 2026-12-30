@@ -13,8 +13,8 @@ const IC={
  ev:'<rect width="60" height="60" fill="#e5484d"/><path d="M9 30 30 11l21 19v20H9z" fill="#fff"/><path d="M20 28h20v16H20z" fill="#ffd23e" transform="rotate(-6 30 36)"/><path d="M24 34h12M24 39h8" stroke="#8a5b00" stroke-width="2.4" transform="rotate(-6 30 36)"/>',
  se:'<rect width="60" height="60" fill="#7d848f"/><circle cx="30" cy="30" r="13" fill="none" stroke="#fff" stroke-width="7"/><path d="M30 8v8M30 44v8M8 30h8M44 30h8M14.500 14.500l5.500 5.500M40 40l5.500 5.500M45.500 14.500 40 20M20 40l-5.500 5.500" stroke="#fff" stroke-width="6"/>'};
 const DL=FEAT.filter(f=>['gh','ho','ra','sa','ev','va','en','pj','ba'].includes(f[0])).map(f=>f[0]);
-const dlNow=()=>DL.find(k=>!on(k));
-const dlP=k=>{if(k!==dlNow())return 0;const i=DL.indexOf(k),a=i?FK[DL[i-1]][1]:0;return Math.max(0,Math.min(100,(S.peak-a)/(FK[k][1]-a)*100))};
+const dlNow=()=>S.gd?R.dl?.k:DL.find(k=>!on(k));
+const dlP=k=>{if(k!==dlNow())return 0;if(S.gd)return Math.min(100,(now()-R.dl.t)/GDL*100);const i=DL.indexOf(k),a=i?FK[DL[i-1]][1]:0;return Math.max(0,Math.min(100,(S.peak-a)/(FK[k][1]-a)*100))};
 /* voile sombre percé d'un rond ; la part sombre du rond diminue à mesure que l'appli arrive */
 const dlRing=k=>`<svg class="dlr" viewBox="0 0 60 60" aria-hidden="true"><path fill="#000a" fill-rule="evenodd" d="M0 0h60v60H0zM30 9a21 21 0 1 0 .01 0z"/><circle cx="30" cy="30" r="9" fill="none" stroke="#000a" stroke-width="18" pathLength="100" transform="rotate(-90 30 30)" data-dl="${k}" style="${dlS(dlP(k))}"/></svg>`;
 const dlS=p=>`stroke-dasharray:${100-p} 100;stroke-dashoffset:${-p}`;

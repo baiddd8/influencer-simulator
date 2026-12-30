@@ -14,24 +14,24 @@ const absT=o=>{const l=PK.filter(p=>o.d?.[p]>=1).sort((a,b)=>o.d[b]-o.d[a]).map(
 /* mode bêta : le temps passe plus vite */
 function vitesse(){if(R.beta&&!$('btb'))betaBadge();if(!(R.vit>1))return;const r=Date.now(),e=Math.min(1e3,r-(R.vitR||r));R.vitR=r;decal+=e*(R.vit-1);R.toi=now()}
 let last=now(),saveT=0,donT=0,chatT=0;
-function tick(){vitesse();canBarre();const n=now();let dt=(n-last)/1000;last=n;musTick();if(dt<=0||!S.name)return paint();
+function tick(){vitesse();canBarre();const n=now();let dt=(n-last)/1000;last=n;musTick();if(dt<=0||!S.name)return paint();gTick(n);
  if(dt>90){if(R.live)endLive();const o=away(dt);notify('va','Pendant ton absence',`+${fmt(o.f)} abonnés, +${eur(o.c)}`)}else step(dt)
  /* en restant appuyé, la jauge ne redescend plus et le bonus ×2 dure deux fois plus longtemps */
  if(R.hold==='tap'){if(R.buzz>n)R.buzz+=dt*500}else if(!auHeat(dt,n))R.heat=Math.max(0,R.heat-dt*9);S.play+=dt;if(R.app.length===2&&present())S.bil.t[R.app]=(S.bil.t[R.app]||0)+dt;   /* pour le bilan : temps passé sur chaque appli */
 S.buffs=S.buffs.filter(b=>b.e>n);
  /* la canette est finie : on montre ce qu'elle a donné */
  if(R.canF!=null&&!canOn()&&!R.gl){const g=fans()-R.canF;R.canF=null;if(R.app==='en'&&!R.sf&&$('sfb'))sfUI();if(g>=1)notify('ho','Canette finie','+'+fmt(g)+' abonnés grâce à elle. Ton cœur te remercie. Doucement.')}
- if(S.trend.e<=n){trend();if(S.peak>=1000&&R.app==='home')notify('va','Nouvelle tendance',P[S.trend.p].n+' ×1,5 pendant 2 min 30.',S.trend.p)}
+ if(S.trend.e<=n){trend();if(S.peak>=1000&&!gdDeb()&&R.app==='home')notify('va','Nouvelle tendance',P[S.trend.p].n+' ×1,5 pendant 2 min 30.',S.trend.p)}
  if(dt<=90){mtTick(dt);if(canOn()&&S.liveCd>n)S.liveCd-=dt*4e3}
- for(const p of PK)if(monOk(p)&&!S.seen['m'+p]&&!R.live){S.seen['m'+p]=1;notify(p,P[p].n+' : monétisation disponible','Touche pour l’activer.');if(R.app===p&&!$('modal').innerHTML)show(R.app)}
- for(const f of FEAT)if(!S.seen['f'+f[0]]&&on(f[0])){S.seen['f'+f[0]]=1;chime();notify(f[2],DL.includes(f[0])?f[3]+' est installé':'Nouveau : '+f[3],f[4],f[2]);if(DL.includes(f[0]))R.inst=f[0];if(R.app==='home')show('home')}
+ for(const p of PK)if(monOk(p)&&!gdDeb()&&!S.seen['m'+p]&&!R.live){S.seen['m'+p]=1;notify(p,P[p].n+' : monétisation disponible','Touche pour l’activer.');if(R.app===p&&!$('modal').innerHTML)show(R.app)}
+ if(!S.gd)for(const f of FEAT)if(!S.seen['f'+f[0]]&&on(f[0])){S.seen['f'+f[0]]=1;chime();notify(f[2],DL.includes(f[0])?f[3]+' est installé':'Nouveau : '+f[3],f[4],f[2]);if(DL.includes(f[0]))R.inst=f[0];if(R.app==='home')show('home')}
  S.ads=S.ads.filter(x=>n-x<6e5);
- goalSuit();{const g=GOALS[S.goal];if(g&&R.gn!==S.goal&&g[1]()>=1){R.gn=S.goal;if(R.app!=='home')notify('va','Objectif : +'+eur(g[2]),'Touche pour encaisser','claim')}}
- while(S.plq<PLQ.length&&S.peak>=PLQ[S.plq][0]){const p=PLQ[S.plq++];chime();if(S.plq>2)S.news=2;if(!R.live)sheet(`<div class="conf">${mk(28,i=>`<i style="left:${i*3.6}%;background:${pick(['#ffd23e','#e8553d','#2fa7c4','#ff4f6d'])};animation-delay:${rnd(0,.9).toFixed(2)}s"></i>`)}</div><h2>${fmt(p[0])} abonnés !</h2><svg class="big-p" viewBox="-1 -1 28 42" aria-hidden="true">${plaque(S.plq-1)}</svg><p><b>${p[1]}</b> est à toi. Tes revenus gagnent 3 %, pour toujours.</p><button class="btn big" data-a="shut">Je la mérite</button>`);else notify('ev',p[1],'Nouvelle récompense : +3 % de revenus, pour toujours.')}
+ goalSuit();{const g=goalVu(),K=g?.[4]?String(g[5]):'';if(K&&R.gn!==K){R.gn=K;if(R.app!=='home')notify('va','Objectif : +'+eur(g[2]),'Touche pour encaisser','claim')}}
+ while(!gdDeb()&&!R.gu&&S.plq<PLQ.length&&S.peak>=PLQ[S.plq][0]){const p=PLQ[S.plq++];chime();if(S.plq>2)S.news=2;if(!R.live)sheet(`<div class="conf">${mk(28,i=>`<i style="left:${i*3.6}%;background:${pick(['#ffd23e','#e8553d','#2fa7c4','#ff4f6d'])};animation-delay:${rnd(0,.9).toFixed(2)}s"></i>`)}</div><h2>${fmt(p[0])} abonnés !</h2><svg class="big-p" viewBox="-1 -1 28 42" aria-hidden="true">${plaque(S.plq-1)}</svg><p><b>${p[1]}</b> est à toi. Tes revenus gagnent 3 %, pour toujours.</p><button class="btn big" data-a="shut">Je la mérite</button>`);else notify('ev',p[1],'Nouvelle récompense : +3 % de revenus, pour toujours.')}
  {const x=S.later.findIndex(q=>q.at<=n);if(x>=0&&!S.crisis){const q=S.later.splice(x,1)[0],w=MK[q.k].n;if(q.t==='R'){if(Math.random()<.75){const v=Math.max(20,cashR()*110);earn(v);chime();notify('gh',w+' s’en souvient','Ils reviennent avec un vrai contrat : +'+eur(v))}else notify('gh',w,'Finalement, ils n’ont pas donné suite.')}else{const v=Math.min(S.cash,Math.max(30,cashR()*170));S.cash-=v;notify('gh',w,'Le délai est passé, avec des intérêts : −'+eur(v))}}}
- if(S.name&&serTick())notify('va',...serT());
- if(S.name&&R.app!=='bi'&&!R.tf&&!R.sf?.run&&!R.gl&&!R.pv&&!$('glx')){   /* rien n'interrompt le bilan ni un mini-jeu */
-  biTick();exTick();habTick();glTick();storyTick(n);versTick(dt,n);pjTick(n);rsTick(dt);criTick(dt);qTick(n);apTick(n);stuTick(n);echTick(n);vqTick(n);ctTick(n);vieTick(n)}if(dt<=90){conTick(n,dt);ignTick(dt)}if(S.name&&n-(R.born||n)>4e3)enzTick(n);if(S.enz.st===2&&CR[B].f>fans()*1.02){S.enz.st=3;enzMsg('enO')}
+ if(S.name&&!gdDeb()&&serTick())notify('va',...serT());
+ if(S.name&&!gdDeb()&&!R.pan&&R.app!=='bi'&&!R.tf&&!R.sf?.run&&!R.gl&&!R.pv&&!$('glx')){   /* rien n'interrompt le bilan ni un mini-jeu */
+  biTick();exTick();habTick();glTick();storyTick(n);versTick(dt,n);pjTick(n);rsTick(dt);criTick(dt);qTick(n);apTick(n);stuTick(n);echTick(n);vqTick(n);ctTick(n);vieTick(n)}if(dt<=90&&!gdDeb()){conTick(n,dt);ignTick(dt)}if(S.name&&n-(R.born||n)>4e3)enzTick(n);if(S.enz.st===2&&CR[B].f>fans()*1.02){S.enz.st=3;enzMsg('enO')}
  if(S.trn&&dt<=90){S.trn.r-=dt*canX(5);if(S.trn.r<=0)trEnd()}
  if(dt<=90){drTick(dt,n);hzTick(dt)}
  if(!(R.cfT>n)){if(R.cfT){drift();ranks()}else ranks(1);R.cfT=n+2e4}
@@ -42,13 +42,13 @@ S.buffs=S.buffs.filter(b=>b.e>n);
  if(!S.crisis&&!R.live&&n-R.born>15e3){const x=S.sched.findIndex(q=>q.at<=n);if(x>=0){const q=S.sched.splice(x,1)[0];if(S.cg[q.i]>0)fall(q.i,1)}}
  /* de temps en temps, un créateur sans lien avec toi tombe aussi */
  if(!R.wT)R.wT=n+rnd(8,16)*6e4;if(n>R.wT&&on('sc')){R.wT=n+rnd(12,25)*6e4;const F=fans(),l=CR.map((_,i)=>i).filter(i=>CR[i].rk&&(i!==13||S.enz.st>=6)&&!hot(i)&&!(S.cg[i]>0)&&S.collab?.i!==i&&CR[i].f<F*30&&CR[i].f>F/30);let p=Math.random()*l.reduce((a,i)=>a+CR[i].rk,0);const i=l.find(i=>(p-=CR[i].rk)<0);if(i!=null)fall(i,0)}
- if(!S.seen.mum0&&S.peak>60){S.seen.mum0=1;S.comN?push({k:'mumR',x:selon({2:0,3:1,4:2}),o:shuffle([[0,0],[1,0],[2,0]])}):msg('mumA')}
- if(n>R.nextEv&&S.peak>150){const ti=tier();R.nextEv=n+rnd(.8,1.25)*(150-ti*15)*1e3;const wait=S.msgs.filter(m=>m.a==null).length,x=Math.random();
+ if(!S.seen.mum0&&S.peak>60&&!S.gd){S.seen.mum0=1;S.comN?push({k:'mumR',x:selon({2:0,3:1,4:2}),o:shuffle([[0,0],[1,0],[2,0]])}):msg('mumA')}
+ if(n>R.nextEv&&S.peak>150&&!gdDeb()){const ti=tier();R.nextEv=n+(S.gd&&S.peak<2e4?1.5:1)*rnd(.8,1.25)*(150-ti*15)*1e3;const wait=S.msgs.filter(m=>m.a==null).length,x=Math.random();
   if(x<.13&&on('col')&&wait<3+ti)invMsg();
   else if(x<.7&&wait<3)msg();
   else if(!S.crisis){const p=pick(PK.filter(open_)),up=has('algo',10)||Math.random()<.35+S.karma/200+(has('algo',6)?.15:0);S.buffs.push({p,m:up?2:.6,e:n+(up?45e3:3e4)});notify(p,P[p].n+(up?' ×2 pendant 45 s':' ralentit pendant 30 s'),fresh('n'+(up?1:0),up?NEWS_UP:NEWS_DN))}}
  hyTick(dt);if(R.live?.sp){if(R.app==='ba'&&n>chatT){chatT=n+rnd(500,1300);chatLine(pick(NM),pick(R.live.sp==='zev'?['POUR LA BONNE CAUSE','j’ai donné ma pizza au chien, j’étais trop ému','PALIER PALIER PALIER','je pleure c’est malin','qui a dormi ici ?','mamie regarde avec moi, bonjour mamie','CAPITAAAAINE']:R.live.sp==='race'?['VAS-YYYY','il a mis son clignotant','LA CHÈVRE','penche-toi !!','c’est quoi ce panier','doublé par un monsieur en costume','SONNE']:R.live.sp==='pix'?['EN BAS À GAUCHE','ils sont SOUS LA QUEUE','je repeins depuis mon travail','c’est pas une tortilla ça ???','TENEZ','j’ai cliqué à côté pardon','mon chat défend aussi']:['TIIIIRE','y a hors-jeu ?','c’est qui le gardien','MON GENOU','ALLEZ','arbitre vendu','la mascotte a marqué']))}spTick(R.live,dt,n)}else if(R.live){const l=R.live,g=liveRate()*dt;gain('ba',g);l.f+=g;l.v=Math.max(3,l.v*(1+rnd(-.03,.045)));
-  if(R.app==='ba'){if(n>chatT){chatT=n+rnd(350,1000)*(hyOn()?.4:1);Math.random()<(hyOn()?.5:.22)?chatEm(emoP(),1+(Math.random()*3|0)):chatLine(pick(NM),pick(R.live?.gm&&Math.random()<.6?GCH[R.live.gm]:hyOn()?CHY:S.karma<35&&Math.random()<.4?CHBAD:CH))}
+  if(R.app==='ba'){if(n>chatT){chatT=n+rnd(350,1000)*(hyOn()?.4:1);Math.random()<(hyOn()?.5:.22)?chatEm(emoP(),1+(Math.random()*3|0)):chatLine(pick(NM),gMuet()?pick(GMUET):pick(R.live?.gm&&Math.random()<.6?GCH[R.live.gm]:hyOn()?CHY:S.karma<35&&Math.random()<.4?CHBAD:CH))}
    if(n>donT){const pt=mon('ba');donT=n+(pt?rnd(280,600):rnd(700,1500))*(hyOn()?.4:1)*(R.live.tb?.45:1);for(let z=hyOn()?2:1;z--;){const b=document.createElement('button'),v=pick([.012,.016,.02,.02,.048]);b.dataset.a='don';b.dataset.v=v;emoB(b,emoP());b.style.cssText=dpos();$('stage').append(b);setTimeout(()=>b.remove(),2200)}}}
   if(n>l.e)endLive()}
  if(n>saveT){saveT=n+5000;save()}paint()}
@@ -113,10 +113,10 @@ const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(ty
  const mt=Array.isArray(d.mt)?d.mt:[...(d.ch||[]).map((c,q)=>c?.p&&{...c.p,q}),d.prod&&{...d.prod,q:0}].filter(Boolean);   /* anciennes parties : une vidéo par chaîne */
  b.mt=mt.slice(0,MTMOI+MTEQ).map((p,i)=>{const x=gp(p,'humour');return x&&{...x,id:i+1,q:b.ch[p.q|0]?p.q|0:0}}).filter(Boolean);b.mtn=b.mt.length;
  b.chA=b.ch[b.chA|0]?b.chA|0:0;if(P[d.trend?.p])b.trend={p:d.trend.p,e:num(d.trend.e,0)};
- b.tours=toursOk(d.tours);b.com=b.comN*comGain();if(b.cat){if(b.q?.k==='cha')b.q=null;b.msgs=b.msgs.filter(m=>!(/^ch[ABC]$/.test(m.k)&&m.a==null))}S=b;toursAnciens();last=now();/* partie d'avant la mémoire : rien d'ancien ne remonte, et la mission en cours garde son avancée */if(!d.ev){for(const k in EVW)if(EVW[k]())S.ev[k]=2;}if(d.sjT===undefined)for(const v of VIE)if(v[1]())S.seen['w'+v[0]]=1;if(!d.mi){const o={sa:S.vids,en:S.pics,ba:S.lives},mg=(x,q)=>{if(!x?.j)return;const c=d.ev?num(d.th?.[x.th+x.j],0):o[x.j];S.mi[x.th+x.j]=Math.max(0,Math.min(x.n,Math.ceil(c-q.n0-.02)));q.n0=0};mg(pjs(),S.pj);mg(qs(),S.q)}if(!d.rl){for(const k of['sa','en','ba'])delete S.seen['t'+k];if(open_('en')&&!d.cote)S.cote=Math.min(40,S.pics*2+(S.staff.photo?15:0))}for(const f of FEAT)if(on(f[0])){S.seen['f'+f[0]]=1;if(d.gv!==5)S.seen['o'+f[0]]=1}
+ for(const k in d.gok||{})if(GOALS[k]&&k>=b.goal)b.gok[k]=1;b.gd=Math.min(GDF,b.gd|0);b.tours=toursOk(d.tours);b.com=b.comN*comGain();if(b.cat){if(b.q?.k==='cha')b.q=null;b.msgs=b.msgs.filter(m=>!(/^ch[ABC]$/.test(m.k)&&m.a==null))}S=b;toursAnciens();last=now();/* partie d'avant la mémoire : rien d'ancien ne remonte, et la mission en cours garde son avancée */if(!d.ev){for(const k in EVW)if(EVW[k]())S.ev[k]=2;}if(d.sjT===undefined)for(const v of VIE)if(v[1]())S.seen['w'+v[0]]=1;if(!d.mi){const o={sa:S.vids,en:S.pics,ba:S.lives},mg=(x,q)=>{if(!x?.j)return;const c=d.ev?num(d.th?.[x.th+x.j],0):o[x.j];S.mi[x.th+x.j]=Math.max(0,Math.min(x.n,Math.ceil(c-q.n0-.02)));q.n0=0};mg(pjs(),S.pj);mg(qs(),S.q)}if(!d.rl){for(const k of['sa','en','ba'])delete S.seen['t'+k];if(open_('en')&&!d.cote)S.cote=Math.min(40,S.pics*2+(S.staff.photo?15:0))}for(const f of FEAT)if(on(f[0])){S.seen['f'+f[0]]=1;if(d.gv!==5)S.seen['o'+f[0]]=1}
  if(d.gv!==5){S.gv=5;const x=GOALS.findIndex(g=>g[1]()<1);S.goal=x<0?GOALS.length:x}}
 function start(h){betaInit();let d=null;try{d=JSON.parse(localStorage.getItem(cleS()))}catch{}if(h?.S&&(!d||h.S.t>=d.t))d=h.S;
- if(d?.v===2)adopt(d);else try{R.old=String(JSON.parse(localStorage.getItem('influsim1'))?.name||'').slice(0,18)}catch{}
+ if(d?.v===2)adopt(d);else{S.gd=1;try{R.old=String(JSON.parse(localStorage.getItem('influsim1'))?.name||'').slice(0,18)}catch{}}
  if(!S.trend.e)trend();
  const s=(now()-S.t)/1000;if(S.name){R.ser=serTick();if(s>60)R.off=away(s);if(R.remS)notify('sa','Une seule chaîne, plus simple','Tes sous-chaînes ont rejoint la principale. Remboursé : +'+eur(R.remS));if(R.remb)notify('hu','Monteurs : 5 maximum','Les autres sont remboursés : +'+eur(R.remb))}
  if(h?.app&&V[h.app]&&S.name){R.app=h.app;show(h.app)}else show('lock');last=now();save();setInterval(tick,200)}

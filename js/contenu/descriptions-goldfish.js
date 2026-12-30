@@ -239,4 +239,10 @@ const GOALS=[
  ['Détrône Un œuf et deviens n° 1 mondial',()=>fans()/CR[12].f,2e7]];
 /* objectifs sautés sans être montrés : ceux d'Enzo dès qu'il n'est plus là, et l'ancien objectif des sous-chaînes */
 const GSAUT=[[1,()=>enzPas()],[3,()=>enzPas()],[25,()=>1]];
-function goalSuit(){while(GSAUT.some(([i,f])=>i===S.goal&&f()))S.goal++}
+function goalSuit(){while(S.gok[S.goal]||GSAUT.some(([i,f])=>i===S.goal&&f())){delete S.gok[S.goal];S.goal++}}
+/* un objectif réussi en avance compte tout de suite, et tous ceux qui sont réussis s'encaissent ensemble : un objectif oublié ne bloque plus rien */
+const goalOk=()=>{const l=[];for(let i=S.goal;i<Math.min(GOALS.length,S.goal+10);i++)if(!S.gok[i]&&!GSAUT.some(([j,f])=>j===i&&f())&&GOALS[i][1]()>=1)l.push(i);return l};
+/* ce qu'on affiche : [texte, avancée, récompense, où aller, réussi, les objectifs à encaisser] */
+function goalVu(){if(gdDeb()){const o=gdObj();return o?[o[0],Math.min(.99,o[1]),0,o[2],false]:null}
+ const l=goalOk();if(l.length)return[l.length>1?l.length+' objectifs réussis':GOALS[l[0]][0],1,l.reduce((a,i)=>a+GOALS[i][2],0),'',true,l];
+ const g=GOALS[S.goal];return g?[g[0],g[1](),g[2],GT[S.goal]||'gf',false]:null}
