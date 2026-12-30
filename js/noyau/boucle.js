@@ -8,17 +8,16 @@ function away(sec){S.lastPic=now();S.conN=Math.max(S.conN||0,now()+9e4);
  idle(sec);
  gain('sa',S.tf||0);earn(S.tc||0,'');delete S.tf;delete S.tc;
  if(S.trn){S.trn.r-=sec;if(S.trn.r<=0)trEnd(1)}
- for(const c of S.ch)if(c.p){c.p.r-=sec;if(c.p.r<=0){finish(c,1);v=1}}
- if(S.collab){S.collab.r-=sec;if(S.collab.r<=0)colEnd(1)}
+ if(mtTick(sec,1))v=1;
  return{s:sec,f:fans()-f0,c:Math.max(0,S.cash-c0),v}}
 let last=now(),saveT=0,donT=0,chatT=0;
 function tick(){const n=now();let dt=(n-last)/1000;last=n;musTick();if(dt<=0||!S.name)return paint();
- if(dt>90){if(R.live)endLive();const o=away(dt);notify('va','Pendant ton absence',`+${fmt(o.f)} abonnés, +${eur(o.c)}`)}else{teTick(dt,n);step(dt)}
+ if(dt>90){if(R.live)endLive();const o=away(dt);notify('va','Pendant ton absence',`+${fmt(o.f)} abonnés, +${eur(o.c)}`)}else step(dt)
  /* en restant appuyé, la jauge ne redescend plus et le bonus ×2 dure deux fois plus longtemps */
- if(R.hold==='tap'){if(R.buzz>n)R.buzz+=dt*500}else R.heat=Math.max(0,R.heat-dt*9);S.play+=dt;
+ if(R.hold==='tap'){if(R.buzz>n)R.buzz+=dt*500}else if(!auHeat(dt,n))R.heat=Math.max(0,R.heat-dt*9);S.play+=dt;
 S.buffs=S.buffs.filter(b=>b.e>n);
  if(S.trend.e<=n){trend();if(S.peak>=1000&&R.app==='home')notify('va','Nouvelle tendance',P[S.trend.p].n+' ×1,5 pendant 2 min 30.',S.trend.p)}
- if(dt<=90)for(const c of S.ch)if(c.p){c.p.r-=dt;if(c.p.r<=0)finish(c)}
+ if(dt<=90)mtTick(dt)
  for(const p of PK)if(monOk(p)&&!S.seen['m'+p]&&!R.live){S.seen['m'+p]=1;notify(p,P[p].n+' : monétisation disponible','Touche pour l’activer.');if(R.app===p&&!$('modal').innerHTML)show(R.app)}
  for(const f of FEAT)if(!S.seen['f'+f[0]]&&on(f[0])){S.seen['f'+f[0]]=1;chime();notify(f[2],DL.includes(f[0])?f[3]+' est installé':'Nouveau : '+f[3],f[4],f[2]);if(DL.includes(f[0]))R.inst=f[0];if(R.app==='home')show('home')}
  S.ads=S.ads.filter(x=>n-x<6e5);
@@ -27,7 +26,6 @@ S.buffs=S.buffs.filter(b=>b.e>n);
  {const x=S.later.findIndex(q=>q.at<=n);if(x>=0&&!S.crisis){const q=S.later.splice(x,1)[0],w=MK[q.k].n;if(q.t==='R'){if(Math.random()<.75){const v=Math.max(20,cashR()*110);earn(v);chime();notify('gh',w+' s’en souvient','Ils reviennent avec un vrai contrat : +'+eur(v))}else notify('gh',w,'Finalement, ils n’ont pas donné suite.')}else{const v=Math.min(S.cash,Math.max(30,cashR()*170));S.cash-=v;notify('gh',w,'Le délai est passé, avec des intérêts : −'+eur(v))}}}
  if(S.name){exTick();storyTick(n);pjTick(n);qTick(n);apTick(n);stuTick(n);echTick(n);vqTick(n);ctTick(n);vieTick(n)}if(dt<=90){conTick(n,dt);ignTick(dt)}if(S.name&&n-(R.born||n)>4e3)enzTick(n);if(S.enz.st===2&&CR[B].f>fans()*1.02){S.enz.st=3;enzMsg('enO')}
  if(S.trn&&dt<=90){S.trn.r-=dt;if(S.trn.r<=0)trEnd()}
- if(S.collab&&dt<=90){S.collab.r-=dt;if(S.collab.r<=0)colEnd()}
  if(dt<=90){drTick(dt,n);hzTick(dt)}
  if(!(R.cfT>n)){if(R.cfT){drift();ranks()}else ranks(1);R.cfT=n+2e4}
  if(!(R.snT>n)){R.snT=n+6e4;R.snap=CR.map(c=>c.f)}
@@ -59,7 +57,7 @@ function adopt(d){
  if(d&&!d.v7&&d.gv){d={...d};for(const q of['cf','cg','hot','ab','ccd'])d[q]=d[q]?.[13]!=null?{13:d[q][13]}:{};d.sched=[];d.assoc=null;if(d.collab&&+d.collab.i!==13)d.collab=null;d.msgs=(d.msgs||[]).filter(m=>m.k!=='inv'||+m.c===13);d.vlist=(d.vlist||[]).map(v=>+v.d===13?v:{...v,d:undefined});d.lt={}}
 const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(typeof b[k]==='number')b[k]=num(d[k],b[k])}
  b.av=avOk(d.av);b.ex=[...new Set(Array.isArray(d.ex)?d.ex:[])].filter(k=>ART.SIGNE[k]);b.name=String(d.name||'').slice(0,18);for(const k of['f','gear'])for(const q in b[k])b[k][q]=num(d[k]?.[q],0);for(const s of STAFF)if(num(d.staff?.[s[0]],0))b.staff[s[0]]=Math.floor(num(d.staff[s[0]],0));
- for(const q in b.gear)b.gear[q]=Math.min(5,Math.floor(b.gear[q]));b.home=Math.min(5,Math.floor(b.home));b.karma=Math.min(100,b.karma);b.tm=Math.max(1-TE_PIRE,Math.min(TE_BON,b.tm));
+ for(const q in b.gear)b.gear[q]=Math.min(5,Math.floor(b.gear[q]));b.home=Math.min(5,Math.floor(b.home));b.karma=Math.min(100,b.karma);for(const s of STAFF){const k=s[0];if(num(d.pot?.[k],0))b.pot[k]=num(d.pot[k],0);if(d.nomo?.[k])b.nomo[k]=1}
  const has=a=>MSG.some(m=>m.o.some(g=>g.some(o=>o[5]===a)));
  b.dirt=(d.dirt||[]).filter(x=>has(x.w)).map(x=>({w:x.w,t:num(x.t,0)})).slice(0,6);
  b.klog=(d.klog||[]).map(x=>({w:String(x.w).slice(0,90),d:Math.round(+x.d*10)/10||0})).slice(0,8);
@@ -84,15 +82,16 @@ const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(ty
  for(const k in d.rel||{})if(CR[k])b.rel[k]=num(d.rel[k],0);for(const k in d.ccd||{})if(CR[k])b.ccd[k]=num(d.ccd[k],0);
  for(const k in d.used||{})if(/^[a-zA-Z0-9]{1,12}$/.test(k))b.used[k]=num(d.used[k],0);
  b.film=Math.min(10,Math.floor(b.film));b.plq=Math.min(PLQ.length,Math.floor(b.plq));b.goal=Math.floor(b.goal);const pjG=()=>{if(!d.pj){const o=GOALS.filter(g=>g[3]!=='pj'),g=o[b.goal];b.goal=g?GOALS.indexOf(g):GOALS.length}};if(d.mon)for(const p of PK)b.mon[p]=d.mon[p]?1:0;else{for(const p of PK)b.mon[p]=b.peak>=P[p].u&&(p!=='gf'||b.f.gf>=MON.gf)?1:0;if(b.goal>=5)b.goal++;if(b.goal>=15)b.goal++}pjG();
- if(d.collab&&CR[d.collab.i])b.collab={i:+d.collab.i,r:num(d.collab.r,1),ok:d.collab.ok?1:0,s:CON[d.collab.s]?d.collab.s:'humour',t:String(d.collab.t).slice(0,90),ch:num(d.collab.ch,0),z:Math.min(1.25,num(d.collab.z,0))};
+ if(d.collab&&CR[d.collab.i])b.collab={i:+d.collab.i,r:num(d.collab.r,1),ok:d.collab.ok?1:0,s:CON[d.collab.s]?d.collab.s:'humour',t:String(d.collab.t).slice(0,90),ch:num(d.collab.ch,0),z:Math.min(1.25,num(d.collab.z,0)),au:d.collab.au?1:0};
  if(d.game&&GAM[d.game.k])b.game={k:d.game.k,e:num(d.game.e,0)};for(const k in CTI)if(d.ctm?.[k])b.ctm[k]={t:num(d.ctm[k].t,0),n:num(d.ctm[k].n,0)|0};b.ech=(Array.isArray(d.ech)?d.ech:[]).filter(x=>x&&ECH[x.k]).map(x=>({k:x.k,t:num(x.t,0),s:Math.min(7,num(x.s,0)|0),w:x.w?1:0})).slice(-8);b.vq=(Array.isArray(d.vq)?d.vq:[]).filter(x=>x&&ECH[x.k]?.vid?.[x.i]).map(x=>({k:x.k,i:+x.i})).slice(-4);if(d.evm&&ECH[d.evm.k])b.evm={k:d.evm.k,t:num(d.evm.t,0)};{const z=d.hz||{},C=l=>(Array.isArray(l)?l:[]).filter(x=>Array.isArray(x)&&x.length===4).map(x=>x.map(v=>num(v,0)));b.hz={a:C(z.a).slice(-61),b:C(z.b).slice(-81),ta:num(z.ta,0),tb:num(z.tb,0),ib:Math.max(10,num(z.ib,10))};b.src=(Array.isArray(d.src)?d.src:[]).slice(0,10).map(x=>{const o={m:num(x.m,0)};for(const k of SK6)if(x[k]>0)o[k]=num(x[k],0);return o})}b.riv=CR[d.riv]?+d.riv:null;const rpIn=l=>(l||[]).filter(x=>x&&x[1]).map(x=>[typeof x[0]==='number'&&CR[x[0]]?x[0]:String(x[0]).slice(0,24),String(x[1]).slice(0,240)]).slice(0,9);b.dw=num(d.dw,0);b.dl=num(d.dl,0);b.feed=(d.feed||[]).filter(x=>x&&x.x).map(x=>({a:typeof x.a==='number'&&CR[x.a]?x.a:String(x.a).slice(0,24),x:String(x.x).slice(0,300),at:num(x.at,0),e:String(x.e||'').slice(0,160),b:String(x.b||'').slice(0,160),i:CR[x.i]?+x.i:undefined,c:num(x.c,0),m:undefined,im:BIMG[x.im]?+x.im:undefined,ph:x.ph!=null&&x.ph>=0&&x.ph<7?+x.ph:undefined,rp:rpIn(x.rp)})).slice(0,DRA.feed);
  {const c=d.crisis;if(c&&['moi','buzz','col','ex'].includes(c.k)&&(c.k!=='buzz'||BUZZ[c.b])&&(c.k!=='col'||CR[c.i])){b.crisis={k:c.k,w:esc(clean(c.w||'')).slice(0,200),b:num(c.b,0),i:c.i==null?undefined:+c.i,n:String(c.n||'').slice(0,20).replace(/[<>&]/g,''),f:num(c.f,0),a:c.a==='x'||c.a==='S'||CR[c.a]?c.a:1,rp:rpIn(c.rp),h:Math.min(99,num(c.h,50)),mx:Math.min(100,num(c.mx,50)),t:num(c.t,0),rd:num(c.rd,0),z:c.z?num(c.z,0):undefined,g:TEND[c.g]?+c.g:0,c:{C:num(c.c?.C,0),K:num(c.c?.K,0),V:num(c.c?.V,0)},s:{f:num(c.s?.f,0),k:+c.s?.k||0,e:+c.s?.e||0,m:c.s?.m?1:0},log:(c.log||[]).slice(-3).map(l=>({me:clean(l.me),re:clean(l.re),d:+l.d||0,b:B3.some(x=>x[0]===l.b)?l.b:'C',a:String(l.a||'Kev1n').slice(0,24)}))}}}
  b.msgs=(d.msgs||[]).filter(m=>m.k==='spa'?spT(m.c):m.k==='inv'||m.k==='dem'?CR[m.c]:MK[m.k]).map((m,i)=>{if(m.k==='spa')return{id:'m'+i+'spa',k:'spa',c:typeof m.c==='string'?m.c:+m.c,x:0,o:[[0,0],[1,0],[2,0]],a:0,s:0,out:'',ctx:'',fx:'',log:REAC[m.r]?[{me:REAC[m.r][0],rep:clean2(m.log?.[0]?.rep)||REAC[m.r][1][0]}]:[],...(String(m.c)[0]==='V'&&REAC[m.r]==null?{ctx:clean(m.ctx),fx:'+1 karma'}:{}),r:REAC[m.r]?+m.r:undefined,u:m.u?1:0,w:num(m.w,0),ig:m.ig||m.w==null?1:0,at:num(m.at,0)};if(m.k==='dem')return{id:'m'+i+'dem',k:'dem',c:+m.c,x:num(m.x,0),o:[[0,0],[1,0],[2,0]],a:0,out:'',ctx:clean(m.ctx),...deepIn(m),fx:'',at:num(m.at,0)};const X=m.k==='inv'?{x:INV,o:INVO}:MK[m.k];return{id:'m'+i+m.k,k:m.k,c:m.k==='inv'?+m.c:undefined,tx:/^(stu|npP|amP|cbP|caP)$/.test(m.k)?clean2(m.tx):undefined,x:X.x[m.x]?+m.x:0,o:(m.o||[]).filter(q=>X.o[q[0]]?.[q[1]]).map(q=>[+q[0],+q[1]]),...(vKeys.has(m.k)?{ag:m.ag||(d.staff?.agent?'V':'M')}:{}),...(MK[m.k]?.w?{log:[],s:0,u:m.u?1:0}:{}),v:m.v?clean(m.v).slice(0,90):undefined,a:m.a==null?null:+m.a,out:String(m.out||'').slice(0,200),ctx:clean(m.ctx),...deepIn(m),fx:String(m.fx||''),at:num(m.at,0)}}).filter(m=>m.o.length===3&&(m.a==null||m.o[m.a])).slice(0,130);
  for(const k in d.seen||{})b.seen[k]=1;b.posts=(d.posts||[]).filter(p=>scOk(p.s)).map(p=>({s:p.s,q:num(p.q,1),f:num(p.f,0),c:String(p.c||'').slice(0,80)})).slice(0,120);b.wp=Math.min(FONDS.length,b.wp|0);
  b.vlist=(d.vlist||[]).map(v=>({t:String(v.t),f:num(v.f,0),c:num(v.c,0),k:v.k?1:0,vh:v.vh===2?2:0,d:CR[v.d]?+v.d:undefined,th:scOk('M:'+v.th)?v.th:undefined,st:SETS[v.st]?v.st:undefined,q:num(v.q,0),e:num(v.e,0),h:Math.min(5,num(v.h,0)|0),m:['shock','duck','smile'].includes(v.m)?v.m:'smile'})).slice(0,6);
- const ST=x=>STY[x]?x:null,gp=(p,s0)=>p&&FORM[p.i]?{i:+p.i,r:num(p.r,1),c:num(p.c,0),t:String(p.t).slice(0,90),s:ST(p.s)||s0,vr:p.vr?1:undefined,st:SETS[p.st]?p.st:undefined,th:p.th&&scOk('M:'+p.th)?p.th:undefined,d:CR[p.d]?+p.d:undefined}:null;
- if(Array.isArray(d.ch)&&d.ch.length)b.ch=d.ch.slice(0,3).map((c,i)=>{const n=newCh(i?ST(c.k)||'humour':null,String(c.n||'').slice(0,18));n.co=COL[c.co]?+c.co:0;n.lg=LOGO[c.lg]?+c.lg:0;n.br=c.br?1:0;n.bv=num(c.bv,0);n.f=num(c.f,0);for(const k in n.x)n.x[k]=num(c.x?.[k],0);n.p=gp(c.p,'humour');return n});
- else{b.ch[0].p=gp(d.prod,'humour')}
+ const ST=x=>STY[x]?x:null,gp=(p,s0)=>p&&FORM[p.i]?{i:+p.i,r:num(p.r,1),c:num(p.c,0),t:String(p.t).slice(0,90),s:ST(p.s)||s0,au:p.au?1:undefined,vr:p.vr?1:undefined,st:SETS[p.st]?p.st:undefined,th:p.th&&scOk('M:'+p.th)?p.th:undefined,d:CR[p.d]?+p.d:undefined}:null;
+ if(Array.isArray(d.ch)&&d.ch.length)b.ch=d.ch.slice(0,3).map((c,i)=>{const n=newCh(i?ST(c.k)||'humour':null,String(c.n||'').slice(0,18));n.co=COL[c.co]?+c.co:0;n.lg=LOGO[c.lg]?+c.lg:0;n.br=c.br?1:0;n.bv=num(c.bv,0);n.f=num(c.f,0);for(const k in n.x)n.x[k]=num(c.x?.[k],0);return n});
+ const mt=Array.isArray(d.mt)?d.mt:[...(d.ch||[]).map((c,q)=>c?.p&&{...c.p,q}),d.prod&&{...d.prod,q:0}].filter(Boolean);   /* anciennes parties : une vidéo par chaîne */
+ b.mt=mt.slice(0,8).map((p,i)=>{const x=gp(p,'humour');return x&&{...x,id:i+1,q:b.ch[p.q|0]?p.q|0:0}}).filter(Boolean);b.mtn=b.mt.length;
  b.chA=b.ch[b.chA|0]?b.chA|0:0;if(P[d.trend?.p])b.trend={p:d.trend.p,e:num(d.trend.e,0)};
  S=b;last=now();/* partie d'avant la mémoire : rien d'ancien ne remonte, et la mission en cours garde son avancée */if(!d.ev){for(const k in EVW)if(EVW[k]())S.ev[k]=2;}if(d.sjT===undefined)for(const v of VIE)if(v[1]())S.seen['w'+v[0]]=1;if(!d.mi){const o={sa:S.vids,en:S.pics,ba:S.lives},mg=(x,q)=>{if(!x?.j)return;const c=d.ev?num(d.th?.[x.th+x.j],0):o[x.j];S.mi[x.th+x.j]=Math.max(0,Math.min(x.n,Math.ceil(c-q.n0-.02)));q.n0=0};mg(pjs(),S.pj);mg(qs(),S.q)}if(!d.rl){for(const k of['sa','en','ba'])delete S.seen['t'+k];if(open_('en')&&!d.cote)S.cote=Math.min(40,S.pics*2+(S.staff.photo?15:0))}for(const f of FEAT)if(on(f[0])){S.seen['f'+f[0]]=1;if(d.gv!==5)S.seen['o'+f[0]]=1}
  if(d.gv!==5){S.gv=5;const x=GOALS.findIndex(g=>g[1]()<1);S.goal=x<0?GOALS.length:x}}

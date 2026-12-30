@@ -41,9 +41,9 @@ const VMX=3,VMI=1.4,VPR=.6;                     /* 60 % de chances de faire ×3
 const vieOk=()=>S.sj&&S.sj.e>now()?S.sj:null;
 /* une idée à la fois, valable 12 minutes, puis une petite pause */
 function vieTick(n){if(!open_('sa')||S.crisis)return;if(S.sj&&S.sj.e<=n){S.sj=null;S.sjT=n+15e4;if(R.app==='sa'&&!$('modal').innerHTML)show('sa')}
- if(S.sj||n<(S.sjT||0))return;const l=VIE.filter(v=>!S.seen['w'+v[0]]&&v[1]());if(!l.length)return;const v=l.at(-1);S.seen['w'+v[0]]=1;S.sj={t:vieT(pick(v[3])),s:v[2],e:n+72e4};if(R.app==='sa'&&!$('modal').innerHTML&&!cur().p)show('sa')}
+ if(S.sj||n<(S.sjT||0))return;const l=VIE.filter(v=>!S.seen['w'+v[0]]&&v[1]());if(!l.length)return;const v=l.at(-1);S.seen['w'+v[0]]=1;S.sj={t:vieT(pick(v[3])),s:v[2],e:n+72e4};if(R.app==='sa'&&!$('modal').innerHTML)show('sa')}
 const upI='<svg class="upv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 10h-5.500v8h-7v-8H3z" fill="currentColor"/></svg>';
 /* une idée de vidéo : miniature avec sa durée, titre, puis ce qu'elle rapporte. Toute la ligne se touche */
 const MOOD={humour:'smile','défi':'shock',drama:'shock','sérieux':'duck'};
 const ideeV=(a,x,g,plus,vir)=>`<button class="idee${vir?' vir':''}" data-a="${a}"><div class="th">${mini(S.home,{mood:MOOD[x.s],graine:x.t,bare:1,vb:MINI,cat:0})}<span class="tps">${mss(FORM[R.fmt][1]*vT())}</span></div><div>${vir?`<span class="pot">${upI}Potentiel viral</span>`:''}<b>${x.t}</b><span class="gain">${vir?'jusqu’à ':''}+${fmt(g.f)} abonnés${g.c?' · +'+eur(g.c):''}</span><span class="sty" style="--c:${SCOL[x.s]}">${STY[x.s]}${x.s==='drama'?'<em class="ko">−1 karma</em>':''}${plus}</span></div></button>`;
-function vieRow(c){const v=vieOk();if(!v||S.shoot)return'';const g=vidGain(R.fmt,c,v.s);return ideeV('filmV',v,{f:g.f*VMX,c:g.c*VMX},'<em class="ok">encore <span data-t="vie"></span></em>',1)}
+function vieRow(c){const v=vieOk();if(!v)return'';const g=vidGain(R.fmt,c,v.s);return ideeV('filmV',v,{f:g.f*VMX,c:g.c*VMX},'<em class="ok">encore <span data-t="vie"></span></em>',1)}

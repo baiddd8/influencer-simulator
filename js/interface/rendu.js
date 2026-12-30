@@ -15,15 +15,15 @@ function show(a,anim){const tab0=anim&&R.app===a?ongl():-1,old=tab0>=0?view.quer
 const mk=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 function txt(e,s){if(e.textContent!==s)e.textContent=s}
 function paint(){vaLive();
- if(R.app==='hu'){const j=$('jau'),c=$('cons'),x=conseil(),K=consK(x);if(j){const r=teR();j.dataset.e=teE(r);j.dataset.n=Math.abs(S.tm-1)<.005?1:0;j.querySelector('u').style.left=teX(r)+'%'}if(c&&c.dataset.k!==K){c.dataset.k=K;c.innerHTML=consH(x)}}
+ if(R.app==='hu'){const c=$('cons'),x=conseil(),K=consK(x);if(c&&c.dataset.k!==K){c.dataset.k=K;c.innerHTML=consH(x)}}
  for(const e of phone.querySelectorAll('[data-t]')){const[k,...a]=e.dataset.t.split(':');txt(e,T[k](...a))}
  for(const e of phone.querySelectorAll('[data-w]'))e.style.width=Math.max(0,Math.min(100,(([k,...a])=>W[k](...a))(e.dataset.w.split(':'))))+'%';
  for(const e of phone.querySelectorAll('[data-can]')){const[k,a]=e.dataset.can.split(':');e.setAttribute('aria-disabled',!CAN[k](a))}
  const fl=$('film');if(fl){const h=mk(FILM(),i=>`<i class="${i<FILM()-S.film?'on':''}"></i>`);if(fl.dataset.n!==FILM()+'/'+S.film){fl.dataset.n=FILM()+'/'+S.film;fl.innerHTML=h}}
  if(R.app==='home'&&!S.crisis){const g=GOALS[S.goal];if(g){const ok=g[1]()>=1;$('goal').classList.toggle('ok',ok);const em=$('goal').querySelector('em');txt(em,ok?'Encaisser':'+'+eur(g[2]))}}
- if(R.app==='home'){const n={gh:ghN(),ra:S.crisis?1:0,ho:Object.keys(GEAR).filter(k=>S.gear[k]<5&&(!GEAR[k].p||open_(GEAR[k].p))&&(k!=='kit'||on('col'))&&CAN.gear(k)).length,hu:STAFF.some(s=>S.peak>=s[6]&&staffN()<HOME[S.home][3]&&S.cash>=price(s[0])&&!(UNI[s[0]]&&S.staff[s[0]])&&!(s[0]==='cousin'&&S.enz.st)&&!(s[0]==='casting'&&S.staff.casting>=3)||on('form')&&CAN.train(s[0]))?1:0,ev:S.home<5&&CAN.home(S.home+1)?1:0,pj:pjAct(),en:open_('en')&&S.film>=FILM()?1:0,ba:open_('ba')&&S.liveCd<=now()&&!R.live?1:0,sa:open_('sa')&&S.ch.some(c=>!c.p)?1:0};
+ if(R.app==='home'){const n={gh:ghN(),ra:S.crisis?1:0,ho:Object.keys(GEAR).filter(k=>S.gear[k]<5&&(!GEAR[k].p||open_(GEAR[k].p))&&(k!=='kit'||on('col'))&&CAN.gear(k)).length,hu:STAFF.some(s=>S.peak>=s[6]&&staffN()<HOME[S.home][3]&&S.cash>=price(s[0])&&!(UNI[s[0]]&&S.staff[s[0]])&&!(s[0]==='cousin'&&S.enz.st)&&!(s[0]==='casting'&&S.staff.casting>=3)||on('form')&&CAN.train(s[0]))?1:0,ev:S.home<5&&CAN.home(S.home+1)?1:0,pj:pjAct(),en:open_('en')&&S.film>=FILM()?1:0,ba:open_('ba')&&S.liveCd<=now()&&!R.live?1:0,sa:open_('sa')&&!S.mt.length?1:0};
   {for(const k in MON)if(monOk(k))n[k]=1;const o=[S.q&&qs()?qApp():'',...Object.keys(MON).filter(monOk),'pj',vieOk()?'sa':'','ho','ev','hu','sa','ba','en'].filter((k,i,l)=>k&&n[k]&&k!=='gh'&&k!=='ra'&&l.indexOf(k)===i);for(const k of o.slice(3))n[k]=0}
-  for(const e of view.querySelectorAll('[data-b]')){const k=e.dataset.b,deb=k==='hu'&&teR()<1,red=k==='gh'||k==='ra'||deb;txt(e,deb?'!':red&&n[k]?(k==='ra'?'!':String(n[k])):'');e.classList.toggle('dotb',!red&&!!n[k])}
+  for(const e of view.querySelectorAll('[data-b]')){const k=e.dataset.b,red=k==='gh'||k==='ra';txt(e,red&&n[k]?(k==='ra'?'!':String(n[k])):'');e.classList.toggle('dotb',!red&&!!n[k])}
   for(const e of view.querySelectorAll('[data-dl]'))e.style.cssText=dlS(dlP(e.dataset.dl));
   const B=busy(),K=B.map(x=>x[0]+x[1]).join(),be=$('busy');if(be.dataset.k!==K){be.dataset.k=K;be.innerHTML=B.map(x=>`<button data-a="to:${x[0]}"><b>${x[1]}</b><span data-t="${x[2]}"></span>${x[3]?`<i data-w="${x[3]}"></i>`:''}</button>`).join('')}}
  if(R.app==='gf'){$('gf').classList.toggle('buzz',R.buzz>now()||R.vir>now());$('gf').classList.toggle('viral',R.vir>now())}}

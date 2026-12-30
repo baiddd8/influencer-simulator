@@ -12,12 +12,12 @@ const STAFF=[
  ['monteur','Monteur insomniaque','Rajoute des zooms. Beaucoup de zooms.','sa',500,1.4,1000],
  ['photo','Ton ex, photographe','Pro. Mais l’ambiance est lourde.','en',2400,4,5000],
  ['casting','Agent de casting','Trouve des points communs entre un chat et un comptable.','sa',900,0,15000],
- ['mini','Miniaturiste bouche ouverte','Spécialiste de la flèche rouge.','sa',8000,13,30000],
+ ['mini','Miniaturiste bouche ouverte','Spécialiste de la flèche rouge.','sa',8000,9,30000],
  ['modo','Modérateur bénévole','Il a 14 ans et tous les pouvoirs.','ba',22000,2.4,80000],
- ['cm','Community manager','Répond « force à toi » à tout.','en',65000,45,400000],
+ ['cm','Community manager','Répond « force à toi » à tout.','en',65000,28,400000],
  ['agent','Agent véreux','Prend 80 %, mais avec le sourire.','ba',180000,9,2e6],
- ['ferme','Ferme à clics','400 téléphones dans un hangar.','gf',500000,2600,1e7],
- ['algo','Ex-ingénieur de l’algorithme','Il sait des choses.','sa',1.4e6,1150,5e7]];
+ ['ferme','Ferme à clics','400 téléphones dans un hangar.','gf',500000,1500,1e7],
+ ['algo','Ex-ingénieur de l’algorithme','Il sait des choses.','sa',1.4e6,700,5e7]];
 /* ordre d'arrivée des mécaniques : clé, abonnés requis, icône, titre, explication */
 const FEAT=[['gh',60,'gh','Ghosted','On t’écrit ! Tes réponses comptent.'],['form',100,'hu','la formation','Forme ton équipe : elle gagne plus et débloque des bonus.'],['ho',150,'ho','Hoarder','Achète un meilleur téléphone.'],['ra',500,'ra','Ratio','Tous les dramas. Bientôt les tiens.'],['sa',1000,'sa','SkipAd','Des vidéos qui rapportent longtemps.'],['ev',2000,'ev','Oxybed','Quitte la chambre, agrandis l’équipe.'],['va',3500,'va','Vanity','Ta réputation et le classement mondial.'],['en',5000,'en','Envy','De belles photos pour attirer les marques.'],['col',10000,'gh','les créateurs','Tourne avec eux, depuis Ghosted.'],['fire',18000,'hu','les départs','Tu peux te séparer d’un employé.'],['pj',20000,'pj','Bankrupt','Lance ta première boîte. Ta grande aventure commence.'],['ba',30000,'ba','Basement','De l’argent en direct, depuis ton sous-sol.'],['brand',50000,'sa','le branding','Donne une image à ta chaîne.'],['sc',100000,'va','les scandales des autres','Choisis bien avec qui tu tournes.'],['sub',1e6,'sa','les sous-chaînes','Un deuxième style, en parallèle.'],['com',1e7,'va','le comeback','Disparais pour mieux revenir.']];
 const FK=Object.fromEntries(FEAT.map(f=>[f[0],f]));
@@ -44,7 +44,7 @@ const LV=[
  {n:'Correct',min:50,g:1,fee:1,loss:1,risk:.04,yes:.8,col:'#8fe3e0',d:'Rien à te reprocher. Enfin, rien de prouvé.'},
  {n:'Irréprochable',min:75,g:1.2,fee:1.1,loss:.6,risk:0,yes:.97,col:'#ffd23e',d:'Les grandes marques t’appellent. Ta mère aussi, plus fière.'}];
 const TIER=[['Inconnu',0],['Petit compte',1000],['Créateur',10000],['Star du web',100000],['Célébrité',1e6],['Phénomène mondial',3e7]];
-const DEF=()=>({v:2,tm:1,teT:0,av:null,ex:[],t:Date.now(),name:'',cash:0,f:{gf:0,sa:0,en:0,ba:0},peak:0,staff:{},gear:{phone:0,cam:0,light:0,mic:0,kit:0},home:0,karma:50,klog:[],dirt:[],ads:[],crisis:null,taps:0,vids:0,pics:0,lives:0,colls:0,earned:0,goal:0,msgs:[],used:{},seen:{},buffs:[],trend:{p:'gf',e:0},com:0,comN:0,debt:0,snd:1,posts:[],vlist:[],prod:null,liveCd:0,liveLog:[],film:8,filmT:0,cardCd:0,lastPost:0,answered:0,plq:0,rel:{},ccd:{},collab:null,ch:[newCh()],chA:0,cf:{},cg:{},hot:{},ab:{},sched:[],assoc:null,mood:{L:0,F:0,P:0},later:[],quit:[],leaks:[],leak:null,tail:[],mon:{},pr:{},deal:{},code:null,cans:0,vno:0,shoot:null,spec:null,defi:null,retard:[],hz:{a:[],b:[],ta:0,tb:0,ib:10},src:[],ech:[],vq:[],evm:null,game:null,ctm:{},riv:null,feed:[],dw:0,dl:0,vib:1,wp:0,mus:1,volM:.7,volS:.7,sj:null,sjT:0,off:{desk:0,sofa:0,scr:0,lap:0,tel:0,caf:0},offb:0,offn:0,wish:null,wl:'',stT:0,bvT:0,cat:0,vx:15,am:{},chap:{},apq:[],mi:{},ev:{},q:null,qd:{},qw:0,ft:null,lt:{},biz:{},pj:{i:0,s:-1,a:[],q:0,r:0,c:1,w:1,n0:0,e:0,l:''},stL:0,news:0,v7:1,cote:0,conN:0,rl:1,enz:{ig:0,st:0,way:'',t0:0,next:0,a:0,d:0,lost:0,kept:0,res:0,b:0,f:0,no:0,pr:0},gv:5,capN:Math.random()*400|0,lastPic:0,cons:0,tr:{},ts:{},trn:null,play:0});
+const DEF=()=>({v:2,mt:[],mtn:0,pot:{},nomo:{},av:null,ex:[],t:Date.now(),name:'',cash:0,f:{gf:0,sa:0,en:0,ba:0},peak:0,staff:{},gear:{phone:0,cam:0,light:0,mic:0,kit:0},home:0,karma:50,klog:[],dirt:[],ads:[],crisis:null,taps:0,vids:0,pics:0,lives:0,colls:0,earned:0,goal:0,msgs:[],used:{},seen:{},buffs:[],trend:{p:'gf',e:0},com:0,comN:0,debt:0,snd:1,posts:[],vlist:[],prod:null,liveCd:0,liveLog:[],film:8,filmT:0,cardCd:0,lastPost:0,answered:0,plq:0,rel:{},ccd:{},collab:null,ch:[newCh()],chA:0,cf:{},cg:{},hot:{},ab:{},sched:[],assoc:null,mood:{L:0,F:0,P:0},later:[],quit:[],leaks:[],leak:null,tail:[],mon:{},pr:{},deal:{},code:null,cans:0,vno:0,shoot:null,spec:null,defi:null,retard:[],hz:{a:[],b:[],ta:0,tb:0,ib:10},src:[],ech:[],vq:[],evm:null,game:null,ctm:{},riv:null,feed:[],dw:0,dl:0,vib:1,wp:0,mus:1,volM:.7,volS:.7,sj:null,sjT:0,off:{desk:0,sofa:0,scr:0,lap:0,tel:0,caf:0},offb:0,offn:0,wish:null,wl:'',stT:0,bvT:0,cat:0,vx:15,am:{},chap:{},apq:[],mi:{},ev:{},q:null,qd:{},qw:0,ft:null,lt:{},biz:{},pj:{i:0,s:-1,a:[],q:0,r:0,c:1,w:1,n0:0,e:0,l:''},stL:0,news:0,v7:1,cote:0,conN:0,rl:1,enz:{ig:0,st:0,way:'',t0:0,next:0,a:0,d:0,lost:0,kept:0,res:0,b:0,f:0,no:0,pr:0},gv:5,capN:Math.random()*400|0,lastPic:0,cons:0,tr:{},ts:{},trn:null,play:0});
 let S;
 const now=()=>Date.now();
 const fans=()=>PK.reduce((a,k)=>a+S.f[k],0);
@@ -78,22 +78,9 @@ const lossM=()=>(S.pr.ft?.8:1)*LV[lvl()].loss*(has('cm',5)?.7:has('cm',3)?.85:1)
 const yesP=()=>Math.min(.99,LV[lvl()].yes+(has('casting',3)?.1:0));
 const mile=n=>1.35**[10,25,50,75].filter(x=>n>=x).length;
 const regul=()=>now()-S.lastPost<3e5?1.2:1;            /* publier souvent accélère la croissance */
-/* LA JAUGE D'ÉQUIPE. Chaque personne compte pour 1, chaque niveau de formation ajoute un quart.
-   Plus il y a d'abonnés, plus il faut de force : [abonnés, force à avoir].
-   Réglé pour qu'une équipe tienne sans aucun sponso, et passe « au top » avec les bons sponsos.
-   Après la dernière étape, le travail n'augmente plus. */
-const TE=[[1e3,1],[1e4,3],[3e4,6.5],[1e5,15],[1e6,46],[1e7,92],[1e8,145],[1e9,195]];
-const TE_PIRE=.6,TE_TOP=1.35,TE_BON=1.15,TE_V=.001;       /* pire baisse, seuil « au top », bonus, vitesse de la baisse par seconde */
+/* le poids d'un métier dans l'équipe : une personne = 1, chaque niveau de formation ajoute un quart */
 const teP=k=>(S.staff[k]||0)*(1+.25*tl(k));
-const teF=()=>STAFF.reduce((a,s)=>a+teP(s[0]),0);
-const teN=(f=fans())=>{if(f<TE[0][0])return 0;f=Math.min(f,TE.at(-1)[0]);let i=0;while(i<TE.length-2&&f>=TE[i+1][0])i++;const[a,b]=TE[i],[c,d]=TE[i+1];return b+(d-b)*Math.log(f/a)/Math.log(c/a)};
-/* jusqu'à combien d'abonnés une équipe de cette force tient */
-const teMax=F=>{if(F<TE[0][1])return 0;if(F>=TE.at(-1)[1])return Infinity;let i=0;while(i<TE.length-2&&F>=TE[i+1][1])i++;const[a,b]=TE[i],[c,d]=TE[i+1];return a*(c/a)**((F-b)/(d-b))};
-const teR=(F=teF())=>{const n=teN();return n?F/n:1};
-const teC=r=>r<1?1-TE_PIRE*Math.min(1,(1-r)/.5):r>=TE_TOP?TE_BON:1;   /* ce vers quoi vont les gains */
-function teTick(dt,n){if(!teN())return S.tm=1;if(!S.teT){S.teT=n+6e5;notify('hu','Nouveau : la jauge d’équipe','Ton équipe doit suivre, sinon tes gains baissent.')}
- const c=teC(teR());S.tm=c>=S.tm?c:n<S.teT?Math.max(c,Math.min(S.tm,1)):Math.max(c,S.tm-dt*TE_V)}
-const glob=()=>S.tm*1.12**S.home*(1+.1*S.com)*LV[lvl()].g*regul()*drM()*(S.mood.L>now()?.7:1);
+const glob=()=>1.12**S.home*(1+.1*S.com)*LV[lvl()].g*regul()*drM()*(S.mood.L>now()?.7:1);
 const gearM=p=>{const k=Object.keys(GEAR).find(k=>GEAR[k].p===p);return k?1.25**S.gear[k]:1};
 const buff=p=>Math.min(3,S.buffs.reduce((m,b)=>b.e>now()&&(b.p==='*'||b.p===p)?m*b.m:m,1)*(S.trend.p===p&&S.trend.e>now()?(has('algo',3)?1.7:1.5):1));
 const raw=p=>STAFF.reduce((a,s)=>s[3]===p?a+(S.staff[s[0]]||0)*s[5]*(UNI[s[0]]?1:mile(S.staff[s[0]]||0))*trM(s[0]):a,0)*(1+(S.offb||0));
@@ -107,7 +94,7 @@ const MON={gf:500,sa:1000,en:2000,ba:200};
 /* Envy n'a rien à activer : ce sont les marques qui paient, dès que l'appli est installée */
 const mon=p=>p==='en'?open_('en'):!!S.mon[p],monOk=p=>open_(p)&&!mon(p)&&S.f[p]>=MON[p];
 const baseCash=p=>(p==='ba'?open_('ba')?fans():0:S.f[p])**.66*P[p].c*1.7*1.06**S.home*(1+.1*S.com)*(1+.03*S.plq);
-const cashP=p=>mon(p)?S.tm*(baseCash(p)+(p==='ba'?teamC():0)):0;
+const cashP=p=>mon(p)?baseCash(p)+(p==='ba'?teamC():0):0;
 /* contrats longs et code créateur : une part en plus de tout ce que rapportent les applis */
 const codeV=()=>S.code?(.3+.1*S.code.l)*(S.code.p>now()?.4:1):0;
 const dealV0=()=>Object.values(S.deal).reduce((a,x)=>a+x,0);
@@ -140,7 +127,7 @@ const COL=[['Jaune','#ffd23e',['humour']],['Orange','#ff8a3d',['humour','défi']
 const brs=(c,d=c)=>{const k=cat(c);return[d.br&&k&&COL[d.co][2].includes(k)?1:0,d.br&&k&&LOGO[d.lg][1]===k?1:0,d.br&&d.bv<BRV?1:0]};
 const brand=c=>1+.1*brs(c).reduce((a,x)=>a+x,0);
 const brP=()=>Math.max(15,cashR()*60);
-const vidGain=(i,ch=cur(),s=null)=>{const m=(ch===S.ch[0]?1:SUBK)*brand(ch)*(s?fit(ch,s):1);return{f:Math.max(FORM[i][2]*gearM('sa')*glob(),rate('sa',0)*FORM[i][1]*.26)*buff('sa')*m*(s==='drama'?1.2:1)*(has('mini',5)?1.25:has('mini',3)?1.1:1),c:!mon('sa')?0:Math.max(FORM[i][3],cashR()*FORM[i][1]*.055)*m*(s==='sérieux'?1.2:1)}};
+const vidGain=(i,ch=cur(),s=null)=>{const m=(ch===S.ch[0]?1:SUBK)*brand(ch)*(s?fit(ch,s):1);return{f:Math.max(FORM[i][2]*gearM('sa')*glob(),rate('sa',0)*FORM[i][1]*.13)*buff('sa')*m*(s==='drama'?1.2:1)*(has('mini',5)?1.25:has('mini',3)?1.1:1),c:!mon('sa')?0:Math.max(FORM[i][3],cashR()*FORM[i][1]*.03)*m*(s==='sérieux'?1.2:1)}};
 /* une vidéo SkipAd paie un tiers à la sortie, le reste petit à petit */
 const NOW_=.35,LAST=[360,1200,3600];                      /* durée de vie d'une vidéo : 6 min, 20 min, 1 h */
 const tailR=()=>S.tail.reduce((a,x)=>x.e>now()?{f:a.f+x.f,c:a.c+x.c}:a,{f:0,c:0});
@@ -172,7 +159,8 @@ function idle(sec){const h=HOME[S.home][4]*3600,t=Math.min(sec,h),b=has('ferme',
   lim=Math.max(20,fans()*OFF_MAX)*b*t/h,k=Math.min(1,lim/Math.max(1e-9,rateAll(0)*q*60));
  for(let i=0;i<60;i++){for(const p of PK)gain(p,rate(p,0)*q*k);earn(cashR()*q,'')}
  S.filmT+=sec;while(S.filmT>=FILMT()&&S.film<FILM()){S.filmT-=FILMT();S.film++}if(S.film>=FILM())S.filmT=0}
-function step(dt,b=1){for(const p of PK)gain(p,rate(p,b)*dt);if(b&&dt<=90){for(const p of PK)src(p,cashP(p)*dt);const B=cashB(),z=bizV();src('pj',B*z*dt);src('pub',(cashR()-B*(1+z))*dt)}earn(cashR()*dt,'');if(b){const x=tailR();gain('sa',x.f*dt);earn(x.c*dt,'sa')}
+/* les abonnés et l'argent de l'équipe attendent un geste : voir systemes/metiers.js */
+function step(dt,b=1){if(b){pots(dt);autoTick(dt)}else for(const p of PK)gain(p,rate(p,b)*dt);if(b&&dt<=90){for(const p of PK)src(p,(cashP(p)-(p==='ba'&&mon('ba')?teamC():0))*dt);const B=cashB()-(mon('ba')?teamC():0),z=bizV();src('pj',B*z*dt);src('pub',(cashR()-teamA()-B*(1+z))*dt)}earn((cashR()-(b?teamA():0))*dt,'');if(b){const x=tailR();gain('sa',x.f*dt);earn(x.c*dt,'sa')}
  if(S.crisis&&b)lose(S.crisis.h*DRA.perte*dt);                                 /* un drama à 50° coûte environ 0,9 % par minute */
  if(S.film>FILM())S.film=FILM();if(S.film<FILM()){S.filmT+=dt;while(S.filmT>=FILMT()&&S.film<FILM()){S.filmT-=FILMT();S.film++}}}
 /* créateurs : nom, abonnés, style préféré, phrase, couleur du pull, cheveux, peau */

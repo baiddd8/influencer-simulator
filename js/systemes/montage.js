@@ -1,0 +1,28 @@
+/* ========== MONTAGE : une seule file, sur SkipAd ==========
+   S.mt contient toutes les vidéos en cours de montage ; une collab (S.collab) et un tournage spécial (S.shoot) comptent aussi.
+   Une personne s'occupe d'une vidéo : toi, plus un par monteur. S'il y a plus de vidéos que de personnes, tout ralentit. */
+const MTMOI=3,MTEQ=3;                                      /* vidéos à toi en même temps, vidéos lancées par les monteurs */
+const mtMoi=()=>S.mt.filter(p=>!p.au);
+const mtNb=()=>S.nomo.monteur?0:S.staff.monteur||0;                /* monteurs au travail */
+const mtMain=()=>1+mtNb();                   /* personnes qui montent */
+const mtN=()=>S.mt.length+(S.collab?1:0)+(S.shoot?1:0);
+const mtV=()=>Math.min(1,mtMain()/Math.max(1,mtN()));      /* vitesse de chaque montage */
+const mtPlein=()=>mtMoi().length>=MTMOI;
+/* la vidéo affichée en grand : celle que tu as touchée, sinon la tienne, sinon la première */
+const mtSel=()=>S.mt.find(p=>p.id===R.mv)||mtMoi()[0]||S.mt[0]||null;
+function mtAdd(o){const i=o.i??R.fmt,p={id:(S.mtn=(S.mtn||0)+1),q:S.chA,c:0,...o,i,r:FORM[i][1]*vT()};S.mt.push(p);if(!o.au)R.mv=p.id;return p}
+/* fait avancer tous les montages de `sec` secondes */
+function mtTick(sec,loin){const v=mtV();let fini=0;for(const p of[...S.mt]){p.r-=sec*v;if(p.r<=0){finish(p,loin||p.au&&R.app!=='sa');fini=1}}if(S.collab){S.collab.r-=sec*v;if(S.collab.r<=0)colEnd(loin)}return fini}
+/* temps réel restant, en comptant le ralentissement */
+const mtR=r=>r/mtV();
+
+/* ---------- l'affichage ---------- */
+const mtQui=p=>p.au?'Par ton monteur':S.ch.length>1?chName(S.ch[p.q]||S.ch[0]):'Par toi';
+function mtHaut(){const p=mtSel(),n=mtN(),c=S.collab,z=S.shoot,v=mtV();if(!n)return'';
+ const grand=p?`<button class="player" data-a="cut" aria-label="Accélérer le montage"><div class="scene">${room(S.home,{mood:'shock',graine:p.t,vb:FACE,duo:p.d,prop:p.th,set:p.st})}</div><span class="tps" data-t="ptps"></span><i class="fil"><i data-w="prod"></i></i></button><div class="tit"><b>${esc(p.t)}</b><p class="note" data-t="prem"></p></div>`:'';
+ const li=(img,t,q,tt,ww,a)=>`<${a?`button data-a="${a}"`:'div'} class="mtr"><div class="th">${img}</div><div><b>${esc(t)}</b><span class="note">${q} · <span data-t="${tt}"></span></span><i class="fil"><i data-w="${ww}"></i></i></div></${a?'button':'div'}>`;
+ const im=(g,o={})=>mini(S.home,{mood:'shock',graine:g,bare:1,vb:MINI,cat:0,...o});
+ const l=[...S.mt.filter(x=>x!==p).map(x=>li(im(x.t,{duo:x.d,prop:x.th,set:x.st}),x.t,mtQui(x),'mtr:'+x.id,'mtw:'+x.id,'mtsel:'+x.id)),
+  ...(c?[li(im(c.t,{duo:c.i}),c.t,'Avec '+CR[c.i].n,'colr','col')]:[]),
+  ...(z?[li(im('sp',{duo:z.k==='pa'?11:undefined,set:z.st}),z.k==='q'?z.t:z.k==='pa'?'Tournage chez Presse-Agrume':'La soirée '+SPN[z.k][0],'Vidéo spéciale','shoot','shoot')]:[])];
+ return`${grand}<div class="mtl">${n>1||!p?`<h3>${n>1?n+' montages en cours':'En cours'}</h3>`:''}${v<1?`<div class="mtv"><p><b>${n} vidéos pour ${mtMain()} personne${mtMain()>1?'s':''}</b>Chacune avance à ${pct(v)} de sa vitesse.</p>${on('ho')&&S.peak>=SK.monteur[6]?'<button class="btn" data-a="aide">Monteur</button>':''}</div>`:''}${l.join('')}</div>`}

@@ -35,7 +35,7 @@ const HK={};
 const PS=(k,i,x,o,say,f)=>{ST(k,CR[i].n,CR[i].h,x,o,say);MK[k].cr=i;if(f)HK[k]=f};
 /* Presse-Agrume : le patron. On ne l'invite pas, il invite. */
 PS('paA',11,['Salut {n} ! Je tourne un truc avec 40 facteurs et un faux. Il me manque quelqu’un. Tu viens ?','J’ai une vidéo sur trois jours, un bus et zéro scénario. J’ai pensé à toi.','On fait un cache-cache dans un aéroport. L’aéroport n’est pas au courant. Partant ?'],
- [['Accepter le tournage',0,0,0,'Quatre minutes de tournage. SkipAd attendra.',undefined,'ZB'],['Lui proposer une idée à toi',0,3,20,'Il a écouté jusqu’au bout. Il a même noté. Sur une serviette.'],['Refuser, tu as trop de travail',0,-1,0,'Refuser le patron ? Les marques trouvent ça très chic.',undefined,'P']],
+ [['Accepter le tournage',0,0,0,'Quatre minutes de tournage. Il est dans tes montages.',undefined,'ZB'],['Lui proposer une idée à toi',0,3,20,'Il a écouté jusqu’au bout. Il a même noté. Sur une serviette.'],['Refuser, tu as trop de travail',0,-1,0,'Refuser le patron ? Les marques trouvent ça très chic.',undefined,'P']],
  [['J’arrive. Je prends quoi ?','Un pull, une gourde et aucun ego. Ça paie zéro, je te préviens.'],['Et si on faisait plutôt mon idée ?','Pas mal ! Je la garde. Enfin, je te la garde.'],['Impossible, j’ai trop de boulot','Respect. Personne ne m’avait dit non depuis 2014.']],
  (m,g)=>{if(!g)S.shoot={e:now()+24e4,f:Math.max(fans()*.07,rateAll(0)*160),k:'pa'}});
 /* Frérot Tranquille : 30 millions d'abonnés, jamais touché au bouton */

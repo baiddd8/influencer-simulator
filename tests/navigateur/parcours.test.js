@@ -111,7 +111,7 @@ test('sur un iPhone à encoche, le haut coloré descend jusque sous le titre', a
   const { page } = await ouvrir(partieAvancee());
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, bottom: 34 } });
-  for (const [app, fond] of [['gh', 72], ['ho', 72], ['hu', 142]]) {
+  for (const [app, fond] of [['gh', 72], ['ho', 72], ['hu', 112]]) {
     await page.evaluate(a => show(a), app);
     const [bas, image] = await page.evaluate(() => [document.querySelector('.head').getBoundingClientRect().bottom, getComputedStyle(document.querySelector('.screen')).backgroundImage]);
     assert.match(image, new RegExp(`${fond + 59}px`), app);
@@ -125,9 +125,9 @@ test('sur SkipAd, on tourne une vidéo et on voit le temps restant comme sur un 
   await clic('.idee[data-a^="film:"]');
   await page.waitForTimeout(500);
   assert.match(await page.locator('.player .tps').innerText(), /^\d+:\d\d$/);
-  const avant = await page.evaluate('cur().p.r');
+  const avant = await page.evaluate('mtSel().r');
   await page.locator('.player').tap();
-  assert.ok(await page.evaluate('cur().p.r') < avant - 0.2, 'taper ne raccourcit pas le montage');
+  assert.ok(await page.evaluate('mtSel().r') < avant - 0.2, 'taper ne raccourcit pas le montage');
   assert.deepEqual(erreurs, []);
 });
 
@@ -221,5 +221,22 @@ test('chaque lieu d’événement et chaque visage se dessinent sans erreur', as
     return l;
   });
   assert.deepEqual(casse, []);
+  assert.deepEqual(erreurs, []);
+});
+
+test('l’équipe travaille toute seule dans chaque appli, et on peut monter plusieurs vidéos', async () => {
+  const { page, erreurs, clic } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';for(const s of STAFF)S.staff[s[0]]=UNI[s[0]]||s[0]==='casting'?1:3;S.home=5;for(const p of PK)S.mon[p]=1;S.crisis=null;R.au={monteur:.1,photo:.1,casting:.1};S.film=99;show('sa')");
+  await page.waitForTimeout(700);
+  assert.ok(await page.evaluate('S.mt.some(p=>p.au)'), 'le monteur ne lance rien');
+  assert.ok(await page.evaluate('S.pics') > 0, 'Camille ne prend pas de photo');
+  for (let i = 0; i < 3; i++) { await clic('.idee[data-a^="film:"]'); await page.waitForTimeout(120); }
+  assert.equal(await page.evaluate('mtMoi().length'), 3);
+  assert.equal(await page.locator('.idee[data-a^="film:"]').count(), 0);
+  await clic('.mtr[data-a^="mtsel:"]');
+  for (const app of ['gf', 'en', 'ba', 'hu', 'gh', 'sa', 'home']) { await page.evaluate(a => { document.getElementById('modal').innerHTML = ''; show(a); }, app); await page.waitForTimeout(900); }
+  await page.evaluate("document.getElementById('modal').innerHTML='';show('ba');S.liveCd=0;S.crisis=null;A.golive();R.au.modo=.1");
+  await page.waitForTimeout(1500);
+  assert.ok(await page.evaluate('R.live&&R.live.c') > 0, 'le modérateur ne ramasse rien');
   assert.deepEqual(erreurs, []);
 });

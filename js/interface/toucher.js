@@ -3,7 +3,7 @@
  on ne pouvait donc plus ni quitter ni activer la monétisation. Ici, on suit chaque doigt nous-mêmes. */
 const DOIGTS=new Map();
 let clicFait=0;
-addEventListener('pointerdown',e=>{
+addEventListener('pointerdown',e=>{R.toi=now();
  const bar=e.target.closest?.('#homebar'),b=bar||e.target.closest?.('#phone [data-a]');
  DOIGTS.set(e.pointerId,{b,a:b?.dataset.a,bar:!!bar,x:e.clientX,y:e.clientY,t:now(),multi:false});
  if(DOIGTS.size>1)for(const d of DOIGTS.values())d.multi=true;

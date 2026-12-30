@@ -1,0 +1,87 @@
+const test = require('node:test'), assert = require('node:assert/strict');
+const { chargerJeu } = require('../charger');
+// Fait tourner le jeu `secondes` secondes, comme quand on le laisse ouvert sans rien toucher.
+const passer = (jeu, secondes, pas = 1) => jeu(`for(let i=0;i<${secondes / pas};i++){const n=R.toi=now();step(${pas});mtTick(${pas});auHeat(${pas},n)}`);
+const partie = (abo, staff) => `S=DEF();S.name='t';S.av={...AV0};S.trend={p:'gf',e:0};notify=()=>{};gain('gf',${abo});gain('sa',${abo});gain('en',${abo});gain('ba',${abo});for(const p of PK)S.mon[p]=1;S.staff=${JSON.stringify(staff)};`;
+
+test('chaque métier a un geste, une explication et un effet de formation', () => {
+  const jeu = chargerJeu();
+  jeu(partie(1e6, {}) + 'for(const s of STAFF)S.staff[s[0]]=1');
+  assert.ok(jeu("STAFF.every(s=>GES[s[0]]().length>8&&GESL[s[0]]&&GESF[s[0]][1](0)!==GESF[s[0]][1](3))"));
+});
+
+test('l’équipe rapporte par ses gestes la même chose qu’avant, sans rien perdre', () => {
+  const jeu = chargerJeu();
+  jeu(partie(1e5, { stage: 10 }));
+  const avant = jeu('fans()'), prevu = jeu("prodA('stage')") * 600;
+  passer(jeu, 600);
+  assert.ok(Math.abs((jeu('fans()') - avant) / prevu - 1) < .03);
+});
+
+test('les dons du modérateur attendent un live', () => {
+  const jeu = chargerJeu();
+  jeu(partie(1e5, { modo: 5 }));
+  passer(jeu, 300);
+  const pot = jeu('S.pot.modo'), argent = jeu('S.earned');
+  assert.ok(pot > 0);
+  jeu("R.live={e:0,v:3,f:0,c:0,p0:10,pool:10};endLive()");
+  assert.equal(jeu('S.pot.modo'), 0);
+  assert.ok(jeu('S.earned') >= argent + pot * .99);
+});
+
+test('un monteur prend une vidéo, et laisse ses places au joueur', () => {
+  const jeu = chargerJeu();
+  jeu(partie(1e5, { monteur: 1 }));
+  passer(jeu, 60);
+  assert.equal(jeu('S.mt.length'), 1);
+  assert.equal(jeu('S.mt[0].au'), 1);
+  assert.equal(jeu('mtPlein()'), false);
+  assert.equal(jeu('mtV()'), 1);
+});
+
+test('plusieurs montages à la fois ralentissent, une collab compte comme une vidéo', () => {
+  const jeu = chargerJeu();
+  jeu(partie(1e5, {}) + "mtAdd({i:1,t:'a',s:'humour'});mtAdd({i:1,t:'b',s:'humour'})");
+  assert.equal(jeu('mtV()'), .5);
+  jeu("startCol(0,'humour','c')");
+  assert.ok(Math.abs(jeu('mtV()') - 1 / 3) < 1e-9);
+  jeu("S.staff.monteur=2;S.nomo.monteur=0");
+  assert.equal(jeu('mtV()'), 1);
+  assert.equal(jeu('mtPlein()'), false);
+  jeu("mtAdd({i:1,t:'d',s:'humour'})");
+  assert.equal(jeu('mtPlein()'), true);
+});
+
+test('Genhar signe les bons sponsos, jamais les louches', () => {
+  const jeu = chargerJeu();
+  jeu(partie(3e5, { agent: 1 }) + "for(const k of ['sav','casi','rug','land','mob','form']){msg(k);S.msgs[0].at=now()-36e5}");
+  jeu("for(let i=0;i<20;i++){R.au.gh=0;autoTick(1)}");
+  const etat = k => jeu(`S.msgs.find(m=>m.k==='${k}').a`);
+  assert.notEqual(etat('sav'), null);
+  for (const k of ['casi', 'rug', 'land', 'mob', 'form']) assert.equal(etat(k), null, k);
+});
+
+test('le community manager ne touche ni à Maman ni aux histoires', () => {
+  const jeu = chargerJeu();
+  jeu(partie(3e5, { cm: 1 }) + "for(const k of ['fan1','mumA','impo','cous']){msg(k);S.msgs[0].at=now()-36e5}");
+  jeu("for(let i=0;i<20;i++){R.au.gh=0;autoTick(1)}");
+  const etat = k => jeu(`S.msgs.find(m=>m.k==='${k}').a`);
+  assert.notEqual(etat('fan1'), null);
+  for (const k of ['mumA', 'impo', 'cous']) assert.equal(etat(k), null, k);
+});
+
+test('une ancienne partie garde ses vidéos en cours', () => {
+  const jeu = chargerJeu();
+  jeu("S.name='t';S.av={...AV0};gain('sa',2e6);const d=JSON.parse(JSON.stringify(S));delete d.mt;d.ch=[{...newCh(),p:{i:1,r:80,t:'vieille',s:'humour',c:0}}];adopt(d)");
+  assert.equal(jeu('S.mt.length'), 1);
+  assert.equal(jeu('S.mt[0].t'), 'vieille');
+});
+
+test('sans patron pendant 3 minutes, l’équipe travaille moitié moins', () => {
+  const jeu = chargerJeu();
+  jeu(partie(1e5, { modo: 5 }));
+  jeu('R.toi=now();pots(10)');
+  const avec = jeu('S.pot.modo');
+  jeu('S.pot={};R.toi=now()-4*6e4;pots(10)');
+  assert.ok(Math.abs(jeu('S.pot.modo') / avec - .5) < .01);
+});
