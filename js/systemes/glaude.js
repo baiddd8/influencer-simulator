@@ -158,15 +158,11 @@ async function glPlante(){const g=R.gl;g.fin=1;R.gl=null;R.tb=null;S.buffs=S.buf
  /* la casserole est choisie tout de suite : fermer le jeu ne l'efface pas */
  const b=GLB[freshI('glb',GLB)];if(!S.dirt.some(d=>d.w===b[0])){S.dirt.unshift({w:b[0],t:now()});S.dirt.length=Math.min(6,S.dirt.length)}
  feed(b[1],b[2],{rp:[['me','Ce n’était pas moi. C’était Glaude.'],[fanN(),'c’est qui, Glaude ?']]});R.glb=S.glx=b[0];R.gln=bilan;save();glPanne()}
-/* reste affichée tant qu'on n'a pas redémarré, même si on quitte le jeu */
-function glPanne(){show('home');const e=document.createElement('div');e.id='glx';e.innerHTML=`${glTete(2)}${'<b>ERREUR</b>'.repeat(3)}<span>Glaude a touché à tout. Puis à autre chose.</span><button data-a="glboot">Redémarrer le téléphone</button>`;phone.append(e);for(const h of[180,140,110])setTimeout(()=>beep(h,.35,'square',.05),(180-h)*9)}
-/* le téléphone redémarre, puis on découvre les dégâts */
-async function glBoot(){const e=$('glx');if(!e||e.dataset.b)return;e.dataset.b=1;e.className='boot';e.innerHTML=`${glTete(2)}<i><u></u></i><span>Désinstallation de Glaude…</span>`;await attend(1700);e.remove();const w=R.glb;show('ra',1);
- sheet(`<div class="glr">${glTete(2)}<div><h2>Pendant ce temps…</h2></div></div><div class="glk"><small>Glaude a</small><b>${w}.</b></div>${tchips(R.gln||[])}<button class="btn big" data-a="glok">${S.peak>=DRA.min&&!S.crisis?'Voir le drama':'Oh non'}</button>`)}
+/* il a raté : on le dit tout de suite, sans écran à part. Fermer le jeu ne l'efface pas */
+function glPanne(){show('home',1);beep(180,.3,'square',.05);sheet(`<div class="glr">${glTete(2)}<div><h2>Pendant ce temps…</h2></div></div><div class="glk"><small>Glaude a</small><b>${R.glb}.</b></div>${tchips(R.gln||[])}<button class="btn big" data-a="glok">${S.peak>=DRA.min&&!S.crisis?'Voir le drama':'Oh non'}</button>`)}
 Object.assign(A,{
  glaude(f){if(f!==1){if(!CAN.glaude())return no(S.crisis?'Pas en plein drama. Même Glaude refuse.':R.live?'Finis ton live d’abord.':'');S.cash-=glPrix()}R.glR=glRisque();S.glh=glChaud()+1;S.glT=now();S.glCd=now()+GLCD;closeS();R.sf=R.tf=null;glLance()},
  glstop(){if(R.gl){R.gl.stop=1;const g=R.gl;setTimeout(()=>{if(R.gl===g)glPlante()},R.fast?0:500)}},
- glboot(){glBoot()},
  glnon(){if(R.gl){R.gl.non=1;beep(880,.08)}},
  glok(){closeS();if(R.glb&&!S.crisis&&S.peak>=DRA.min)drStart('moi',{w:R.glb,h:34,mx:34});R.glb=S.glx='';show('ra');save()}});
 CAN.glaude=()=>S.cash>=glPrix()&&!(S.glCd>now())&&!S.crisis&&!R.live&&!R.gl;

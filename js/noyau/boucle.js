@@ -14,13 +14,13 @@ const absT=o=>{const l=PK.filter(p=>o.d?.[p]>=1).sort((a,b)=>o.d[b]-o.d[a]).map(
 /* mode bêta : le temps passe plus vite */
 function vitesse(){if(R.beta&&!$('btb'))betaBadge();if(!(R.vit>1))return;const r=Date.now(),e=Math.min(1e3,r-(R.vitR||r));R.vitR=r;decal+=e*(R.vit-1);R.toi=now()}
 let last=now(),saveT=0,donT=0,chatT=0;
-function tick(){vitesse();const n=now();let dt=(n-last)/1000;last=n;musTick();if(dt<=0||!S.name)return paint();
+function tick(){vitesse();canBarre();const n=now();let dt=(n-last)/1000;last=n;musTick();if(dt<=0||!S.name)return paint();
  if(dt>90){if(R.live)endLive();const o=away(dt);notify('va','Pendant ton absence',`+${fmt(o.f)} abonnés, +${eur(o.c)}`)}else step(dt)
  /* en restant appuyé, la jauge ne redescend plus et le bonus ×2 dure deux fois plus longtemps */
  if(R.hold==='tap'){if(R.buzz>n)R.buzz+=dt*500}else if(!auHeat(dt,n))R.heat=Math.max(0,R.heat-dt*9);S.play+=dt;if(R.app.length===2&&present())S.bil.t[R.app]=(S.bil.t[R.app]||0)+dt;   /* pour le bilan : temps passé sur chaque appli */
 S.buffs=S.buffs.filter(b=>b.e>n);
  /* la canette est finie : on montre ce qu'elle a donné */
- if(R.canF!=null&&!canOn()&&!R.gl){const g=fans()-R.canF;R.canF=null;if(R.app==='en'&&!R.sf&&$('sfb'))sfUI();if(g>=1)notify('ho','Canette finie','+'+fmt(g)+' abonnés en 1 minute. Ton cœur te remercie. Doucement.')}
+ if(R.canF!=null&&!canOn()&&!R.gl){const g=fans()-R.canF;R.canF=null;if(R.app==='en'&&!R.sf&&$('sfb'))sfUI();if(g>=1)notify('ho','Canette finie','+'+fmt(g)+' abonnés grâce à elle. Ton cœur te remercie. Doucement.')}
  if(S.trend.e<=n){trend();if(S.peak>=1000&&R.app==='home')notify('va','Nouvelle tendance',P[S.trend.p].n+' ×1,5 pendant 2 min 30.',S.trend.p)}
  if(dt<=90){mtTick(dt);if(canOn()&&S.liveCd>n)S.liveCd-=dt*4e3}
  for(const p of PK)if(monOk(p)&&!S.seen['m'+p]&&!R.live){S.seen['m'+p]=1;notify(p,P[p].n+' : monétisation disponible','Touche pour l’activer.');if(R.app===p&&!$('modal').innerHTML)show(R.app)}
@@ -30,7 +30,7 @@ S.buffs=S.buffs.filter(b=>b.e>n);
  while(S.plq<PLQ.length&&S.peak>=PLQ[S.plq][0]){const p=PLQ[S.plq++];chime();if(S.plq>2)S.news=2;if(!R.live)sheet(`<div class="conf">${mk(28,i=>`<i style="left:${i*3.6}%;background:${pick(['#ffd23e','#e8553d','#2fa7c4','#ff4f6d'])};animation-delay:${rnd(0,.9).toFixed(2)}s"></i>`)}</div><h2>${fmt(p[0])} abonnés !</h2><svg class="big-p" viewBox="-1 -1 28 42" aria-hidden="true">${plaque(S.plq-1)}</svg><p><b>${p[1]}</b> est à toi. Tes revenus gagnent 3 %, pour toujours.</p><button class="btn big" data-a="shut">Je la mérite</button>`);else notify('ev',p[1],'Nouvelle récompense : +3 % de revenus, pour toujours.')}
  {const x=S.later.findIndex(q=>q.at<=n);if(x>=0&&!S.crisis){const q=S.later.splice(x,1)[0],w=MK[q.k].n;if(q.t==='R'){if(Math.random()<.75){const v=Math.max(20,cashR()*110);earn(v);chime();notify('gh',w+' s’en souvient','Ils reviennent avec un vrai contrat : +'+eur(v))}else notify('gh',w,'Finalement, ils n’ont pas donné suite.')}else{const v=Math.min(S.cash,Math.max(30,cashR()*170));S.cash-=v;notify('gh',w,'Le délai est passé, avec des intérêts : −'+eur(v))}}}
  if(S.name&&serTick())notify('va',...serT());
- if(S.name&&R.app!=='bi'&&!R.tf&&!R.sf?.run&&!R.gl&&!R.pv&&!$('glx')){   /* rien n'interrompt le bilan ni un mini-jeu */
+ if(S.name&&R.app!=='bi'&&!R.tf&&!R.sf?.run&&!R.gl&&!R.pv){   /* rien n'interrompt le bilan ni un mini-jeu */
   biTick();exTick();habTick();glTick();storyTick(n);versTick(dt,n);pjTick(n);rsTick(dt);criTick(dt);qTick(n);apTick(n);stuTick(n);echTick(n);vqTick(n);ctTick(n);vieTick(n)}if(dt<=90){conTick(n,dt);ignTick(dt)}if(S.name&&n-(R.born||n)>4e3)enzTick(n);if(S.enz.st===2&&CR[B].f>fans()*1.02){S.enz.st=3;enzMsg('enO')}
  if(S.trn&&dt<=90){S.trn.r-=dt*canX(5);if(S.trn.r<=0)trEnd()}
  if(dt<=90){drTick(dt,n);hzTick(dt)}

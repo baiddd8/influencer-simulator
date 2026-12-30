@@ -29,3 +29,10 @@ const lvTurbo=()=>!!R.live&&!R.live.sp&&(!!R.live.gl||canOn());
 function donTout(){const l=[...document.querySelectorAll('#stage .don')];for(const d of l)if(R.live)A.don(d.dataset.v,null,d);return l.length}
 /* un live commencé en turbo, ou une canette bue pendant un live */
 function lvCourt(){const l=R.live;if(!l||l.sp||l.tb)return;l.tb=1;l.e=Math.min(l.e,now()+TBLIVE)}
+
+/* ---------- le temps qu'il reste ---------- */
+/* une barre tout en bas, comme celle de Glaude. Elle a sa place à elle : les écrans et le bouton rond remontent, rien n'est caché */
+function canBarre(){const b=S.buffs.find(x=>x.k==='card'),r=b?b.e-now():0,ok=r>0&&!['lock','bi','perso','setup'].includes(R.app);let e=$('canb');
+ if(!ok){if(R.cb){R.cb=0;e?.remove();phone.classList.remove('can');dispatchEvent(new Event('resize'))}return}
+ if(!R.cb){R.cb=1;e=document.createElement('div');e.id='canb';e.innerHTML=`<svg viewBox="26 8 48 86" aria-hidden="true">${CAN_}</svg><p><b>Effet canette</b><i><u></u></i></p><span></span>`;phone.append(e);phone.classList.add('can');dispatchEvent(new Event('resize'))}
+ const u=e.querySelector('u');u.style.width=Math.min(100,r/CANT*100)+'%';e.classList.toggle('fin',r<15e3);txt(e.querySelector('span'),mss(r/1e3))}

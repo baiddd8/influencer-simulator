@@ -252,13 +252,11 @@ test('Glaude prend le téléphone, publie, plante et rend la main', async () => 
   assert.ok(await page.evaluate('R.gl.f') > 0, 'Glaude ne publie rien');
   await page.evaluate('R.glR=1');
   await page.locator('[data-a=glstop]').tap();
-  await page.waitForSelector('#glx', { timeout: 9000 });
+  await page.waitForSelector('[data-a=glok]', { timeout: 9000 });
   await page.reload();
-  await page.waitForSelector('#glx', { timeout: 9000 });
-  await page.locator('[data-a=glboot]').tap({ timeout: 9000 });
   await page.locator('[data-a=glok]').tap({ timeout: 9000 });
   assert.ok(await page.evaluate('!!S.crisis'), 'pas de drama après la panne');
-  assert.equal(await page.locator('#gla').count() + await page.locator('#glx').count(), 0);
+  assert.equal(await page.locator('#gla').count(), 0);
   assert.deepEqual(erreurs, []);
 });
 
@@ -324,7 +322,7 @@ test('Glaude trop chaud veut virer quelqu’un, et on peut dire non', async () =
   assert.equal(await page.evaluate('S.staff.stage'), 3, 'viré malgré le non');
   /* deuxième session, sans l'arrêter cette fois */
   await page.waitForFunction('!R.gl', null, { timeout: 12000 });
-  await page.evaluate("document.getElementById('modal').innerHTML='';document.getElementById('glx')?.remove();glLance();0");
+  await page.evaluate("document.getElementById('modal').innerHTML='';glLance();0");
   await page.waitForSelector('.gldr', { timeout: 12000 });
   await page.waitForFunction('S.staff.stage===2', null, { timeout: 9000 });
   assert.equal(await page.evaluate('S.quit.length'), 1);
@@ -379,6 +377,11 @@ test('Glaude fait s’affoler le bocal, publie une vidéo, et la canette accél�
   await page.waitForFunction("document.querySelectorAll('#stage .don').length>2", null, { timeout: 6000 });
   assert.equal(await page.evaluate("donTout()>2&&document.querySelectorAll('#stage .don').length"), 0);
   await page.evaluate('endLive()');
+  /* la barre du temps qui reste, sans cacher le bouton rond */
+  await page.waitForSelector('#canb', { timeout: 3000 });
+  assert.match(await page.textContent('#canb span'), /^1:(2|3)\d$/);
+  const [bh, bc] = [await page.locator('#homebar').boundingBox(), await page.locator('#canb').boundingBox()];
+  assert.ok(bh.y + bh.height <= bc.y + 1, 'le bouton rond est caché');
   /* Envy sous canette : un appui = une photo publiée */
   const n = await page.evaluate("(()=>{R.gl=null;document.getElementById('gla')?.remove();R.sf=null;S.film=3;R.etab='p';show('en');return S.posts.length})()");
   await page.locator('.obt').tap(); await page.waitForTimeout(260); await page.locator('.obt').tap();
