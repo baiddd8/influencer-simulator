@@ -27,7 +27,7 @@ const biPq={artiste:()=>`${fmt(S.pics+S.vids)} photos et vidéos. Tu crées comm
 /* ---------- les moments clés : seulement ce qui est vraiment arrivé ---------- */
 function biMom(){const am=CR.map((_,i)=>i).filter(ami).sort((a,b)=>S.am[b]-S.am[a])[0],v=k=>visage(k),pj=k=>`<span class="bio">${px3(PJI[k])}</span>`,l=[];
  if(S.enz.st>=6)l.push([v('enzo'),'Enzo est revenu','Vous vous êtes réconciliés devant un gratin.']);else if(S.enz.st>=1)l.push([v('enzo'),'Enzo est parti','Il a gardé ton chargeur.']);else if(S.staff.cousin)l.push([v('enzo'),'Enzo, premier employé','Payé en goûters.']);
- if(S.pj.i>=2){const r=S.resto,c=r?s_(r.n,'crise'):'';l.push([pj('resto'),...(r?.st===3?['Restaurant sauvé : top 10 %','Huit crises, et ouvert depuis '+dur(r.d)+'.']:r?.st===1?['Ton restaurant tient','Ouvert depuis '+dur(r.d)+', après '+c+'.']:r?.st===2?['Faillite du restaurant','Il a tenu '+dur(r.d)+' et '+c+'.']:['Le restaurant a fermé','Dès le début. Comme prévu par tout le monde.'])])}
+ if(S.pj.i>=2){const r=S.resto,c=r?s_(r.n,'crise'):'';l.push([pj('resto'),...(r?.st===3?['Restaurant sauvé : top 10 %','Huit crises, et il est toujours là.']:r?.st===1?['Ton restaurant tient','Ouvert depuis '+dur(r.d)+', après '+c+'.']:r?.st===2?['Faillite du restaurant','Il a tenu '+dur(r.d)+' et '+c+'.']:['Le restaurant a fermé','Dès le début. Comme prévu par tout le monde.'])])}
  if(am!=null)l.push([visage(CRK[am]),CR[am].n+', ton ami','Un vrai. Sans contrat.']);
  if(S.pr.fall)l.push([visage('sympa'),'La chute de Monsieur Sympa','Le jacuzzi, lui, va bien.']);
  if(S.pj.i>=4)l.push([pj('esport'),'Champions','Capitaine Clavier a repris la coupe deux fois.']);

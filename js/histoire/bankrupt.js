@@ -93,7 +93,7 @@ const pjCost=()=>Math.round(pjs().p*S.pj.c*(pjc().k==='marque'&&S.pr.lec?.75:1)/
 const pjN=()=>Math.max(0,Math.min(pjs().n,Math.floor(pjs().f()-S.pj.n0)));
 const bizV=()=>Object.values(S.biz).reduce((a,x)=>a+x,0);
 function pjInit(){const x=pjs(),p=S.pj;if(!x)return;if(x.j)p.n0=x.f();if(x.w)p.e=now()+x.w*p.w*1e3;if(x.m)Object.assign(p,{win:0,los:0,h:Math.random()*3|0,hi:Math.random()*3|0})}
-function pjNext(t){S.pj.s++;
+function pjNext(t,lc){S.pj.lc=lc||null;S.pj.s++;
  /* un restaurant de qualité saute l'étape de la fermeture */
  if(pjc()?.k==='resto'&&S.pj.s===PJ[1].st.length-2&&S.pj.q>=RS_Q)S.pj.s++;S.pj.l=t||'';pjInit();if(R.app==='pj')show('pj')}
 /* effets d'un choix, en étiquettes */
@@ -120,8 +120,8 @@ const pjCard=()=>{const P=pjc(),p=S.pj,x=pjs(),n=P.st.length,tete=s=>`<div class
  if(p.s<0){if(pjOpen())return`${tete(P.s)}<div class="pjf"><div><span>Coût</span><b>environ ${eur(P.st.find(x=>x.p).p)}</b></div><div><span>Gain</span><b>${P.k==='resto'?'on verra bien':'des revenus à vie'}</b></div></div><button class="btn big" data-a="pjstart">Se lancer</button>`;
   const ok=S.peak>=P.at;return`${tete(P.s)}<p class="pjq">${ok?'Docteur W doit t’écrire dans Ghosted.':'Il te faut '+fmt(P.at)+' abonnés.'}</p>${ok?`<p class="pjl">${S.pr.wb?'':'Son message arrive bientôt.'}</p>`:`<div class="pjb"><i data-w="pjo"></i><span data-t="pjo"></span></div><button class="btn big sec" data-a="open:gf">Gagner des abonnés</button>`}`}
  const t=typeof x.t==='function'?x.t(p):x.t;
- return`${tete(`Étape ${p.s+1} sur ${n}`)}<div class="pjs" aria-hidden="true">${mk(n,i=>`<i class="${i<p.s?'on':i===p.s?'cur':''}"></i>`)}</div>${p.l?`<p class="pjr">${p.l}</p>`:''}<p class="pjk">${pjQuoi(x)}</p>${
- x.o?`<p class="pjq">${t}</p>${x.o.map((o,i)=>`<button class="pjo" data-a="pjpick:${i}"><b>${o[0]}</b>${pjChips(o[1])}</button>`).join('')}${x.o.some(o=>o[1].q)?'<p class="pjl">'+(P.k==='resto'?'Sans assez de qualité, le restaurant ferme dès le début.':'Plus de qualité = plus de revenus à la fin.')+'</p>':''}`:
+ return`${tete(`Étape ${p.s+1} sur ${n}`)}<div class="pjs" aria-hidden="true">${mk(n,i=>`<i class="${i<p.s?'on':i===p.s?'cur':''}"></i>`)}</div>${p.l?`<div class="pjr">${p.l}${p.lc?.length&&P.st[p.lc[0]]?.o?.[p.lc[1]]?pjChips(P.st[p.lc[0]].o[p.lc[1]][1]):''}</div>`:''}<p class="pjk">${pjQuoi(x)}</p>${
+ x.o?`<p class="pjq">${t}</p>${x.o.map((o,i)=>`<button class="pjo" data-a="pjpick:${i}"><b>${o[0]}</b></button>`).join('')}<p class="pjl">Tu verras les conséquences après.</p>`:
  x.p?`<p class="pjq">${t}</p><button class="btn big buy" data-a="pjpay" data-can="pjpay"><i data-w="buy:pjpay"></i><span>Payer ${eur(pjCost())}</span><small data-t="wait:pjpay"></small></button>`:
  x.j?`<p class="pjq">${t}</p><div class="pjb"><i data-w="pjn"></i><span data-t="pjn"></span></div><button class="btn big" data-a="open:${x.j}">Ouvrir ${PN[x.j]}</button>`:
  x.w?`<p class="pjq">${t}</p><div class="pjb"><i data-w="pjw"></i><span data-t="pjw"></span></div><p class="pjl">Tu peux faire autre chose en attendant.</p>`:

@@ -65,7 +65,7 @@ const resto = (() => {
   const j = chargerJeu(null, { t: 1.8e12, graine: 7 });
   return j(`(()=>{S=DEF();S.name='t';sheet=()=>{};notify=()=>{};show=()=>{};save=()=>{};evt=()=>{};feed=()=>{};S.peak=1e6;S.f.gf=1e6;S.mon.gf=1;S.pj.i=2;
     const X=PJ[1].st.filter(x=>x.o).slice(0,3).map(x=>x.o.map(o=>o[1].q||0)),N=4000,R_=cashR(),o={ouvre:0,sauve:0,n:N,duree:[]};R.toi=now();
-    for(let i=0;i<N;i++){const vise=Math.random()*.6;let q=0;for(const l of X)q+=Math.random()<vise?Math.max(...l):pick(l);
+    for(let i=0;i<N;i++){const vise=Math.random()*.4;let q=0;for(const l of X)q+=Math.random()<vise?Math.max(...l):pick(l);
       delete S.biz.resto;S.karma=50;rsDebut(q);if(S.resto.st!==1)continue;o.ouvre++;
       const garde=Math.random(),crise=.4+Math.random()*.6;S.cash=R_*60*Math.random()*8;let vu=0;
       while(S.resto.st===1){rsTick(10);const c=S.resto.cr;S.cash+=R_*10*(c?crise:garde);if(!c){vu=0;continue}
