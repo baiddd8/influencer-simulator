@@ -78,9 +78,9 @@ const chat=(pose,[c,b,z]=CHAT)=>{const T=(d,w)=>`<path d="${d}" fill="none" stro
  const tete=(y,dos)=>O(`M-58 ${y-14}L-66 ${y-78}L-22 ${y-50}ZM58 ${y-14}L66 ${y-78}L22 ${y-50}Z`,c)+(dos?'':p_(`M-52 ${y-32}L-56 ${y-60}L-34 ${y-46}ZM52 ${y-32}L56 ${y-60}L34 ${y-46}Z`,'#ff9fb0',.62))+O(`M0 ${y-60}C46 ${y-60} 76 ${y-34} 76 ${y}C76 ${y+34} 42 ${y+50} 0 ${y+50}C-42 ${y+50} -76 ${y+34} -76 ${y}C-76 ${y-34} -46 ${y-60} 0 ${y-60}Z`,c)+R(`M0 ${y-56}V${y-32}M-18 ${y-52}L-15 ${y-34}M18 ${y-52}L15 ${y-34}`);
  const face=(y,dort)=>p_(ov(0,y+24,34,22),b,.62)+n_(`M-44 ${y+2}C-38 ${y+12} -24 ${y+12} -18 ${y+2}M18 ${y+2}C24 ${y+12} 38 ${y+12} 44 ${y+2}`,6)+v_(`M-9 ${y+14}H9L0 ${y+23}Z`,'#ff6f8d')+n_(`M0 ${y+22}V${y+28}C-4 ${y+36} -14 ${y+36} -17 ${y+30}M0 ${y+28}C4 ${y+36} 14 ${y+36} 17 ${y+30}`,4)+n_(`M-48 ${y+20}L-92 ${y+12}M-48 ${y+28}L-90 ${y+34}M48 ${y+20}L92 ${y+12}M48 ${y+28}L90 ${y+34}`,3,'#ffffffb0');
  if(pose==='bouleD')return'<g transform="scale(-1 1)">'+chat('boule',[c,b,z])+'</g>';if(pose==='boule')return v_(ov(0,0,128,16),'#070613',.4)+`<g class="dod">`+O('M-118 -14C-132 -84 -60 -122 20 -116C96 -112 134 -66 122 -18C112 4 -104 6 -118 -14Z',c,6)+R('M40 -112L46 -88M72 -100L72 -76M100 -80L92 -60')+'</g>'+T('M108 -22C70 10 -10 6 -66 -4',24)+`<g transform="translate(-56 -52) scale(.86) rotate(-8)">`+tete(0)+face(0,1)+'</g>';
- if(pose==='griffe')return v_(ov(6,0,92,14),'#070613',.4)+'<g class="que">'+T('M40 -16C96 4 138 -30 122 -78C116 -96 128 -108 140 -104',21)+'</g>'
+ if(pose==='griffe')return v_(ov(6,0,92,14),'#070613',.4)+'<g class="grc"><g class="que">'+T('M40 -16C96 4 138 -30 122 -78C116 -96 128 -108 140 -104',21)+'</g>'
   +'<g class="gr1">'+T('M-40 -160C-84 -182 -106 -226 -108 -284',30)+n_('M-119 -300V-286M-108 -304V-289M-97 -300V-286',4.5)+'</g><g class="gr2">'+T('M6 -190C-24 -236 -44 -284 -56 -340',30)+n_('M-68 -354V-341M-57 -359V-345M-46 -355V-342',4.5)+'</g>'
-  +O(ov(-36,-10,36,17)+ov(36,-10,36,17),b)+O('M-62 -14C-86 -74 -62 -176 0 -200C62 -176 86 -74 62 -14C34 -2 -34 -2 -62 -14Z',c,6)+R('M0 -150V-122M-24 -130L-19 -106M24 -130L19 -106M0 -100V-78M-20 -84L-16 -62M20 -84L16 -62')+'<g transform="translate(12 -204) rotate(9) scale(.9)">'+tete(0,1)+'</g>';
+  +O(ov(-36,-10,36,17)+ov(36,-10,36,17),b)+O('M-62 -14C-86 -74 -62 -176 0 -200C62 -176 86 -74 62 -14C34 -2 -34 -2 -62 -14Z',c,6)+R('M0 -150V-122M-24 -130L-19 -106M24 -130L19 -106M0 -100V-78M-20 -84L-16 -62M20 -84L16 -62')+'<g transform="translate(12 -204) rotate(9) scale(.9)">'+tete(0,1)+'</g></g>';
  return v_(ov(0,0,96,14),'#070613',.4)+`<g class="que">`+T('M44 -14C120 -4 140 -50 116 -84',22)+'</g>'+O('M-70 -4C-92 -70 -58 -150 0 -154C58 -150 92 -70 70 -4C40 8 -40 8 -70 -4Z',c,6)+R('M0 -140V-112M-22 -122L-18 -98M22 -122L18 -98M0 -92V-70')+tete(-194,1);
 };
 const poseChat=(pose,a,b,h,k=1)=>{const[x,y]=P3(a,b,h);return`<g class="chat">`+gp(x,y,ech(a,b)/430*k,chat(pose))+'</g>'};
@@ -318,7 +318,7 @@ const LIEUX=[
  /* grandes dalles au sol, et la ville qui s'y reflète */
  +l_(Array.from({length:5},(_,k)=>lig([0,(k+1)*1,0],[FA,(k+1)*1,0])).join('')+Array.from({length:8},(_,k)=>lig([(k+1)*1,0,0],[(k+1)*1,FB,0])).join(''),'#8b86c0',3,.12)+(([x,y])=>halo(x,y,F_M.f*1.1,.42,F_M.f*.26))(P3(2.4,1.6,0))
  +neon(lig([0,0,.04],[FA,0,.04])+lig([0,0,.04],[0,FB,.04]),8)+neon(lig([0,0,F_M.ht-.06],[FA,0,F_M.ht-.06])+lig([0,0,F_M.ht-.06],[0,FB,F_M.ht-.06]),7)
- +canape()+tableBasse(V(1.9,1.98),V(3.0,2.5),.5)+bonsai(V(3.29,4.72,4.4),V(1.2,.7),V(1.5,1.32),V(-1,1))
+ +canape()+tableBasse(V(1.9,1.98),V(2.82,2.5),.5)+bonsai(V(3.29,4.72,4.4),V(1.2,.7),V(1.5,1.32),V(-1,1))
 }}];
 /* les animations (plante, vagues, hélico, chat…) sont dans css/dessin.css */
 /* anciens dessins à plat : un trait noir autour, et la lumière de la pièce */

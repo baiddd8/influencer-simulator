@@ -60,5 +60,6 @@ svg .tet{animation:tet 7s linear infinite}
 .legp{display:flex;justify-content:space-between;margin:0 2px 2px}.tray>.legp{font-size:12.5px}.legp span{display:inline-flex;align-items:center;gap:4px}.legp svg{width:14px;height:14px}
 .chip{border-radius:99px;font-size:14px;line-height:1.2;padding:4px 10px}
 /* le chat qui griffe : une patte après l'autre */
-.gr1,.gr2{animation:griffe .9s ease-in-out infinite}.gr2{animation-delay:-.45s}@keyframes griffe{50%{transform:translateY(20px)}}
-@media(prefers-reduced-motion:reduce){.gr1,.gr2{animation:none}}
+.gr1,.gr2{animation:griffe .56s ease-in-out infinite}.gr2{animation-delay:-.28s}@keyframes griffe{50%{transform:translateY(46px)}}
+svg .grc{transform-box:fill-box;transform-origin:50% 100%;animation:grc .56s ease-in-out infinite}@keyframes grc{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scaleY(.97)}}
+@media(prefers-reduced-motion:reduce){.gr1,.gr2,svg .grc{animation:none}}
