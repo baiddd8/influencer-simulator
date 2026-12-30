@@ -4,8 +4,8 @@ function trEnd(q){const k=S.trn.k;S.trn=null;if(!S.staff[k])return;S.tr[k]=(S.tr
 function away(sec){S.lastPic=now();S.conN=Math.max(S.conN||0,now()+9e4);
  /* les vidéos en ligne ont continué de rapporter */
  for(const x of S.tail){const d=Math.max(0,(Math.min(now(),x.e)-(now()-sec*1e3))/1e3);S.tf=(S.tf||0)+x.f*d;S.tc=(S.tc||0)+x.c*d}
- const cap=Math.min(sec,HOME[S.home][4]*3600),f0=fans(),c0=S.cash;let v=0;S.buffs=[];if(S.crisis)silence(1);drift(Math.min(300,sec/20|0));ranks(1);
- for(let i=0;i<60;i++)step(cap/60*.5*(has('ferme',5)?1.25:has('ferme',3)?1.1:1),0);
+ const f0=fans(),c0=S.cash;let v=0;S.buffs=[];if(S.crisis)silence(1);drift(Math.min(300,sec/20|0));ranks(1);
+ idle(sec);
  gain('sa',S.tf||0);earn(S.tc||0,'');delete S.tf;delete S.tc;
  if(S.trn){S.trn.r-=sec;if(S.trn.r<=0)trEnd(1)}
  for(const c of S.ch)if(c.p){c.p.r-=sec;if(c.p.r<=0){finish(c,1);v=1}}

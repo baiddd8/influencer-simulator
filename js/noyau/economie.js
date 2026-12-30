@@ -31,12 +31,12 @@ const GEAR={
  kit:{n:'Kit de duo',p:'sa',e:'Écarts de style en collab : −8 %',c:[250,3000,40000,600000,8e6],t:['Aucun','Deux tabourets','Fiches « sujets neutres »','Bouclier anti-malaise','Interprète humour-sérieux','Salle de médiation insonorisée']}};
 /* nom, description, prix, places dans l'équipe, heures hors ligne */
 const HOME=[
- ['Chambre chez maman','Loyer : débarrasser la table.',0,8,2],
- ['Studio de 9 m²','« Cosy, atypique, sans fenêtre de toit. »',1900,20,3],
- ['Appart en briques','Les briques sont en papier peint.',32000,38,5],
- ['Loft-studio','Tout est open space. Même les toilettes.',420000,60,8],
- ['Villa à crédit','La piscine sert surtout aux miniatures.',4.5e6,90,12],
- ['Tour de ton empire médiatique','42 étages. Personne ne sait ce que font 38 d’entre eux.',4e7,130,24]];
+ ['Chambre chez maman','Loyer : débarrasser la table.',0,8,1],
+ ['Studio de 9 m²','« Cosy, atypique, sans fenêtre de toit. »',1900,20,1.5],
+ ['Appart en briques','Les briques sont en papier peint.',32000,38,2],
+ ['Loft-studio','Tout est open space. Même les toilettes.',420000,60,3],
+ ['Villa à crédit','La piscine sert surtout aux miniatures.',4.5e6,90,4],
+ ['Tour de ton empire médiatique','42 étages. Personne ne sait ce que font 38 d’entre eux.',4e7,130,6]];
 /* quatre niveaux de karma : g = abonnés, fee = tarif des sponsors, loss = gravité des pertes, risk = scandale, yes = créateurs qui acceptent */
 const LV=[
  {n:'Sans scrupule',min:0,g:.7,fee:1.5,loss:1.6,risk:.4,yes:.25,col:'#ff5a4d',d:'Les marques louches t’adorent. Les autres ont changé de numéro.'},
@@ -148,6 +148,13 @@ const comGain=()=>Math.floor((fans()/1e7)**.4);
 function earn(c,k='pub'){if(k)src(k,c);S.earned+=c;if(S.debt>0){const r=Math.min(S.debt,c/2);S.debt-=r;c-=r}S.cash+=c}
 function gain(p,n){S.f[p]+=n;const t=fans();if(t>S.peak)S.peak=t}
 function lose(pct){let n=0;for(const p of PK){const x=S.f[p]*Math.min(.5,pct/100);S.f[p]-=x;n+=x}for(const c of S.ch)c.f*=1-Math.min(.5,pct/100);return n}
+/* quand le jeu est fermé : l'équipe travaille à 10 %, pendant les heures permises par le logement,
+   et ne peut pas rapporter plus de 20 % d'abonnés par absence (la moitié du temps = la moitié du plafond) */
+const OFF_R=.1,OFF_MAX=.2;
+function idle(sec){const h=HOME[S.home][4]*3600,t=Math.min(sec,h),b=has('ferme',5)?1.25:has('ferme',3)?1.1:1,q=t*OFF_R*b/60,
+  lim=Math.max(20,fans()*OFF_MAX)*b*t/h,k=Math.min(1,lim/Math.max(1e-9,rateAll(0)*q*60));
+ for(let i=0;i<60;i++){for(const p of PK)gain(p,rate(p,0)*q*k);earn(cashR()*q,'')}
+ S.filmT+=sec;while(S.filmT>=FILMT()&&S.film<FILM()){S.filmT-=FILMT();S.film++}if(S.film>=FILM())S.filmT=0}
 function step(dt,b=1){for(const p of PK)gain(p,rate(p,b)*dt);if(b&&dt<=90){for(const p of PK)src(p,cashP(p)*dt);const B=cashB(),z=bizV();src('pj',B*z*dt);src('pub',(cashR()-B*(1+z))*dt)}earn(cashR()*dt,'');if(b){const x=tailR();gain('sa',x.f*dt);earn(x.c*dt,'sa')}
  if(S.crisis&&b)lose(S.crisis.h*DRA.perte*dt);                                 /* un drama à 50° coûte environ 0,9 % par minute */
  if(S.film>FILM())S.film=FILM();if(S.film<FILM()){S.filmT+=dt;while(S.filmT>=FILMT()&&S.film<FILM()){S.filmT-=FILMT();S.film++}}}

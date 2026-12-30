@@ -61,3 +61,20 @@ test('dix heures de jeu ne produisent jamais de nombre cassé', () => {
   for (const x of ['fans()', 'S.cash', 'S.earned', 'S.peak', 'rateAll()', 'cashR()'])
     assert.ok(Number.isFinite(jeu(x)) && jeu(x) >= 0, `${x} = ${jeu(x)}`);
 });
+
+test('une absence rapporte un petit bonus, jamais plus de 20 % d’abonnés', () => {
+  const jeu = chargerJeu();
+  const partie = "S=DEF();gain('gf',1e5);S.staff.stage=30;S.mon.gf=1;";
+  const absence = h => jeu(`${partie}away(${h}*3600).f`);
+  assert.ok(absence(48) > 0 && absence(48) <= 20001);
+  assert.equal(Math.round(absence(48)), Math.round(absence(1)));
+  assert.ok(absence(.5) <= 10001);
+});
+
+test('jouer rapporte toujours plus que s’absenter', () => {
+  const jeu = chargerJeu();
+  const partie = "S=DEF();gain('gf',1e5);S.staff.stage=30;S.mon.gf=1;var c=S.cash,f=fans();";
+  const [fa, ca] = jeu(`${partie}away(1800);[fans()-f,S.cash-c]`);
+  const [fj, cj] = jeu(`${partie}for(let i=0;i<30;i++)step(60);[fans()-f,S.cash-c]`);
+  assert.ok(fj > fa * 5 && cj > ca * 5);
+});
