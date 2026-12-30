@@ -79,6 +79,17 @@ test('le premier chapitre avance étape par étape, sans jamais bloquer', async 
   assert.deepEqual(erreurs, []);
 });
 
+test('tout effacer relance le début guidé', async () => {
+  const { page, erreurs, clic } = await ouvrir(partieAvancee());
+  await page.evaluate('A.wipe2();0');
+  assert.equal(await page.locator('.home .app').count(), 1);
+  await page.reload();
+  assert.deepEqual(await page.evaluate('[S.gd,S.name]'), [1, '']);
+  await clic('[data-a=unlock]'); await clic('.app[data-a="open:gf"]');
+  assert.equal(await page.evaluate('R.app'), 'oeuf');
+  assert.deepEqual(erreurs, []);
+});
+
 test('toutes les applis s’ouvrent sans erreur et tiennent dans l’écran', async () => {
   const { page, erreurs, clic } = await ouvrir(partieAvancee());
   await clic('[data-a=unlock]');

@@ -128,7 +128,7 @@ const A={
  load(){const d=R.imp;if(!d)return;R.imp=null;R.live=null;R.thread=null;adopt(d);save();closeS();show('home',1);notify('se','Partie chargée','Te revoilà, @'+S.name)},
  pseudoR(){const e=$('pseudo');if(!e)return;e.value=fresh('psd',PSD);beep(620,.06)},
  wipe(){sheet('<h2>Tout effacer ?</h2><p>Abonnés, argent, équipe et bonus de comeback disparaissent pour de bon.</p><button class="btn big" style="--a:#c4242f" data-a="wipe2">Tout effacer</button><button class="btn big" style="--a:#e3e5e9;--ai:#17181b" data-a="shut">Annuler</button>')},
- wipe2(){const o=S;S=DEF();for(const k of['snd','vib','mus','volM','volS'])S[k]=o[k];S.av=o.av;R.live=null;trend();closeS();save();show('perso',1)}};
+ wipe2(){const o=S;S=DEF();for(const k of['snd','vib','mus','volM','volS'])S[k]=o[k];S.av=o.av;S.gd=1;R.live=R.gu=R.dl=null;R.gx=R.gz=0;gBulle();trend();closeS();save();show('home',1)}};
 /* appui long : après 0,4 s, deux actions par seconde tant que le doigt reste posé */
 const HOLD=400,BEAT=500;
 function release(){clearTimeout(R.ht);clearInterval(R.hi);if(R.hold)R.sup=now()+350;R.hold=null;R.hid=null;phone.classList.remove('holding')}
