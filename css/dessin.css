@@ -69,3 +69,4 @@ svg .grc{transform-box:fill-box;transform-origin:50% 100%;animation:grc .56s eas
 
 /* Ratio : la conséquence, juste là où on vient de toucher */
 .drr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;border-radius:15px;padding:11px 14px;margin:12px 0 4px;animation:drr .35s cubic-bezier(.2,1.5,.4,1)}.drr b{font-size:18px}.drr em{font:900 21px Rubik,sans-serif;font-style:normal}.drr.g{background:#1f8a4c}.drr.b{background:#b3261e}.drr .rac{grid-column:1/-1;margin-top:5px}@keyframes drr{from{transform:scale(.9);opacity:0}}
+.rp .drr{color:#fff;margin:9px 0 6px}.drr.o{background:#a8480c}.drr .rac{color:#fff;font-size:15px}
