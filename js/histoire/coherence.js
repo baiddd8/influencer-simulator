@@ -30,7 +30,7 @@ const scX=i=>i[0]==='S'?sfDessin(i):i[0]==='C'?ART.photoChat(+i[1],clr(),CHATS[(
 /* le prochain cliché : souvent la mission en cours, parfois un événement tout récent, sinon un selfie. Toute photo compte pour la mission */
 const nextSc=()=>{const m=misOf('en');if(m&&Math.random()<.6)return'M:'+misCode(m.x);if(S.evm&&now()-S.evm.t<24e5&&SETS[S.evm.k]&&Math.random()<.15)return'M:'+S.evm.k;return selfieN()};
 /* le cliché préparé ne va plus : la mission a changé, l'événement est passé, ou tu as déménagé */
-const fixSc=()=>{const m=misOf('en'),c=String(R.sc),k=m?misCode(m.x):'';if(typeof R.sc!=='string'||!scOk(R.sc)||(R.scM||'')!==k||!k&&c[0]==='M'&&S.evm?.k!==c.slice(2)||/^S:h/.test(c)&&c.split(':')[1]!==lieuActuel()){R.sc=nextSc();R.scM=k;R.scC=picn(R.sc)}return''};
+const fixSc=()=>{const m=misOf('en'),c=String(R.sc),k=m?misCode(m.x):'';if(typeof R.sc!=='string'||!scOk(R.sc)||sfInconnu(R.sc)||(R.scM||'')!==k||!k&&c[0]==='M'&&S.evm?.k!==c.slice(2)||/^S:h/.test(c)&&c.split(':')[1]!==lieuActuel()){R.sc=nextSc();R.scM=k;R.scC=picn(R.sc)}return''};
 const picn=i=>jetons(picn0(i)),picn0=i=>typeof i==='number'?PICN[i]:i[0]==='S'?sfCap(i):i[0]==='C'?CATN[S.cat]+'. '+CATCAP[S.pics%6]:(l=>l[S.pics%l.length])(MCAP[i.split(':')[1]]||['En plein travail']);
 /* ---------- descriptions Goldfish qui parlent de ta vie du moment ---------- */
 const CX=[

@@ -55,3 +55,11 @@ test('selfie : taper vite donne une photo parfaite, lentement des d√©fauts, et √
   assert.equal(joue(7).q, 3); assert.ok(joue(7).t < 6);
   assert.equal(joue(4).q, 1.5); assert.equal(joue(0).q, .3); assert.ok(joue(0).t < 11.2);
 });
+
+test('sur les selfies, seulement des gens que tu connais', () => {
+  const jeu = chargerJeu();
+  jeu("S.name='t';S.peak=1e6;S.staff={stage:1};S.rel[2]=3;S.am[2]=1;S.am[5]=2");
+  const vus = new Set(jeu("Array.from({length:400},()=>selfieN().split(':')[3]).join()").split(',').filter(Boolean));
+  assert.deepEqual([...vus].sort(), ['maman', 'mamie', 'stage', jeu('CRK[5]')].sort());
+  assert.equal(jeu("sfInconnu('S:plage:1:'+CRK[2]+':0')"), true);
+});

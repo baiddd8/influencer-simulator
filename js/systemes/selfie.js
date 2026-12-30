@@ -6,8 +6,10 @@
 
 /* ---------- les ingrédients ---------- */
 const sfLieux=lieuxPossibles;
-/* qui peut apparaître à côté de toi : tes proches, ton équipe, les créateurs que tu connais, et des abonnés */
-const sfGens=()=>['maman','mamie','lecteur','lectrice','client','voisine',...(S.staff.cousin||S.enz.st>=6?['enzo']:[]),...['stage','monteur','photo','casting','mini','modo','cm','agent','ferme','algo'].filter(k=>S.staff[k]),...CRK.filter((k,i)=>(S.rel[i]>0||(S.am[i]||0)>0)&&k!=='oeuf'&&k!=='banane'&&k!=='pif')];
+/* qui peut apparaître à côté de toi : seulement des gens que tu connais. Ta famille, ton équipe, et les créateurs devenus tes amis */
+const sfGens=()=>['maman','mamie',...(S.staff.cousin||S.enz.st>=6&&!(partie()>1&&avant('enzoFin')===1&&choix('rtB')!==0)?['enzo']:[]),...(S.qd.cha||dejaVu('chA')?['voisine']:[]),...['stage','monteur','photo','casting','mini','modo','cm','agent','ferme','algo'].filter(k=>S.staff[k]),...CRK.filter((k,i)=>ami(i)&&k!=='oeuf'&&k!=='banane'&&k!=='pif')];
+/* une photo préparée avec quelqu'un que tu ne connais pas (ou plus) est remplacée avant d'être prise */
+const sfInconnu=c=>String(c)[0]==='S'&&(String(c).split(':')[3]||'').split(',').some(k=>k&&!sfGens().includes(k));
 const sfQui=k=>ART.PERSOS[k]?.n||'';
 const sfOk=c=>{const[,l,t,g,p,v]=String(c).split(':');return!!(Object.hasOwn(LIEUX,l)&&(v==null||/^\d$/.test(v)&&LIEUX[l].variantes[v])&&/^\w{1,12}$/.test(t)&&(!g||g.split(',').every(k=>ART.PERSOS[k]))&&/^[0-2]$/.test(p))};
 /* un nouveau selfie, dans un autre lieu que les derniers ; ton logement, lui, revient plus vite */
