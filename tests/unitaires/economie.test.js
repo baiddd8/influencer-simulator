@@ -158,3 +158,20 @@ test('après une pause : projets à zéro, sceptiques à convaincre et histoires
   jeu("msg('rtA');{const m=S.msgs.find(m=>m.k==='rtA');m.s=m.o.findIndex(q=>q[0]===0);HK.rtA(m)}");
   assert.equal(jeu('S.staff.cousin'), 1);
 });
+
+test('match d’e-sport : la bonne tactique gagne toujours, et le résultat s’affiche avant la suite', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.peak=1e8;S.pj.i=3;S.pj.s=PJ[3].st.findIndex(x=>x.m);show=notify=()=>{};pjInit();var M=S.pj.s");
+  const joue = f => jeu(`A.pjtac(${f});A.masuite()`);
+  joue('S.pj.h'); // même tactique : égalité
+  assert.deepEqual([...jeu('[S.pj.win,S.pj.los]')], [0, 0]);
+  joue('BATS[S.pj.h]'); joue('BATS[S.pj.h]');
+  assert.deepEqual([...jeu('[S.pj.win,S.pj.fi,S.pj.s===M]')], [2, 1, true]);
+  assert.match(jeu('maVue()'), /Victoire/);
+  jeu('A.mafin()');
+  assert.equal(jeu('S.pj.s===M+1'), true);
+  jeu('S.pj.s=M;pjInit()'); joue('BATS[BATS[S.pj.h]]'); joue('BATS[BATS[S.pj.h]]');
+  assert.match(jeu('maVue()'), /Défaite/);
+  jeu('A.mafin()');
+  assert.equal(jeu('S.pj.s===M-1'), true);
+});

@@ -82,8 +82,19 @@ const PJ=[
  {m:1},
  {fin:1}],
  end:p=>({r:.35+p.r+Math.max(0,p.q)*.02,f:8,k:3,h:'Champion !',x:'Capitaine Clavier t’a tendu la coupe, puis il l’a reprise, puis il te l’a vraiment donnée. Ton empire est complet : un livre, une marque, une équipe… et un restaurant '+(rsOuvre()?'encore debout.':'fermé.')})}];
-/* les matchs contre Capitaine Clavier : l'indice annonce leur tactique, chaque tactique en bat une */
-const TAC=[['Attaquer d’entrée','Vous foncez en hurlant.'],['Défendre et attendre','Vous vous cachez derrière une chaise.'],['Ruser','Vous faites semblant d’avoir perdu la connexion.']];
+/* ---------- le match contre Capitaine Clavier : premier à 2 manches ----------
+ L'indice annonce leur tactique. Attaquer bat ruser, défendre bat attaquer, ruser bat défendre : jamais de hasard.
+ S.pj : win, los = manches · rs = [ma tactique, la leur, 1 gagné / 0 perdu / 2 égalité] · vu = on montre la dernière manche · fi = résultat final */
+const TAC=[['Attaquer','bat ceux qui rusent','Ils ont foncé.'],['Défendre','bat ceux qui attaquent','Ils ont défendu.'],['Ruser','bat ceux qui défendent','Ils ont rusé.']];
+const TAI=['<path d="M46 8l6 6-26 28-8-8z" fill="#e9ecf1"/><path d="M14 32l16 16-5 3-14-14z" fill="#ffb02e"/><path d="M18 42l-9 9" stroke="#7a4726" stroke-width="7" stroke-linecap="round"/>','<path d="M30 6l22 8v15c0 14-10 22-22 27C18 51 8 43 8 29V14z" fill="#2f6fe0"/><path d="M30 13l15 5v11c0 10-7 16-15 20z" fill="#8fb8ff"/>','<path d="M6 20c16-8 32-8 48 0 0 18-8 30-20 30-3 0-3-6-4-6s-1 6-4 6C14 50 6 38 6 20z" fill="#7b4dff"/><path d="M14 28c5-4 10-3 13 2-4 5-10 4-13-2zM46 28c-5-4-10-3-13 2 4 5 10 4 13-2z" fill="#fff"/>'];
+const taI=(i,c='')=>`<span class="tai ${c}"><svg viewBox="0 0 60 60" aria-hidden="true">${TAI[i]}</svg></span>`;
+const MAN=['Manche perdue','Manche gagnée !','Égalité'];
+/* le tableau des scores : toujours en haut, jamais plus que ça */
+const maScore=p=>`<div class="mas"><div>${moi(p.fi?p.win>p.los?1:3:6)}<b>Toi</b></div><p><b>${p.win}</b><i></i><b>${p.los}</b></p><div>${visage('clavier')}<b>Clavier</b></div></div>`;
+const maVue=()=>{const p=S.pj,l=p.rs||[],d=l.at(-1);
+ if(p.fi){const g=p.win>p.los;return`${maScore(p)}<div class="mar ${g?'g':'b'}" role="status"><b>${g?'Victoire !':'Défaite'}</b><span>${g?'Capitaine Clavier a jeté son clavier. Il en a d’autres.':'Capitaine Clavier fait un tour d’honneur. En trottinette.'}</span></div><div class="mal">${l.filter(x=>x[2]<2).map((x,i)=>`<div><span>Manche ${i+1}</span>${taI(x[0])}<em>contre</em>${taI(x[1])}<b class="${x[2]?'g':'b'}">${x[2]?'Gagnée':'Perdue'}</b></div>`).join('')}</div><button class="btn big" data-a="mafin">${g?'Soulever la coupe':'Retourner s’entraîner'}</button>${g?'':'<p class="pjl">3 minutes d’entraînement, puis la revanche.</p>'}`}
+ if(p.vu&&d)return`${maScore(p)}<div class="maf">${taI(d[0],d[2]===1?'g':'')}<em>contre</em>${taI(d[1],d[2]===0?'b':'')}</div><div class="mar ${['b','g','n'][d[2]]}" role="status"><b>${MAN[d[2]]}</b><span>${TAC[d[1]][2]} ${d[2]===2?'Vous aussi. On rejoue la manche.':d[2]?TAC[d[0]][0]+' '+TAC[d[0]][1]+'.':'Il fallait '+TAC[BATS[d[1]]][0].toLowerCase()+'.'}</span></div><button class="btn big" data-a="masuite">${p.win>=2||p.los>=2?'Voir le résultat':d[2]===2?'Rejouer':'Manche suivante'}</button>`;
+ return`${maScore(p)}<p class="mai"><small>Manche ${p.win+p.los+1}, un espion te souffle</small>« ${CLU[p.h][p.hi]} »</p><p class="pjk">Ta tactique ?</p>${TAC.map((q,i)=>`<button class="pjo mao" data-a="pjtac:${i}">${taI(i)}<span><b>${q[0]}</b><span class="pjt">${q[1]}</span></span></button>`).join('')}`};
 /* indices : 0 = ils foncent (il faut défendre), 1 = ils attendent (il faut ruser), 2 = ils rusent (il faut attaquer) */
 const CLU=[['Ils ont bu quatorze cafés. Chacun.','Leur capitaine a cassé deux souris à l’échauffement.','On les entend crier depuis le parking.'],['Ils ont apporté des coussins et un thermos.','Leur capitaine tricote.','Ils ont demandé si le match pouvait durer longtemps.'],['Ils sourient. Tous. En même temps.','L’un d’eux porte une fausse moustache.','Ils disent partout qu’ils sont « nuls, vraiment nuls ».']];
 const BATS=[1,2,0];
@@ -92,7 +103,7 @@ const pjOpen=()=>!!pjc()&&S.peak>=pjc().at&&(pjc().k!=='marque'||!!S.pr.wb);
 const pjCost=()=>Math.round(pjs().p*S.pj.c*(pjc().k==='marque'&&S.pr.lec?.75:1)/50)*50;
 const pjN=()=>Math.max(0,Math.min(pjs().n,Math.floor(pjs().f()-S.pj.n0)));
 const bizV=()=>Object.values(S.biz).reduce((a,x)=>a+x,0);
-function pjInit(){const x=pjs(),p=S.pj;if(!x)return;if(x.j)p.n0=x.f();if(x.w)p.e=now()+x.w*p.w*1e3;if(x.m)Object.assign(p,{win:0,los:0,h:Math.random()*3|0,hi:Math.random()*3|0})}
+function pjInit(){const x=pjs(),p=S.pj;if(!x)return;if(x.j)p.n0=x.f();if(x.w)p.e=now()+x.w*p.w*1e3;if(x.m)Object.assign(p,{win:0,los:0,rs:[],vu:0,fi:0,h:Math.random()*3|0,hi:Math.random()*3|0})}
 function pjNext(t,lc){S.pj.lc=lc||null;S.pj.s++;
  /* un restaurant de qualité saute l'étape de la fermeture */
  if(pjc()?.k==='resto'&&S.pj.s===PJ[1].st.length-2&&S.pj.q>=RS_Q)S.pj.s++;S.pj.l=t||'';pjInit();if(R.app==='pj')show('pj')}
@@ -114,7 +125,7 @@ const PJI={
 const PJN={livre:'Livre',resto:'Restaurant',marque:'Marque',esport:'E-sport'};
 /* le chemin des quatre projets, toujours visible en haut */
 const pjRoad=()=>`<ol class="pjw">${PJ.map((P,i)=>`<li class="${i<S.pj.i?'ok':i===S.pj.i?'cur':''}"><span>${px3(PJI[P.k])}</span>${PJN[P.k]}<small>${i<S.pj.i?(P.k==='resto'?rsOuvre()?S.resto.cr?'En crise':S.resto.st===3?'Sauvé':'Ouvert':'Fermé':'Réussi'):i===S.pj.i?S.pj.s>=0?'En cours':pjOpen()?'À lancer':'Bientôt':fmt(P.at)+' ab.'}</small></li>`).join('')}</ol>`;
-const pjQuoi=x=>x.o?'À toi de choisir':x.p?'À payer':x.j?'À faire sur '+PN[x.j]:x.w?'Ça avance tout seul':x.m?'Le match':'Terminé';
+const pjQuoi=x=>x.o?'À toi de choisir':x.p?'À payer':x.j?'À faire sur '+PN[x.j]:x.w?'Ça avance tout seul':x.m?'Premier à 2 manches':'Terminé';
 /* un projet = une carte, une étape à la fois, une seule chose à faire */
 const pjCard=()=>{const P=pjc(),p=S.pj,x=pjs(),n=P.st.length,tete=s=>`<div class="pjh">${px3(PJI[P.k])}<div><h3>${P.n.replace('d’e-sport','<span style="white-space:nowrap">d’e-sport</span>')}</h3><p>${s}</p></div></div>`;
  if(p.s<0){if(pjOpen())return`${tete(P.s)}<div class="pjf"><div><span>Coût</span><b>environ ${eur(P.st.find(x=>x.p).p)}</b></div><div><span>Gain</span><b>${P.k==='resto'?'on verra bien':'des revenus à vie'}</b></div></div><button class="btn big" data-a="pjstart">Se lancer</button>`;
@@ -125,7 +136,7 @@ const pjCard=()=>{const P=pjc(),p=S.pj,x=pjs(),n=P.st.length,tete=s=>`<div class
  x.p?`<p class="pjq">${t}</p><button class="btn big buy" data-a="pjpay" data-can="pjpay"><i data-w="buy:pjpay"></i><span>Payer ${eur(pjCost())}</span><small data-t="wait:pjpay"></small></button>`:
  x.j?`<p class="pjq">${t}</p><div class="pjb"><i data-w="pjn"></i><span data-t="pjn"></span></div><button class="btn big" data-a="open:${x.j}">Ouvrir ${PN[x.j]}</button>`:
  x.w?`<p class="pjq">${t}</p><div class="pjb"><i data-w="pjw"></i><span data-t="pjw"></span></div><p class="pjl">Tu peux faire autre chose en attendant.</p>`:
- x.m?`<div class="pjm"><span>Ton équipe</span><b>${p.win} – ${p.los}</b><span>Capitaine Clavier</span></div><p class="pjq">Premier à 2 victoires. Un espion te glisse : « ${CLU[p.h][p.hi]} »</p>${TAC.map((q,i)=>`<button class="pjo" data-a="pjtac:${i}"><b>${q[0]}</b><span class="pjt">${['Bat ceux qui rusent','Bat ceux qui foncent','Bat ceux qui attendent'][i]}</span></button>`).join('')}`:
+ x.m?maVue():
  `<button class="btn big" data-a="pjfin">Voir le bilan</button>`}`};
 /* ce que les projets terminés rapportent */
 const pjGain=()=>{const l=PJ.filter(P=>S.biz[P.k]);return l.length?`<h3>Ce que tes projets rapportent</h3>${l.map(P=>`<div class="stat"><span>${PJN[P.k]}</span><b><span data-t="biz:${P.k}"></span> par seconde</b></div>`).join('')}`:''};
