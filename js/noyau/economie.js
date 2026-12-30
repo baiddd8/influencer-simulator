@@ -79,8 +79,9 @@ const yesP=()=>Math.min(.99,LV[lvl()].yes+(has('casting',3)?.1:0));
 const mile=n=>1.35**[10,25,50,75].filter(x=>n>=x).length;
 const regul=()=>now()-S.lastPost<3e5?1.2:1;            /* publier souvent accélère la croissance */
 /* LA JAUGE D'ÉQUIPE. Chaque personne compte pour 1, chaque niveau de formation ajoute un quart.
-   Plus il y a d'abonnés, plus il faut de force : [abonnés, force à avoir] */
-const TE=[[1e3,2],[3e3,3],[1e4,6],[3e4,12],[1e5,24],[1e6,60],[1e7,110],[1e8,170],[1e9,240]];
+   Plus il y a d'abonnés, plus il faut de force : [abonnés, force à avoir].
+   Réglé pour qu'une équipe tienne sans aucun sponso, et passe « au top » avec les bons sponsos. */
+const TE=[[1e3,1],[1e4,3.5],[3e4,7],[1e5,15],[1e6,46],[1e7,92],[1e8,155],[1e9,235]];
 const TE_PIRE=.6,TE_TOP=1.35,TE_BON=1.15,TE_V=.001;       /* pire baisse, seuil « au top », bonus, vitesse de la baisse par seconde */
 const teP=k=>(S.staff[k]||0)*(1+.25*tl(k));
 const teF=()=>STAFF.reduce((a,s)=>a+teP(s[0]),0);
@@ -156,7 +157,9 @@ const tired=()=>Math.max(.25,(has('modo',5)?.87:.75)**S.liveLog.filter(t=>now()-
 const livePool=()=>!mon('ba')?0:Math.max(45,cashR()*90)*baB()*buff('ba')*tired()*(has('modo',3)?1.15:1);        /* plafond de dons d'un live */
 const liveRate=()=>baB()*Math.max(3*glob(),rateAll(0)*.05)*tired();
 const cardP=()=>Math.max(12,cashR()*150);
-const fee=s=>Math.max(6,cashR()*s)*COTM[cLv()]*LV[lvl()].fee*(has('agent',6)?1.3:has('agent',3)?1.15:1)*(S.mood.F>now()?.6:1)*(S.mood.P>now()?1.35:1);
+/* les bonnes marques paient mieux quand on est connu (un prix par rang de notoriété) ; les louches gardent leur prix */
+const SPM=[1,1,1.4,1.9,2.5,3.2],LOUCHE=new Set(['form','land','mob','rug','casi']);
+const fee=(s,k)=>(k&&!LOUCHE.has(k)?SPM[tier()]:1)*Math.max(6,cashR()*s)*COTM[cLv()]*LV[lvl()].fee*(has('agent',6)?1.3:has('agent',3)?1.15:1)*(S.mood.F>now()?.6:1)*(S.mood.P>now()?1.35:1);
 const comGain=()=>Math.floor((fans()/1e7)**.4);
 function earn(c,k='pub'){if(k)src(k,c);S.earned+=c;if(S.debt>0){const r=Math.min(S.debt,c/2);S.debt-=r;c-=r}S.cash+=c}
 function gain(p,n){S.f[p]+=n;const t=fans();if(t>S.peak)S.peak=t}

@@ -50,7 +50,7 @@ const riskT=p=>p>=.7?['','peu risqué']:p>=.5?['neg','risqué']:['neg','très ri
 /* les choix affichés en bas, à n'importe quel moment de la discussion */
 function optsOf(m){if(CTR.has(m.k))return ctrOpts(m);if(m.k==='inv')return mv(m).o.map((o,i)=>({t:o[0],c:chips(effects(m,o)),can:canOpt(m,i)}));
  const pay=(o,c)=>o[1]>-1e9&&optCash(m,o)>=0||o[1]>-1e9&&S.cash>=-optCash(m,o)?{c,can:true}:{c:[['neg','Pas assez d’argent'],...c],can:false};
- if(m.n)return m.n.op.map(a=>{const n=m.n,x=actX(n,a);if(a==='sign')return{t:'Signer pour '+eur(fee(n.v)),c:tchips(trend3(['',0,n.k,0,'',n.d,n.x])),can:true};if(a==='quit')return{t:x[0],c:tchips([['pos','Karma +'],['neg','pas de contrat']]),can:true};
+ if(m.n)return m.n.op.map(a=>{const n=m.n,x=actX(n,a);if(a==='sign')return{t:'Signer pour '+eur(fee(n.v,m.k)),c:tchips(trend3(['',0,n.k,0,'',n.d,n.x])),can:true};if(a==='quit')return{t:x[0],c:tchips([['pos','Karma +'],['neg','pas de contrat']]),can:true};
   const l=[[x[1]>1?'pos':'neg',x[1]>=3?'offre ×'+x[1]:'offre '+(x[1]>1?'+':'−')+Math.round(Math.abs(x[1]-1)*100)+' %']];if(a==='more'||a==='bluff')l.push(riskT(negP(n,a)));if(x[2])l.unshift(['pos','Karma '+'+'.repeat(step3(x[2],3,7))]);if(a==='true')l.unshift(['pos','pas de casserole']);if(x[3])l.unshift(EXT.R);return{t:x[0],c:tchips(l),can:true}});
  if(m.nd)return nodeOf(m).o.map(q=>{const e=q[2];if(e.r)return{t:q[0],c:tchips([['','la discussion continue']]),can:true};if(e.p){const o=['',...e.ok[0].slice(0,3),'',0,e.ok[0][3]||''],w=pay(['',...e.ko[0].slice(0,3)],[...trend3(o),riskT(e.p)]);return{t:q[0],c:tchips(w.c),can:w.can}}const o=['',e[0],e[1],e[2],'',q[5],e[3]||''],w=pay(o,trend3(o));return{t:nmx(q[0]),c:tchips(w.c),can:w.can}});
  return m.o.map(([g,i],j)=>{const o=MK[m.k].o[g][i],z=g*2+i;if(MK[m.k].quiz)return{t:o[0],c:tchips([['','vrai ou faux ?']]),can:true};if(NEG[m.k]===z)return{t:'Négocier le contrat',c:tchips([['','la discussion continue'],['pos','meilleure offre possible']]),can:true};if(DEEP[m.k]?.[z])return{t:o[0],c:tchips([['','la discussion continue']]),can:true};if(MK[m.k].quiz2)return{t:o[0],c:tchips([['','coupable ?']]),can:true};const w=pay(o,trend3(o));return{t:o[0],c:tchips(w.c.length?w.c:[['','sans conséquence']]),can:w.can}})}
@@ -78,7 +78,7 @@ function negStep(m,a){const n=m.n,V=VOX[m.k],o0=MK[m.k].o[0][0],x=actX(n,a),T=(r
  if(n.t>=3&&!n.last)n.last=2;m.n.op=negOps(m)}
 function nodeStep(m,j){const q=nodeOf(m).o[j],e=q[2];if(e.r){m.log.push({me:nmx(q[1]),rep:nmx(e.r)});m.nd.push(j);return}
  let f=e,rep=q[3],ctx=q[4],d=q[5];if(e.p){const w=Math.random()<e.p?e.ok:e.ko;[f,rep,ctx,d]=w}m.log.push({me:nmx(q[1]),rep});finishTalk(m,[q[0],f[0],f[1],f[2],'',d,f[3]||''],ctx)}
-const optCash=(m,o)=>o[1]<=-1e9?-enzP()*(o[1]<=-1e10?10:1):o[1]>0?(MK[m.k].ad?fee(o[1]):Math.max(5,cashR()*o[1])):o[1]<0?-Math.max(5,-cashR()*o[1]):0;
+const optCash=(m,o)=>o[1]<=-1e9?-enzP()*(o[1]<=-1e10?10:1):o[1]>0?(MK[m.k].ad?fee(o[1],m.k):Math.max(5,cashR()*o[1])):o[1]<0?-Math.max(5,-cashR()*o[1]):0;
 const optFans=o=>Math.max(5+S.peak*.002,rateAll(0)*o[3]);
 function canOpt(m,i){const o=mv(m).o[i];if(!o)return false;if(m.k==='inv')return!(S.collab&&o[1]!=='no'&&o[1]!=='rude');return optCash(m,o)>=0||S.cash>=-optCash(m,o)}
 function effects(m,o){if(m.k==='inv')return({go:['Abonnés +','2 min 30 de tournage',...(on('sc')?['scandale : '+rkT(CR[m.c].rk)]:[])],pay:['Argent +','Abonnés +','− une chance sur deux de refus'],no:['− pas de vidéo ensemble'],rude:['Karma −']})[o[1]];

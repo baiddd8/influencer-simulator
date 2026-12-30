@@ -83,9 +83,9 @@ test('la jauge d’équipe : débordée, ça tient, au top', () => {
   const jeu = chargerJeu();
   const gains = n => jeu(`S=DEF();gain('gf',1e5);S.staff.stage=${n};S.teT=1;for(let i=0;i<900;i++)teTick(1,now());S.tm`);
   assert.equal(Math.round(gains(0) * 100), 40);
-  assert.equal(gains(25), 1);
+  assert.equal(gains(17), 1);
   assert.equal(gains(40), 1.15);
-  assert.ok(gains(18) > .4 && gains(18) < 1);
+  assert.ok(gains(11) > .4 && gains(11) < 1);
 });
 
 test('la jauge ne freine jamais avant 1 000 abonnés, et prévient dix minutes avant', () => {
@@ -104,4 +104,12 @@ test('à chaque étape, une équipe bien formée suffit sans déménager plus t�
 test('la limite annoncée par la jauge est la bonne', () => {
   const jeu = chargerJeu();
   for (const f of [2e3, 5e4, 7e5, 4e7]) assert.ok(Math.abs(jeu(`teMax(teN(${f}))`) / f - 1) < 1e-6);
+});
+
+test('les bonnes marques paient mieux avec la notoriété, les louches non', () => {
+  const jeu = chargerJeu();
+  const prix = (f, k) => jeu(`S=DEF();gain('gf',${f});S.mon.gf=1;S.cote=0;fee(100,'${k}')/fee(100)`);
+  assert.deepEqual([5e3, 5e4, 5e5, 5e6, 5e7].map(f => +prix(f, 'sav').toFixed(2)), [1, 1.4, 1.9, 2.5, 3.2]);
+  for (const k of ['form', 'land', 'mob', 'rug', 'casi']) assert.equal(prix(5e7, k), 1, k);
+  assert.ok(jeu("['form','land','mob','rug','casi'].every(k=>MK[k])"));
 });

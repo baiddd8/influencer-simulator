@@ -9,7 +9,7 @@ const nOf=m=>m.n||(CTR.has(m.k)&&m.a==null?negNew(m):null);
 /* Maman demande gentiment, Genhar pousse plus fort et risque plus */
 const negUp=(m,n)=>n.bk?[3,4,1.5][n.t]||1.5:DLV[m.k]?(maVi(m)?1.25:1.15):maVi(m)?1.4:1.2;
 const negPr=(m,n)=>n.bk?[.95,.85,.45][n.t]??.45:Math.max(.2,Math.min(.95,(maVi(m)?.72:.85)-n.t*.2+(lvl()===3?.06:lvl()===0?-.08:0)+COTN[cLv()]));
-const negLb=(m,n)=>DLV[m.k]?'+'+Math.round(n.v*100)+' % de revenus':eur(fee(n.v));
+const negLb=(m,n)=>DLV[m.k]?'+'+Math.round(n.v*100)+' % de revenus':eur(fee(n.v,m.k));
 const NSAY={
  M:{acc:['D’accord, dis-leur oui','On accepte, Maman','C’est bon pour moi, tu peux dire oui'],neg:['Tu peux demander un petit peu plus ?','Essaie de leur demander mieux, gentiment','Et si on demandait un peu plus ?'],ref:['Dis-leur non, gentiment','Non merci, pas celle-là','Celle-là, je préfère pas']},
  V:{acc:['Ok, on signe','Vas-y, dis oui','Ça me va. Signe.'],neg:['C’est trop peu. Demande plus.','Fais-les monter','Tu peux gratter encore ?'],ref:['Non. Laisse tomber.','Envoie-les balader','Pas celle-là']}};
