@@ -315,3 +315,28 @@ test('Humbled : des lignes courtes, et le détail quand on touche', async () => 
   assert.ok(await page.locator('#modal .job').count());
   assert.deepEqual(erreurs, []);
 });
+
+test('Glaude trop chaud veut virer quelqu’un, et on peut dire non', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';storyTick=drTick=()=>{};S.crisis=null;S.staff={stage:3};for(const k in GLF)if(k!=='hu')GLF[k]=async()=>attend(300);R.glR=.7;glLance();0");
+  await page.locator('[data-a=glnon]').tap({ timeout: 8000 });
+  await page.waitForTimeout(400);
+  assert.equal(await page.evaluate('S.staff.stage'), 3, 'viré malgré le non');
+  await page.waitForSelector('.gldr', { timeout: 9000 });
+  await page.waitForFunction('S.staff.stage===2', null, { timeout: 9000 });
+  assert.equal(await page.evaluate('S.quit.length'), 1);
+  assert.deepEqual(erreurs, []);
+});
+
+test('chaque page du bilan se partage, sauf le choix final', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  const r = await page.evaluate(async () => {
+    document.getElementById('modal').innerHTML = ''; storyTick = () => {}; S.peak = 2e6; A.bilan();
+    const n = view.querySelectorAll('.bip').length, b = [...view.querySelectorAll('.bish')], o = [];
+    for (const x of b) { const c = biCarte(biPages()[+x.dataset.a.split(':')[1]][0]); o.push(!!(await ptFaire(c))); }
+    return { n, o };
+  });
+  assert.equal(r.o.length, r.n - 1);
+  assert.ok(r.o.every(Boolean));
+  assert.deepEqual(erreurs, []);
+});

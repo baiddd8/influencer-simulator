@@ -181,9 +181,10 @@ test('Glaude : une casserole sur deux au début, le risque monte si on insiste e
   assert.equal(jeu('glRisque()'), .5);
   jeu('glLance=()=>{};A.glaude()');
   assert.equal(jeu('CAN.glaude()'), false);
-  assert.ok(jeu('glRisque()') > .6);
+  assert.ok(jeu('glRisque()') > .55);
   jeu('for(let i=0;i<9;i++){S.glCd=0;A.glaude()}');
   assert.equal(jeu('glRisque()'), .8);
+  assert.equal(jeu('glHum()'), 3);
   jeu('S.glT-=20*GLREP');
   assert.equal(jeu('glRisque()'), .5);
   assert.ok(jeu('S.cash') < 1e9);
