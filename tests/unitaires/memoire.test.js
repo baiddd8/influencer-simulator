@@ -16,6 +16,11 @@ test('chaque partie a son tiroir, et une partie pas encore jouée ne contient ri
   assert.equal(jeu('S.karma'), 50);
   assert.equal(jeu('S.com'), 2);
 });
+test('le chat adopté garde son nom, et sa quête ne revient pas', () => {
+  const jeu = pret("S.cat=2;A.leave2();S.peak=5e5;for(const p of PK)S.f[p]=1e5;S.lt={}");
+  assert.equal(jeu("etat('chat')"), 'Wifi');
+  assert.equal(jeu('!!STORY.chA[1]()'), false);
+});
 test('Camille renvoyée ne revient dans aucune partie', () => {
   const jeu = pret("S.staff={photo:1};camPart('message');A.leave2();S.cash=1e9;S.peak=1e6;S.home=3");
   assert.equal(jeu("CAN.staff('photo')"), false);

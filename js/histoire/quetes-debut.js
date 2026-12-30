@@ -32,7 +32,8 @@ GQ('chA',...gImm,mImm,G('G:Bonjour. Le chat du hall a disparu.','p:Quel chat ?'
  ['Tourner un avis de recherche','Je fais une vidéo pour le retrouver',G('G:Merci. Mettez une photo où il a l’air honnête.','v:Il n’en existe pas.'),0,3,0,'La vidéo t’attend sur SkipAd.','Q'],
  ['Promettre une récompense','Une récompense, et on le retrouve ce soir !',G('p:Combien ?','v:M. Prigent, vous n’avez pas honte ?','p:Je demande.'),-15,2,14,'La vidéo t’attend sur SkipAd.','Q'],
  ['Pas maintenant','Je suis en plein tournage, désolé',G('v:On vous ENTEND, qu’il est en plein tournage.','G:Prévenez-nous.'),0,-2,0,'Le chat est toujours dehors.','T']],(m,g)=>{if(g<2)qStart('cha')});
-STORY.chA=[12,()=>S.peak>=1500&&open_('sa')&&qNew('cha'),1];
+/* une fois adopté, le chat reste, avec son nom, dans toutes les parties : on ne le cherche plus */
+STORY.chA=[12,()=>!S.cat&&S.peak>=1500&&open_('sa')&&qNew('cha'),1];
 const CHQ=[
  G('G:Votre vidéo a tout réveillé. On a trois témoignages.','G:Moi, j’ai fouillé la cave. Rien, à part trois vélos et un sapin.','v:Chez moi il n’y a que mon poisson. Il va bien. Il est très VIVANT.','p:Moi je n’ai pas de chat. J’ai juste acheté 14 boîtes de sardines. Je déteste le poisson.','v:À vous de dire, jeune homme.'),
  G('G:Votre vidéo a tout réveillé. On a trois témoignages.','p:J’étais à la belote. J’ai perdu, demandez à tout le monde.','v:Je suis allergique. Je pleure rien qu’en voyant votre photo de lui.','G:Moi, je… ces poils sur ma veste ? C’est ma barbe. Elle est rousse. Par endroits. Depuis hier.','p:À vous de dire, jeune homme.'),
