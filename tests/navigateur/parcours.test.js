@@ -385,7 +385,7 @@ test('Glaude fait s’affoler le bocal, publie une vidéo, et la canette accél�
   assert.equal(await page.evaluate('S.posts.length'), n + 2);
   /* une vidéo en montage est publiée par Glaude */
   await page.evaluate("S.buffs=[];S.mt=[];S.collab=null;S.staff={};mtAdd({t:'AUTRE',s:'humour',i:1});mtAdd({t:'MA VIDÉO',s:'humour',i:2});R.gl={t0:now(),f:0,c:0,k:0};(()=>{const e=document.createElement('div');e.id='gla';e.innerHTML='<div class=glb><svg></svg><b id=glt></b></div><div id=gld></div>';phone.append(e)})();R.glR=0;GLF.sa();0");
-  await page.waitForSelector('.glp', { timeout: 12000 });
+  await page.waitForSelector('.glpub', { timeout: 12000 });
   assert.equal(await page.evaluate("S.mt.length+' '+S.vlist.slice(0,2).some(v=>v.t.startsWith('MA VIDÉO'))"), '0 true');
   /* ses messages restent dans Ghosted après un rechargement, et sur Ratio il répond avec le vrai bouton */
   assert.equal(await page.evaluate("(()=>{const m=glEnvoie(GLM[0]),d=JSON.parse(JSON.stringify(S));adopt(d);const x=S.msgs.find(z=>z.k==='gzma');return who1(x)+'|'+x.log[0].me+'|'+x.a})()"), 'Maman|🍆|0');

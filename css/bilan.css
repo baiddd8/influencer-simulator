@@ -46,13 +46,13 @@
 @media(prefers-reduced-motion:reduce){#pubv .pvq>*{animation:none}}
 
 /* Glaude vient de publier une vidéo */
-.glp{position:absolute;left:24px;right:24px;top:34%;background:#fff;color:#17181b;border-radius:20px;padding:12px;display:grid;gap:8px;box-shadow:0 14px 40px #0008;animation:glp .22s ease-out}.glp .th{border-radius:12px;overflow:hidden;aspect-ratio:16/9;width:100%;height:auto}.glp .th svg{width:100%;height:100%;display:block}.glp b{font-size:18px;line-height:1.25}.glp span{font-size:16px;font-weight:700}
-@keyframes glp{from{transform:scale(.8);opacity:0}}
+.glpub{position:absolute;left:24px;right:24px;top:34%;background:#fff;color:#17181b;border-radius:20px;padding:12px;display:grid;gap:8px;box-shadow:0 14px 40px #0008;animation:glpub .22s ease-out}.glpub .th{border-radius:12px;overflow:hidden;aspect-ratio:16/9;width:100%;height:auto}.glpub .th svg{width:100%;height:100%;display:block}.glpub b{font-size:18px;line-height:1.25}.glpub span{font-size:16px;font-weight:700}
+@keyframes glpub{from{transform:scale(.8);opacity:0}}
 
 /* sur Goldfish, la barre de Glaude laisse voir la jauge et le bouton */
 #gla[data-app=gf] .glb{bottom:auto;top:calc(66px + var(--haut,0px))}
 /* la main à six doigts, sur une miniature ratée par l'IA */
-.th .iam{position:absolute!important;right:3%;bottom:-6%;width:34%!important;height:72%!important;left:auto}.glp .th{position:relative}
+.th .iam{position:absolute!important;right:3%;bottom:-6%;width:34%!important;height:72%!important;left:auto}.glpub .th{position:relative}
 
 /* les petits agents envoyés sur les vidéos */
 .agts{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden}.agts i{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;border:3px solid #ffd23e;box-shadow:0 4px 14px #0007}.agts i>*{width:100%;height:100%;border-radius:50%;display:block;overflow:hidden}
