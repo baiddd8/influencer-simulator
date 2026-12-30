@@ -14,7 +14,7 @@ const absT=o=>{const l=PK.filter(p=>o.d?.[p]>=1).sort((a,b)=>o.d[b]-o.d[a]).map(
 /* mode bêta : le temps passe plus vite */
 function vitesse(){if(R.beta&&!$('btb'))betaBadge();if(!(R.vit>1))return;const r=Date.now(),e=Math.min(1e3,r-(R.vitR||r));R.vitR=r;decal+=e*(R.vit-1);R.toi=now()}
 let last=now(),saveT=0,donT=0,chatT=0;
-function tick(){vitesse();canBarre();const n=now();let dt=(n-last)/1000;last=n;musTick();if(dt<=0||!S.name)return paint();gTick(n);
+function tick(){vitesse();canBarre();const n=now();let dt=(n-last)/1000;last=n;musTick();if(S.gd&&!S.name){phone.dataset.gd=1;gCharge2(n)}if(dt<=0||!S.name)return paint();gTick(n);
  if(dt>90){if(R.live)endLive();const o=away(dt);notify('va',"While you were away",`+${fmt(o.f)} followers, +${eur(o.c)}`)}else step(dt)
  /* en restant appuyé, la jauge ne redescend plus et le bonus ×2 dure deux fois plus longtemps */
  if(R.hold==='tap'){if(R.buzz>n)R.buzz+=dt*500}else if(!auHeat(dt,n))R.heat=Math.max(0,R.heat-dt*9);S.play+=dt;if(R.app.length===2&&present())S.bil.t[R.app]=(S.bil.t[R.app]||0)+dt;   /* pour le bilan : temps passé sur chaque appli */
@@ -116,7 +116,7 @@ const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(ty
  for(const k in d.gok||{})if(GOALS[k]&&k>=b.goal)b.gok[k]=1;b.gd=Math.min(GDF,b.gd|0);b.tours=toursOk(d.tours);b.com=b.comN*comGain();if(b.cat){if(b.q?.k==='cha')b.q=null;b.msgs=b.msgs.filter(m=>!(/^ch[ABC]$/.test(m.k)&&m.a==null))}S=b;toursAnciens();last=now();/* partie d'avant la mémoire : rien d'ancien ne remonte, et la mission en cours garde son avancée */if(!d.ev){for(const k in EVW)if(EVW[k]())S.ev[k]=2;}if(d.sjT===undefined)for(const v of VIE)if(v[1]())S.seen['w'+v[0]]=1;if(!d.mi){const o={sa:S.vids,en:S.pics,ba:S.lives},mg=(x,q)=>{if(!x?.j)return;const c=d.ev?num(d.th?.[x.th+x.j],0):o[x.j];S.mi[x.th+x.j]=Math.max(0,Math.min(x.n,Math.ceil(c-q.n0-.02)));q.n0=0};mg(pjs(),S.pj);mg(qs(),S.q)}if(!d.rl){for(const k of['sa','en','ba'])delete S.seen['t'+k];if(open_('en')&&!d.cote)S.cote=Math.min(40,S.pics*2+(S.staff.photo?15:0))}for(const f of FEAT)if(on(f[0])){S.seen['f'+f[0]]=1;if(d.gv!==5)S.seen['o'+f[0]]=1}
  if(d.gv!==5){S.gv=5;const x=GOALS.findIndex(g=>g[1]()<1);S.goal=x<0?GOALS.length:x}}
 function start(h){betaInit();let d=null;try{d=JSON.parse(localStorage.getItem(cleS()))}catch{}if(h?.S&&(!d||h.S.t>=d.t))d=h.S;
- if(d?.v===2)adopt(d);else{gNeuf();try{R.old=String(JSON.parse(localStorage.getItem('influsim1'))?.name||'').slice(0,18)}catch{}}
+ if(d?.v===2){adopt(d);if(S.gd)S.seen.fgh=1;if(!S.name&&!S.comN)gNeuf()}else{gNeuf();try{R.old=String(JSON.parse(localStorage.getItem('influsim1'))?.name||'').slice(0,18)}catch{}}
  if(!S.trend.e)trend();
  const s=(now()-S.t)/1000;if(S.name){R.ser=serTick();if(s>60)R.off=away(s);if(R.remS)notify('sa',"One channel, way simpler","Your side channels joined the main one. Refunded: +"+eur(R.remS));if(R.remb)notify('hu',"Editors: 5 max","The others are refunded: +"+eur(R.remb))}
  if(h?.app&&V[h.app]&&S.name){R.app=h.app;show(h.app)}else if(!langueArrive())show('lock');last=now();save();setInterval(tick,200)}

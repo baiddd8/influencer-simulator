@@ -6,11 +6,11 @@
    R.dl : l'appli qui se télécharge · R.pan : la batterie est vide */
 const GDL=3500,GDP=120,GDA=75;                    /* durée d'un téléchargement (ms) · calme après une appli, après un conseil (secondes) */
 const gdDeb=()=>S.gd>0&&S.gd<GDF;
-/* une partie toute neuve : Ghosted est déjà dans le téléphone, comme les messages d'un vrai */
-const gNeuf=()=>{S.gd=1;S.seen.fgh=S.seen.ogh=1};
+/* une partie toute neuve : il n'y a que Ghosted et Réglages. Maman a envoyé un lien vers Goldfish */
+const gNeuf=()=>{S.gd=1;S.seen.fgh=1;if(!S.msgs.some(m=>m.k==='g_gf'))push({k:'g_gf',x:0,o:[[0,0],[1,0],[2,0]]},1)};
 const gdDep=()=>S.play-S.gdT;
 /* Humbled n'a pas de palier d'abonnés : elle arrive avec Enzo */
-const gOn=k=>k==='hu'?!S.gd||S.gd>3||!!S.seen.fhu:on(k);
+const gOn=k=>k==='gf'?!S.gd||!!S.name||!!S.seen.fgf:k==='hu'?!S.gd||S.gd>3||!!S.seen.fhu:on(k);
 const enzLa=()=>!!S.staff.cousin||gdDeb();
 /* Enzo ne quitte pas l'équipe avant d'avoir fini de tout montrer */
 const partOk=()=>!S.gd||on('ba')&&S.lives>0||S.peak>=3e5;
@@ -24,15 +24,21 @@ ST('gdM',"Mom",'#c2477f',["Sweetie, the neighbor saw you dancing on the internet
    ins : l'appli à installer · ap : l'appli où ça se passe (Enzo se tait quand on y est) · t : ses phrases, la suivante à chaque relance */
 const gVoir=k=>()=>{A.open(k)};
 const GPAS={
- 3:{ins:'hu',ap:'hu',t:["YO. Your mom says you’re hiring me. €15, family rate.","Hello? I put a shirt on."],b:"Hire Enzo",go:gVoir('hu')},
- 4:{si:()=>monOk('gf'),t:["Wait. You do this for FREE?","Even Grandma gets paid to watch the cat.","The egg gets paid. It’s an EGG."],b:"Get paid",go(){show('gf',1)}},
+ 3:{ins:'hu',ap:'hu',si:()=>gdDep()>8,t:["YO. Your mom says you’re hiring me. €15, family rate.","Hello? I put a shirt on."],b:"Hire Enzo",go:gVoir('hu')},
+ 4:{si:()=>monOk('gf')&&gdDep()>40,t:["Wait. You do this for FREE?","Even Grandma gets paid to watch the cat.","The egg gets paid. It’s an EGG."],b:"Get paid",go(){show('gf',1)}},
  6:{ins:'ho',ap:'ho',t:["Dude. Your phone is Grandma-old. And Grandma has a better one.","I called you 14 times. You were off.","Get a new phone. I’m saying this for you. And for me."],b:"Find another one",go:gVoir('ho')},
  7:{ins:'va',ap:'va',si:()=>gdDep()>15,t:["I found the world ranking. Number one has no arms.","Come see your rank. You’re not last. Almost."],b:"See the ranking",go(){R.vtab='c';A.open('va')}},
  8:{ins:'sa',ap:'sa',si:()=>gdDep()>20,t:["The egg makes REAL videos. Long ones. It doesn’t even move.","Make a real video. Worst case, we’ll call it art."],b:"Shoot a video",go:gVoir('sa')},
  9:{ap:'ho',si:()=>gdDep()>6,t:["€50 for a totally BLURRY video! Imagine with a camera.","Dude, a camera. My aunt thought you were a ghost."],b:"See cameras",go:gVoir('ho')}};
 /* SkipAd reste tout simple jusqu'à ta deuxième vidéo : trois titres, et c'est tout */
 const gSim=()=>S.gd>0&&S.vids<2&&!S.staff.monteur;
-const GTAPS=15,GFLOU=240,GPAIE=75,GVID=50;             /* GPAIE : la première paie de Goldfish, pour que le nouveau téléphone arrive vite */
+/* Enzo explique Goldfish dans tes commentaires, en direct : tape, plus tu tapes plus ça monte, puis la jauge */
+T.gec=()=>{const n=S.taps;return n<1?"Tap the big button. It posts a video.":n<7?"See that? One video, boom, followers.":n<25?"The more you tap, the more you get. AGAIN.":R.buzz>now()?"×2! TAP TAP TAP TAP":!S.seen.bz?"Tap FAST. When the bar up top is full, everything counts double.":"There, you got it. It’s Enzo, by the way. Your cousin."};
+const gCom=()=>S.gd!==1?'':`<div class="gec">${visage('enzo',1)}<p><small>Enzo</small><span data-t="gec"></span></p></div>`;
+/* et il dit à quoi sert chaque appli, une seule fois, quand on l'ouvre */
+const GEX={hu:"This is the team. They post for you, even while you sleep.",ho:"This is where you buy stuff. Better gear, more followers per video.",va:"Pass people one by one. At the very top, there’s the egg.",sa:"Pick an idea. It edits itself, and faster if you tap on it.",ra:"Calm if it’s true. Clash if it’s false. Joke if it’s dumb.",ev:"Bigger place, bigger team. And maybe a balcony.",en:"Tap at the right moment for a great photo. Great photo, more followers.",pj:"Answer the questions well. In the end, it pays forever.",ba:"Grab everything that pops up. Every one of them is a donation."};
+const gExp=k=>S.gd&&enzLa()?GEX[k]&&`${visage('enzo',1)}<span>${GEX[k]}</span>`:'';
+const GFANS=150,GCALM=25,GFLOU=240,GPAIE=75,GVID=50;             /* GPAIE : la première paie de Goldfish, pour que le nouveau téléphone arrive vite */
 
 /* ---------- la suite : une nouveauté à la fois ----------
    [clé dans FEAT, appli, phrase d'Enzo, bouton, action] */
@@ -64,13 +70,14 @@ const GMUET=["WE CAN’T HEAR YOU","the sound???","we can hear the fridge, but n
 
 /* ---------- les messages d'Enzo ----------
    Une vraie conversation Ghosted, avec un lien dessous : une appli à installer (Installer, un rond, Ouvrir) ou un bouton */
-const GAPP={hu:"Team",ho:'Achats',sa:"Long videos",ra:"Beef",ev:"Housing",va:"Rankings",en:'Photos',pj:"Business",ba:'Lives'};
-const P2=k=>FK[k]?.[3]||'Humbled';
+const GAPP={gf:"Short videos",hu:"Team",ho:'Achats',sa:"Long videos",ra:"Beef",ev:"Housing",va:"Rankings",en:'Photos',pj:"Business",ba:'Lives'};
+const P2=k=>FK[k]?.[3]||{gf:'Goldfish',hu:'Humbled'}[k];
 const GLIEN={};
-const gMsg=(k,t,ins,b,go)=>{const V=['·',0,0,0,''];QM('g_'+k,'Enzo','#2fa7c4',t,[V,V,V],[['',''],['',''],['','']],undefined,{w:1,av:'cousin'});GLIEN['g_'+k]={ins,b,go}};
+const gMsg=(k,t,ins,b,go,ma)=>{const V=['·',0,0,0,''];QM('g_'+k,ma?"Mom":'Enzo',ma?'#c2477f':'#2fa7c4',t,[V,V,V],[['',''],['',''],['','']],undefined,{w:1,av:ma?'maman':'cousin'});GLIEN['g_'+k]={ins,b,go}};
 for(const k in GPAS){const g=GPAS[k];gMsg(k,g.t,g.ins,g.b,g.go)}
 for(const[k,ap,t,b,go]of GSUI)if(t)gMsg(k,[t],DL.includes(k)?k:'',b,go||gVoir(ap));
 for(const[k,,t,b,go]of GCON)gMsg('c'+k,[t],'',b,go);
+gMsg('gf',["Sweetie, the neighbor doesn’t sleep anymore. She watches THIS all night.|What is this? Take a look and tell me."],'gf',"Open",()=>A.open('gf'),1);
 gMsg('emb',["I’ll post for you, no stress. Mostly during math class."]);
 gMsg('fin',["A real phone, a real team. Only the egg left to beat."]);
 /* Enzo s'en va monter Banane Studio : il dit au revoir, et le guide s'arrête avec lui */
@@ -107,7 +114,8 @@ function gTick(n){if(!S.gd){if(phone.dataset.gd){delete phone.dataset.gd;phone.c
  phone.classList.toggle('flou',!S.gear.cam);phone.classList.toggle('sombre',!S.gear.light);
  if(gdDeb())gChap1(n);else gSuite(n)}
 function gChap1(n){const s=S.gd,g=GPAS[s];
- if(s===1){if(S.taps>=GTAPS)gPas(2);return}
+ /* d'abord, comprendre Goldfish : on tape, les abonnés montent. Personne n'écrit avant */
+ if(s===1){if(!S.gdT)S.gdT=S.play||.1;if(R.buzz>n)S.seen.bz=1;if(fans()>=GFANS&&gdDep()>GCALM&&!(R.buzz>n)&&(S.seen.bz||gdDep()>75))gPas(2);return}
  if(s===2){const m=S.msgs.find(m=>m.k==='gdM');if(!m){push({k:'gdM',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev("Mom",'maman',GMAM)}else if(m.a!=null&&!R.anim){S.cash+=15;gPas(3)}else if(m.a==null&&gdDep()>30&&R.app!=='gh'){S.gdT=S.play;notify('@maman',"Mom",GMAM,"fil:Mom")}return}
  if(s===3){if(S.staff.cousin){gPas(4);return gDit('emb')}S.cash=Math.max(S.cash,15)}
  if(s===4&&mon('gf'))return gPas(5);
@@ -149,11 +157,11 @@ phone.addEventListener('pointerdown',e=>{if(e.target.closest('[data-pan]'))panTa
    Le jeu en français est ici, l'anglais est dans en/ (fabriqué par outils/traduire.js). La partie est la même dans les deux.
    JEU_SEUL : dans la version en un seul fichier, les deux langues sont dedans */
 const ICI='en',LANGUES=[['fr','Français'],['en','English']];
-V.langue={bar:'#17181b',s:'--b:#ff8a3d;--i:#17181b',h:()=>`<section class="screen lng">${icon('gf')}${LANGUES.map(([k,n])=>`<button class="btn big" data-a="langue:${k}" lang="${k}">${n}</button>`).join('')}</section>`};
-function langueVa(l,ou){try{localStorage.setItem('influsim-langue',l)}catch{}if(S.name)save();const h='#'+l+'-'+ou;if(window.JEU_SEUL){location.hash=h;location.reload()}else location.href=(l==='en'?'en/':'../')+h}
-Object.assign(A,{langue(l){beep(620,.08);if(l===ICI){try{localStorage.setItem('influsim-langue',l)}catch{}return R.app==='langue'?show('oeuf',1):0}langueVa(l,R.app==='langue'?'oeuf':'se')}});
+V.langue={bar:'#17181b',s:'--b:#117a46;--i:#fff',h:()=>`<section class="screen lng">${icon('gh')}${LANGUES.map(([k,n])=>`<button class="btn big" data-a="langue:${k}" lang="${k}">${n}</button>`).join('')}</section>`};
+function langueVa(l,ou){try{localStorage.setItem('influsim-langue',l)}catch{}save();const h='#'+l+'-'+ou;if(window.JEU_SEUL){location.hash=h;location.reload()}else location.href=(l==='en'?'en/':'../')+h}
+Object.assign(A,{langue(l){beep(620,.08);if(l===ICI){try{localStorage.setItem('influsim-langue',l)}catch{}if(R.app!=='langue')return 0;S.seen.lng=1;save();return A.fil("Mom")}if(R.app==='langue')S.seen.lng=1;langueVa(l,R.app==='langue'?'gh':'se')}});
 /* on arrive de l'autre langue : on reprend au même endroit */
-function langueArrive(){const m=/^#(fr|en)-(oeuf|se)$/.exec(location.hash||'');if(!m)return 0;try{history.replaceState(null,'',location.pathname)}catch{}if(m[2]==='oeuf'&&S.name)return 0;show(m[2]);return 1}
+function langueArrive(){const m=/^#(fr|en)-(gh|se)$/.exec(location.hash||'');if(!m)return 0;try{history.replaceState(null,'',location.pathname)}catch{}if(m[2]==='gh'){S.seen.lng=1;A.fil("Mom")}else show('se');return 1}
 /* une vidéo du fil, comme les autres : sauf que c'est un œuf.
    R.oe : 0 la vidéo · 1 les commentaires · 2 « il faut un compte » · 3 le compte est créé, ton commentaire est posté */
 const OEC=[['Josiane',"14 hours without blinking. What a pro."],['kev.du.73','premier'],['roi.du.wifi',"i’m sobbing"],["His publicist","Thank you for your support. He’s moved. I think."]],OEM="I can do better";

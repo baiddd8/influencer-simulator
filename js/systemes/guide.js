@@ -6,11 +6,11 @@
    R.dl : l'appli qui se télécharge · R.pan : la batterie est vide */
 const GDL=3500,GDP=120,GDA=75;                    /* durée d'un téléchargement (ms) · calme après une appli, après un conseil (secondes) */
 const gdDeb=()=>S.gd>0&&S.gd<GDF;
-/* une partie toute neuve : Ghosted est déjà dans le téléphone, comme les messages d'un vrai */
-const gNeuf=()=>{S.gd=1;S.seen.fgh=S.seen.ogh=1};
+/* une partie toute neuve : il n'y a que Ghosted et Réglages. Maman a envoyé un lien vers Goldfish */
+const gNeuf=()=>{S.gd=1;S.seen.fgh=1;if(!S.msgs.some(m=>m.k==='g_gf'))push({k:'g_gf',x:0,o:[[0,0],[1,0],[2,0]]},1)};
 const gdDep=()=>S.play-S.gdT;
 /* Humbled n'a pas de palier d'abonnés : elle arrive avec Enzo */
-const gOn=k=>k==='hu'?!S.gd||S.gd>3||!!S.seen.fhu:on(k);
+const gOn=k=>k==='gf'?!S.gd||!!S.name||!!S.seen.fgf:k==='hu'?!S.gd||S.gd>3||!!S.seen.fhu:on(k);
 const enzLa=()=>!!S.staff.cousin||gdDeb();
 /* Enzo ne quitte pas l'équipe avant d'avoir fini de tout montrer */
 const partOk=()=>!S.gd||on('ba')&&S.lives>0||S.peak>=3e5;
@@ -24,15 +24,21 @@ ST('gdM','Maman','#c2477f',['Mon chéri, la voisine t’a vu danser sur Internet
    ins : l'appli à installer · ap : l'appli où ça se passe (Enzo se tait quand on y est) · t : ses phrases, la suivante à chaque relance */
 const gVoir=k=>()=>{A.open(k)};
 const GPAS={
- 3:{ins:'hu',ap:'hu',t:['YO. Ta mère dit que tu m’embauches. 15 €, tarif famille.','Allô ? J’ai mis une chemise.'],b:'Embaucher Enzo',go:gVoir('hu')},
- 4:{si:()=>monOk('gf'),t:['Attends. Tu fais ça GRATUITEMENT ?','Même Mamie est payée pour garder le chat.','L’œuf, lui, il est payé. C’est un ŒUF.'],b:'Être payé',go(){show('gf',1)}},
+ 3:{ins:'hu',ap:'hu',si:()=>gdDep()>8,t:['YO. Ta mère dit que tu m’embauches. 15 €, tarif famille.','Allô ? J’ai mis une chemise.'],b:'Embaucher Enzo',go:gVoir('hu')},
+ 4:{si:()=>monOk('gf')&&gdDep()>40,t:['Attends. Tu fais ça GRATUITEMENT ?','Même Mamie est payée pour garder le chat.','L’œuf, lui, il est payé. C’est un ŒUF.'],b:'Être payé',go(){show('gf',1)}},
  6:{ins:'ho',ap:'ho',t:['Mec. Ton téléphone, il date de Mamie. Et Mamie, elle en a un mieux.','Je t’ai appelé 14 fois. T’étais éteint.','Change de téléphone. Je le dis pour toi. Et pour moi.'],b:'En trouver un autre',go:gVoir('ho')},
  7:{ins:'va',ap:'va',si:()=>gdDep()>15,t:['J’ai trouvé le classement mondial. Le premier, il a pas de bras.','Viens voir ta place dans le classement. T’es pas dernier. Presque.'],b:'Voir le classement',go(){R.vtab='c';A.open('va')}},
  8:{ins:'sa',ap:'sa',si:()=>gdDep()>20,t:['L’œuf, il fait de VRAIES vidéos. Longues. Il bouge même pas.','Fais une vraie vidéo. Au pire, on dira que c’est de l’art.'],b:'Tourner une vidéo',go:gVoir('sa')},
  9:{ap:'ho',si:()=>gdDep()>6,t:['50 € pour une vidéo toute FLOUE ! Imagine avec une caméra.','Mec, une caméra. Ma tante a cru que t’étais un fantôme.'],b:'Voir les caméras',go:gVoir('ho')}};
 /* SkipAd reste tout simple jusqu'à ta deuxième vidéo : trois titres, et c'est tout */
 const gSim=()=>S.gd>0&&S.vids<2&&!S.staff.monteur;
-const GTAPS=15,GFLOU=240,GPAIE=75,GVID=50;             /* GPAIE : la première paie de Goldfish, pour que le nouveau téléphone arrive vite */
+/* Enzo explique Goldfish dans tes commentaires, en direct : tape, plus tu tapes plus ça monte, puis la jauge */
+T.gec=()=>{const n=S.taps;return n<1?'Tape sur le gros bouton. Ça poste une vidéo.':n<7?'T’as vu ? Une vidéo, et hop, des abonnés.':n<25?'Plus tu tapes, plus ça monte. ENCORE.':R.buzz>now()?'×2 ! TAPE TAPE TAPE TAPE':!S.seen.bz?'Tape VITE. Quand la barre en haut est pleine, ça compte double.':'Voilà, t’as tout compris. Au fait, c’est Enzo. Ton cousin.'};
+const gCom=()=>S.gd!==1?'':`<div class="gec">${visage('enzo',1)}<p><small>Enzo</small><span data-t="gec"></span></p></div>`;
+/* et il dit à quoi sert chaque appli, une seule fois, quand on l'ouvre */
+const GEX={hu:'Ici, c’est l’équipe. Chacun poste à ta place, même quand tu dors.',ho:'Ici, tu achètes. Meilleur matos, plus d’abonnés à chaque vidéo.',va:'Dépasse les gens un par un. Tout en haut, y a l’œuf.',sa:'Choisis une idée. Le montage avance tout seul, et plus vite si tu tapes dessus.',ra:'Calme si c’est vrai. Clashe si c’est faux. Vanne si c’est débile.',ev:'Plus c’est grand, plus l’équipe est grande. Et y a peut-être un balcon.',en:'Touche au bon moment pour une belle photo. Belle photo, plus d’abonnés.',pj:'Réponds bien aux questions. À la fin, ça rapporte pour toujours.',ba:'Attrape tout ce qui passe à l’écran. Chaque truc, c’est un don.'};
+const gExp=k=>S.gd&&enzLa()?GEX[k]&&`${visage('enzo',1)}<span>${GEX[k]}</span>`:'';
+const GFANS=150,GCALM=25,GFLOU=240,GPAIE=75,GVID=50;             /* GPAIE : la première paie de Goldfish, pour que le nouveau téléphone arrive vite */
 
 /* ---------- la suite : une nouveauté à la fois ----------
    [clé dans FEAT, appli, phrase d'Enzo, bouton, action] */
@@ -64,13 +70,14 @@ const GMUET=['ON T’ENTEND PAS','le son ???','on entend le frigo, mais pas toi'
 
 /* ---------- les messages d'Enzo ----------
    Une vraie conversation Ghosted, avec un lien dessous : une appli à installer (Installer, un rond, Ouvrir) ou un bouton */
-const GAPP={hu:'Équipe',ho:'Achats',sa:'Vidéos longues',ra:'Embrouilles',ev:'Logements',va:'Classement',en:'Photos',pj:'Affaires',ba:'Lives'};
-const P2=k=>FK[k]?.[3]||'Humbled';
+const GAPP={gf:'Vidéos courtes',hu:'Équipe',ho:'Achats',sa:'Vidéos longues',ra:'Embrouilles',ev:'Logements',va:'Classement',en:'Photos',pj:'Affaires',ba:'Lives'};
+const P2=k=>FK[k]?.[3]||{gf:'Goldfish',hu:'Humbled'}[k];
 const GLIEN={};
-const gMsg=(k,t,ins,b,go)=>{const V=['·',0,0,0,''];QM('g_'+k,'Enzo','#2fa7c4',t,[V,V,V],[['',''],['',''],['','']],undefined,{w:1,av:'cousin'});GLIEN['g_'+k]={ins,b,go}};
+const gMsg=(k,t,ins,b,go,ma)=>{const V=['·',0,0,0,''];QM('g_'+k,ma?'Maman':'Enzo',ma?'#c2477f':'#2fa7c4',t,[V,V,V],[['',''],['',''],['','']],undefined,{w:1,av:ma?'maman':'cousin'});GLIEN['g_'+k]={ins,b,go}};
 for(const k in GPAS){const g=GPAS[k];gMsg(k,g.t,g.ins,g.b,g.go)}
 for(const[k,ap,t,b,go]of GSUI)if(t)gMsg(k,[t],DL.includes(k)?k:'',b,go||gVoir(ap));
 for(const[k,,t,b,go]of GCON)gMsg('c'+k,[t],'',b,go);
+gMsg('gf',['Mon chéri, la voisine ne dort plus. Elle regarde ÇA toute la nuit.|C’est quoi, ça ? Regarde et dis-moi.'],'gf','Ouvrir',()=>A.open('gf'),1);
 gMsg('emb',['Je poste à ta place, tranquille. Surtout pendant les maths.']);
 gMsg('fin',['Un vrai téléphone, une vraie équipe. Il reste juste l’œuf.']);
 /* Enzo s'en va monter Banane Studio : il dit au revoir, et le guide s'arrête avec lui */
@@ -107,7 +114,8 @@ function gTick(n){if(!S.gd){if(phone.dataset.gd){delete phone.dataset.gd;phone.c
  phone.classList.toggle('flou',!S.gear.cam);phone.classList.toggle('sombre',!S.gear.light);
  if(gdDeb())gChap1(n);else gSuite(n)}
 function gChap1(n){const s=S.gd,g=GPAS[s];
- if(s===1){if(S.taps>=GTAPS)gPas(2);return}
+ /* d'abord, comprendre Goldfish : on tape, les abonnés montent. Personne n'écrit avant */
+ if(s===1){if(!S.gdT)S.gdT=S.play||.1;if(R.buzz>n)S.seen.bz=1;if(fans()>=GFANS&&gdDep()>GCALM&&!(R.buzz>n)&&(S.seen.bz||gdDep()>75))gPas(2);return}
  if(s===2){const m=S.msgs.find(m=>m.k==='gdM');if(!m){push({k:'gdM',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev('Maman','maman',GMAM)}else if(m.a!=null&&!R.anim){S.cash+=15;gPas(3)}else if(m.a==null&&gdDep()>30&&R.app!=='gh'){S.gdT=S.play;notify('@maman','Maman',GMAM,'fil:Maman')}return}
  if(s===3){if(S.staff.cousin){gPas(4);return gDit('emb')}S.cash=Math.max(S.cash,15)}
  if(s===4&&mon('gf'))return gPas(5);
@@ -149,11 +157,11 @@ phone.addEventListener('pointerdown',e=>{if(e.target.closest('[data-pan]'))panTa
    Le jeu en français est ici, l'anglais est dans en/ (fabriqué par outils/traduire.js). La partie est la même dans les deux.
    JEU_SEUL : dans la version en un seul fichier, les deux langues sont dedans */
 const ICI='fr',LANGUES=[['fr','Français'],['en','English']];
-V.langue={bar:'#17181b',s:'--b:#ff8a3d;--i:#17181b',h:()=>`<section class="screen lng">${icon('gf')}${LANGUES.map(([k,n])=>`<button class="btn big" data-a="langue:${k}" lang="${k}">${n}</button>`).join('')}</section>`};
-function langueVa(l,ou){try{localStorage.setItem('influsim-langue',l)}catch{}if(S.name)save();const h='#'+l+'-'+ou;if(window.JEU_SEUL){location.hash=h;location.reload()}else location.href=(l==='en'?'en/':'../')+h}
-Object.assign(A,{langue(l){beep(620,.08);if(l===ICI){try{localStorage.setItem('influsim-langue',l)}catch{}return R.app==='langue'?show('oeuf',1):0}langueVa(l,R.app==='langue'?'oeuf':'se')}});
+V.langue={bar:'#17181b',s:'--b:#117a46;--i:#fff',h:()=>`<section class="screen lng">${icon('gh')}${LANGUES.map(([k,n])=>`<button class="btn big" data-a="langue:${k}" lang="${k}">${n}</button>`).join('')}</section>`};
+function langueVa(l,ou){try{localStorage.setItem('influsim-langue',l)}catch{}save();const h='#'+l+'-'+ou;if(window.JEU_SEUL){location.hash=h;location.reload()}else location.href=(l==='en'?'en/':'../')+h}
+Object.assign(A,{langue(l){beep(620,.08);if(l===ICI){try{localStorage.setItem('influsim-langue',l)}catch{}if(R.app!=='langue')return 0;S.seen.lng=1;save();return A.fil('Maman')}if(R.app==='langue')S.seen.lng=1;langueVa(l,R.app==='langue'?'gh':'se')}});
 /* on arrive de l'autre langue : on reprend au même endroit */
-function langueArrive(){const m=/^#(fr|en)-(oeuf|se)$/.exec(location.hash||'');if(!m)return 0;try{history.replaceState(null,'',location.pathname)}catch{}if(m[2]==='oeuf'&&S.name)return 0;show(m[2]);return 1}
+function langueArrive(){const m=/^#(fr|en)-(gh|se)$/.exec(location.hash||'');if(!m)return 0;try{history.replaceState(null,'',location.pathname)}catch{}if(m[2]==='gh'){S.seen.lng=1;A.fil('Maman')}else show('se');return 1}
 /* une vidéo du fil, comme les autres : sauf que c'est un œuf.
    R.oe : 0 la vidéo · 1 les commentaires · 2 « il faut un compte » · 3 le compte est créé, ton commentaire est posté */
 const OEC=[['Josiane','14 h qu’il n’a pas cligné. Quel pro.'],['kev.du.73','premier'],['roi.du.wifi','je suis en larmes'],['Son attaché de presse','Merci pour votre soutien. Il est touché. Je crois.']],OEM='Je peux faire mieux';

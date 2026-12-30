@@ -10,7 +10,7 @@ function glisse(old,y,sens){const l=view.querySelector('.screen>.list,.screen>.s
  l.after(old);old.scrollTop=y;l.classList.add(sens>0?'ed':'eg');setTimeout(()=>{old.remove();l.classList.remove('ed','eg')},300)}
 function show(a,anim){const tab0=anim&&R.app===a?ongl():-1,old=tab0>=0?view.querySelector('.screen>.list:not(.sort),.screen>.scr:not(.sort)'):null,oy=old?.scrollTop||0;R.app=a;if(a==='gh'&&$('notifs').firstChild?.dataset?.a?.startsWith('fil:'))hideN();document.documentElement.dataset.ecran=a;const v=V[a];phone.style.cssText=`--bar:${v.bar};${v.s||''}`;const y=anim?0:view.querySelector('.scr,.list')?.scrollTop||0;view.innerHTML=v.h();const tab1=tab0>=0?ongl():-1;if(tab1>=0){if(tab1!==tab0)glisse(old,oy,tab1-tab0)}else if(anim)view.querySelector('.screen')?.classList.add('in');else{const l=view.querySelector('.scr,.list');if(l)l.scrollTop=y}
  $('homebar').hidden=a==='lock'||a==='setup'||a==='perso'||a==='oeuf'||a==='langue';$('crack').hidden=S.gear.phone>0;calques();if(a==='gf')tetesPrep();if(a==='en')sfRolls();{const c=view.querySelector('.conv');if(c)c.scrollTop=c.scrollHeight}
- if(TIP[a]&&!S.gd&&!S.seen['t'+a]&&!(a==='gh'&&R.thread)){const h=view.querySelector('.head'),w=h.parentElement.classList.contains('screen')?h:h.parentElement;w.insertAdjacentHTML('afterend',`<button class="tip" data-a="tip:${a}"><span>${TIP[a]}</span><b>OK</b></button>`)}
+ {const ex=S.gd?gExp(a):TIP[a]&&`<span>${TIP[a]}</span>`;if(ex&&!S.seen['t'+a]&&!(a==='gh'&&R.thread)){const h=view.querySelector('.head'),w=h.parentElement.classList.contains('screen')?h:h.parentElement;w.insertAdjacentHTML('afterend',`<button class="tip${S.gd?' enz':''}" data-a="tip:${a}">${ex}<b>OK</b></button>`)}}
  fondBas();paint()}
 /* n'écrit dans la page que ce qui a changé : sans ça, le téléphone recalcule l'écran pour rien */
 const larg=(e,v)=>{if(e._l!==v){e._l=v;e.style.width=v+'%'}},attr=(e,k,v)=>{if(e.getAttribute(k)!==v)e.setAttribute(k,v)};
@@ -28,7 +28,7 @@ function paint(){vaLive();
   for(const e of view.querySelectorAll('[data-b]')){const k=e.dataset.b,red=k==='gh'||k==='ra';txt(e,red&&n[k]?(k==='ra'?'!':String(n[k])):'');e.classList.toggle('dotb',!red&&!!n[k])}
   for(const e of view.querySelectorAll('[data-dl]'))e.style.cssText=dlS(dlP(e.dataset.dl));
   const B=busy(),K=B.map(x=>x[0]+x[1]).join(),be=$('busy');if(be.dataset.k!==K){be.dataset.k=K;be.innerHTML=B.map(x=>`<button data-a="to:${x[0]}"><b>${x[1]}</b><span data-t="${x[2]}"></span>${x[3]?`<i data-w="${x[3]}"></i>`:''}</button>`).join('')}}
- if(R.app==='gf'){const t=tbPh();$('gf').classList.toggle('buzz',t>=0?t>0:R.buzz>now()||R.vir>now());$('gf').classList.toggle('viral',t>=0?t===2:R.vir>now())}}
+ if(R.app==='gf'){phone.classList.toggle('jg',S.gd!==1||S.taps>=25);const t=tbPh();$('gf').classList.toggle('buzz',t>=0?t>0:R.buzz>now()||R.vir>now());$('gf').classList.toggle('viral',t>=0?t===2:R.vir>now())}}
 /* les chiffres qui s'envolent : les mêmes éléments resservent. Un chiffre déjà parti est invisible : on le range en même temps
    que le suivant arrive, pour ne pas réveiller l'écran deux fois par appui */
 const FLR=[];let flT=0;

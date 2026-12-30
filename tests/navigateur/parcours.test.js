@@ -35,12 +35,21 @@ function partieAvancee() {
   return JSON.parse(jeu.memoire.get('influsim2'));
 }
 
+// le tout début : Ghosted, la langue, le lien de Maman, Goldfish
+async function goldfish(page, clic) {
+  await clic('.app[data-a="open:gh"]');
+  await clic('[data-a="langue:fr"]');
+  await clic('[data-a="glien:g_gf"]');
+  await page.waitForFunction("gOn('gf')", null, { timeout: 9000 });
+  await clic('[data-a="glien:g_gf"]');
+  assert.equal(await page.evaluate('R.app'), 'oeuf');
+}
+
 test('une nouvelle partie démarre et Goldfish fait gagner des abonnés', async () => {
   const { page, erreurs, clic } = await ouvrir();
   await clic('[data-a=unlock]');
-  assert.equal(await page.locator('.home .app').count(), 3, 'Goldfish, Réglages et Ghosted au début');
-  await clic('.app[data-a="open:gf"]');
-  await clic('[data-a="langue:fr"]');
+  assert.equal(await page.locator('.home .app').count(), 2, 'Ghosted et Réglages au début');
+  await goldfish(page, clic);
   await clic('[data-a=oelike]');
   await clic('.rail [data-a=oecom]');
   await clic('[data-a=oeecrit]');
@@ -62,12 +71,12 @@ test('le premier chapitre avance étape par étape, avec un seul endroit pour to
   const { page, erreurs, clic } = await ouvrir();
   const lien = async k => { await page.waitForFunction(`S.msgs.some(m=>m.k==='g_${k}')`, null, { timeout: 9000 }); await page.evaluate("A.fil('Enzo');0"); await page.waitForSelector(`[data-a="glien:g_${k}"]`); await clic(`[data-a="glien:g_${k}"]`); };
   const installer = async (e, k) => { await lien(e); await page.waitForFunction(`gOn('${k}')&&!!document.querySelector('[data-a="glien:g_${e}"]')`, null, { timeout: 9000 }); await clic(`[data-a="glien:g_${e}"]`); assert.equal(await page.evaluate('R.app'), k); };
-  await page.evaluate("R.fast=1;S.name='lea';S.av={...AV0};S.taps=20;S.f.gf=S.peak=200;show('gf');0");
+  await page.evaluate("R.fast=1;S.name='lea';S.av={...AV0};S.taps=20;S.f.gf=S.peak=600;S.play=60;S.gdT=1;show('gf');0");
   await clic('.ntf[data-a="fil:Maman"]').catch(() => page.waitForSelector('.ntf[data-a="fil:Maman"]').then(() => clic('.ntf[data-a="fil:Maman"]')));
   await page.waitForSelector('[data-a="answer:0"]'); await clic('[data-a="answer:0"]');
-  await page.waitForFunction('S.gd===3', null, { timeout: 12000 });
+  await page.waitForFunction('S.gd===3', null, { timeout: 12000 }); await page.evaluate('S.play+=10;0');
   await installer(3, 'hu'); await clic('[data-a="staff:cousin"]');
-  await page.waitForFunction('S.gd===4'); await page.evaluate("show('gf');0");
+  await page.waitForFunction('S.gd===4'); await page.evaluate("show('gf');S.play+=60;0");
   await lien(4); await clic('[data-a="monet:gf"]');
   await page.evaluate('closeS();0'); await page.waitForFunction('S.gd===5');
   await page.evaluate('S.play+=60;0');
@@ -87,10 +96,10 @@ test('le premier chapitre avance étape par étape, avec un seul endroit pour to
 test('tout effacer relance le début guidé', async () => {
   const { page, erreurs, clic } = await ouvrir(partieAvancee());
   await page.evaluate('A.wipe2();0');
-  assert.equal(await page.locator('.home .app').count(), 3);
+  assert.equal(await page.locator('.home .app').count(), 2);
   await page.reload();
   assert.deepEqual(await page.evaluate('[S.gd,S.name]'), [1, '']);
-  await clic('[data-a=unlock]'); await clic('.app[data-a="open:gf"]');
+  await clic('[data-a=unlock]'); await clic('.app[data-a="open:gh"]');
   assert.equal(await page.evaluate('R.app'), 'langue');
   assert.deepEqual(erreurs, []);
 });
@@ -242,8 +251,7 @@ test('le fond d’écran choisi est gardé après avoir rouvert le jeu', async (
 test('on crée son personnage, et il est gardé après avoir rouvert', async () => {
   const { page, erreurs, clic } = await ouvrir();
   await clic('[data-a=unlock]');
-  await clic('.app[data-a="open:gf"]');
-  await clic('[data-a="langue:fr"]');
+  await goldfish(page, clic);
   await clic('[data-a=oelike]');
   await clic('.rail [data-a=oecom]');
   await clic('[data-a=oeecrit]');
@@ -475,10 +483,10 @@ test('e-sport : la manche se joue dans Basement', async () => {
 
 test('choisir l’anglais ouvre le jeu anglais, puis on revient au français avec la même partie', async () => {
   const { page, erreurs, clic } = await ouvrir();
-  await clic('[data-a=unlock]'); await clic('.app[data-a="open:gf"]');
+  await clic('[data-a=unlock]'); await clic('.app[data-a="open:gh"]');
   await Promise.all([page.waitForURL('**/en/**'), clic('[data-a="langue:en"]')]);
-  await page.waitForFunction("R.app==='oeuf'");
-  assert.match(await page.innerText('.oec'), /World’s #1/);
+  await page.waitForFunction("R.app==='gh'&&!!R.thread");
+  assert.match(await page.innerText('.conv'), /neighbor/);
   await page.evaluate("S.name='lea';S.av={...AV0};S.f.gf=S.peak=321;save();show('se');0");
   await Promise.all([page.waitForURL(u => !/\/en\//.test(u.href)), clic('[data-a="langue:fr"]')]);
   await page.waitForFunction("R.app==='se'");
@@ -491,8 +499,8 @@ test('la version en un seul fichier contient les deux langues', async () => {
   const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, locale: 'fr-FR' });
   const page = await ctx.newPage(), erreurs = []; page.on('pageerror', e => erreurs.push(e.message));
   await page.goto(adresse + 'dist/influencer-simulator.html');
-  await page.evaluate("document.querySelector('[data-a=unlock]').click();document.querySelector('.app[data-a=\"open:gf\"]').click();0");
+  await page.evaluate("document.querySelector('[data-a=unlock]').click();document.querySelector('.app[data-a=\"open:gh\"]').click();0");
   await page.evaluate("document.querySelector('[data-a=\"langue:en\"]').click();0");
-  await page.waitForFunction("typeof ICI!=='undefined'&&ICI==='en'&&R.app==='oeuf'", null, { timeout: 9000 });
+  await page.waitForFunction("typeof ICI!=='undefined'&&ICI==='en'&&R.app==='gh'", null, { timeout: 9000 });
   assert.deepEqual(erreurs, []);
 });

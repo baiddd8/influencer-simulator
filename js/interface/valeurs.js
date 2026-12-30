@@ -2,7 +2,7 @@
 const T={
  cash:()=>eur(S.cash),boost:()=>{if(S.crisis)return'DRAMA';const b=S.buffs.find(b=>b.e>now()&&b.m>1);return b?'×'+b.m:''},
  fans:()=>fmt(fans()),far:()=>fmt(rateAll(),1),f:p=>fmt(S.f[p]),r:p=>fmt(rate(p),1),inc:()=>eur(cashR()),
- sub:()=>`${fans()<2?'abonné':'abonnés'} · +${fmt(rateAll(),1)}/s · +${eur(cashR())}/s`,
+ fmin:()=>'+'+fmt(rateAll()*60,1)+' par minute',cmin:()=>'+'+eur(cashR()*60)+' par minute',
  pf:p=>fmt(S.f[p])+' abonnés',pr:p=>'+'+fmt(rate(p),1)+'/s'+(buff(p)!==1?' (×'+fmt(buff(p),1)+')':''),
  tap:()=>'+'+fmt(tapV()*(R.vir>now()?5:R.buzz>now()?2:1),1),
  gz:()=>S.defi?'Défi : ne tape pas ! '+dur(Math.max(0,(S.defi.e-now())/1e3)):tbOn()?tbTxt():R.vir>now()?'VIRAL ! Tape à fond, ×5 · '+Math.ceil((R.vir-now())/1000)+' s':R.hold==='tap'&&R.buzz<=now()&&R.rest<=now()?`Rythme tenu : 2 vidéos par seconde`:R.buzz>now()?'LE BOCAL S’AFFOLE ×2 · '+Math.ceil((R.buzz-now())/1000)+' s':R.rest>now()?'L’algorithme digère… '+Math.ceil((R.rest-now())/1000)+' s':'Tape vite, ou reste appuyé pour tenir',
@@ -33,6 +33,9 @@ T.tail=()=>{const x=tailR();return '+'+fmt(x.f*60)+' abonnés et +'+eur(x.c*60)+
 T.tailc=()=>'+'+eur(tailR().c);
 T.gp=()=>goalVu()?.[4]?'Bravo':gdDeb()?'À faire':'Objectif · '+Math.floor(W.goal())+' %';
 const chip=x=>picT(x)||`<i class="chip ${/^−|ralentie|fâchées|à payer|compromettant|risque élevé|mal vu|overdose|élevé|disparaissent|^− /.test(x)?'neg':/^\+|cote monte|peut payer/.test(x)?'pos':''}">${x}</i>`,chips=l=>`<span class="chips">${l.map(chip).join('')}</span>`;
+/* les deux widgets de l'accueil : tes abonnés, et ta banque. La banque arrive avec tes premiers euros */
+const widgets=()=>{const w=(k,go,n,v,m,x)=>`<button class="wid w${k}" data-a="wid:${go}"><small>${n}</small><b data-t="${v}"></b><span ${x?`data-t="${m}"`:''}>${x?'':'Tape sur Goldfish'}</span></button>`;
+ return`<div class="wids">${w('f','n','Abonnés','fans','fmin',!S.gd||S.gd>3)}${!S.gd||S.gd>2?w('b','a','Banque','cash','cmin',1):''}</div>`};
 /* tâches en cours, affichées sur l'accueil */
 function busy(){const l=[];if(criEn())l.push(['pj',criNom(),'rsb','rsw']);if(biOk()&&!S.seen.bi)l.push(['bi','Ton bilan','bilb','']);if(S.q&&qs())l.push([qApp()==='home'?'va':qApp(),QST[S.q.k].n,'qb',qs().j?'qn':'']);if(on('pj')&&pjc()&&(S.pj.s>=0||pjOpen()))l.push([pjA(),pjc().n,'pjb',pjs()?.j?'pjn':pjs()?.w?'pjw':'']);if(S.defi)l.push(['ho','Ne touche pas à Goldfish','defi','']);if(S.shoot)l.push(['sa',S.shoot.k==='pa'?'Chez Presse-Agrume':'Vidéo spéciale','shoot','']);else if(S.spec)l.push(['sa','Vidéo promise','spec','']);if(open_('sa')){const n=S.mt.length+(S.collab?1:0);if(!n){if(!S.shoot)l.push(['sa','SkipAd attend','bidle',''])}else l.push(['sa',n>1?n+' montages':'Montage vidéo','bprod','nxt'])}if(S.trn)l.push(['hu','Formation : '+who(S.trn.k),'trl','trn']);if(open_('ba')&&S.liveCd>now())l.push(['ba','Repos vocal','bcd','bcd']);return l.slice(0,4)}
 T.nxf=()=>{const f=FEAT.find(f=>!on(f[0]));return f?'À '+fmt(f[1])+' abonnés':''};W.nxf=()=>{const f=FEAT.find(f=>!on(f[0]));return f?S.peak/f[1]*100:0};
