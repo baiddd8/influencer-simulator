@@ -340,3 +340,19 @@ test('chaque page du bilan se partage, sauf le choix final', async () => {
   assert.ok(r.o.every(Boolean));
   assert.deepEqual(erreurs, []);
 });
+
+test('une vidéo contre une canette : gratuite si on regarde tout, rien si on quitte, puis il faut attendre', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';storyTick=drTick=()=>{};S.crisis=null;S.cash=0;PUBV.duree=1500;show('ho')");
+  await page.locator('[data-a="pubv:can"]').tap();
+  await page.locator('[data-a=pvnon]').tap();
+  await page.waitForSelector('#pubv', { state: 'detached' });
+  assert.equal(await page.evaluate('S.cans'), 0);
+  await page.locator('[data-a="pubv:can"]').tap();
+  await page.waitForFunction('S.cans===1', null, { timeout: 6000 });
+  await page.waitForTimeout(400);
+  assert.equal(await page.locator('[data-a="pubv:can"]').getAttribute('aria-disabled'), 'true');
+  await page.evaluate("A.pubv('can')");
+  assert.equal(await page.locator('#pubv').count(), 0);
+  assert.deepEqual(erreurs, []);
+});

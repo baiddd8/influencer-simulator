@@ -43,8 +43,8 @@ function auHeat(dt,n){if(!auto('ferme')||R.buzz>n||R.vir>n||R.rest>n)return 0;R.
 
 /* ---------- SkipAd ---------- */
 function auVid(){const c=cur();if(!c.id.length)ideas(c);let l=c.id.filter(x=>x.s!=='drama'||cat(c)==='drama');if(!l.length)l=c.id;
- const g=x=>vidGain(1,c,x.s).f,best=[...l].sort((a,b)=>g(b)-g(a))[0],x=S.staff.mini&&Math.random()<auI()?best:pick(l);
- mtAdd({i:R.fmt===2?2:1,t:x.t,s:x.s,au:1});ideas(c);if(R.app==='sa'&&libreE())show('sa')}
+ const g=x=>vidGain(1,c,x.s).f,best=[...l].sort((a,b)=>g(b)-g(a))[0],ia=iaMini(),x=ia||S.staff.mini&&Math.random()<auI()?best:pick(l),de=ia&&Math.random()<iaDerive();
+ mtAdd({i:R.fmt===2?2:1,t:de?IADER[freshI('iad',IADER)]:x.t,s:x.s,au:1,...(de?{de:Math.random()<.5?.4:1.8}:{})});ideas(c);if(R.app==='sa'&&libreE())show('sa')}
 /* ---------- Envy ---------- */
 function auPhoto(){const L=tl('photo'),r=Math.random(),q=r<auP()?3:r<1-auR()?1.5:.3,s=selfieN(),f=picGain(q)*AUPV;S.film--;S.pics++;gain('en',f);const v=f+rel('photo');S.lastPic=now();
  if(q>1&&S.cote<15+3.5*L)cote(q===3?3:1.2);S.posts.unshift({t:now(),s,q,f:v,c:picn(s)});S.posts.length=Math.min(120,S.posts.length);

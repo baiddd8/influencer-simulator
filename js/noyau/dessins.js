@@ -62,7 +62,7 @@ const fPay=(k,q)=>Math.max(20,Math.ceil(price(k)*.5*q+(S.ts[k]||0)*.4*q/Math.max
 const fLk=(k,f)=>Math.min(.75,lkP(f)+tl(k)*(UNI[k]?.025:.04));
 const kSt=k=>SK[k][1];
 function leakStart(x){drStart('ex',{n:x.n,f:x.f,w:fresh('lk',LEAK)})}
-const mug=k=>visage(k==='cousin'?'enzo':k);
+const mug=k=>k==='mini'&&iaMini()?iaTete():visage(k==='cousin'?'enzo':k);
 const who=k=>UNI[k]||SK[k][1];
 const lvBar=k=>`<span class="lvl" role="img" aria-label="Niveau ${tl(k)} sur ${TMAX(k)}">${mk(TMAX(k),i=>`<i class="${i<tl(k)?'on ':''}${PERK[k].some(p=>p[0]===i+1)?'st':''}"></i>`)}</span>`;
 /* le conseil : le meilleur achat pour l'équipe (les petits achats comptent moins quand on est riche), en favorisant l'appli la moins bien servie */

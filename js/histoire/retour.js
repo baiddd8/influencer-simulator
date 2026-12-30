@@ -21,7 +21,7 @@ const pauH=()=>`<div class="big pau">${biGris(3)}</div><h2>Tu fais une pause ?</
 /* Dès la deuxième partie, quoi qu'il se soit passé, Enzo n'est plus dans l'équipe : il a sa chaîne avec Lolo, et il t'écrit pour te le dire.
    Le ton dépend de la fin de la première partie : 2 = en bons termes (réconciliés, ou lancé grâce à toi), 1 = parti fâché, 0 = il était resté */
 const retE=()=>{const z=S.rec?.enz||{};return z.st>=6||z.st&&z.way==='aide'?2:z.st?1:0};
-const enzSuite=(b,z={})=>{b.staff.cousin=0;b.tr.cousin=0;b.enz={...b.enz,st:6,way:z.way||'part',b:Math.max(2e5,+z.b||0),kept:0};b.cf[13]=b.enz.b;b.seen.egra=1};
+const enzSuite=(b,z={})=>{b.staff.cousin=0;b.tr.cousin=0;b.enz={...b.enz,st:6,way:z.way||'part',b:Math.max(b.comN>=3?2e8:b.comN===2?8e7:2e5,+z.b||0),kept:0};b.cf[13]=b.enz.b;b.seen.egra=1};
 const RH=(k,n,c,x,o,say,cond,f,o2)=>{QM(k,n,c,x,o,say,f,o2);STORY[k]=[1,()=>S.comN>0&&!S.lt[k]&&cond()]};
 const EZ={av:'cousin'};
 RH('rtA','Enzo','#2fa7c4',['YO T’ES REVENU !!! Bon, je peux plus bosser pour toi : on a une nouvelle aventure, Lolo et moi. Des bureaux. Un distributeur. Tout ça grâce à toi.'],
@@ -33,11 +33,8 @@ RH('rtB','Enzo','#2fa7c4',['Tiens. Un revenant. Moi j’ai commencé une nouvell
 RH('rtC','Enzo','#2fa7c4',['Hé !! Pendant ta pause, je me suis un peu ennuyé. Du coup j’ai commencé une nouvelle aventure avec Lolo : Banane Studio. On filme une banane. Elle a déjà un agent. Tu m’en veux pas ?'],
  [['L’encourager',0,5,0,'Il a posté ton message. La banane a liké.'],['Faire semblant de pleurer',0,2,15,'Il t’a envoyé un mouchoir. Par la poste. Lolo s’en était déjà servi.'],['Demander à parler à la banane',0,1,25,'Elle te rappellera.']],
  [['Fonce, champion. Tu vas tout casser.','ON A DÉJÀ CASSÉ LA CAMÉRA'],['Et moi, je fais quoi sans toi ?','Embauche un stagiaire. C’est comme moi, mais ça dit « bonjour ».'],['Passe-moi la banane','Elle est en réunion.']],()=>partie()===2&&S.peak>=60&&retE()===0,undefined,EZ);
-/* parties 3 et suivantes : Banane Studio a sa propre vie, et elle avance d'une partie à l'autre */
-RH('rtD','Enzo','#2fa7c4',['Encore toi ! Nous on a grandi : Banane Studio a 14 employés. Lolo a un bureau avec une porte. La banane a pris sa retraite, on a embauché une mangue. Ça va, toi ?'],
- [['Le féliciter',0,4,0,'Il a envoyé ton message à toute l’équipe. La mangue a applaudi.'],['Demander un stage',0,2,25,'Ton entretien est jeudi. Avec Lolo. Il a préparé une question.'],['Pleurer la banane',0,3,10,'Minute de silence en direct. 4 millions de vues.']],
- [['14 employés ? Bravo, patron.','PATRON. Il m’a appelé PATRON. Lolo, note.'],['Vous prenez des stagiaires ?','C’est pas payé. C’est pour la visibilité.'],['Je peux dire au revoir à la banane ?','Elle est dans un gâteau. Elle est heureuse.']],()=>partie()===3&&S.peak>=60,undefined,EZ);
-RH('rtF','Enzo','#2fa7c4',['Tu reviens tellement souvent qu’on a mis une plaque « place réservée » sur le parking. Lolo est ministre des Fruits. C’est un vrai titre. Il l’a imprimé.'],
+/* partie 4 et suivantes (la partie 3 est dans parties-3-et-4.js) */
+RH('rtF','Enzo','#2fa7c4',['Re. On t’a gardé une place de parking. Lolo est ministre des Fruits. Pas le temps d’expliquer.'],
  [['Demander une médaille',0,1,25,'Elle est en chocolat. Tu l’as mangée pendant la cérémonie.'],['Lui dire qu’il te manque',0,5,0,'Il a répondu « nous aussi ». Puis « supprime ce message ».'],['Inaugurer la place de parking',0,3,15,'Ruban, ciseaux, discours. Tu n’as pas de voiture.']],
  [['Et moi, j’ai droit à une médaille ?','Lolo réfléchit. Il a mis son écharpe.'],['Vous me manquez, tous les deux','…Nous aussi. Supprime ce message.'],['J’arrive pour la place de parking','PRENDS DES CISEAUX']],()=>partie()>=4&&S.peak>=60,undefined,EZ);
 RH('rtL','lune.sombre','#3b3f8f',['94 jours. J’ai compté. J’ai relu tes vieilles vidéos, même celle du lit. Tu vas bien, en vrai ?'],

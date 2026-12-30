@@ -214,3 +214,17 @@ test('les versions : une base commune, puis des écarts à partir de la partie N
     assert.equal(jeu(`S.comN=${n - 1};['rtA','rtB','rtC','rtD','rtF'].filter(ripe).join()`), m);
   assert.equal(jeu("S.comN=2;retour();S.feed.length>1&&RETD().length"), 3);
 });
+
+test('partie 3 et 4 : dossier de Baby Piscine, chaîne de Maman, IA qui dérive parfois', () => {
+  const jeu = chargerJeu(null, { t: 1.8e12, graine: 9 });
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.f.gf=1e5;S.peak=1e5;show=notify=()=>{};S.comN=2;versTick(1,now())");
+  assert.equal(jeu('S.crisis.k'), 'moi');
+  assert.equal(jeu('mamOn()'), false);
+  jeu("S.crisis=null;S.comN=3;S.lt.rtM=1;let v=0,d=0;for(let i=0;i<4000;i++){S.play+=1;const a=S.mam>fans();mamTick(1,now());if(a!==(S.mam>fans()))v++};R.v=v");
+  assert.ok(jeu('mamOn()') && jeu('R.v') >= 2, 'Maman et toi ne vous doublez jamais');
+  assert.equal(jeu("who('mini')"), 'Miniatron 3000');
+  const part = jeu("S.staff.mini=1;S.f.sa=1;R.v=0;for(let i=0;i<2000;i++){S.mt=[];auVid();if(S.mt[0].de)R.v++}R.v/2000");
+  assert.ok(part > .08 && part < .16, 'dérive ' + part);
+  jeu('S.comN=0');
+  assert.equal(jeu("who('mini')"), 'Miniaturiste bouche ouverte');
+});
