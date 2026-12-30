@@ -122,7 +122,7 @@ Object.assign(A,{
  /* « Installer » : on passe sur l'accueil, l'icône se remplit, puis garde une pastille bleue tant qu'on ne l'a pas ouverte */
  gugo(){const g=R.gu;if(!g)return;if(g.ins&&!gOn(g.ins)){if(g.re)R.gx=S.play+45;R.gu=null;if(g.ins==='va')R.vtab='c';beep(620,.06);show('home',1);gBulle();return gCharge(g.ins)}if(g.re)R.gx=S.play+45;R.gu=null;gBulle();beep(620,.06);g.go?.()},
  /* le tout premier écran : le n° 1 mondial est un œuf */
- mieux(){chime();show('setup',1)}});
+ mieux(){chime();show('perso',1)}});
 phone.addEventListener('pointerdown',e=>{if(e.target.closest('[data-pan]'))panTape()});
 /* le choix de la langue viendra ici, avant l'œuf. Tant qu'il n'y a que le français, il ne s'affiche rien :
    le jour où on en ajoute une, il suffira de compléter cette liste et de dessiner l'écran V.langue */

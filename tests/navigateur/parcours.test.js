@@ -41,9 +41,9 @@ test('une nouvelle partie démarre et Goldfish fait gagner des abonnés', async 
   assert.equal(await page.locator('.home .app').count(), 1, 'une seule appli au début');
   await clic('.app[data-a="open:gf"]');
   await clic('[data-a=mieux]');
-  await clic('.setup .btn.big');
   await clic('.perso [data-a="peH"]');
   await clic('.perso [data-a="peO"]');
+  await clic('.setup .btn.big');
   assert.equal(await page.evaluate('R.app'), 'gf');
   const abonnes = () => page.evaluate('S.f.gf');
   const avant = await abonnes();
@@ -239,12 +239,12 @@ test('on crée son personnage, et il est gardé après avoir rouvert', async () 
   await clic('[data-a=unlock]');
   await clic('.app[data-a="open:gf"]');
   await clic('[data-a=mieux]');
-  await page.fill('#pseudo', 'moi');
-  await clic('.setup .btn.big');
   await clic('[data-a="pe:cheveux-couettes"]');
   await clic('[data-a="pe:coul-2"]');
   await clic('[data-a="peT"]');
   await clic('.perso [data-a="peO"]');
+  await page.fill('#pseudo', 'moi');
+  await clic('.setup .btn.big');
   await page.reload();
   await clic('[data-a=unlock]');
   assert.deepEqual(await page.evaluate(() => [S.av.cheveux, S.av.coul, R.app]), ['couettes', 2, 'home']);

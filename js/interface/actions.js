@@ -140,7 +140,7 @@ function donAt(e){const h=e.target.closest('.don');if(h)return h;let b=null,m=46
 for(const v of['pointerup','pointercancel'])addEventListener(v,e=>{if(e.pointerId===R.hid)release()});
 addEventListener('blur',release);document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
 phone.addEventListener('click',e=>{const tp=e.target.closest('[data-tap]');if(tp){if(e.detail===0)tap(e);return}const b=e.target.closest('[data-a]');if(!b||b.dataset.a==='shade'&&e.target!==b)return;const[k,a]=b.dataset.a.split(':');if(e.detail!==0&&(k==='cut'||b.classList.contains('don')||R.fin>now()))return;R.kN=(R.kN||0)+1;A[k]?.(a,e,b);vibA(k)});
-phone.addEventListener('submit',e=>{e.preventDefault();S.name=($('pseudo').value.trim().replace(/^@/,'').replace(/\s+/g,'.')||'futur.star').slice(0,18);chime();save();if(S.gd){R.pe1=1;R.peR='gf';return show('perso',1)}show('home',1);notify('gf','Goldfish','Poste ta première vidéo. Ne réfléchis pas, personne ne le fait.')});
+phone.addEventListener('submit',e=>{e.preventDefault();S.name=($('pseudo').value.trim().replace(/^@/,'').replace(/\s+/g,'.')||'futur.star').slice(0,18);chime();save();if(S.gd)return show('gf',1);show('home',1);notify('gf','Goldfish','Poste ta première vidéo. Ne réfléchis pas, personne ne le fait.')});
 phone.addEventListener('contextmenu',e=>{if(!e.target.closest('textarea,input'))e.preventDefault()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&R.app!=='lock'&&R.app!=='setup'&&(R.app!=='perso'||S.name))$('modal').innerHTML?closeS():A.home()});
 
