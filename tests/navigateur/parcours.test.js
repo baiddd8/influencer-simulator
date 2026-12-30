@@ -318,11 +318,14 @@ test('Humbled : des lignes courtes, et le détail quand on touche', async () => 
 
 test('Glaude trop chaud veut virer quelqu’un, et on peut dire non', async () => {
   const { page, erreurs } = await ouvrir(partieAvancee());
-  await page.evaluate("document.getElementById('modal').innerHTML='';storyTick=drTick=()=>{};S.crisis=null;S.staff={stage:3};for(const k in GLF)if(k!=='hu')GLF[k]=async()=>attend(300);R.glR=.7;glLance();0");
+  await page.evaluate("document.getElementById('modal').innerHTML='';storyTick=drTick=()=>{};S.crisis=null;S.staff={stage:3};for(const k in GLF)if(k!=='hu')GLF[k]=async()=>attend(300);R.glR=.7;R.glH=0;glLance();0");
   await page.locator('[data-a=glnon]').tap({ timeout: 8000 });
   await page.waitForTimeout(400);
   assert.equal(await page.evaluate('S.staff.stage'), 3, 'viré malgré le non');
-  await page.waitForSelector('.gldr', { timeout: 9000 });
+  /* deuxième session, sans l'arrêter cette fois */
+  await page.waitForFunction('!R.gl', null, { timeout: 12000 });
+  await page.evaluate("document.getElementById('modal').innerHTML='';document.getElementById('glx')?.remove();glLance();0");
+  await page.waitForSelector('.gldr', { timeout: 12000 });
   await page.waitForFunction('S.staff.stage===2', null, { timeout: 9000 });
   assert.equal(await page.evaluate('S.quit.length'), 1);
   assert.deepEqual(erreurs, []);
@@ -360,9 +363,22 @@ test('une vidéo contre une canette : gratuite si on regarde tout, rien si on qu
 test('Glaude fait s’affoler le bocal, publie une vidéo, et la canette accélère tout', async () => {
   const { page, erreurs } = await ouvrir(partieAvancee());
   await page.evaluate("document.getElementById('modal').innerHTML='';storyTick=drTick=()=>{};S.crisis=null;S.peak=1e6;R.glR=0;glLance();0");
-  await page.waitForFunction('R.buzz>now()', null, { timeout: 15000 });
-  const h = await page.evaluate("(()=>{R.gl=null;const f=()=>{R.heat=0;R.buzz=R.rest=R.vir=0;R.virN=now()+1e6;R.taps=[];tap({});return R.heat};R.app='gf';const a=f();A.card(1);return[a,f()]})()");
-  assert.ok(Math.abs(h[1] - 3 * h[0]) < .01 && h[0] > 0, String(h));
+  await page.waitForFunction('R.tb&&R.tb.ph===2', null, { timeout: 15000 });
+  /* canette : trois barres, trois fois de suite, puis Goldfish redevient normal */
+  const h = await page.evaluate("(()=>{R.gl=null;$('gla')?.remove();R.app='gf';A.card(1);const v=[];let n=0;while(R.tb&&n<400){R.taps=[];const p=R.tb.ph;if(v.at(-1)!==p)v.push(p);tap({});n++}return[v.join(''),n]})()");
+  assert.equal(h[0], '012012012');
+  assert.ok(h[1] > 100 && h[1] < 180, String(h));
+  /* SkipAd : un appui, une vidéo finie */
+  await page.evaluate("S.buffs=[];S.staff={};S.mt=[];S.collab=null;mtAdd({t:'A',s:'humour',i:2});mtAdd({t:'B',s:'humour',i:2});A.card(1);show('sa')");
+  await page.locator('.player').click(); await page.waitForFunction('S.mt.length===1', null, { timeout: 3000 });
+  await page.waitForTimeout(150);
+  await page.locator('.player').click(); await page.waitForFunction('S.mt.length===0', null, { timeout: 3000 });
+  /* Basement : un appui ramasse tout, et le live est raccourci */
+  await page.evaluate("S.liveCd=0;S.crisis=null;show('ba');A.golive()");
+  assert.ok(await page.evaluate('R.live.e-now()') <= 16000);
+  await page.waitForFunction("document.querySelectorAll('#stage .don').length>2", null, { timeout: 6000 });
+  assert.equal(await page.evaluate("donTout()>2&&document.querySelectorAll('#stage .don').length"), 0);
+  await page.evaluate('endLive()');
   /* Envy sous canette : un appui = une photo publiée */
   const n = await page.evaluate("(()=>{R.gl=null;document.getElementById('gla')?.remove();R.sf=null;S.film=3;R.etab='p';show('en');return S.posts.length})()");
   await page.locator('.obt').tap(); await page.waitForTimeout(260); await page.locator('.obt').tap();

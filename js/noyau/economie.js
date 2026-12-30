@@ -177,7 +177,7 @@ function idle(sec){const H=HOME[S.home][4],h=Math.min(sec/3600,H),b=1,x=1+dealV(
 /* les abonnés et l'argent de l'équipe attendent un geste : voir systemes/metiers.js */
 function step(dt,b=1){if(b){pots(dt);autoTick(dt*canX(3))}else for(const p of PK)gain(p,rate(p,b)*dt);if(b&&dt<=90){for(const p of PK)src(p,(cashP(p)-(p==='ba'&&mon('ba')?teamC():0))*dt);const B=cashB()-(mon('ba')?teamC():0),z=bizV();src('pj',B*z*dt);src('pub',(cashR()-teamA()-B*(1+z))*dt)}earn((cashR()-(b?teamA():0))*dt,'');if(b){const x=tailR();gain('sa',x.f*dt);earn(x.c*dt,'sa')}
  if(S.crisis&&b)lose(S.crisis.h*DRA.perte*dt);                                 /* un drama à 50° coûte environ 0,9 % par minute */
- if(S.film>FILM())S.film=FILM();if(S.film<FILM()){S.filmT+=dt*canX(60);while(S.filmT>=FILMT()&&S.film<FILM()){S.filmT-=FILMT();S.film++}}}
+ if(S.film>FILM())S.film=FILM();if(S.film<FILM()){S.filmT+=dt;while(S.filmT>=FILMT()&&S.film<FILM()){S.filmT-=FILMT();S.film++}}}
 /* créateurs : nom, abonnés, style préféré, phrase, couleur du pull, cheveux, peau */
 /* probabilité qu'une vidéo avec ce créateur te retombe dessus plus tard (même ordre que la liste) */
 const RK=[.03,.05,.08,0,.18,.03,.12,.14,.02,.1,.06,.03,0,.06,.04,.1,.03,.12,.01];

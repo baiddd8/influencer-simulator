@@ -57,7 +57,7 @@ function sfFini(){const f=R.sf;if(!f||f.fin)return;if(!S.film){R.sf=null;return 
  setTimeout(()=>{if(R.sf===f)R.sf=null;R.sc=null;if(R.app==='en'&&R.etab!=='o'&&!$('modal').innerHTML)show('en')},1500);save()}
 
 /* sous canette : ni cadre ni netteté, un appui = un selfie parfait publié, et le suivant est déjà là */
-function sfVite(){const n=now();if(!S.film||n-(R.sfV||0)<230)return;R.sfV=n;S.film--;S.lastPost=n;const v=picGain(3)*.5;S.pics++;gain('en',v);S.lastPic=n;cote(1);S.posts.unshift({t:n,s:R.sc,q:3,f:v,c:R.scC,r:[1,1]});S.posts.length=Math.min(120,S.posts.length);
+function sfVite(){const n=now();if(!S.film||n-(R.sfV||0)<230)return;R.sfV=n;S.film--;S.lastPost=n;const v=picGain(3);S.pics++;gain('en',v);S.lastPic=n;cote(1);S.posts.unshift({t:n,s:R.sc,q:3,f:v,c:R.scC,r:[1,1]});S.posts.length=Math.min(120,S.posts.length);
  {const m=misOf('en');if(m)misHit(m.x.th,'en')}R.sfN=(R.sfN||0)+1;beep(520+R.sfN%8*70,.06);float(phone.clientWidth/2+rnd(-90,90),rnd(230,330),'+'+fmt(v),'#ffd23e');
  R.sc=null;fixSc();const i=$('sfi');if(i)i.innerHTML=scene(R.sc);$('res').textContent=R.scC;if(i&&!calme.matches)i.animate([{transform:'scale(1.12)',filter:'brightness(1.5)'},{transform:'none',filter:'none'}],{duration:170,easing:'ease-out'});paint()}
 

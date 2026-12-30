@@ -28,7 +28,7 @@ function paint(){vaLive();
   for(const e of view.querySelectorAll('[data-b]')){const k=e.dataset.b,red=k==='gh'||k==='ra';txt(e,red&&n[k]?(k==='ra'?'!':String(n[k])):'');e.classList.toggle('dotb',!red&&!!n[k])}
   for(const e of view.querySelectorAll('[data-dl]'))e.style.cssText=dlS(dlP(e.dataset.dl));
   const B=busy(),K=B.map(x=>x[0]+x[1]).join(),be=$('busy');if(be.dataset.k!==K){be.dataset.k=K;be.innerHTML=B.map(x=>`<button data-a="to:${x[0]}"><b>${x[1]}</b><span data-t="${x[2]}"></span>${x[3]?`<i data-w="${x[3]}"></i>`:''}</button>`).join('')}}
- if(R.app==='gf'){$('gf').classList.toggle('buzz',R.buzz>now()||R.vir>now());$('gf').classList.toggle('viral',R.vir>now())}}
+ if(R.app==='gf'){const t=tbPh();$('gf').classList.toggle('buzz',t>=0?t>0:R.buzz>now()||R.vir>now());$('gf').classList.toggle('viral',t>=0?t===2:R.vir>now())}}
 /* les chiffres qui s'envolent : les mêmes éléments resservent. Un chiffre déjà parti est invisible : on le range en même temps
    que le suivant arrive, pour ne pas réveiller l'écran deux fois par appui */
 const FLR=[];let flT=0;

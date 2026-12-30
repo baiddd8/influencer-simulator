@@ -37,7 +37,7 @@ const libreE=()=>!$('modal').innerHTML;
 /* ---------- Goldfish : le bouton s'enfonce tout seul ---------- */
 function vuGf(v){if(R.app!=='gf'||!v)return;const b=view.querySelector('.rec');if(b){b.classList.add('auto');setTimeout(()=>b.classList.remove('auto'),160)}float(phone.clientWidth/2+rnd(-95,95),phone.clientHeight-rnd(150,215),'+'+fmt(v,1),'#bfe3ff')}
 /* la ferme à clics remplit la jauge, et lance le bonus ×2 */
-function auHeat(dt,n){if(!auto('ferme')||R.buzz>n||R.vir>n||R.rest>n)return 0;R.heat=Math.min(100,R.heat+auF()*dt);if(R.heat>=100){R.heat=0;R.buzz=n+9e3;R.rest=n+3e4}return 1}
+function auHeat(dt,n){if(!auto('ferme')||tbOn()||R.buzz>n||R.vir>n||R.rest>n)return 0;R.heat=Math.min(100,R.heat+auF()*dt);if(R.heat>=100){R.heat=0;R.buzz=n+9e3;R.rest=n+3e4}return 1}
 
 /* ---------- SkipAd ---------- */
 function auVid(){const c=cur();if(!c.id.length)ideas(c);let l=c.id.filter(x=>x.s!=='drama'||cat(c)==='drama');if(!l.length)l=c.id;
