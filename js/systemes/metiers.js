@@ -80,23 +80,10 @@ function autoTick(dt,n=now()){const T=R.au=R.au||{},due=k=>{if(!auto(k)){T[k]=un
 
 /* ---------- ce que Humbled raconte ---------- */
 const sec=s=>s<10?fmt(s,1)+' s':dur(s).replace(' min 00',' min'),pct=x=>Math.round(x*100)+'\u00a0%';
-/* le geste, en quelques mots */
-const GES={
- cousin:()=>'Poste sur Goldfish toutes les '+sec(auT('cousin')),
- stage:()=>'Poste sur Goldfish toutes les '+sec(auT('stage')),
- monteur:()=>S.staff.monteur>1?'Montent '+Math.min(MTEQ,S.staff.monteur)+' vidéos à la fois':'Monte une vidéo à la fois',
- photo:()=>'Prend des photos, en réussit '+pct(1-auR()),
- casting:()=>'Organise une collab toutes les '+sec(auT('casting')),
- mini:()=>'Occupe tes monteurs, bonne idée '+pct(auI())+' du temps',
- modo:()=>'Ramasse les dons toutes les '+sec(auT('modo')),
- cm:()=>'Répond aux messages simples en '+sec(auC()),
- agent:()=>'Signe les bons sponsos à '+pct(auA())+' du prix',
- ferme:()=>'Remplit la jauge de Goldfish en '+sec(100/auF()),
- algo:()=>'Pousse l’appli en tendance toutes les '+sec(auT('algo'))};
 /* l'explication complète, sur sa fiche et au recrutement */
 const GESL={
- cousin:'Poste sur Goldfish à ta place.',
- stage:'Poste sur Goldfish à ta place.',
+ cousin:'Poste sur Goldfish à ta place. C’est ce qui rapporte ses abonnés : ce n’est pas un bonus en plus.',
+ stage:'Poste sur Goldfish à ta place. C’est ce qui rapporte ses abonnés : ce n’est pas un bonus en plus.',
  monteur:'Monte les vidéos SkipAd que tu choisis, sinon celles de ta miniaturiste. 5 monteurs maximum.',
  photo:'Prend une photo sur Envy quand ton stockage est plein. Les tiennes rapportent plus.',
  casting:'Invite un créateur et organise la collab. Évite les créateurs risqués.',

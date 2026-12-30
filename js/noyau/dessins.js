@@ -73,17 +73,17 @@ function conseil(){const pl=staffN()<HOME[S.home][3],L=[];
  return o||(!pl&&S.home<5&&(S.trn||!L.length)?{ev:1}:L.sort((a,b)=>a.c-b.c)[0]||(S.trn?{f:1}:null))}
 const consK=x=>x?[x.k,x.h,x.ev,x.f,x.c<=S.cash].join():'';
 const consH=x=>!x?'':x.f?'':x.ev?`<span class="ava">${icon('ev')}</span><p><b>Plus de place</b>Il te faut un logement plus grand.</p><button class="btn" data-a="to:ev">Voir</button>`
- :`<span class="ava">${mug(x.k)}</span><p><b>${x.v?'Tes montages s’entassent':'À renforcer : '+P[x.p].n}</b>${x.h?'Recrute':'Forme'} : ${who(x.k)}</p>${x.h?cost('staff',x.k,t('price',x.k)):`<button class="btn" data-a="emp:${x.k}">Former</button>`}`;
+ :`<span class="ava">${mug(x.k)}</span><p><b>${x.h?'Recrute':'Forme'} : ${EMN[x.k]}</b>${x.v?'Tes montages s’entassent':P[x.p].n+' en a besoin'}</p>${x.h?cost('staff',x.k,t('price',x.k)):`<button class="btn" data-a="emp:${x.k}">Former</button>`}`;
 /* ce que la prochaine formation va changer */
 const apresF=k=>{const s=SK[k],n=S.staff[k]||0,L=tl(k),v=l=>fmt(n*s[5]*(UNI[k]?1:mile(n))*trM(k,l)*gearM(s[3])*(s[3]==='ba'?1:glob()),1),r=(t,x,y)=>`<div><span>${t}</span><b>${x} <i>→</i> <em>${y}</em></b></div>`;
  return`<div class="apf"><h3>Après la formation</h3>${GESF[k]?r(GESF[k][0],GESF[k][1](L),GESF[k][1](L+1)):''}${k==='casting'?'':r(s[3]==='ba'?'Euros par seconde':'Abonnés par seconde',v(L),v(L+1))}</div>`};
 /* fiche d'un employé ou d'une équipe */
 function empSheet(k,keep){const s=SK[k],n=S.staff[k]||0,L=tl(k),mx=TMAX(k),busyT=S.trn?.k===k;if(!n)return closeS();const nm=[10,25,50,75].find(x=>x>n);
  sheet(`<div class="big-e">${mug(k)}<div><h2 style="font-size:24px">${who(k)}${n>1?' × '+n:''}</h2><p class="note">${UNI[k]?s[1]:s[2]}</p></div></div>
- <div class="effs"><div>Production<b>${prodK(k)}</b></div><div>Réseau<b>${P[s[3]].n}</b></div><div>Niveau<b>${L} / ${mx}</b></div></div>${lvBar(k)}
+ <div class="effs"><div>En moyenne<b>${prodK(k)}</b></div><div>Réseau<b>${P[s[3]].n}</b></div><div>Niveau<b>${L} / ${mx}</b></div></div>${lvBar(k)}
  <div class="job"><p><b>Son travail</b>${GESL[k]}</p>${PAUSE.has(k)?`<button class="btn" data-a="nomo:${k}" aria-pressed="${!!S.nomo[k]}">${S.nomo[k]?'Reprendre':'Pause'}</button>`:''}</div>
  ${!on('form')?'<p class="note">La formation s’ouvre à 100 abonnés.</p>':busyT?`<div class="trn" style="margin:0"><b>En formation</b><br>Encore <span data-t="trl"></span>. Production divisée par deux.<i data-w="trn"></i></div>`:L>=mx?'<p><b>Niveau maximum.</b> Il n’y a plus rien à apprendre ici.</p>':`${apresF(k)}<button class="btn big buy" style="--a:#1463c4" data-a="train:${k}" data-can="train:${k}"><i data-w="buy:train:${k}"></i><span>Former${n>1?' l’équipe':''} · ${eur(trCost(k))}</span><small data-t="wait:train:${k}"></small></button><p class="note">Dure ${dur(trTime(k)).replace(' min 00',' min')}, production divisée par deux pendant ce temps.</p>`}
- <div><b>Bonus de formation</b>${PERK[k].map(p=>`<div class="perk ${L>=p[0]?'on':''}"><b>${L>=p[0]?'✓ Actif':'Niveau '+p[0]}</b><span>${p[1]}</span></div>`).join('')}${!UNI[k]&&nm&&!MAXE[k]?`<div class="perk"><b>À ${nm}</b><span>Toute l’équipe produit 35 % de plus</span></div>`:''}</div>
+ <details class="pks"><summary>Bonus de formation</summary>${PERK[k].map(p=>`<div class="perk ${L>=p[0]?'on':''}"><b>${L>=p[0]?'✓ Actif':'Niveau '+p[0]}</b><span>${p[1]}</span></div>`).join('')}${!UNI[k]&&nm&&!MAXE[k]?`<div class="perk"><b>À ${nm}</b><span>Toute l’équipe produit 35 % de plus</span></div>`:''}</details>
  ${on('fire')?`<button class="btn big" style="--a:#ffe3e3;--ai:#96141d" data-a="fire:${k}">Se séparer${UNI[k]?' '+deN(who(k)):n>1?' de quelqu’un':''}</button>`:''}<button class="btn big" style="--a:#e3e5e9;--ai:#17181b" data-a="shut">Fermer</button>`,keep);paint()}
 const FIRE=q=>q===1?2:Math.ceil(q*1.6);
 const crea=(i,e)=>petit(figure(CRK[i],e));

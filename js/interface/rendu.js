@@ -17,7 +17,7 @@ const larg=(e,v)=>{if(e._l!==v){e._l=v;e.style.width=v+'%'}},attr=(e,k,v)=>{if(e
 const mk=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 function txt(e,s){if(e.textContent!==s)e.textContent=s}
 function paint(){vaLive();
- if(R.app==='hu'){const c=$('cons'),x=conseil(),K=consK(x);if(c&&c.dataset.k!==K){c.dataset.k=K;c.innerHTML=consH(x)}}
+ if(R.app==='hu'){emAnneaux();const c=$('cons'),x=conseil(),K=consK(x);if(c&&c.dataset.k!==K){c.dataset.k=K;c.innerHTML=consH(x)}}
  for(const e of phone.querySelectorAll('[data-t]')){const[k,...a]=e.dataset.t.split(':');txt(e,T[k](...a))}
  for(const e of phone.querySelectorAll('[data-w]'))larg(e,Math.max(0,Math.min(100,(([k,...a])=>W[k](...a))(e.dataset.w.split(':')))));
  for(const e of phone.querySelectorAll('[data-can]')){const[k,a]=e.dataset.can.split(':');attr(e,'aria-disabled',String(!CAN[k](a)))}
