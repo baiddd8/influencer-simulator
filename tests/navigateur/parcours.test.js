@@ -236,7 +236,7 @@ test('l’équipe travaille toute seule dans chaque appli, et on peut monter plu
   for (let i = 0; i < 3; i++) { await clic('.idee[data-a^="film:"]'); await page.waitForTimeout(120); }
   assert.equal(await page.evaluate('mtMoi().length'), 3);
   assert.equal(await page.locator('.idee[data-a^="film:"]').count(), 0);
-  await clic('.mtr[data-a^="mtsel:"]');
+  await clic('[data-a^="mtsel:"]');
   for (const app of ['gf', 'en', 'ba', 'hu', 'gh', 'sa', 'home']) { await page.evaluate(a => { document.getElementById('modal').innerHTML = ''; show(a); }, app); await page.waitForTimeout(900); }
   await page.evaluate("document.getElementById('modal').innerHTML='';show('ba');S.liveCd=0;S.crisis=null;A.golive();R.au.modo=.1");
   await page.waitForTimeout(1500);
