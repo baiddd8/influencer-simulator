@@ -74,8 +74,8 @@ function autoTick(dt,n=now()){const T=R.au=R.au||{},due=k=>{if(!auto(k)){T[k]=un
  if(due('cm'))cmPhoto(rel('cm'),n);if(due('algo'))rel('algo');if(due('agent'))rel('agent');
  if(R.live&&!R.live.sp&&due('modo'))auDon();
  /* les monteurs libres prennent tes vidéos d'abord. S'il en reste, la miniaturiste leur choisit une idée */
- if(open_('sa')&&mtAttend()&&mtLibre()>0){mtPrend();if(R.app==='sa'&&libreE())show('sa')}
- if(open_('sa')&&R.live?.sp!=='zev'&&S.staff.mini&&mtLibre()>0&&due('monteur'))auVid();
+ if(!R.mtA&&open_('sa')&&mtAttend()&&mtLibre()>0){mtPrend();if(R.app==='sa'&&libreE())show('sa')}
+ if(!R.mtA&&open_('sa')&&R.live?.sp!=='zev'&&S.staff.mini&&mtLibre()>0&&due('monteur'))auVid();
  if(auto('photo')&&open_('en')&&S.film>=FILM()&&!R.sf&&due('photo'))auPhoto();
  if(on('col')&&!S.collab&&!S.crisis&&due('casting'))auCol();
  if(!R.anim&&!S.crisis&&!R.live&&!(T.gh>n)){T.gh=n+2e3;

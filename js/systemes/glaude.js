@@ -82,7 +82,7 @@ function glRateIA(v){if(!v||Math.random()>=GLIA)return;v.ia=Math.random()<.5?1:2
 /* la main à six doigts, posée sur la miniature */
 const iaMain=v=>v?.ia!==1?'':`<svg class="iam" viewBox="0 0 100 110" aria-hidden="true"><g fill="${ART.PEAU[av().peau]||'#f2b48f'}" stroke="#17181b" stroke-width="5" stroke-linejoin="round">${[[14,34,-24],[29,18,-13],[44,10,-4],[59,10,5],[74,18,14]].map(([x,y,r])=>`<rect x="${x-7}" y="${y}" width="14" height="50" rx="7" transform="rotate(${r} ${x} 66)"/>`).join('')}<rect x="80" y="50" width="14" height="36" rx="7" transform="rotate(48 84 82)"/><path d="M18 62c0-8 64-8 64 0v26c0 24-64 24-64 0z"/></g><path d="M34 82q16 10 32 0" fill="none" stroke="#17181b" stroke-width="3" opacity=".5"/></svg>`;
 /* il remplit la jauge en 5 secondes environ, comme un joueur tranquille, puis il tape encore pendant que le bocal s'affole (×2) */
-const GLTAP=46,GLPLUS=34,GLMONT=46,GLX=2.8;
+const GLTAP=46,GLPLUS=34,GLX=2.8;
 async function glTape(sel,n,fait){const g=R.gl,b=view.querySelector(sel),d=$('gld');if(!b||!d||!await glDoigt(sel))return;const p=phone.getBoundingClientRect(),r=b.getBoundingClientRect(),z=p.width/phone.offsetWidth||1,x=(r.left-p.left+r.width/2)/z,y=(r.top-p.top+r.height/2)/z;
  const D=[d,...[1,2].map(()=>{const e=d.cloneNode(false);e.removeAttribute('id');e.className='gd2';$('gla').append(e);return e})];D.forEach((e,i)=>{e.style.left=x+[-24,2,26][i]+'px';e.style.top=y+[8,-16,10][i]+'px'});
  for(let i=0;i<n&&R.gl===g;i++){const f=fait(i);if(f===1)break;if(f>1)n=f;D[i%3].animate([{transform:'none'},{transform:'scale(.62)',background:'#fff'},{transform:'none'}],150);await attend(72)}
@@ -99,13 +99,9 @@ const GLF={
  async sa(){if(!open_('sa')||!await glVa('sa','J’applique le modèle '+pick(['Montage 9000','Ciseaux Pro Max','Coupe-Tout 4','Zoom Zoom Zoom'])+'.'))return;const g=R.gl;
   /* rien en montage : il lance une vidéo, sans toucher à ton idée virale */
   if(!S.mt.length&&!S.collab){await glDoigt('.idee:not(.vir)');if(R.gl!==g)return;const c=cur();if(!c.id.length)ideas(c);const x=pick(c.id);mtAdd({t:x.t.toUpperCase(),s:x.s,i:1,q:S.chA,de:.7});ideas(c)}
-  /* toutes les vidéos en attente filent jusqu'au bout, l'une après l'autre */
-  const F=[...S.mt.map(p=>()=>S.mt.includes(p)&&p),...(S.collab?[(c=>()=>S.collab===c&&c)(S.collab)]:[])],N=F.length,n=Math.max(7,Math.ceil(GLMONT/N)),f0=fans(),c0=S.cash;let q=0,z=0,pas=0,fin=[],nul=0;
-  if(S.mt[0]){R.mv=S.mt[0].id;show('sa',1)}
-  await glTape(view.querySelector('.player')?'.player':'.mtg>*,.mtr',n*N+N,()=>{const a=q<N&&F[q]();if(!a){q++;z=0;return q>=N?1:0}
-   const col=a===S.collab;if(!z){if(!col){R.mv=a.id;show('sa',1)}pas=a.r/n}z++;a.r=Math.max(.01,a.r-pas);paint();
-   if(z%3===0){beep(700,.03);hop(view.querySelector('.player .scene'))}if(z%4===0)float(phone.clientWidth/2+rnd(-110,110),rnd(230,330),'−'+fmt(Math.max(1,pas*4))+' s');
-   if(z>=n){q++;z=0;if(col)colEnd(1);else{const r=!nul&&glRate();if(r){nul=1;a.de=(a.de||1)*.4}finish(a,1);glRateIA(S.vlist[0])}fin.push(S.vlist[0]);beep(880,.06)}});
+  /* un appui, et un petit Glaude part sur chaque vidéo : tout finit en même temps */
+  const f0=fans(),c0=S.cash,fin=[];let nul=0;show('sa',1);await glDoigt(view.querySelector('.player')?'.player':'.mtg>*,.mtr');if(R.gl!==g)return;glDit(pick(['J’envoie mes sous-agents.','Je me suis copié. Ils sont tous moi.','Un Glaude par vidéo. Personne ne vérifie.']));
+  const co=S.collab,N=S.mt.length;await mtAgents(glTete(1),a=>{if(!nul&&glRate()){nul=1;a.de=(a.de||1)*.4}});fin.push(...S.vlist.slice(0,N+(co&&!S.collab?1:0)));if(N&&S.vlist[0])glRateIA(fin.find(x=>x.d==null)||fin[0]);
   if(R.gl!==g||!fin.length)return;const v=Math.max(0,fans()-f0),a=fin.find(x=>x.ia)||fin.at(-1);g.f+=v;g.c+=Math.max(0,S.cash-c0);show('sa');
   const e=document.createElement('div');e.className='glp';e.innerHTML=`<div class="th">${mini(a.h??S.home,{mood:'shock',graine:a.t,duo:a.d,bare:1,vb:MINI,cat:0})}${iaMain(a)}</div><b>${esc(a.t)}</b><span>${fin.length>1?fin.length+' vidéos en ligne':nul?'En ligne, à moitié ratée':'En ligne'} · +${fmt(v)} abonnés</span>`;$('gla').prepend(e);nul?beep(190,.18,'square',.04):chime();glDit(a.ia===1?'Six doigts. C’est un de plus. Bonus.':nul?pick(['J’en ai monté une à l’envers. C’est un style.','Il y a 3 minutes d’écran noir. Au début.']):pick(['En ligne. Je n’ai pas regardé.','J’ai coupé tout ce qui était bien.']),nul);await attend(1300);e.remove()},
  /* il lance un petit live et attrape les emotes. Ton repos vocal et ton public n'en souffrent pas */
