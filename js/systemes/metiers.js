@@ -30,7 +30,7 @@ function pots(dt){if(!present())dt/=2;for(const s of STAFF){const k=s[0];if(!S.s
 function rel(k,part=1,x=1){const v=(S.pot[k]||0)*part;if(!v)return 0;S.pot[k]-=v;if(SK[k][3]==='ba')earn(v*x,k==='modo'?'ba':'pub');else gain(netK(k),v*x);return v*x}
 
 const auto=k=>S.staff[k]&&!S.nomo[k];
-const PAUSE=new Set(['monteur','photo','casting','cm','agent']);   /* ceux qu'on peut mettre en pause */
+const PAUSE=new Set(['photo','casting','cm','agent']);   /* ceux qu'on peut mettre en pause */
 const libreE=()=>!$('modal').innerHTML;
 
 /* ---------- Goldfish : le bouton s'enfonce tout seul ---------- */

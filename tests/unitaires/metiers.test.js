@@ -47,8 +47,6 @@ test('plusieurs montages à la fois ralentissent, une collab compte comme une vi
   assert.ok(Math.abs(jeu('mtV()') - 1 / 3) < 1e-9);
   jeu("S.staff.monteur=2;S.nomo.monteur=0");
   assert.equal(jeu('mtV()'), 1);
-  jeu('S.nomo.monteur=1');
-  assert.equal(jeu('mtV()'), 1, 'en pause, les monteurs finissent quand même le montage');
   assert.equal(jeu('mtPlein()'), false);
   jeu("mtAdd({i:1,t:'d',s:'humour'})");
   assert.equal(jeu('mtPlein()'), true);

@@ -9,7 +9,7 @@ const T={
  views:()=>fmt(S.taps*37+S.f.gf*8),com:()=>fmt(S.f.gf*.4+S.taps*2),
  price:k=>eur(price(k,hq(k))),tcost:k=>eur(trCost(k)),trl:()=>S.trn?dur(S.trn.r):'',gprice:k=>eur(GEAR[k].c[S.gear[k]]),
  vg:i=>{const g=vidGain(+i);return `${dur(FORM[i][1])} · +${fmt(g.f)} abonnés${g.c?' · +'+eur(g.c):''}`},
- ptps:()=>mtSel()?mss(mtR(mtSel().r)):'',prem:()=>mtSel()?(mtSel().au?'Par un monteur : elle rapporte '+pct(auV())+' d’une vidéo à toi.':(mtSel().c||0)>=FORM[mtSel().i][1]*.4?'Déjà coupé au maximum. Le montage finit tout seul.':'Montage en cours. Tape sur la vidéo pour aller plus vite.'):'',
+ ptps:()=>mtSel()?mss(mtR(mtSel().r)):'',prem:()=>mtSel()?((mtSel().c||0)>=FORM[mtSel().i][1]*.4?'Déjà coupé au maximum. Le montage finit tout seul.':mtSel().au?'Par un monteur, '+pct(auV())+' des gains. Tape pour aller plus vite.':'Montage en cours. Tape sur la vidéo pour aller plus vite.'):'',
  stock:()=>S.film?S.film+(S.film>1?' photos':' photo'):'Plein',stoc2:()=>S.film?S.film>=FILM()?'prêtes':'+1 dans '+Math.max(1,Math.ceil(FILMT()-S.filmT))+' s':'retour dans '+Math.max(1,Math.ceil(FILMT()-S.filmT))+' s',picg:()=>'+'+fmt(picGain(3)),
  pic:()=>S.film?'Shooter · jusqu’à +'+fmt(picGain(3)):'Stockage plein · place libre dans '+Math.ceil(FILMT()-S.filmT)+' s',
  lcd:()=>S.liveCd>now()?`Repos vocal : ${dur((S.liveCd-now())/1000)}`:mon('ba')?`Lancer un live · jusqu’à ${eur(livePool()+(S.pot.modo||0))}`:'Lancer un live pour te faire connaître',

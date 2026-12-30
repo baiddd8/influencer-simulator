@@ -4,7 +4,7 @@
 const MTMOI=3,MTEQ=MAXE.monteur;                                      /* vidéos à toi en même temps, vidéos lancées par les monteurs */
 const mtMoi=()=>S.mt.filter(p=>!p.au);
 const mtNb=()=>S.staff.monteur||0;
-const mtMain=()=>1+mtNb();                   /* personnes qui montent. En pause, les monteurs ne lancent plus rien mais montent encore */
+const mtMain=()=>1+mtNb();                   /* personnes qui montent */
 const mtN=()=>S.mt.length+(S.collab?1:0)+(S.shoot?1:0);
 const mtV=()=>Math.min(1,mtMain()/Math.max(1,mtN()));      /* vitesse de chaque montage */
 const mtPlein=()=>mtMoi().length>=MTMOI;
@@ -28,5 +28,5 @@ function mtHaut(){const p=mtSel(),n=mtN(),c=S.collab,z=S.shoot,v=mtV();if(!n&&!m
  return grand+(v<1?`<div class="mtl"><div class="mtv"><p><b>${n} vidéos, ${mtMain()} personne${mtMain()>1?'s':''} pour les monter</b>Tout prend ${fmt(1/v,1)} fois plus de temps.</p>${!plein('monteur')&&S.peak>=SK.monteur[6]?'<button class="btn" data-a="aide">Recruter</button>':''}</div></div>`:'')
   +(l.length?`<div class="mtl"><h3>${p&&!p.au?'Tes autres vidéos':'Tes vidéos'}</h3>${l.join('')}</div>`:'')+mtEq(p,im)}
 /* tes monteurs : une case par personne, avec la vidéo qu'elle monte */
-function mtEq(p,im){const k=mtNb(),z=S.nomo.monteur;if(!k)return'';const a=S.mt.filter(x=>x.au).slice(0,k),vide=k-a.length;
- return`<div class="mtl mte"><header><h3>${k>1?`Tes ${k} monteurs`:'Ton monteur'}</h3><button data-a="nomo:monteur">${z?'Reprendre':'Pause'}</button></header><div class="mtg">${a.map(x=>`<button data-a="mtsel:${x.id}" class="${x===p?'on':''}" aria-label="${esc(x.t)}"><div class="th">${im(x.t)}</div><i class="fil"><i data-w="mtw:${x.id}"></i></i><span data-t="mtr:${x.id}"></span></button>`).join('')}${`<div class="libre"><div class="th">${visage('monteur')}</div><span>${z?'En pause':'Libre'}</span></div>`.repeat(vide)}</div>${z?`<p class="note">${a.length?'Ils finissent leurs vidéos, puis ils t’aident sur les tiennes.':'Ils ne lancent plus de vidéos, mais ils t’aident sur les tiennes.'}</p>`:''}</div>`}
+function mtEq(p,im){const k=mtNb();if(!k)return'';const a=S.mt.filter(x=>x.au).slice(0,k),vide=k-a.length;
+ return`<div class="mtl mte"><h3>${k>1?`Tes ${k} monteurs`:'Ton monteur'}</h3><div class="mtg">${a.map(x=>`<button data-a="mtsel:${x.id}" class="${x===p?'on':''}" aria-label="${esc(x.t)}"><div class="th">${im(x.t)}</div><i class="fil"><i data-w="mtw:${x.id}"></i></i><span data-t="mtr:${x.id}"></span></button>`).join('')}${`<div class="libre"><div class="th">${visage('monteur')}</div><span>Libre</span></div>`.repeat(vide)}</div></div>`}
