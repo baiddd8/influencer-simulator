@@ -80,14 +80,15 @@ const mile=n=>1.35**[10,25,50,75].filter(x=>n>=x).length;
 const regul=()=>now()-S.lastPost<3e5?1.2:1;            /* publier souvent accélère la croissance */
 /* LA JAUGE D'ÉQUIPE. Chaque personne compte pour 1, chaque niveau de formation ajoute un quart.
    Plus il y a d'abonnés, plus il faut de force : [abonnés, force à avoir].
-   Réglé pour qu'une équipe tienne sans aucun sponso, et passe « au top » avec les bons sponsos. */
-const TE=[[1e3,1],[1e4,3.5],[3e4,7],[1e5,15],[1e6,46],[1e7,92],[1e8,155],[1e9,235]];
+   Réglé pour qu'une équipe tienne sans aucun sponso, et passe « au top » avec les bons sponsos.
+   Après la dernière étape, le travail n'augmente plus. */
+const TE=[[1e3,1],[1e4,3],[3e4,6.5],[1e5,15],[1e6,46],[1e7,92],[1e8,145],[1e9,195]];
 const TE_PIRE=.6,TE_TOP=1.35,TE_BON=1.15,TE_V=.001;       /* pire baisse, seuil « au top », bonus, vitesse de la baisse par seconde */
 const teP=k=>(S.staff[k]||0)*(1+.25*tl(k));
 const teF=()=>STAFF.reduce((a,s)=>a+teP(s[0]),0);
-const teN=(f=fans())=>{if(f<TE[0][0])return 0;let i=0;while(i<TE.length-2&&f>=TE[i+1][0])i++;const[a,b]=TE[i],[c,d]=TE[i+1];return b+(d-b)*Math.log(f/a)/Math.log(c/a)};
+const teN=(f=fans())=>{if(f<TE[0][0])return 0;f=Math.min(f,TE.at(-1)[0]);let i=0;while(i<TE.length-2&&f>=TE[i+1][0])i++;const[a,b]=TE[i],[c,d]=TE[i+1];return b+(d-b)*Math.log(f/a)/Math.log(c/a)};
 /* jusqu'à combien d'abonnés une équipe de cette force tient */
-const teMax=F=>{if(F<TE[0][1])return 0;let i=0;while(i<TE.length-2&&F>=TE[i+1][1])i++;const[a,b]=TE[i],[c,d]=TE[i+1];return a*(c/a)**((F-b)/(d-b))};
+const teMax=F=>{if(F<TE[0][1])return 0;if(F>=TE.at(-1)[1])return Infinity;let i=0;while(i<TE.length-2&&F>=TE[i+1][1])i++;const[a,b]=TE[i],[c,d]=TE[i+1];return a*(c/a)**((F-b)/(d-b))};
 const teR=(F=teF())=>{const n=teN();return n?F/n:1};
 const teC=r=>r<1?1-TE_PIRE*Math.min(1,(1-r)/.5):r>=TE_TOP?TE_BON:1;   /* ce vers quoi vont les gains */
 function teTick(dt,n){if(!teN())return S.tm=1;if(!S.teT){S.teT=n+6e5;notify('hu','Nouveau : la jauge d’équipe','Ton équipe doit suivre, sinon tes gains baissent.')}

@@ -75,7 +75,7 @@ const consH=x=>!x?'':x.f?'':x.ev?`<span class="ava">${icon('ev')}</span><p><b>Pl
  :`<span class="ava">${mug(x.k)}</span><p><b>À renforcer : ${P[x.p].n}</b>${x.h?'Recrute':'Forme'} : ${who(x.k)}</p>${x.h?cost('staff',x.k,t('price',x.k)):`<button class="btn" data-a="emp:${x.k}">Former</button>`}`;
 /* ce que la prochaine formation va changer */
 const apresF=k=>{const s=SK[k],n=S.staff[k]||0,L=tl(k),a=teR(),b=teR(teF()+.25*n),v=l=>fmt(n*s[5]*(UNI[k]?1:mile(n))*trM(k,l)*gearM(s[3])*(s[3]==='ba'?S.tm:glob()),1),r=(t,x,y)=>`<div><span>${t}</span><b>${x} <i>→</i> <em>${y}</em></b></div>`,g=m=>{const p=Math.round((m-1)*100);return p?(p<0?'−':'+')+Math.abs(p)+' %':'normaux'};
- return`<div class="apf"><h3>Après la formation</h3>${k==='casting'?'':r(s[3]==='ba'?'Euros par seconde':'Abonnés par seconde',v(L),v(L+1))}${!teN()?'':g(teC(a))!==g(teC(b))?r('Tous tes gains',g(teC(a)),g(teC(b))):r('Ton équipe tient jusqu’à',fmt(teMax(teF())),fmt(teMax(teF()+.25*n))+' abonnés')}</div>`};
+ return`<div class="apf"><h3>Après la formation</h3>${k==='casting'?'':r(s[3]==='ba'?'Euros par seconde':'Abonnés par seconde',v(L),v(L+1))}${!teN()?'':g(teC(a))!==g(teC(b))?r('Tous tes gains',g(teC(a)),g(teC(b))):teMax(teF())===Infinity?'':r('Ton équipe tient jusqu’à',fmt(teMax(teF())),teMax(teF()+.25*n)===Infinity?'toujours':fmt(teMax(teF()+.25*n))+' abonnés')}</div>`};
 /* fiche d'un employé ou d'une équipe */
 function empSheet(k,keep){const s=SK[k],n=S.staff[k]||0,L=tl(k),mx=TMAX(k),busyT=S.trn?.k===k;if(!n)return closeS();const nm=[10,25,50,75].find(x=>x>n);
  sheet(`<div class="big-e">${mug(k)}<div><h2 style="font-size:24px">${who(k)}${n>1?' × '+n:''}</h2><p class="note">${UNI[k]?s[1]:s[2]}</p></div></div>

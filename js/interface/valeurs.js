@@ -65,4 +65,4 @@ const sous=()=>`<em class="pas">${t('cash')}</em>`;
 const phd=p=>head(p,P[p].n,`<em class="pas">${t('pf',p)}</em>`);
 /* la jauge d'équipe de Humbled */
 T.teE=()=>['Équipe débordée','Ça tient','Équipe au top'][teE(teR())];T.teG=()=>teG(S.tm);
-T.teS=()=>{const r=teR(),c=teC(r),n=now();return r>=1?'Ça tient jusqu’à '+fmt(teMax(teF()))+' abonnés.':S.teT>n?'Tes gains vont baisser dans '+dur((S.teT-n)/1e3)+'.':S.tm>c+.005?'Ça baisse encore, jusqu’à −'+Math.round((1-c)*100)+' %.':'Recrute ou forme pour retrouver tes gains.'};
+T.teS=()=>{const r=teR(),c=teC(r),n=now();return r>=1?teMax(teF())===Infinity?'Ton équipe tiendra toujours.':'Ça tient jusqu’à '+fmt(teMax(teF()))+' abonnés.':S.teT>n?'Tes gains vont baisser dans '+dur((S.teT-n)/1e3)+'.':S.tm>c+.005?'Ça baisse encore, jusqu’à −'+Math.round((1-c)*100)+' %.':'Recrute ou forme pour retrouver tes gains.'};

@@ -95,11 +95,13 @@ test('la jauge ne freine jamais avant 1 000 abonnés, et prévient dix minutes a
   assert.ok(jeu("teTick(60,now()+11*6e4);S.tm") < 1);
 });
 
-test('à chaque étape, une équipe bien formée suffit sans déménager plus tôt que prévu', () => {
+test('à chaque étape du jeu, une équipe bien formée peut tenir et même être au top', () => {
   const jeu = chargerJeu();
-  for (const [abo, logement] of [[1e4, 0], [1e5, 1], [1e6, 2], [1e7, 3], [1e8, 4], [1e9, 5]])
-    assert.ok(jeu(`HOME[${logement}][3]*2.25>=teN(${abo})`), `${abo} abonnés, logement ${logement}`);
+  const max = l => jeu(`(()=>{let p=HOME[${l}][3],f=0;for(const s of STAFF)if(UNI[s[0]]){f+=3.5;p--}return f+p*2.25})()`);
+  for (const [abo, logement] of [[1e4, 0], [3e4, 0], [1e5, 1], [1e6, 2], [1e7, 3], [1e8, 4], [1e9, 5], [1e12, 5]])
+    assert.ok(max(logement) >= jeu(`teN(${abo})*TE_TOP`), `${abo} abonnés, logement ${logement}`);
 });
+
 
 test('la limite annoncée par la jauge est la bonne', () => {
   const jeu = chargerJeu();
