@@ -29,14 +29,22 @@ test('les dons du modérateur attendent un live', () => {
   assert.ok(jeu('S.earned') >= argent + pot * .99);
 });
 
-test('un monteur prend une vidéo, et laisse ses places au joueur', () => {
+test('un monteur ne prend que tes vidéos, ou celles de la miniaturiste', () => {
   const jeu = chargerJeu();
   jeu(partie(1e5, { monteur: 1 }));
+  passer(jeu, 60);
+  assert.equal(jeu('S.mt.length'), 0, 'sans toi ni miniaturiste, un monteur ne lance rien');
+  jeu("mtAdd({i:1,t:'a',s:'humour'});mtAdd({i:1,t:'b',s:'humour'})");
+  assert.equal(jeu('S.mt[0].mo'), 1);
+  assert.equal(jeu('mtMoi().length'), 1, 'la deuxième est pour toi');
+  jeu('finish(S.mt[0],1)');
+  passer(jeu, 1);
+  assert.equal(jeu('S.mt[0].mo'), 1, 'le monteur libéré prend ta vidéo suivante');
+  jeu('finish(S.mt[0],1);S.staff.mini=1');
   passer(jeu, 60);
   assert.equal(jeu('S.mt.length'), 1);
   assert.equal(jeu('S.mt[0].au'), 1);
   assert.equal(jeu('mtPlein()'), false);
-  assert.equal(jeu('mtV()'), 1);
 });
 
 test('plusieurs montages à la fois ralentissent, une collab compte comme une vidéo', () => {
@@ -48,8 +56,8 @@ test('plusieurs montages à la fois ralentissent, une collab compte comme une vi
   jeu("S.staff.monteur=2;S.nomo.monteur=0");
   assert.equal(jeu('mtV()'), 1);
   assert.equal(jeu('mtPlein()'), false);
-  jeu("mtAdd({i:1,t:'d',s:'humour'})");
-  assert.equal(jeu('mtPlein()'), true);
+  jeu("for(let i=0;i<3;i++)mtAdd({i:1,t:'d'+i,s:'humour'})");
+  assert.equal(jeu('mtPlein()'), true, '2 chez les monteurs, 3 chez toi');
 });
 
 test('Genhar signe les bons sponsos, jamais les louches', () => {

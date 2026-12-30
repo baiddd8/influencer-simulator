@@ -233,7 +233,7 @@ test('l’équipe travaille toute seule dans chaque appli, et on peut monter plu
   await page.waitForTimeout(700);
   assert.ok(await page.evaluate('S.mt.some(p=>p.au)'), 'le monteur ne lance rien');
   assert.ok(await page.evaluate('S.pics') > 0, 'Camille ne prend pas de photo');
-  for (let i = 0; i < 3; i++) { await clic('.idee[data-a^="film:"]'); await page.waitForTimeout(120); }
+  for (let i = 0; i < 8 && await page.locator('.idee[data-a^="film:"]').count(); i++) { await clic('.idee[data-a^="film:"]'); await page.waitForTimeout(120); }
   assert.equal(await page.evaluate('mtMoi().length'), 3);
   assert.equal(await page.locator('.idee[data-a^="film:"]').count(), 0);
   await clic('[data-a^="mtsel:"]');

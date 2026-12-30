@@ -69,8 +69,9 @@ function autoTick(dt,n=now()){const T=R.au=R.au||{},due=k=>{if(!auto(k)){T[k]=un
  const B=R.buzz>n?1.5:1;let v=0;for(const k of['cousin','stage','ferme'])if(due(k))v+=rel(k,1,B);vuGf(v);
  if(due('cm'))rel('cm');if(due('algo'))rel('algo');if(due('agent'))rel('agent');
  if(R.live&&!R.live.sp&&due('modo'))auDon();
- /* chaque monteur prend une vidéo : ta place à toi reste libre */
- if(open_('sa')&&R.live?.sp!=='zev'&&S.mt.length-mtMoi().length<Math.min(MTEQ,mtNb())&&due('monteur'))auVid();
+ /* les monteurs libres prennent tes vidéos d'abord. S'il en reste, la miniaturiste leur choisit une idée */
+ if(open_('sa')&&mtMoi().length&&mtLibre()>0){mtPrend();if(R.app==='sa'&&libreE())show('sa')}
+ if(open_('sa')&&R.live?.sp!=='zev'&&S.staff.mini&&mtLibre()>0&&due('monteur'))auVid();
  if(auto('photo')&&open_('en')&&S.film>=FILM()&&!R.sf&&due('photo'))auPhoto();
  if(on('col')&&!S.collab&&!S.crisis&&due('casting'))auCol();
  if(!R.anim&&!S.crisis&&!R.live&&!(T.gh>n)){T.gh=n+2e3;
@@ -83,10 +84,10 @@ const sec=s=>s<10?fmt(s,1)+' s':dur(s).replace(' min 00',' min'),pct=x=>Math.rou
 const GES={
  cousin:()=>'Poste sur Goldfish toutes les '+sec(auT('cousin')),
  stage:()=>'Poste sur Goldfish toutes les '+sec(auT('stage')),
- monteur:()=>S.staff.monteur>1?Math.min(MTEQ,S.staff.monteur)+' vidéos SkipAd à ta place':'Une vidéo SkipAd à ta place',
+ monteur:()=>S.staff.monteur>1?'Montent '+Math.min(MTEQ,S.staff.monteur)+' vidéos à la fois':'Monte une vidéo à la fois',
  photo:()=>'Prend des photos, en réussit '+pct(1-auR()),
  casting:()=>'Organise une collab toutes les '+sec(auT('casting')),
- mini:()=>'Choisit la bonne idée '+pct(auI())+' du temps',
+ mini:()=>'Occupe tes monteurs, bonne idée '+pct(auI())+' du temps',
  modo:()=>'Ramasse les dons toutes les '+sec(auT('modo')),
  cm:()=>'Répond aux messages simples en '+sec(auC()),
  agent:()=>'Signe les bons sponsos à '+pct(auA())+' du prix',
@@ -96,10 +97,10 @@ const GES={
 const GESL={
  cousin:'Poste sur Goldfish à ta place.',
  stage:'Poste sur Goldfish à ta place.',
- monteur:'Chacun monte une vidéo SkipAd à ta place. Les tiennes rapportent plus. 5 monteurs maximum.',
+ monteur:'Monte les vidéos SkipAd que tu choisis, sinon celles de ta miniaturiste. 5 monteurs maximum.',
  photo:'Prend une photo sur Envy quand ton stockage est plein. Les tiennes rapportent plus.',
  casting:'Invite un créateur et organise la collab. Évite les créateurs risqués.',
- mini:'Choisit l’idée et la miniature des vidéos lancées par ton monteur.',
+ mini:'Choisit une idée et sa miniature pour tes monteurs libres. Tes choix rapportent plus.',
  modo:'Ramasse les dons pendant tes lives. Sans live, ses dons t’attendent.',
  cm:'Répond aux commentaires, et aux messages simples de Ghosted si tu ne le fais pas. Tes réponses rapportent plus.',
  agent:'Signe les bons sponsos si tu ne réponds pas. Jamais les louches.',
@@ -108,6 +109,6 @@ const GESL={
 /* ce qu'une formation change dans le geste : [nom, valeur selon le niveau] */
 const GESF={
  cousin:['Une vidéo toutes les',L=>sec(auT('cousin',L))],stage:['Une vidéo toutes les',L=>sec(auT('stage',L))],
- monteur:['Ses vidéos rapportent',L=>pct(auV(L))+(L===tl('monteur')?'':' des tiennes')],photo:['Photos réussies',L=>pct(1-auR(L))],casting:['Une collab toutes les',L=>sec(auT('casting',L))],
+ monteur:['Une idée de ta miniaturiste rapporte',L=>pct(auV(L))+(L===tl('monteur')?'':' des tiennes')],photo:['Photos réussies',L=>pct(1-auR(L))],casting:['Une collab toutes les',L=>sec(auT('casting',L))],
  mini:['Bonne idée',L=>pct(auI(L))],modo:['Un don toutes les',L=>sec(auT('modo',L))],cm:['Répond en',L=>sec(auC(L))],agent:['Part du prix obtenue',L=>pct(auA(L))],
  ferme:['Jauge remplie en',L=>sec(100/auF(L))],algo:['Un coup de pouce toutes les',L=>sec(auT('algo',L))]};

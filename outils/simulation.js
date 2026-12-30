@@ -8,7 +8,7 @@ const PARTIES = +process.argv[2] || 7, MAX = 30 * 3600, PAS = 5;
 
 // clics par passage, vidéos à soi, part des dons ramassés, secondes entre deux lives, prix obtenu en négociant, embauche jusqu'à
 const PROFILS = [
-  { nom: 'Joue bien', x: 'Clique, tourne ses vidéos, fait des photos, des lives et de bons contrats', clics: 6, videos: 2, photos: 1, dons: .6, live: 280, prix: 1 },
+  { nom: 'Joue bien', x: 'Clique, tourne ses vidéos, fait des photos, des lives et de bons contrats', clics: 6, videos: 6, photos: 1, dons: .6, live: 280, prix: 1 },
   { nom: 'Joue moyennement', x: 'Moitié moins de clics, une vidéo à la fois, rate la moitié des dons', clics: 3, videos: 1, photos: 1, dons: .3, live: 420, prix: .8 },
   { nom: 'Gère le minimum', x: 'Laisse le jeu ouvert, achète, et passe trois minutes sur dix', clics: 0, videos: 0, photos: 0, dons: .1, live: 600, prix: .65, loin: 1 },
   { nom: 'Joue mal', x: 'Clique, mais n’embauche plus personne après 5 000 abonnés', clics: 6, videos: 2, photos: 1, dons: .6, live: 280, prix: 1, stop: 5e3 },
@@ -31,7 +31,7 @@ function partie(p, graine) {
     j(`{R.toi=${la ? 'now()' : 0};${p.loin ? '' : 'S.lastPost=now();'}for(const p of PK)if(open_(p)&&!mon(p)&&S.f[p]>=MON[p])S.mon[p]=1;
       step(${PAS});mtTick(${PAS});auHeat(${PAS},now());S.buffs=S.buffs.filter(b=>b.e>now());if(S.trn){S.trn.r-=${PAS};if(S.trn.r<=0){S.tr[S.trn.k]=(S.tr[S.trn.k]||0)+1;S.trn=null}}
       const c=${p.clics}||(S.peak<150||!S.staff.stage?3:0);if(c){gain('gf',tapV()*c);earn(tapC()*c)}
-      if(open_('sa')&&mtMoi().length<(${p.videos}?Math.min(${p.videos},mtMain()):S.staff.monteur?0:1)){ideas(cur());const x=pick(cur().id);mtAdd({i:1,t:x.t,s:x.s})}
+      if(open_('sa')&&S.mt.filter(p=>!p.au).length<(${p.videos}?Math.min(${p.videos},mtMain()):S.staff.monteur?0:1)){ideas(cur());const x=pick(cur().id);mtAdd({i:1,t:x.t,s:x.s})}
       if(${p.photos}&&${t % 40}===0&&open_('en')&&S.film){S.film--;gain('en',picGain(1.8))}
       if(open_('ba')&&${t % p.live}===0)earn(livePool()*${p.dons}+rel('modo'));
       while(GOALS[S.goal]&&S.goal<30&&(GOALS[S.goal][1]()>=1||/Réponds|Tourne|vidéo|photos|live|livre|Donne|image|Irrép|restaurant/.test(GOALS[S.goal][0]))){earn(GOALS[S.goal][2]);S.goal++}
