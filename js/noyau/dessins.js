@@ -62,12 +62,12 @@ const prodK=k=>{const s=SK[k];return k==='casting'?`écarts de style −${Math.r
 /* la jauge : 0 à 45 débordée, 45 à 80 ça tient, 80 à 100 au top */
 const teE=r=>r<1?0:r<TE_TOP?1:2,teX=r=>r<1?45*r:r<TE_TOP?45+35*(r-1)/(TE_TOP-1):Math.min(98,80+(r-TE_TOP)*36),teG=m=>{const p=Math.round((m-1)*100);return p?'Gains '+(p<0?'−':'+')+Math.abs(p)+' %':'Gains normaux'};
 const jauge=()=>`<div class="jau" id="jau" data-e="${teE(teR())}" data-n="${Math.abs(S.tm-1)<.005?1:0}"><div><b data-t="teE"></b><em data-t="teG"></em></div><div class="jz" role="img" aria-label="Jauge de l’équipe"><i></i><i></i><i></i><u style="left:${teX(teR())}%"></u></div><p data-t="teS"></p></div>`;
-/* le conseil : ce qui remonte le plus la jauge pour son prix, en favorisant l'appli la moins bien servie */
+/* le conseil : ce qui remonte le plus la jauge pour son prix (les petits achats comptent moins quand on est riche), en favorisant l'appli la moins bien servie */
 const TEW={gf:3,sa:4,en:.4,ba:1.2};
 function conseil(){if(!teN()||teR()>=TE_TOP)return null;const pl=staffN()<HOME[S.home][3],L=[];
  for(const s of STAFF){const k=s[0],n=S.staff[k]||0;if(S.peak<s[6]||!open_(s[3]))continue;
-  if(pl&&k!=='casting'&&!(UNI[k]&&n)&&!(k==='cousin'&&S.enz.st))L.push({p:s[3],k,h:1,c:price(k),g:1/price(k)});
-  if(n&&on('form')&&!S.trn&&tl(k)<TMAX(k))L.push({p:s[3],k,h:0,c:trCost(k),g:.25*n/trCost(k)})}
+  if(pl&&k!=='casting'&&!(UNI[k]&&n)&&!(k==='cousin'&&S.enz.st))L.push({p:s[3],k,h:1,c:price(k),g:1/(price(k)+S.cash*.1)});
+  if(n&&on('form')&&!S.trn&&tl(k)<TMAX(k))L.push({p:s[3],k,h:0,c:trCost(k),g:.25*n/(trCost(k)+S.cash*.1)})}
  const w=p=>STAFF.reduce((a,s)=>s[3]===p?a+teP(s[0]):a,0)/TEW[p],v=x=>x.g/(.5+w(x.p)),o=L.filter(x=>x.c<=S.cash).sort((a,b)=>v(b)-v(a))[0];
  return o||(!pl&&S.home<5&&(S.trn||!L.length)?{ev:1}:L.sort((a,b)=>a.c-b.c)[0]||(S.trn?{f:1}:null))}
 const consK=x=>x?[x.k,x.h,x.ev,x.f,x.c<=S.cash].join():'';
