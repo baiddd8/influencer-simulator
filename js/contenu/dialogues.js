@@ -110,4 +110,6 @@ const picT=x=>{x=String(x);let m=x.match(/^(Abonnés|Karma|Argent|Amitié)\s*([+
 const tchips=l=>`<span class="chips">${l.map(x=>picT(x[1])||`<i class="chip ${x[0]}">${x[1]}</i>`).join('')}</span>`;
 /* avant de choisir : on voit ce que ça touche, jamais combien ; « ? » quand ça peut mal tourner */
 const apercu=c=>{const l=[...new Set(c.match(/<i class="po .*?<\/i>/g)||[])];if(/risqué|tout perdre|une chance sur deux/.test(c)&&!/peu risqué/.test(c))l.push('<i class="po" role="img" aria-label="risqué">?</i>');return l.length?`<span class="pt">${l.join('')}</span>`:''};
+/* le rappel des pictos et du karma : pour les trois premières réponses de la toute première partie, puis plus jamais */
+const aideM=()=>S.answered<3&&!S.rec;
 const LEGP=()=>`<p class="legp">${Object.keys(PIC).map(k=>`<span>${pic(k)}${PIC[k][0][0].toUpperCase()+PIC[k][0].slice(1)}</span>`).join('')}</p>`;
