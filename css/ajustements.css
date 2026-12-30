@@ -197,3 +197,7 @@ html:not([data-ecran=lock]) [aria-label="Mesure d'audience"]{display:none!import
 /* SkipAd : la file de montage */
 .mtl{padding:0 16px;flex:none}.mtl h3{margin:4px 0 8px}.mtr{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;width:100%;text-align:left;padding:7px 0;min-height:62px}.mtr .th{aspect-ratio:16/9;border-radius:10px;overflow:hidden}.mtr .th svg{width:100%;height:100%;display:block}.mtr b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}.mtr .note{font-size:14px}.mtr .fil{position:static;display:block;margin-top:5px;background:#e3e5ea;border-radius:5px;overflow:hidden}
 .mtv{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff0e0;color:#5a2b00;border-radius:16px;padding:10px 10px 10px 14px;margin:6px 0}.mtv p{font-size:14px;line-height:1.35}.mtv b{display:block;font-size:15px}.mtv .btn{flex:none;--a:#1463c4}
+
+/* partage : une icône dans Vanity, puis l'image à envoyer */
+.head span:has(.ptb){display:flex;align-items:center;gap:6px}.ptb{width:44px;height:44px;margin:-6px -8px -6px 0;display:grid;place-items:center;color:inherit;border-radius:14px}.ptb svg{width:25px;height:25px;border-radius:0}.ptb:active{transform:scale(.9)}
+.pti{display:block;width:min(100%,46vh);margin:0 auto;border-radius:18px}.ptr{display:grid;grid-template-columns:64px 1fr;gap:10px}.ptr .btn{min-height:54px;display:grid;place-items:center;--a:#e3e5e9;--ai:#17181b}.ptr .btn.go{--a:#17181b;--ai:#fff}
