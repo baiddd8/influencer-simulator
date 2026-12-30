@@ -32,7 +32,7 @@ function regler(h) {
   return { Math: M, Date: class extends Date { constructor(...a) { a.length ? super(...a) : super(h.t); } static now() { return h.t; } } };
 }
 
-function chargerJeu(sauvegarde, horloge) {
+function chargerJeu(sauvegarde, horloge, langue = '') {
   const memoire = new Map(sauvegarde ? [['influsim2', JSON.stringify(sauvegarde)]] : []);
   const elements = {};
   const page = {
@@ -53,7 +53,7 @@ function chargerJeu(sauvegarde, horloge) {
   };
   monde.window = monde.self = monde;
   vm.createContext(monde);
-  for (const f of scripts) vm.runInContext(fs.readFileSync(path.join(racine, f), 'utf8'), monde, { filename: f });
+  for (const f of scripts) vm.runInContext(fs.readFileSync(path.join(racine, langue, f), 'utf8'), monde, { filename: f });
   const jeu = code => vm.runInContext(code, monde);
   // les tests partent d'une partie sans guide : les applis s'ouvrent selon les abonnés. Le guide a ses propres tests
   jeu('S.gd=0');

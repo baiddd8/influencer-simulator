@@ -26,7 +26,7 @@ test('une ancienne partie garde ses applis, et n’a pas de guide', () => {
 
 test('Enzo reste jusqu’à la fin du chapitre 3', () => {
   const jeu = chargerJeu();
-  jeu("S=DEF();S.name='t';S.gd=9;S.staff.cousin=1;S.peak=5e4;sheet=notify=()=>{};for(const f of FEAT)if(f[0]!=='ba')S.seen['f'+f[0]]=1");
+  jeu("S=DEF();S.name='t';S.gd=10;S.staff.cousin=1;S.peak=5e4;sheet=notify=()=>{};for(const f of FEAT)if(f[0]!=='ba')S.seen['f'+f[0]]=1");
   assert.equal(jeu('partOk()'), false);
   jeu('S.seen.fba=1;S.lives=1');
   assert.equal(jeu('partOk()'), true);

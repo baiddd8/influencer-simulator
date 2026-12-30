@@ -10,6 +10,7 @@
     "assembler": "node outils/assembler.js"
   },
   "devDependencies": {
+    "acorn": "^8.19.2",
     "playwright": "1.63.0"
   }
 }

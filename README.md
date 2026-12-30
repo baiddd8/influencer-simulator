@@ -17,13 +17,15 @@ Pour jouer en local, ouvre `index.html` dans un navigateur.
 | `js/interface/` | Les écrans et les boutons |
 | `assets/` | Icône et polices |
 | `tests/` | Les tests, lancés par GitHub à chaque envoi |
+| `langue/`, `en/` | L’anglais. `langue/en.json` est le dictionnaire, `en/` est fabriqué par `node outils/traduire.js` : on n’y touche jamais à la main |
 | `outils/assembler.js` | Recolle le tout en un seul fichier, dans `dist/` |
 
 ## À savoir
 
+- Après chaque changement dans `js/` ou `index.html` : `node outils/traduire.js`. Il liste les phrases à ajouter dans `langue/en.json`.
 - Pour changer un prix ou un seuil, commence par `js/noyau/economie.js`.
 - Les fichiers partagent leurs variables et se chargent dans l'ordre de `index.html`. Un nouveau fichier doit y être ajouté au bon endroit.
-- À chaque mise en ligne, change le numéro `?v=102` partout dans `index.html`, sinon les téléphones peuvent garder d'anciens fichiers.
+- À chaque mise en ligne, change le numéro `?v=103` partout dans `index.html`, sinon les téléphones peuvent garder d'anciens fichiers.
 - La partie est enregistrée dans le navigateur, sur le téléphone. Elle ne change pas d'adresse toute seule : il faut passer par le code des Réglages.
 
 ## Tests
