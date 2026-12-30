@@ -10,7 +10,9 @@ const POT=1800;                                            /* au-delà de 30 min
 /* réglages qui dépendent du niveau */
 const auV=(L=tl('monteur'))=>.5+.06*L,                     /* part rapportée par une vidéo lancée par le monteur */
  auI=(L=tl('mini'))=>.5+.1*L,                              /* chance que le miniaturiste choisisse la meilleure idée */
- auP=(L=tl('photo'))=>.2+.07*L,                            /* chance d'une photo parfaite de Camille */
+ auP=(L=tl('photo'))=>.1+.05*L,                            /* chance d'une photo parfaite de Camille */
+ auR=(L=tl('photo'))=>Math.max(.05,.5-.045*L),             /* chance qu'elle la rate : une sur deux au début, une sur vingt à la fin */
+ AUPV=.75,                                                 /* ses photos rapportent moins que les tiennes, même parfaites */
  auC=(L=tl('cm'))=>Math.max(45,240*.8**L),                 /* secondes avant que le community manager réponde */
  auA=(L=tl('agent'))=>.6+.03*L,auAt=(L=tl('agent'))=>Math.max(60,300*.85**L), /* part du prix, secondes avant de signer */
  auF=(L=tl('ferme'),n=S.staff.ferme||1)=>Math.min(12,(2.5+.8*L)*(1+.1*(n-1)));  /* jauge de Goldfish, en % par seconde */
@@ -41,7 +43,7 @@ function auVid(){const q=S.ch.map((_,i)=>[S.mt.filter(p=>p.q===i).length,i]).sor
  const g=x=>vidGain(1,c,x.s).f,best=[...l].sort((a,b)=>g(b)-g(a))[0],x=S.staff.mini&&Math.random()<auI()?best:pick(l);
  mtAdd({q,i:R.fmt===2?2:1,t:x.t,s:x.s,au:1});ideas(c);if(R.app==='sa'&&libreE())show('sa')}
 /* ---------- Envy ---------- */
-function auPhoto(){const L=tl('photo'),r=Math.random(),q=r<auP()?3:r<auP()+.55?1.5:.3,s=selfieN(),f=picGain(q);S.film--;S.pics++;gain('en',f);const v=f+rel('photo');S.lastPic=now();
+function auPhoto(){const L=tl('photo'),r=Math.random(),q=r<auP()?3:r<1-auR()?1.5:.3,s=selfieN(),f=picGain(q)*AUPV;S.film--;S.pics++;gain('en',f);const v=f+rel('photo');S.lastPic=now();
  if(q>1&&S.cote<15+3.5*L)cote(q===3?3:1.2);S.posts.unshift({s,q,f:v,c:picn(s)});S.posts.length=Math.min(120,S.posts.length);
  if(R.app==='en'&&$('res')&&!R.sf){$('res').textContent=who('photo')+' : '+(q===3?'photo parfaite':q>1?'jolie photo':'photo floue')+' +'+fmt(v)}}
 /* ---------- Basement ---------- */
@@ -81,7 +83,7 @@ const GES={
  cousin:()=>'Poste sur Goldfish toutes les '+sec(auT('cousin')),
  stage:()=>'Poste sur Goldfish toutes les '+sec(auT('stage')),
  monteur:()=>S.staff.monteur>1?Math.min(MTEQ,S.staff.monteur)+' vidéos SkipAd à ta place':'Une vidéo SkipAd à ta place',
- photo:()=>'Prend des photos, '+pct(auP())+' parfaites',
+ photo:()=>'Prend des photos, en réussit '+pct(1-auR()),
  casting:()=>'Organise une collab toutes les '+sec(auT('casting')),
  mini:()=>'Choisit la bonne idée '+pct(auI())+' du temps',
  modo:()=>'Ramasse les dons toutes les '+sec(auT('modo')),
@@ -94,7 +96,7 @@ const GESL={
  cousin:'Poste sur Goldfish à ta place.',
  stage:'Poste sur Goldfish à ta place.',
  monteur:'Chacun monte une vidéo SkipAd à ta place. Les tiennes rapportent plus. 5 monteurs maximum.',
- photo:'Prend une photo sur Envy quand ton stockage est plein.',
+ photo:'Prend une photo sur Envy quand ton stockage est plein. Les tiennes rapportent plus.',
  casting:'Invite un créateur et organise la collab. Évite les créateurs risqués.',
  mini:'Choisit l’idée et la miniature des vidéos lancées par ton monteur.',
  modo:'Ramasse les dons pendant tes lives. Sans live, ses dons t’attendent.',
@@ -105,6 +107,6 @@ const GESL={
 /* ce qu'une formation change dans le geste : [nom, valeur selon le niveau] */
 const GESF={
  cousin:['Une vidéo toutes les',L=>sec(auT('cousin',L))],stage:['Une vidéo toutes les',L=>sec(auT('stage',L))],
- monteur:['Ses vidéos rapportent',L=>pct(auV(L))+(L===tl('monteur')?'':' des tiennes')],photo:['Photos parfaites',L=>pct(auP(L))],casting:['Une collab toutes les',L=>sec(auT('casting',L))],
+ monteur:['Ses vidéos rapportent',L=>pct(auV(L))+(L===tl('monteur')?'':' des tiennes')],photo:['Photos réussies',L=>pct(1-auR(L))],casting:['Une collab toutes les',L=>sec(auT('casting',L))],
  mini:['Bonne idée',L=>pct(auI(L))],modo:['Un don toutes les',L=>sec(auT('modo',L))],cm:['Répond en',L=>sec(auC(L))],agent:['Part du prix obtenue',L=>pct(auA(L))],
  ferme:['Jauge remplie en',L=>sec(100/auF(L))],algo:['Un coup de pouce toutes les',L=>sec(auT('algo',L))]};
