@@ -13,6 +13,7 @@ const auV=(L=tl('monteur'))=>.5+.06*L,                     /* part rapportée pa
  auP=(L=tl('photo'))=>.1+.05*L,                            /* chance d'une photo parfaite de Camille */
  auR=(L=tl('photo'))=>Math.max(.05,.5-.045*L),             /* chance qu'elle la rate : une sur deux au début, une sur vingt à la fin */
  AUPV=.75,                                                 /* ses photos rapportent moins que les tiennes, même parfaites */
+ AUCM=.75,                                                 /* une réponse du community manager rapporte moins que la tienne */
  auC=(L=tl('cm'))=>Math.max(45,240*.8**L),                 /* secondes avant que le community manager réponde */
  auA=(L=tl('agent'))=>.6+.03*L,auAt=(L=tl('agent'))=>Math.max(60,300*.85**L), /* part du prix, secondes avant de signer */
  auF=(L=tl('ferme'),n=S.staff.ferme||1)=>Math.min(12,(2.5+.8*L)*(1+.1*(n-1)));  /* jauge de Goldfish, en % par seconde */
@@ -58,7 +59,7 @@ const SIMPLE=new Set(['fan1','hate','jour','mini','mair','cire']);     /* le res
 const lu=m=>R.app==='gh'&&R.thread===m.id;
 const optL=m=>m.o.map(([g,z],i)=>({i,o:MK[m.k].o[g][z]}));
 function auRep(m,x,o,ctx){m.s=x.i;m.a=x.i;const t=talk(m);m.a=null;m.log=[{me:t.me,rep:t.rep}];finishTalk(m,o,ctx)}
-function auCm(m){const x=optL(m).filter(x=>x.o[1]>=0&&x.o[2]>=0&&!(x.o[3]<0)&&!x.o[5]).sort((a,b)=>b.o[2]+b.o[3]/10-a.o[2]-a.o[3]/10)[0];if(!x)return m.cm0=1;auRep(m,x,x.o,'Ton community manager a répondu à ta place.')}
+function auCm(m){const x=optL(m).filter(x=>x.o[1]>=0&&x.o[2]>=0&&!(x.o[3]<0)&&!x.o[5]).sort((a,b)=>b.o[2]+b.o[3]/10-a.o[2]-a.o[3]/10)[0];if(!x)return m.cm0=1;const o=[...x.o];for(const i of[1,3])if(o[i]>0)o[i]*=AUCM;auRep(m,x,o,'Ton community manager a répondu à ta place. Toi, tu aurais eu plus.')}
 function auAg(m){const c0=S.earned;if(CTR.has(m.k)){m.n=negNew(m);m.n.v*=auA();ctrStep(m,0)}else{const x=optL(m).filter(x=>x.o[1]>0&&x.o[2]>=-3&&!(x.o[3]<0)&&!x.o[5]).sort((a,b)=>b.o[1]-a.o[1])[0];if(!x)return m.cm0=1;const o=[...x.o];o[1]*=auA();auRep(m,x,o,'')}
  m.ctx='Signé par Agent Genhar. Il a gardé sa part.';notify('gh',MK[m.k].n+' : Genhar a signé','+'+eur(Math.max(0,S.earned-c0))+'. En négociant toi-même, tu aurais eu plus.')}
 const bonAd=m=>MK[m.k]?.ad&&m.a==null&&!m.n&&!m.nd&&!m.cm0&&!LOUCHE.has(m.k)&&!DLV[m.k]&&!/^(rv|vo|sa[A-Z]|ca[A-Z]|cb[A-Z])/.test(m.k);
@@ -100,7 +101,7 @@ const GESL={
  casting:'Invite un créateur et organise la collab. Évite les créateurs risqués.',
  mini:'Choisit l’idée et la miniature des vidéos lancées par ton monteur.',
  modo:'Ramasse les dons pendant tes lives. Sans live, ses dons t’attendent.',
- cm:'Répond aux commentaires, et aux messages simples de Ghosted si tu ne le fais pas.',
+ cm:'Répond aux commentaires, et aux messages simples de Ghosted si tu ne le fais pas. Tes réponses rapportent plus.',
  agent:'Signe les bons sponsos si tu ne réponds pas. Jamais les louches.',
  ferme:'Remplit toute seule la jauge ×2 de Goldfish.',
  algo:'Pousse l’appli qui est en tendance.'};

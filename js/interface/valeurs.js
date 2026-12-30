@@ -56,7 +56,7 @@ T.fsc=()=>!R.live?'':R.live.sp==='race'?(R.live.pos===1?'1er':R.live.pos+'e'):`$
 T.pjo=()=>{const P=pjc();return P?fmt(Math.min(S.peak,P.at))+' / '+fmt(P.at)+' abonnés':''};W.pjo=()=>{const P=pjc();return P?S.peak/P.at*100:0};
 T.qgf=()=>qs()?.j==='gf'?'🎂 Filme la fête de Mamie : '+qN()+' / '+qs().n:'';
 T.oprice=k=>S.off[k]<5?eur(offP(k)):'';
-T.vie=()=>S.sj?dur(Math.max(0,(S.sj.e-now())/1e3)):'';
+T.vie=()=>S.sj?mss(Math.max(0,(S.sj.e-now())/1e3)):'';
 T.hyp=()=>{const l=R.live;return!l?'':hyOn()?'HYPE TIME niveau '+l.hn+' · '+Math.ceil((l.hy-now())/1e3)+' s':l.hn?'Prochain Hype Time : niveau '+(l.hn+1):'Touche des emotes : Hype Time !'};W.hyp=()=>{const l=R.live;return!l?0:hyOn()?(l.hy-now())/HYS*100:l.hg||0};
 T.shoot=()=>S.shoot?dur(Math.max(0,(S.shoot.e-now())/1e3)):'';T.spec=()=>S.spec?dur(Math.max(0,(S.spec.e-now())/1e3)):'';T.defi=()=>S.defi?'Encore '+dur(Math.max(0,(S.defi.e-now())/1e3)):'';T.codc=()=>'+'+eur(cashB()*codeV());T.deal=k=>'+'+eur(cashB()*S.deal[k]);
 T.mon=p=>fmt(S.f[p])+' / '+fmt(MON[p])+' abonnés';W.mon=p=>S.f[p]/MON[p]*100;

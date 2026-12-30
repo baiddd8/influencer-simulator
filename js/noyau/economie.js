@@ -103,7 +103,7 @@ const dealV0=()=>Object.values(S.deal).reduce((a,x)=>a+x,0);
 const dealV=()=>dealV0()+Object.values(S.biz).reduce((a,x)=>a+x,0);
 const cashB=()=>PK.reduce((a,p)=>a+cashP(p),0);
 const cashR=()=>cashB()*(1+dealV()+codeV());
-const tapV=()=>(has('stage',5)?1.5:has('stage',3)?1.2:1)*(.5*1.4**S.gear.phone*glob()*buff('gf')+rateAll()*.075);
+const tapV=()=>(has('stage',5)?1.5:has('stage',3)?1.2:1)*(.5*1.4**S.gear.phone*glob()*buff('gf')+rateAll()*.1);
 const tapC=()=>!mon('gf')?0:.012+cashR()*.003;
 const price=(k,n=1)=>UNI[k]?SK[k][4]:k==='casting'?900*5**(S.staff.casting||0):Math.ceil(SK[k][4]*1.2**(S.staff[k]||0)*(1.2**n-1)/.2);
 /* format, durée s, abonnés mini, € mini */

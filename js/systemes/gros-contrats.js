@@ -39,7 +39,7 @@ function enzHook(m,lost){const z=S.enz,j=m.o[m.s][0],k=m.k;
  if(k==='enO'){z.lost+=lost;z.next=later(3,5);return}
  if(k==='enM'){if(j===2){z.next=later(4,6);z.no=1}else{z.st=5;z.next=later(1)}return}
  if(k==='enF'){z.f=ENF[j];enzShoot()}}
-function enzShoot(){const z=S.enz;if(S.collab||!z.f)return;S.collab={i:B,s:'humour',t:['ON SE DIT TOUT','LA GRANDE BATTLE DE BANANES','LE GRATIN DE LA PAIX'][ENF.indexOf(z.f)]||'ON SE DIT TOUT',ok:1,ch:bestCh('humour'),r:COLT,z:z.f};z.f=0;S.lastPost=now()}
+function enzShoot(){const z=S.enz;if(S.collab||!z.f)return;S.collab={h:S.home,i:B,s:'humour',t:['ON SE DIT TOUT','LA GRANDE BATTLE DE BANANES','LE GRATIN DE LA PAIX'][ENF.indexOf(z.f)]||'ON SE DIT TOUT',ok:1,ch:bestCh('humour'),r:COLT,z:z.f};z.f=0;S.lastPost=now()}
 function enzLeave(way){const z=S.enz;if(z.st)return;z.way=way;z.st=1;z.kept=way==='vire'?0:Math.max(z.kept,S.tr.cousin||0);S.staff.cousin=0;S.tr.cousin=0;S.ts.cousin=0;if(S.trn?.k==='cousin')S.trn=null;S.msgs=S.msgs.filter(m=>!(/^enA/.test(m.k)&&m.a==null));z.next=later(ENZ.lance);if(z.kept)notify('hu','Enzo est parti','Il te laisse ses notes : tes bonus de formation restent.')}
 const enzMsg=(k,x=0)=>{if(!S.msgs.some(m=>m.k===k&&m.a==null))push({k,x,o:shuffle([[0,0],[1,0],[2,0]])})};
 /* Banane Studio grandit très vite, toujours un peu plus haut que toi, jusqu'aux retrouvailles */

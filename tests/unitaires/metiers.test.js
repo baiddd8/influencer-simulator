@@ -123,3 +123,15 @@ test('les quatre profils du bilan se dessinent avec toutes les coupes', () => {
     for (const k of jeu('Object.keys(ART.PROFILS)'))
       assert.doesNotMatch(jeu(`ART.profil({...AV0,cheveux:'${c}'},'${k}')`), /undefined|NaN/);
 });
+
+test('un déménagement ne change pas le décor des vidéos déjà tournées', () => {
+  const jeu = chargerJeu();
+  jeu(partie(1e5, {}) + "S.home=1;mtAdd({i:1,t:'a',s:'humour'});startCol(0,'humour','c');S.home=3");
+  assert.equal(jeu('S.mt[0].h'), 1);
+  assert.equal(jeu('S.collab.h'), 1);
+  jeu('adopt(JSON.parse(JSON.stringify(S)))');
+  assert.equal(jeu('S.mt[0].h'), 1);
+  assert.equal(jeu('S.collab.h'), 1);
+  jeu('finish(S.mt[0],1)');
+  assert.equal(jeu('S.vlist[0].h'), 1);
+});
