@@ -159,19 +159,18 @@ test('après une pause : projets à zéro, sceptiques à convaincre et histoires
   assert.equal(jeu('S.staff.cousin'), 1);
 });
 
-test('match d’e-sport : la bonne tactique gagne toujours, et le résultat s’affiche avant la suite', () => {
+test('bras de fer : il faut taper vite, et c’est plus dur après une pause', () => {
   const jeu = chargerJeu();
-  jeu("S=DEF();S.name='t';S.av={...AV0};S.peak=1e8;S.pj.i=3;S.pj.s=PJ[3].st.findIndex(x=>x.m);show=notify=()=>{};pjInit();var M=S.pj.s");
-  const joue = f => jeu(`A.pjtac(${f});A.masuite()`);
-  joue('S.pj.h'); // même tactique : égalité
-  assert.deepEqual([...jeu('[S.pj.win,S.pj.los]')], [0, 0]);
-  joue('BATS[S.pj.h]'); joue('BATS[S.pj.h]');
-  assert.deepEqual([...jeu('[S.pj.win,S.pj.fi,S.pj.s===M]')], [2, 1, true]);
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.peak=1e8;S.pj.i=3;S.pj.s=PJ[3].st.findIndex(x=>x.m);show=notify=()=>{};pjInit();S.pj.q=2;var M=S.pj.s");
+  // joue une manche à `v` appuis par seconde
+  const manche = v => jeu(`R.tf={x:.5,t:0,n:0,run:1};for(let i=0,a=0;R.tf&&i<700;i++){a+=${v}/60;while(a>=1&&R.tf){a--;tfTap()}if(R.tf)tfPas(1/60)}A.masuite();[S.pj.win,S.pj.los,S.pj.fi]`);
+  const match = v => { jeu('S.pj.s=M;pjInit();S.pj.q=2'); let r; do r = [...manche(v)]; while (!r[2]); return r[0] > r[1]; };
+  assert.equal(match(3), false);
+  assert.equal(match(5.5), true);
   assert.match(jeu('maVue()'), /Victoire/);
   jeu('A.mafin()');
   assert.equal(jeu('S.pj.s===M+1'), true);
-  jeu('S.pj.s=M;pjInit()'); joue('BATS[BATS[S.pj.h]]'); joue('BATS[BATS[S.pj.h]]');
-  assert.match(jeu('maVue()'), /Défaite/);
-  jeu('A.mafin()');
-  assert.equal(jeu('S.pj.s===M-1'), true);
+  jeu('S.comN=1');
+  assert.equal(match(4.6), false);
+  assert.equal(match(7), true);
 });

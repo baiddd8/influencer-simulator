@@ -23,10 +23,6 @@ const A={
  pjstart(){if(S.pj.s>=0||!pjOpen())return;S.pj.s=0;S.pj.l='';pjInit();chime();show('pj',1)},
  pjpick(i){const x=pjs(),o=x?.o?.[+i];if(!o)return;const e=o[1],p=S.pj;p.a.push(+i);p.q+=e.q||0;p.r+=e.r||0;p.c*=e.c||1;p.w*=e.w||1;if(e.f)spread(fans()*e.f/100);if(e.k)karma(e.k,'Projet : '+o[0]);if(e.x)S.cash*=1-e.x;if(e.d&&!S.dirt.some(d=>d.w===e.d)){S.dirt.unshift({w:e.d,t:now()});S.dirt.length=Math.min(6,S.dirt.length)}if(e.z===1){delete S.deal.am;delete S.deal.cb}if(e.z===2)codeUp(1);beep(740,.08);pjNext(o[2],[p.s,+i]);const l=view.querySelector('.scr,.list');if(l)l.scrollTop=0;save()},
  pjpay(){if(!CAN.pjpay())return no();S.cash-=pjCost();chime();pjNext('Payé. Ton banquier a retiré ses lunettes.');save()},
- pjtac(i){const p=S.pj;i=+i;if(!pjs()?.m||p.vu||p.fi)return;const r=BATS[p.h]===i?1:p.h===i?2:0;r===1?p.win++:r===0&&p.los++;p.rs=[...(p.rs||[]),[i,p.h,r]].slice(-8);p.vu=1;beep(r===1?880:r?520:180,.2);show('pj');save()},
- /* après une manche : la suivante, ou le résultat du match */
- masuite(){const p=S.pj;if(!pjs()?.m||!p.vu)return;p.vu=0;if(p.win>=2||p.los>=2){p.fi=1;p.win>=2?chime():beep(160,.4)}else{const h=p.h;do p.h=Math.random()*3|0;while(p.h===h);p.hi=Math.random()*3|0}show('pj');save()},
- mafin(){const p=S.pj;if(!pjs()?.m||!p.fi)return;if(p.win>=2)pjNext('Vous êtes champions !');else{p.q++;p.s--;p.l='';p.fi=0;pjInit();show('pj')}save()},
  pjfin(){if(pjs()?.fin)pjEnd()},
  qbuy(i){const x=qs(),o=SHOP[x?.shop]?.o[+i];if(!o)return;const p=shopP(o);if(S.cash<p)return no('Pas assez d’argent pour ça.');S.cash-=p;S.q.v+=o[2];S.q.pc=(S.q.pc||'')+i;chime();notify('ho',o[0]+' : livré',o[3],'sa');qNext();if(R.app==='ho')show('ho')},
  qvid(){if(stuck())return;const x=qs();if(!x?.vid||S.shoot)return;const u=S.q.k==='tro'?.02:.03;S.shoot={k:'q',st:SETS[S.q.k]?S.q.k:undefined,t:x.vid,e:now()+6e4,f:Math.max(fans()*u,rateAll(0)*40),c:Math.max(40,cashR()*60)};S.lastPost=now();chime();show('sa')},
