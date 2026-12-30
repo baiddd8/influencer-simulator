@@ -383,7 +383,7 @@ test('Glaude fait s’affoler le bocal, publie une vidéo, et la canette accél�
   await page.waitForSelector('#canb', { timeout: 3000 });
   assert.match(await page.textContent('#canb span'), /^0:4\d$/);
   const [bh, bc] = [await page.locator('#homebar').boundingBox(), await page.locator('#canb').boundingBox()];
-  assert.ok(bh.y + bh.height <= bc.y + 1, 'le bouton rond est caché');
+  assert.ok(bc.y + bc.height <= bh.y + 1, 'la barre n’est pas au-dessus du bouton rond');
   /* Envy sous canette : un appui = une photo publiée */
   const n = await page.evaluate("(()=>{R.gl=null;document.getElementById('gla')?.remove();R.sf=null;S.film=3;R.etab='p';show('en');return S.posts.length})()");
   await page.locator('.obt').tap(); await page.waitForTimeout(260); await page.locator('.obt').tap();

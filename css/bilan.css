@@ -50,7 +50,6 @@
 @keyframes glpub{from{transform:scale(.8);opacity:0}}
 
 /* sur Goldfish, la barre de Glaude laisse voir la jauge et le bouton */
-#gla[data-app=gf] .glb{bottom:auto;top:calc(66px + var(--haut,0px))}
 /* la main à six doigts, sur une miniature ratée par l'IA */
 .th .iam{position:absolute!important;right:3%;bottom:-6%;width:34%!important;height:72%!important;left:auto}.glpub .th{position:relative}
 
@@ -59,13 +58,15 @@
 
 .bir .dev{display:grid;gap:8px;justify-items:center}.bir .dev b{font:900 26px/1.1 Rubik,sans-serif;color:#ffd23e}
 
-/* la barre de la canette : elle prend sa place en bas, les écrans remontent grâce à --bas */
-.phone.can{--bas:calc(102px + env(safe-area-inset-bottom)*.55)}
-.phone.can .homebar{height:42px;bottom:calc(60px + env(safe-area-inset-bottom)*.55)}
-#canb{position:absolute;z-index:44;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom)*.55);height:50px;display:grid;grid-template-columns:24px 1fr auto;gap:11px;align-items:center;background:#2b0d0d;color:#fff;border-radius:18px;padding:0 14px;pointer-events:none}
+/* les barres de la canette et de Glaude : toujours en bas, juste au-dessus du bouton rond.
+   Les écrans remontent grâce à --bas, donc rien n'est caché. --rond : la place du bouton rond */
+.phone{--rond:calc(42px + env(safe-area-inset-bottom)*.55)}
+.phone.can{--bas:calc(var(--rond) + 58px)}.phone.gl{--bas:calc(var(--rond) + 82px)}.phone.gl.can{--bas:calc(var(--rond) + 138px)}
+.phone:is(.can,.gl) .homebar{height:var(--rond)}
+#canb{position:absolute;z-index:44;left:12px;right:12px;bottom:calc(var(--rond) + 2px);height:50px;display:grid;grid-template-columns:24px 1fr auto;gap:11px;align-items:center;background:#2b0d0d;color:#fff;border-radius:18px;padding:0 14px;pointer-events:none}
 #canb svg{width:24px;height:40px}#canb p{margin:0;font-size:15px;line-height:1.2}#canb i{display:block;height:7px;border-radius:4px;background:#ffffff2e;overflow:hidden;margin-top:5px}#canb u{display:block;height:100%;border-radius:4px;background:#ffd23e;transition:width .25s linear}
 #canb span{font:900 20px Rubik,sans-serif;font-variant-numeric:tabular-nums}#canb.fin u{background:#ff5a4d}#canb.fin span{color:#ff9d93}
-.phone.can .glb{bottom:calc(66px + env(safe-area-inset-bottom,0px)*.55)}
+#gla .glb{bottom:calc(var(--rond) + 4px)}.phone.gl.can #canb{bottom:calc(var(--rond) + 82px)}
 
 /* la panne de Glaude */
 #glx{position:absolute;inset:0;z-index:58;background:#12081f;color:#ff5470;display:grid;align-content:center;justify-items:center;gap:2px;text-align:center}

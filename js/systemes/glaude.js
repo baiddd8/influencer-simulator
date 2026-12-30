@@ -90,9 +90,9 @@ async function glTape(sel,n,fait,ms=72){const g=R.gl,b=view.querySelector(sel),d
 /* barre orange, bocal, viral, cinq fois, à une vitesse qu'aucun pouce n'atteint */
 function glRafale(){const g=R.gl;R.tb=tbNeuf(1);let ph=-1;return glTape('.rec',400,i=>{if(!tbOn())return 1;if(R.tb.ph!==ph){ph=R.tb.ph;glDit(['Barre orange.','Le bocal s’affole. C’est moi.','C’est viral. C’est encore moi.'][ph])}
   const x=tbTap(11),v=tapV()*GLX*x,c=tapC()*GLX*x;gain('gf',v);earn(c,'gf');g.f+=v;g.c+=c;S.taps++;if(i%2===0)vuGf(v);paint();if(i%3===0){hop($('scene'));beep(440+x*70+i%9*25,.025)}},34)}
-/* sur Goldfish, sa barre passe en haut : le bouton reste visible */
-const glApp=()=>{const e=$('gla');if(e)e.dataset.app=R.app};
-async function glVa(k,t){const g=R.gl;if(R.app!=='home'){show('home',1);glApp();await attend(130)}if(R.gl!==g)return 0;glDit(t);if(!await glDoigt(`[data-a="open:${k}"]`))return 0;R.thread=null;if(k==='en')R.etab='p';show(k,1);glApp();await attend(210);return R.gl===g}
+/* sa barre a sa place au-dessus du bouton rond : les écrans remontent pendant la session */
+const glPlace=on_=>{phone.classList.toggle('gl',!!on_);dispatchEvent(new Event('resize'))};
+async function glVa(k,t){const g=R.gl;if(R.app!=='home'){show('home',1);await attend(130)}if(R.gl!==g)return 0;glDit(t);if(!await glDoigt(`[data-a="open:${k}"]`))return 0;R.thread=null;if(k==='en')R.etab='p';show(k,1);await attend(210);return R.gl===g}
 /* ce qu'il sait faire, appli par appli. Tout compte pour de vrai */
 const GLF={
  async gf(){if(!await glVa('gf','Je poste. Beaucoup.'))return;if(glRate()){for(let i=0;i<5&&R.gl;i++)await glDoigt('.low .qui');await glAie('J’ai liké ta propre vidéo. Cinq fois.');if(!R.gl)return}await glRafale()},
@@ -144,13 +144,13 @@ const GLF={
  async ev(){if(!on('ev')||!await glVa('ev','Je visite des maisons. J’aime les murs.'))return;await attend(600)}};
 
 /* ---------- la session ---------- */
-async function glLance(){const g=R.gl={t0:now(),f:0,c:0,k:0};R.q=[];hideN();const e=document.createElement('div');e.id='gla';e.innerHTML=`<div class="glb">${glTete(1)}<p><b id="glt">Laisse-moi faire.</b><i><u id="glu" style="animation:none;width:0;transition:width .8s"></u></i></p><button data-a="glstop">Stop</button></div><div id="gld"></div>`;phone.append(e);chime();await attend(900);
+async function glLance(){const g=R.gl={t0:now(),f:0,c:0,k:0};R.q=[];hideN();const e=document.createElement('div');e.id='gla';e.innerHTML=`<div class="glb">${glTete(1)}<p><b id="glt">Laisse-moi faire.</b><i><u id="glu" style="animation:none;width:0;transition:width .8s"></u></i></p><button data-a="glstop">Stop</button></div><div id="gld"></div>`;phone.append(e);glPlace(1);chime();await attend(900);
  /* d'abord le travail, dans l'ordre. Entre deux, de temps en temps, une bêtise sur Ratio ou Ghosted. Et sans chance, il passe par Humbled */
  S.buffs.push({k:'gl',p:'*',m:GLBUFF,e:now()+12e4});
  const be=()=>Math.random()<.65?[pick(['ra','gh'])]:[],ch=R.glR??GLR,l=['gf','sa',...be(),'en','ba',pick(['ra','gh']),...((R.glH??Math.random())<.04+(ch-GLR)*.6?['hu']:[])];
  for(let i=0;i<l.length&&R.gl===g&&!g.stop;i++){const u=$('glu');if(u)u.style.width=(i+.6)/l.length*100+'%';await GLF[l[i]]();await attend(60)}
  if(R.gl===g)glPlante()}
-async function glPlante(){const g=R.gl;g.fin=1;R.gl=null;R.tb=null;S.buffs=S.buffs.filter(b=>b.k!=='gl');$('gla')?.remove();if(R.live?.gl)endLive();
+async function glPlante(){const g=R.gl;g.fin=1;R.gl=null;R.tb=null;S.buffs=S.buffs.filter(b=>b.k!=='gl');$('gla')?.remove();glPlace(0);if(R.live?.gl)endLive();
  const n=fresh('gln',glNul),bilan=[['pos','+'+fmt(g.f)+' abonnés'],...(g.c>=1?[['pos','+'+eur(g.c)]]:[]),...(g.ko?[['neg',g.ko+' raté'+(g.ko>1?'s':'')]]:[]),...(g.vire?[['neg',g.vire+' s’en va']]:[])];
  if(Math.random()>=(R.glR??GLR)){show('home',1);chime();sheet(`<div class="glr">${glTete()}<div><h2>C’est fait !</h2><p>Aucune bêtise. Enfin, il a ${n}.</p></div></div>${tchips(bilan)}<button class="btn big" data-a="shut">Reprendre mon téléphone</button>`);return save()}
  /* la casserole est choisie tout de suite : fermer le jeu ne l'efface pas */
