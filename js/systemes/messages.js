@@ -68,7 +68,7 @@ function finishTalk(m,o,ctx){const F0=fans(),ad=MK[m.k].ad,n=MK[m.k].n,fx=effect
  if(o[2])karma(o[2],'« '+o[0]+' » à '+n);
  if(o[5]&&!S.dirt.some(x=>x.w===o[5])){S.dirt.unshift({w:o[5],t:now()});S.dirt.length=Math.min(6,S.dirt.length)}
  for(const x of o[6]||''){if(x==='L')S.mood.L=now()+18e4;if(x==='F'){S.mood.F=now()+6e5;S.mood.P=0}if(x==='P'){S.mood.P=now()+6e5;S.mood.F=0}if(x==='R'||x==='N')S.later.push({k:m.k,t:x,at:now()+rnd(5,9)*6e4});if(x==='C'&&open_('en'))cote(12);EXT[x]&&fx.push(EXT[x][1])}
- if(ad&&c>0){S.bil.P++;S.ads.push(now());if(adsN()>=(has('agent',10)?4:3)){const z=lose(.5*lossM());karma(-3,'Overdose de pubs');fx.push('overdose de pubs : −'+fmt(z)+' abonnés, −3 karma')}}
+ if(c>0&&!S.sw)S.sw=swDe(m.k);if(ad&&c>0){S.bil.P++;S.ads.push(now());if(adsN()>=(has('agent',10)?4:3)){const z=lose(.5*lossM());karma(-3,'Overdose de pubs');fx.push('overdose de pubs : −'+fmt(z)+' abonnés, −3 karma')}}
  if(m.log)m.ctx=ctx||'';m.fx=fx.join(' · ');if(/^en[A-Z]/.test(m.k))enzHook(m,lost);if(m.k==='vpn')S.vno=c>0?0:S.vno+1;HK[m.k]?.(m,m.o[m.s][0],c)}
 function negStep(m,a){const n=m.n,V=VOX[m.k],o0=MK[m.k].o[0][0],x=actX(n,a),T=(rep)=>m.log.push({me:say(a),rep});n.t++;
  if(a==='sign'){T(V[5]);return finishTalk(m,['Contrat signé',n.v,n.k,0,'',n.d?o0[5]:undefined,n.x],o0[4])}

@@ -26,7 +26,7 @@ S.buffs=S.buffs.filter(b=>b.e>n);
  while(S.plq<PLQ.length&&S.peak>=PLQ[S.plq][0]){const p=PLQ[S.plq++];chime();if(S.plq>2)S.news=2;if(!R.live)sheet(`<div class="conf">${mk(28,i=>`<i style="left:${i*3.6}%;background:${pick(['#ffd23e','#e8553d','#2fa7c4','#ff4f6d'])};animation-delay:${rnd(0,.9).toFixed(2)}s"></i>`)}</div><h2>${fmt(p[0])} abonnés !</h2><svg class="big-p" viewBox="-1 -1 28 42" aria-hidden="true">${plaque(S.plq-1)}</svg><p><b>${p[1]}</b> est à toi. Tes revenus gagnent 3 %, pour toujours.</p><button class="btn big" data-a="shut">Je la mérite</button>`);else notify('ev',p[1],'Nouvelle récompense : +3 % de revenus, pour toujours.')}
  {const x=S.later.findIndex(q=>q.at<=n);if(x>=0&&!S.crisis){const q=S.later.splice(x,1)[0],w=MK[q.k].n;if(q.t==='R'){if(Math.random()<.75){const v=Math.max(20,cashR()*110);earn(v);chime();notify('gh',w+' s’en souvient','Ils reviennent avec un vrai contrat : +'+eur(v))}else notify('gh',w,'Finalement, ils n’ont pas donné suite.')}else{const v=Math.min(S.cash,Math.max(30,cashR()*170));S.cash-=v;notify('gh',w,'Le délai est passé, avec des intérêts : −'+eur(v))}}}
  if(S.name&&serTick())notify('va',...serT());
- if(S.name&&R.app!=='bi'){biTick();exTick();storyTick(n);pjTick(n);qTick(n);apTick(n);stuTick(n);echTick(n);vqTick(n);ctTick(n);vieTick(n)}if(dt<=90){conTick(n,dt);ignTick(dt)}if(S.name&&n-(R.born||n)>4e3)enzTick(n);if(S.enz.st===2&&CR[B].f>fans()*1.02){S.enz.st=3;enzMsg('enO')}
+ if(S.name&&R.app!=='bi'){biTick();exTick();habTick();storyTick(n);pjTick(n);rsTick(dt);qTick(n);apTick(n);stuTick(n);echTick(n);vqTick(n);ctTick(n);vieTick(n)}if(dt<=90){conTick(n,dt);ignTick(dt)}if(S.name&&n-(R.born||n)>4e3)enzTick(n);if(S.enz.st===2&&CR[B].f>fans()*1.02){S.enz.st=3;enzMsg('enO')}
  if(S.trn&&dt<=90){S.trn.r-=dt;if(S.trn.r<=0)trEnd()}
  if(dt<=90){drTick(dt,n);hzTick(dt)}
  if(!(R.cfT>n)){if(R.cfT){drift();ranks()}else ranks(1);R.cfT=n+2e4}
@@ -48,6 +48,9 @@ S.buffs=S.buffs.filter(b=>b.e>n);
   if(n>l.e)endLive()}
  if(n>saveT){saveT=n+5000;save()}paint()}
 function save(){S.t=now();try{localStorage.setItem('influsim2',JSON.stringify(S))}catch{}}
+/* le bilan gardé d'une partie précédente : nombres et réponses courtes seulement */
+function recOk(r){if(!r||typeof r!=='object'||!r.f||!r.bil?.t)return null;const net=(x,p=0)=>typeof x==='number'?(isFinite(x)?x:0):typeof x==='string'?clean(x).slice(0,40):x&&typeof x==='object'&&p<4?(Array.isArray(x)?x.slice(0,40).map(y=>net(y,p+1)):Object.fromEntries(Object.entries(x).slice(0,400).filter(([k])=>/^[\w]{1,20}$/.test(k)).map(([k,y])=>[k,net(y,p+1)]))):x===true?1:null;
+ const o=net(r);o.av=avOk(r.av)||{...AV0};o.name=String(r.name||'').slice(0,18);return o}
 const clean2=x=>x==null?null:String(x).slice(0,900).replaceAll('Bastos','Lolo').replaceAll('BASTOS','LOLO').replace(/<(?!\/?b>|br>)/g,'');
 const clean=x=>String(x||'').slice(0,240).replace(/[<>]/g,'');
 /* reprend une conversation en cours ; si elle n'est plus valable, elle repart du début */
@@ -58,7 +61,7 @@ function adopt(d){
  /* anciennes parties : les créateurs ont changé, on garde seulement Banane Studio */
  if(d&&!d.v7&&d.gv){d={...d};for(const q of['cf','cg','hot','ab','ccd'])d[q]=d[q]?.[13]!=null?{13:d[q][13]}:{};d.sched=[];d.assoc=null;if(d.collab&&+d.collab.i!==13)d.collab=null;d.msgs=(d.msgs||[]).filter(m=>m.k!=='inv'||+m.c===13);d.vlist=(d.vlist||[]).map(v=>+v.d===13?v:{...v,d:undefined});d.lt={}}
 const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(typeof b[k]==='number')b[k]=num(d[k],b[k])}
- b.av=avOk(d.av);b.ex=[...new Set(Array.isArray(d.ex)?d.ex:[])].filter(k=>ART.SIGNE[k]);b.name=String(d.name||'').slice(0,18);for(const k of['f','gear'])for(const q in b[k])b[k][q]=num(d[k]?.[q],0);for(const s of STAFF)if(num(d.staff?.[s[0]],0))b.staff[s[0]]=Math.floor(num(d.staff[s[0]],0));
+ b.av=avOk(d.av);b.hab=(Array.isArray(d.hab)?d.hab:[]).filter(k=>HABX[k]);b.sw=ART.LOGOS[d.sw]?d.sw:'';b.rec=recOk(d.rec);if(d.resto){const r=d.resto;b.resto={st:Math.min(3,num(r.st,0)|0),d:num(r.d,0),n:num(r.n,0)|0,q:num(r.q,0),nx:num(r.nx,300),cr:RSC[r.cr?.k]?{k:+r.cr.k,r:num(r.cr.r,RS_T),c:num(r.cr.c,500),al:r.cr.al?1:0,h:r.cr.h?1:0}:null}}b.ex=[...new Set(Array.isArray(d.ex)?d.ex:[])].filter(k=>ART.SIGNE[k]);b.name=String(d.name||'').slice(0,18);for(const k of['f','gear'])for(const q in b[k])b[k][q]=num(d[k]?.[q],0);for(const s of STAFF)if(num(d.staff?.[s[0]],0))b.staff[s[0]]=Math.floor(num(d.staff[s[0]],0));
  for(const q in b.gear)b.gear[q]=Math.min(5,Math.floor(b.gear[q]));b.home=Math.min(5,Math.floor(b.home));b.karma=Math.min(100,b.karma);for(const s of STAFF){const k=s[0];if(num(d.pot?.[k],0))b.pot[k]=num(d.pot[k],0);if(d.nomo?.[k])b.nomo[k]=1}
  const has=a=>MSG.some(m=>m.o.some(g=>g.some(o=>o[5]===a)));
  b.dirt=(d.dirt||[]).filter(x=>has(x.w)).map(x=>({w:x.w,t:num(x.t,0)})).slice(0,6);

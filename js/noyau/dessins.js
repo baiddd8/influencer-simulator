@@ -23,7 +23,9 @@ const icon=k=>`<svg viewBox="0 0 60 60" aria-hidden="true">${IC[k]}</svg>`;
 /* ---------- les personnages : le tien (S.av, choisi au début) et tous les autres ----------
  Les vrais dessins sont dans js/dessin. Ici, on choisit seulement qui montrer, et avec quelle tête. */
 const AV0={cheveux:'casquette',habit:'hoodie',coul:0,peau:1,lunettes:0,boucles:0,soleil:1};
-const av=()=>S.av||AV0,clr=()=>av().coul;
+/* le sweat de marque prend la couleur et le logo du premier sponsor */
+let swK='',swV=null;const swT=()=>{if(swK!==S.sw)swV=ART.sweatMarque(swK=S.sw);return swV};
+const av=()=>S.av?.habit==='marque'&&S.sw?{...S.av,tenue:swT()}:S.av||AV0,clr=()=>av().coul;
 /* créateur n° i -> son dessin */
 const CRK=['papy','piscine','chouquette','sympa','maxi','lola','clavier','biceps','leo','pif','frerot','presse','oeuf','banane','zero','fourchette','docw','billet','retraite'];
 /* têtes possibles : 0 blasé, 1 à fond, 2 choqué, 3 en larmes, 4 furieux, 5 malin, 6 content, 7 duck face, ou le nom d'un influenceur dépassé */

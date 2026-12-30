@@ -118,3 +118,31 @@ test('le bilan : la personnalité suit la façon de jouer, et la pause repart de
   assert.ok(jeu('S.com') >= 1 && jeu('S.av.cheveux') && jeu('S.sj.t'));
   assert.equal(jeu('S.feed.length'), 2);
 });
+
+test('restaurant : de mauvais choix le ferment tout de suite, sinon il faut payer chaque crise à temps', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';S.peak=1e6;S.f.gf=1e6;S.mon.gf=1;S.pj.i=2;notify=show=sheet=()=>{};R.toi=now();rsDebut(1)");
+  assert.equal(jeu('rsOuvre()'), false);
+  jeu('rsDebut(3);S.biz.resto=.15;S.cash=1e12;for(let i=0;i<500;i++)rsTick(1)');
+  assert.ok(jeu('S.resto.cr.c') > 0);
+  jeu('A.rspay()');
+  assert.equal(jeu('S.resto.n'), 1);
+  jeu('S.resto.nx=1;S.cash=0;for(let i=0;i<610;i++)rsTick(1)');
+  assert.deepEqual([...jeu('[S.resto.st,rF(),S.biz.resto==null]')], [2, true, true]);
+  jeu('rsDebut(3);S.cash=1e15;for(let i=0;i<20000&&S.resto.st===1;i++){rsTick(1);if(S.resto.cr)A.rspay()}');
+  assert.equal(jeu('S.resto.st'), 3);
+});
+
+test('le dernier bilan se revoit après une pause', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.f.gf=3e6;S.peak=3e6;S.play=9000;hideN=show=notify=()=>{};A.leave2();R.biV=1");
+  assert.match(jeu('biAvec(biPages)[0][2]'), /3\sM/);
+  assert.equal(jeu('fans()'), 0);
+});
+
+test('chaque marque a son sweat, et les tenues se débloquent', () => {
+  const jeu = chargerJeu();
+  for (const k of jeu('Object.keys(ART.LOGOS)')) assert.doesNotMatch(jeu(`S.av={...AV0,habit:'marque'};S.sw='${k}';ART.dessin(av(),{})`), /undefined|NaN/);
+  jeu("S=DEF();S.name='t';S.peak=2e6;S.comN=1;notify=()=>{};habTick()");
+  assert.deepEqual([...jeu('S.hab')].sort(), ['costume', 'gris', 'survet']);
+});

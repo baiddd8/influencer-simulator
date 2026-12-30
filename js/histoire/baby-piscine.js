@@ -1,7 +1,7 @@
 /* ========== BABY PISCINE : spotted, photos volées et gros PLOUF ========== */
 /* les photos volées : floues, avec un cercle rouge autour de ce qu'il faut voir */
 /* c'est vraiment toi sur les photos (pull '#e8553d'), ou quelqu'un d'autre */
-const tete=(x,y,h='#3a221b',c='#2fa7c4',k=1)=>{const t=c==='#e8553d',o=t?{...av(),...(k<1?{tenue:{...ART.HABITS[av().habit][1],p:ART.HABITS.piscine[1].p}}:{})}:0;return enPied(t?ART.interieur(ART.dessin(o,{fond:0,bouche:k<1?2:0})):figure(c==='#e0559b'?'nadege':c==='#ffd23e'?'chouquette':'mamie'),x,y+40,54)};
+const tete=(x,y,h='#3a221b',c='#2fa7c4',k=1)=>{const t=c==='#e8553d',o=t?{...av(),...(k<1?{tenue:{...(av().tenue||ART.HABITS[av().habit][1]),p:ART.HABITS.piscine[1].p}}:{})}:0;return enPied(t?ART.interieur(ART.dessin(o,{fond:0,bouche:k<1?2:0})):figure(c==='#e0559b'?'nadege':c==='#ffd23e'?'chouquette':'mamie'),x,y+40,54)};
 const nuit='<rect width="100" height="62" fill="#243250"/><path d="M0 44h100v18H0z" fill="#39496b"/>',jour='<rect width="100" height="62" fill="#a9d5e8"/><path d="M0 44h100v18H0z" fill="#c9c2b0"/>';
 const SPOT=()=>[
  [nuit+'<path d="M20 8h60v6H20z" fill="#ffb02e"/><path d="M24 14h52v22H24z" fill="#ffcf7a" opacity=".5"/>'+tete(38,26,'#3a221b','#e8553d')+tete(64,26,'#a8532c','#e0559b')+'<path d="M40 46h22v3H40zM50 49h3v12h-3z" fill="#fff"/><path d="M49 34h5v12h-5z" fill="#ff8a3d"/><path d="M50 34l-5-7M53 34l5-7" stroke="#fff" stroke-width="1.500"/>',51,34,15],
@@ -58,6 +58,6 @@ BP('bpZ',['Bébé, c’est la CATASTROPHE. Quelqu’un M’A spotté. {ph6}Dans 
  [['Je leur dis que tu cherchais ton chat','J’ai pas de chat. …J’AI UN CHAT, MAINTENANT. Merci bébé.'],['SPOTTED 📸 C’était moi.','TOI ?! …Je suis tellement fier.'],['Respire. Tu réagis, ou je poste ?','Oh. OH. C’est ÇA que ça fait ?!']]);
 /* chaque histoire n'arrive qu'une fois */
 const bp1=(k,c)=>()=>!S.lt[k]&&!hot(1)&&c();
-Object.assign(STORY,{bpS:[1,bp1('bpS',()=>S.peak>=6e3)],bpT:[1,bp1('bpT',()=>S.peak>=2e4&&S.lt.bpS)],bpG:[1,bp1('bpG',()=>S.peak>=5e4&&S.lt.bpS),1],bpE:[1,bp1('bpE',()=>esp()&&S.peak>=3e4&&S.lt.bpS)],bpM:[1,bp1('bpM',()=>S.peak>=15e4)],bpF:[1,bp1('bpF',()=>S.peak>=4e5&&S.lt.bpG)],bpD:[1,bp1('bpD',()=>S.home>=2&&S.lt.bpS)],bpR:[1,bp1('bpR',()=>S.pj.i>=2),1],bpZ:[1,bp1('bpZ',()=>S.peak>=4e6&&S.lt.bpF)]});
+Object.assign(STORY,{bpS:[1,bp1('bpS',()=>S.peak>=6e3)],bpT:[1,bp1('bpT',()=>S.peak>=2e4&&S.lt.bpS)],bpG:[1,bp1('bpG',()=>S.peak>=5e4&&S.lt.bpS),1],bpE:[1,bp1('bpE',()=>esp()&&S.peak>=3e4&&S.lt.bpS)],bpM:[1,bp1('bpM',()=>S.peak>=15e4)],bpF:[1,bp1('bpF',()=>S.peak>=4e5&&S.lt.bpG)],bpD:[1,bp1('bpD',()=>S.home>=2&&S.lt.bpS)],bpR:[1,bp1('bpR',()=>rF()),1],bpZ:[1,bp1('bpZ',()=>S.peak>=4e6&&S.lt.bpF)]});
 /* tourner avec lui a un prix : il raconte tout */
 AFT[1]=()=>{const f=fans()*.012;spread(f);karma(-2,'Coulisses racontées par Baby Piscine');notify('gh','Baby Piscine a tout raconté','PLOUF. +'+fmt(f)+' curieux, −2 karma, et une photo de tes chaussettes.')};

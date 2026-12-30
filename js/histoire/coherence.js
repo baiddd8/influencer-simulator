@@ -35,7 +35,7 @@ const CX=[
  [()=>S.pj.i===0&&S.pj.s>=0,['J’écris un livre. Page 1. Depuis mardi.','POV : tu cherches un synonyme de « voilà »','L’écrivain au travail (il mange des chips)']],
  [()=>S.pj.i===1&&S.pj.s<0,['Mon livre cale une table. Fierté.','Un prof a lu mon livre à voix haute. Pardon à la classe.']],
  [()=>S.pj.i===1&&S.pj.s>=0,['J’ouvre un resto. Oui, je sais.','Je teste 40 burgers. Au 12e, j’ai vu la lumière.','Visite du resto : ici la salle, ici l’odeur']],
- [()=>S.pj.i===2,['Mon resto a fermé, voici le néon','Il me reste 4 000 serviettes, des idées ?']],
+ [()=>S.pj.i===2&&rF(),['Mon resto a fermé, voici le néon','Il me reste 4 000 serviettes, des idées ?']],
  [()=>S.pj.i===2&&S.pj.s>=0||S.pj.i===3&&S.pj.s<0,['Je pose mon produit dans des endroits. Partie 31.','Mon produit est en rayon entre les éponges et les piles']],
  [()=>S.pj.i===3&&S.pj.s>=0,['J’entraîne mon équipe. Elle m’a battu en 4 secondes.','Maillot officiel. Il manque les manches.']],
  [()=>S.pj.i>3,['Je lustre la coupe. Capitaine Clavier regarde.']],
@@ -61,7 +61,7 @@ PS('ftC',10,['Mec. En live on m’a demandé qui est réglo dans ce milieu. J’
 MK.paA.x.push('Bon. Tu m’as écrit {sol} fois. Je les ai toutes gardées, dans un dossier qui s’appelle « gentil ». Cette fois, c’est moi qui demande, et ça me ferait vraiment kiffer : tu viens tourner avec moi ?','Tu m’as beaucoup sollicité, et j’ai beaucoup refusé. Poliment, mais quand même. Là j’ai enfin LA bonne idée, et elle ne marche qu’avec toi. Ça me ferait vraiment plaisir. Tu viens ?');
 const XS={paA:()=>{if((S.pr.sol||0)>=2){S.pr.sk=S.pr.sol;S.pr.sol=0;return S.pr.sk>=3?3:4}return null}};
 /* ---------- tes proches réagissent à ce que tu fais ---------- */
-const EVW={H:()=>S.home>=1,L:()=>S.pj.i>=1,R:()=>S.pj.i>=2,M:()=>S.pj.i>=3,E:()=>S.enz.st>=1};
+const EVW={H:()=>S.home>=1,L:()=>S.pj.i>=1,R:()=>rF(),M:()=>S.pj.i>=3,E:()=>S.enz.st>=1};
 const evS=k=>S.ev[k]||(EVW[k]?.()?1:0),evD=k=>()=>{S.ev[k]=2};
 const MAM=(k,x,o,say,f)=>QM(k,'Maman','#c2477f',x,o,say,f);
 MAM('vH1',['Ta chambre est vide. J’ai laissé le poster. J’ai aussi laissé ton assiette sur la table, par habitude. Tu manges, là-bas ?'],[['L’inviter à visiter',0,6,0,'Elle est venue avec un balai, des rideaux et trois jours de repas.'],['Dire que tu manges très bien',0,1,0,'Elle a entendu le micro-ondes derrière toi.'],['Filmer ta chambre vide',0,-2,20,'« J’AI QUITTÉ LE NID ». Maman a commenté « reviens ».']],[['Viens voir ! Il y a une fenêtre !','UNE FENÊTRE ! J’apporte des rideaux.'],['Oui oui, je mange très bien','Des pâtes ne sont pas « très bien ».'],['Je peux filmer la chambre ?','Oui, mais laisse-moi passer l’aspirateur.']],evD('H'));

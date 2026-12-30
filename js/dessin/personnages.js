@@ -250,6 +250,28 @@ EQ('joueur1','Joueur',4,{cheveux:'clavier',peau:'#f0c9a6',coul:['#fff','#2f6fe0'
 EQ('joueur2','Joueuse',5,{cheveux:'couettes',peau:'#c98a62',coul:['#fff','#2f6fe0','#2b2b33','#ffd23e','#e08a3c','#dfe4ec'],tenue:PERSOS.clavier.o.tenue});
 EQ('client','Une cliente',2,{cheveux:'lola',peau:'#f7cdb0',coul:['#fff','#4b6a8c','#5d8fd0','#ffd23e','#e08a3c','#ffc93c'],tenue:ten(PANT('W'),BASKET('W','T'),SWEAT())});
 SIGNE.oeuf={n:'Rien',m:J.large,y:D('M212 232H212.1','N',26),b:[],s:[]};
+/* ================= LES TENUES À DÉBLOQUER ================= */
+/* remplace les couleurs du joueur par des couleurs fixes dans une tenue */
+const teint=(l,c)=>Array.isArray(l)?l.map((x,i)=>i===1&&typeof x==='string'&&c[x]&&typeof l[0]==='string'?c[x]:teint(x,c)):l&&typeof l==='object'?Object.fromEntries(Object.entries(l).map(([k,v])=>[k,k==='c'&&c[v]?c[v]:teint(v,c)])):l;
+/* les logos des marques, sur la poitrine */
+const LOGOS={
+ card:['#c62828',[['M314 402L264 454H292L282 496L338 438H308Z','#ffffff',F_]]],
+ frig:['#2e7d5b',[['M278 424H322L300 496Z','#ff8a2e',F_],['M300 424C282 416 284 402 294 398C299 402 300 408 300 412C300 408 301 402 306 398C316 402 318 416 300 424Z','#a5e07a',F_]]],
+ vpn:['#2b3a67',[['M250 448C276 412 324 412 350 448C324 484 276 484 250 448Z','#ffffff',F_],[ov(300,448,16),'#2fa7c4',F_],[ov(300,448,5),'plat','#17171d']]],
+ form:['#0b6e78',[['M300 404L344 448H318V492H282V448H256Z','#ffd23e',F_]]],
+ land:['#5f8f3a',[['M272 412L288 420C294 428 306 428 312 420L328 412L350 434L332 450V490H268V450L250 434Z','#ffffff',F_]]],
+ mob:['#7a2e1f',[['M256 424L280 448L300 410L320 448L344 424L336 488H264Z','#ffd23e',F_]]],
+ rug:['#6b4bd8',[[ov(300,448,40),'#ffd23e',F_],[ov(300,448,26),'#ffb02e',F_]]],
+ casi:['#8a1538',[['M264 412H336V484H264Z','#ffffff',F_],...[[282,430],[318,430],[300,448],[282,466],[318,466]].map(([x,y])=>[ov(x,y,6),'plat','#8a1538'])]],
+ sav:['#5a8f7b',[[ov(286,458,30),'#d9f5ff',F_],[ov(328,430,18),'#d9f5ff',F_],[ov(328,476,11),'#d9f5ff',F_]]],
+ luxe:['#24262e',[['M262 430L280 410H320L338 430L300 490Z','#ffd23e',F_],['M262 430H338','N',F_]]],
+ am:['#e58fb0',[['M300 402C322 434 336 450 336 466C336 484 320 494 300 494C280 494 264 484 264 466C264 450 278 434 300 402Z','#ffffff',F_]]]};
+const sweatMarque=k=>{const[c,l]=LOGOS[k]||LOGOS.card,t=teint(ten(PANT('#2b2b33'),BASKET('#2b2b33',c),SWEAT()),{T:c,t:fonce(c),B:'#2b2b33'});return{...t,t:[t.t[0],...l,...t.t.slice(1)]}};
+HABITS.survet=['Survêtement',{...PERSOS.chouquette.o.tenue}];
+HABITS.marque=['Sweat de marque',sweatMarque('card')];
+HABITS.costume=['Costume',teint(ten(PANT('#17181b',...PLIS),VILLE('#17181b','#5a5f6b'),COSTUME('#17181b')),{T:'#2b2d36',B:'#2b2d36',A:'#c4242f'})];
+HABITS.gris=['Pull gris',teint(ten(PANT('#8b909b'),BASKET('#8b909b','#a3a7b0'),SWEAT()),{T:'#a3a7b0',B:'#5b5f69'})];
+HABITS.dore=['Costume doré',teint(ten(PANT('#ffe9a0',...PLIS),VILLE('#ffe9a0','#d99a00'),COSTUME('#e5a900','#17181b')),{T:'#ffcf3d',B:'#ffcf3d'})];
 /* ================= LES QUATRE PROFILS DU BILAN =================
  Le joueur garde sa coupe, sa peau, ses cheveux et ses lunettes ; le profil apporte la couleur, la tenue et l'accessoire. */
 /* un objet tenu se dessine avant la main : le poing passe devant */
@@ -283,4 +305,4 @@ const profil=(o,k,x={})=>{const p=PROFILS[k],b=COUL[o.coul]||o.coul,nom='profil_
  /* un béret prend la place de la casquette ou du bonnet, jamais des cheveux */
  let cheveux=o.cheveux;if(p.chapeau){CHEVEUX[nom]=['',{...h,f:[...(o.cheveux==='casquette'?h.f.slice(0,2):o.cheveux==='bonnet'?[]:h.f),...p.chapeau]}];cheveux=nom}
  return dessin({...o,cheveux,coul:[p.f,p.c[0],p.c[1],b[3],b[4],p.c[2]],tenue:p.tenue,fond:p.fond,plus:p.plus},{vb:VUE,bouche:p.e,...x})};
-return{PT,M,D,ov,pt,bl,LU,RO,re,etoile,mel,dessin,perso,PERSOS,SIGNE,EMO,COUL,PEAU,CHEVEUX,HABITS,ACC,ORDRE,VUE,PROFILS,profil}})();
+return{PT,M,D,ov,pt,bl,LU,RO,re,etoile,mel,dessin,perso,PERSOS,SIGNE,EMO,COUL,PEAU,CHEVEUX,HABITS,ACC,ORDRE,VUE,PROFILS,profil,LOGOS,sweatMarque}})();

@@ -1,4 +1,5 @@
 dist/
+rapport/
 .DS_Store
 node_modules/
 /s[0-9][0-9].png

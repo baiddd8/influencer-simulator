@@ -17,7 +17,7 @@ const EMO={
  chat:['ton chat',()=>!!S.cat,()=>ART.photoChat(4,clr(),CHATS[(S.cat||1)-1],'#ffd9c2')],
  dodo:['ton chat qui dort',()=>!!S.cat,()=>ART.photoChat(5,clr(),CHATS[(S.cat||1)-1],'#cfe3ea')],
  livre:['ton livre',()=>S.pj.i>=1,()=>bx('#f3d9c5',`<g transform="translate(10 10) scale(.8)">${PROPS.livre()}</g>`)],
- ferme:['le restaurant fermé',()=>S.pj.i>=2,()=>bx('#17202b','<rect x="6" y="28" width="88" height="44" rx="8" fill="none" stroke="#ff3b5c" stroke-width="5"/><text x="50" y="58" font-family="Rubik,sans-serif" font-size="21" font-weight="900" text-anchor="middle" fill="#ff3b5c">FERMÉ</text><path d="M30 28L44 8M70 28L56 8" stroke="#8b929c" stroke-width="3"/>')],
+ ferme:['le restaurant fermé',()=>rF(),()=>bx('#17202b','<rect x="6" y="28" width="88" height="44" rx="8" fill="none" stroke="#ff3b5c" stroke-width="5"/><text x="50" y="58" font-family="Rubik,sans-serif" font-size="21" font-weight="900" text-anchor="middle" fill="#ff3b5c">FERMÉ</text><path d="M30 28L44 8M70 28L56 8" stroke="#8b929c" stroke-width="3"/>')],
  burger:['le burger',()=>S.pj.i>=2,()=>bx('#ffe0c2',`<g transform="translate(9 12) scale(.82)">${PROPS.resto()}</g>`)],
  marque:['ton produit',()=>S.pj.i>=3,()=>bx('#dff1e6',`<g transform="translate(8 6) scale(.84)">${PROPS.marque(S.biz.v||0)}</g>`)],
  coupe:['la coupe',()=>S.pj.i>=4,()=>bx('#1b2750',PROPS.rac())],

@@ -24,7 +24,15 @@ function fauxElement() {
   });
 }
 
-function chargerJeu(sauvegarde) {
+// horloge (facultatif) : { t: heure en ms, graine } fixe l'heure et le hasard, pour rejouer deux fois la même partie
+function regler(h) {
+  let g = h.graine >>> 0;
+  const M = Object.defineProperties({}, Object.getOwnPropertyDescriptors(Math));
+  M.random = () => { g = (g + 0x6D2B79F5) >>> 0; let x = Math.imul(g ^ (g >>> 15), 1 | g); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+  return { Math: M, Date: class extends Date { constructor(...a) { a.length ? super(...a) : super(h.t); } static now() { return h.t; } } };
+}
+
+function chargerJeu(sauvegarde, horloge) {
   const memoire = new Map(sauvegarde ? [['influsim2', JSON.stringify(sauvegarde)]] : []);
   const elements = {};
   const page = {
@@ -34,7 +42,7 @@ function chargerJeu(sauvegarde) {
     createElement: fauxElement, addEventListener() {},
   };
   const monde = {
-    console, Math, JSON, Date, URL, TextEncoder, TextDecoder, btoa, atob,
+    console, Math, JSON, Date, ...(horloge ? regler(horloge) : {}), URL, TextEncoder, TextDecoder, btoa, atob,
     document: page, navigator: {}, location: { hash: '', search: '', href: '' },
     localStorage: { getItem: k => memoire.get(k) ?? null, setItem: (k, v) => memoire.set(k, String(v)), removeItem: k => memoire.delete(k) },
     addEventListener() {}, removeEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }),

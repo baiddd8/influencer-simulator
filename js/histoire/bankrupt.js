@@ -43,7 +43,7 @@ const PJ=[
   ['Rembourser tout le monde',{k:12,f:1,x:.35},'Tu as remboursé jusqu’aux serviettes. Les gens applaudissent dans la rue.'],
   ['Accuser la météo',{f:3,k:-6,d:'accusé la météo pour la fermeture de ton restaurant'},'Météo-France a répondu. Calmement. Avec des graphiques.']]},
  {fin:1}],
- end:p=>({r:0,f:0,k:0,h:'Le restaurant a fermé',x:'Il était condamné depuis le début, comme tous les restaurants d’influenceurs. Mais tu sais maintenant <b>lire un devis</b> : ta prochaine boîte te coûtera <b>25 % de moins</b>.'})},
+ end:p=>p.q>=2?{r:.12+p.q*.02,f:3,k:0,h:'Ton restaurant est ouvert !',x:'Les choix étaient bons, alors il tient. Mais les crises vont arriver : inspecteur, clients malades, chef vexé. À chaque fois, tu auras <b>10 minutes</b> pour payer. Sinon, c’est la faillite. Neuf restaurants sur dix n’y arrivent pas.'}:({r:0,f:0,k:0,h:'Le restaurant a fermé',x:'Trop peu de qualité dès le départ : il n’a pas passé la troisième semaine. Mais tu sais maintenant <b>lire un devis</b> : ta prochaine boîte te coûtera <b>25 % de moins</b>.'})},
 {k:'marque',n:'Lancer ta marque',s:'Docteur W connaît un agent. L’agent connaît une usine.',at:8e6,st:[
  {t:'L’agent pose trois échantillons sur la table. Que vends-tu ?',o:[
   ['Une boisson',{r:.08,q:1,z:1},'Goût « succès ». Ça ressemble à de la pêche.'],
@@ -81,7 +81,7 @@ const PJ=[
  {w:180,t:'Entraînement intensif. On n’entend que des clics et un micro-ondes.'},
  {m:1},
  {fin:1}],
- end:p=>({r:.35+p.r+Math.max(0,p.q)*.02,f:8,k:3,h:'Champion !',x:'Capitaine Clavier t’a tendu la coupe, puis il l’a reprise, puis il te l’a vraiment donnée. Ton empire est complet : un livre, une marque, une équipe… et un restaurant fermé.'})}];
+ end:p=>({r:.35+p.r+Math.max(0,p.q)*.02,f:8,k:3,h:'Champion !',x:'Capitaine Clavier t’a tendu la coupe, puis il l’a reprise, puis il te l’a vraiment donnée. Ton empire est complet : un livre, une marque, une équipe… et un restaurant '+(rsOuvre()?'encore debout.':'fermé.')})}];
 /* les matchs contre Capitaine Clavier : l'indice annonce leur tactique, chaque tactique en bat une */
 const TAC=[['Attaquer d’entrée','Vous foncez en hurlant.'],['Défendre et attendre','Vous vous cachez derrière une chaise.'],['Ruser','Vous faites semblant d’avoir perdu la connexion.']];
 /* indices : 0 = ils foncent (il faut défendre), 1 = ils attendent (il faut ruser), 2 = ils rusent (il faut attaquer) */
@@ -93,17 +93,19 @@ const pjCost=()=>Math.round(pjs().p*S.pj.c*(pjc().k==='marque'&&S.pr.lec?.75:1)/
 const pjN=()=>Math.max(0,Math.min(pjs().n,Math.floor(pjs().f()-S.pj.n0)));
 const bizV=()=>Object.values(S.biz).reduce((a,x)=>a+x,0);
 function pjInit(){const x=pjs(),p=S.pj;if(!x)return;if(x.j)p.n0=x.f();if(x.w)p.e=now()+x.w*p.w*1e3;if(x.m)Object.assign(p,{win:0,los:0,h:Math.random()*3|0,hi:Math.random()*3|0})}
-function pjNext(t){S.pj.s++;S.pj.l=t||'';pjInit();if(R.app==='pj')show('pj')}
+function pjNext(t){S.pj.s++;
+ /* un restaurant de qualité saute l'étape de la fermeture */
+ if(pjc()?.k==='resto'&&S.pj.s===PJ[1].st.length-2&&S.pj.q>=RS_Q)S.pj.s++;S.pj.l=t||'';pjInit();if(R.app==='pj')show('pj')}
 /* effets d'un choix, en étiquettes */
 function pjChips(e){const r=[];const a=(v,n,s)=>v&&r.push([v>0?'pos':'neg',n+' '+(v>0?'+':'−').repeat(s)]);a(e.r,'Revenus',e.r>.07?3:e.r>.03?2:1);a(e.f,'Abonnés',e.f>=4?3:e.f>=2?2:1);if(e.k){const k=kGain(e.k);a(k,'Karma',step3(Math.abs(k),3,7))}a(e.q,'Qualité',Math.min(3,Math.abs(e.q)));
  if(e.c)r.push(e.c>1?['neg','plus cher']:['pos','moins cher']);if(e.w)r.push(e.w>1?['neg','plus long']:['pos','plus rapide']);if(e.x)r.push(['neg','Argent − −']);if(e.d)r.push(['neg','laisse une casserole']);
  if(e.z===1&&(S.deal.am||S.deal.cb))r.push(['neg','perd ton contrat '+(S.deal.am?'Amen':'Cardiac')]);if(e.z===2&&S.code)r.push(EXT.V);return`<span class="chips">${(r.length?r:[['','sans conséquence']]).map(x=>`<i class="chip ${x[0]}">${x[1]}</i>`).join('')}</span>`}
-function pjEnd(){evt(pjc().k);const P=pjc(),p=S.pj,e=P.end(p),f=fans()*e.f/100;if(e.r)S.biz[P.k]=Math.min(1,e.r);if(P.k==='resto')S.pr.lec=1;if(f>0)spread(f);if(e.k)karma(e.k,P.n);chime();
- S.pj={i:p.i+1,s:-1,a:[],q:0,r:0,c:1,w:1,n0:0,e:0,l:''};show('pj');sheet(`<div class="conf">${mk(28,i=>`<i style="left:${i*3.6}%;background:${pick(['#ffd23e','#c8f04b','#e8553d'])};animation-delay:${rnd(0,.9).toFixed(2)}s"></i>`)}</div><h2>${e.h}</h2><p>${e.x}</p><div>${e.r?`<div class="stat"><span>Revenus, pour toujours</span><b>+${Math.round(S.biz[P.k]*100)} %</b></div>`:''}${f>0?`<div class="stat"><span>Abonnés</span><b>+${fmt(f)}</b></div>`:''}</div><button class="btn big" data-a="shut">${P.k==='resto'?'Plus jamais':'Au projet suivant'}</button>`);save()}
+function pjEnd(){const P=pjc(),p=S.pj,tient=P.k==='resto'&&p.q>=RS_Q;if(!tient)evt(P.k);if(P.k==='resto'){rsDebut(p.q);if(tient)feed('S','@{n} a ouvert un restaurant. Il est toujours ouvert. Nous vérifions toutes les heures.')}const e=P.end(p),f=fans()*e.f/100;if(e.r)S.biz[P.k]=Math.min(1,e.r);if(P.k==='resto'&&!tient)S.pr.lec=1;if(f>0)spread(f);if(e.k)karma(e.k,P.n);chime();
+ S.pj={i:p.i+1,s:-1,a:[],q:0,r:0,c:1,w:1,n0:0,e:0,l:''};show('pj');sheet(`<div class="conf">${mk(28,i=>`<i style="left:${i*3.6}%;background:${pick(['#ffd23e','#c8f04b','#e8553d'])};animation-delay:${rnd(0,.9).toFixed(2)}s"></i>`)}</div><h2>${e.h}</h2><p>${e.x}</p><div>${e.r?`<div class="stat"><span>Revenus, pour toujours</span><b>+${Math.round(S.biz[P.k]*100)} %</b></div>`:''}${f>0?`<div class="stat"><span>Abonnés</span><b>+${fmt(f)}</b></div>`:''}</div><button class="btn big" data-a="shut">${tient?'Je file en cuisine':P.k==='resto'?'Plus jamais':'Au projet suivant'}</button>`);save()}
 function pjTick(n){const p=S.pj,P=pjc();if(!P||!on('pj'))return;
  if(p.s<0){if(pjOpen()&&!S.seen['p'+p.i]){S.seen['p'+p.i]=1;if(p.i)notify('pj','Nouveau projet : '+P.n,P.s);if(R.app==='pj')show('pj')}return}
  const x=pjs();if(x.j&&x.f()-p.n0>=x.n){notify('pj',P.n,'Étape terminée. La suite t’attend.');pjNext()}else if(x.w&&n>=p.e){notify('pj',P.n,'C’est prêt. La suite t’attend.');pjNext()}}
-const pjAct=()=>{if(!on('pj')||!pjc())return 0;if(S.pj.s<0)return pjOpen()?1:0;const x=pjs();return x.o||x.m||x.fin||x.p&&S.cash>=pjCost()?1:0};
+const pjAct=()=>{if(S.resto?.cr)return 1;if(!on('pj')||!pjc())return 0;if(S.pj.s<0)return pjOpen()?1:0;const x=pjs();return x.o||x.m||x.fin||x.p&&S.cash>=pjCost()?1:0};
 const PJI={
  livre:'<path d="M14 20c14-6 26-4 36 4 10-8 22-10 36-4v58c-14-6-26-4-36 4-10-8-22-10-36-4z" fill="#e8553d"/><path d="M20 24c11-4 21-2 28 4v48c-8-6-18-8-28-4zM80 24c-11-4-21-2-28 4v48c8-6 18-8 28-4z" fill="#fff6e4"/><path d="M26 36c6-1 11 0 16 3M26 46c6-1 11 0 16 3M58 39c5-3 10-4 16-3M58 49c5-3 10-4 16-3" stroke="#c9b48c" stroke-width="3.500" fill="none" stroke-linecap="round"/>',
  resto:'<path d="M16 46c0-34 68-34 68 0z" fill="#e39a45"/><path d="M34 30l4 3M50 25v5M64 31l-4 3" stroke="#fff3d6" stroke-width="4" stroke-linecap="round"/><path d="M12 50c8-6 12 4 19 0s12 4 19 0 12 4 19 0 12 4 19 0v8H12z" fill="#6fbf4a"/><path d="M14 58h72v11H14z" fill="#7a3d22"/><path d="M16 69h68c0 10-6 15-14 15H30c-8 0-14-5-14-15z" fill="#e39a45"/>',
@@ -111,7 +113,7 @@ const PJI={
  esport:'<path d="M28 14h44v22c0 18-10 27-22 27S28 54 28 36z" fill="#ffd23e"/><path d="M28 20H14c0 16 6 23 17 24M72 20h14c0 16-6 23-17 24" fill="none" stroke="#e0a800" stroke-width="6"/><path d="M45 62h10v12H45z" fill="#e0a800"/><path d="M30 74h40v12H30z" fill="#5a4632"/><path d="M38 20v16c0 8 3 13 6 16" stroke="#fff6c9" stroke-width="5" fill="none" stroke-linecap="round"/>'};
 const PJN={livre:'Livre',resto:'Restaurant',marque:'Marque',esport:'E-sport'};
 /* le chemin des quatre projets, toujours visible en haut */
-const pjRoad=()=>`<ol class="pjw">${PJ.map((P,i)=>`<li class="${i<S.pj.i?'ok':i===S.pj.i?'cur':''}"><span>${px3(PJI[P.k])}</span>${PJN[P.k]}<small>${i<S.pj.i?(P.k==='resto'?'Fermé':'Réussi'):i===S.pj.i?S.pj.s>=0?'En cours':pjOpen()?'À lancer':'Bientôt':fmt(P.at)+' ab.'}</small></li>`).join('')}</ol>`;
+const pjRoad=()=>`<ol class="pjw">${PJ.map((P,i)=>`<li class="${i<S.pj.i?'ok':i===S.pj.i?'cur':''}"><span>${px3(PJI[P.k])}</span>${PJN[P.k]}<small>${i<S.pj.i?(P.k==='resto'?rsOuvre()?S.resto.cr?'En crise':S.resto.st===3?'Sauvé':'Ouvert':'Fermé':'Réussi'):i===S.pj.i?S.pj.s>=0?'En cours':pjOpen()?'À lancer':'Bientôt':fmt(P.at)+' ab.'}</small></li>`).join('')}</ol>`;
 const pjQuoi=x=>x.o?'À toi de choisir':x.p?'À payer':x.j?'À faire sur '+PN[x.j]:x.w?'Ça avance tout seul':x.m?'Le match':'Terminé';
 /* un projet = une carte, une étape à la fois, une seule chose à faire */
 const pjCard=()=>{const P=pjc(),p=S.pj,x=pjs(),n=P.st.length,tete=s=>`<div class="pjh">${px3(PJI[P.k])}<div><h3>${P.n.replace('d’e-sport','<span style="white-space:nowrap">d’e-sport</span>')}</h3><p>${s}</p></div></div>`;
@@ -119,7 +121,7 @@ const pjCard=()=>{const P=pjc(),p=S.pj,x=pjs(),n=P.st.length,tete=s=>`<div class
   const ok=S.peak>=P.at;return`${tete(P.s)}<p class="pjq">${ok?'Docteur W doit t’écrire dans Ghosted.':'Il te faut '+fmt(P.at)+' abonnés.'}</p>${ok?`<p class="pjl">${S.pr.wb?'':'Son message arrive bientôt.'}</p>`:`<div class="pjb"><i data-w="pjo"></i><span data-t="pjo"></span></div><button class="btn big sec" data-a="open:gf">Gagner des abonnés</button>`}`}
  const t=typeof x.t==='function'?x.t(p):x.t;
  return`${tete(`Étape ${p.s+1} sur ${n}`)}<div class="pjs" aria-hidden="true">${mk(n,i=>`<i class="${i<p.s?'on':i===p.s?'cur':''}"></i>`)}</div>${p.l?`<p class="pjr">${p.l}</p>`:''}<p class="pjk">${pjQuoi(x)}</p>${
- x.o?`<p class="pjq">${t}</p>${x.o.map((o,i)=>`<button class="pjo" data-a="pjpick:${i}"><b>${o[0]}</b>${pjChips(o[1])}</button>`).join('')}${x.o.some(o=>o[1].q)?'<p class="pjl">Plus de qualité = plus de revenus à la fin.</p>':''}`:
+ x.o?`<p class="pjq">${t}</p>${x.o.map((o,i)=>`<button class="pjo" data-a="pjpick:${i}"><b>${o[0]}</b>${pjChips(o[1])}</button>`).join('')}${x.o.some(o=>o[1].q)?'<p class="pjl">'+(P.k==='resto'?'Sans assez de qualité, le restaurant ferme dès le début.':'Plus de qualité = plus de revenus à la fin.')+'</p>':''}`:
  x.p?`<p class="pjq">${t}</p><button class="btn big buy" data-a="pjpay" data-can="pjpay"><i data-w="buy:pjpay"></i><span>Payer ${eur(pjCost())}</span><small data-t="wait:pjpay"></small></button>`:
  x.j?`<p class="pjq">${t}</p><div class="pjb"><i data-w="pjn"></i><span data-t="pjn"></span></div><button class="btn big" data-a="open:${x.j}">Ouvrir ${PN[x.j]}</button>`:
  x.w?`<p class="pjq">${t}</p><div class="pjb"><i data-w="pjw"></i><span data-t="pjw"></span></div><p class="pjl">Tu peux faire autre chose en attendant.</p>`:
@@ -127,7 +129,7 @@ const pjCard=()=>{const P=pjc(),p=S.pj,x=pjs(),n=P.st.length,tete=s=>`<div class
  `<button class="btn big" data-a="pjfin">Voir le bilan</button>`}`};
 /* ce que les projets terminés rapportent */
 const pjGain=()=>{const l=PJ.filter(P=>S.biz[P.k]);return l.length?`<h3>Ce que tes projets rapportent</h3>${l.map(P=>`<div class="stat"><span>${PJN[P.k]}</span><b><span data-t="biz:${P.k}"></span> par seconde</b></div>`).join('')}`:''};
-const pjVue=()=>pjRoad()+(S.pj.i>=PJ.length?'<div class="pjc"><h3>Ton empire est complet</h3><p>Quatre projets, trois réussites, un néon « FERMÉ ». Il ne te reste qu’à détrôner l’œuf.</p></div>':`<div class="pjc">${pjCard()}</div>`)+pjGain();
+const pjVue=()=>pjRoad()+(S.resto?.cr?rsCarte():'')+(S.pj.i>=PJ.length?'<div class="pjc"><h3>Ton empire est complet</h3><p>'+(rsOuvre()?'Quatre projets, et même le restaurant tient encore.':'Quatre projets, trois réussites, un néon « FERMÉ ».')+' Il ne te reste qu’à détrôner l’œuf.</p></div>':`<div class="pjc">${pjCard()}</div>`)+(S.resto?.cr?'':rsCarte())+pjGain();
 const PN={sa:'SkipAd',en:'Envy',ba:'Basement'};
 /* Docteur W présente son agent */
 PS('dwB',16,['Ascolta, {n}. J’ai appris pour le restaurant. On est tous passés par là. J’ai un agent, un vrai, qui peut mettre ton nom sur un produit. Je te le présente ?'],

@@ -59,7 +59,7 @@ const BAV=[
  ['b2',()=>S.home>=2,['A:nouveaux locaux !!!','B:y a une FENÊTRE','C:elle donne sur un mur','B:mais c’est une FENÊTRE']],
  ['b3',()=>!!S.cat,['A:le chat a pris ma chaise','B:il a pris mon poste','C:il a signé un contrat avant moi']],
  ['b4',()=>S.dirt.length>=2,['B:vous avez vu ce qu’on dit sur le chef ?','A:on dit rien. on a un loyer.','C:moi j’ai répondu « no comment » à ma mère']],
- ['b5',()=>S.pj.i>=2,['C:il reste 4 000 burgers du restaurant','A:c’est notre prime ?','C:c’est notre prime.']],
+ ['b5',()=>rF(),['C:il reste 4 000 burgers du restaurant','A:c’est notre prime ?','C:c’est notre prime.']],
  ['b6',()=>!!S.staff.agent,['A:Agent Genhar m’a traité de « clafoutis »','B:c’est affectueux','C:moi il m’a appelé « machin ». j’ai pleuré de joie.']],
  ['b7',()=>S.peak>=1e6,['A:UN MILLION','B:on a une augmentation ?','C:on a un ballon. il est écrit « 1 ».','A:il est très beau, le ballon']],
  ['b8',()=>S.offn>=8,['B:en vrai on est bien, ici','A:dis pas ça, il pourrait lire','C:il lit pas','B:bon alors on est TRÈS bien, ici']],

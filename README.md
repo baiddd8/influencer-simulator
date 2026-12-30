@@ -23,7 +23,7 @@ Pour jouer en local, ouvre `index.html` dans un navigateur.
 
 - Pour changer un prix ou un seuil, commence par `js/noyau/economie.js`.
 - Les fichiers partagent leurs variables et se chargent dans l'ordre de `index.html`. Un nouveau fichier doit y être ajouté au bon endroit.
-- À chaque mise en ligne, change le numéro `?v=57` partout dans `index.html`, sinon les téléphones peuvent garder d'anciens fichiers.
+- À chaque mise en ligne, change le numéro `?v=59` partout dans `index.html`, sinon les téléphones peuvent garder d'anciens fichiers.
 - La partie est enregistrée dans le navigateur, sur le téléphone. Elle ne change pas d'adresse toute seule : il faut passer par le code des Réglages.
 
 ## Tests
@@ -35,6 +35,9 @@ npm test                    # économie, sauvegarde, textes, fichiers
 npm install
 npx playwright install chromium
 npm run test:navigateur     # le jeu dans un vrai navigateur
+npm run simulation          # joue des parties entières, écrit rapport/bilan.html
 ```
+
+À chaque envoi, GitHub prépare aussi un **bilan de test** : le temps pour atteindre chaque palier selon la façon de jouer. Il se lit en bas de la page de l'exécution (onglet Actions), et se télécharge sous le nom `bilan-de-test`.
 
 Si tu changes exprès un réglage vérifié par un test (un prix, un seuil), change aussi le test.

@@ -9,6 +9,16 @@ function biNotes(){const b=S.bil,n=b.C[0]+b.K[0]+b.V[0],u=x=>Math.max(0,Math.min
   ange:u((S.karma-50)/45)*.75+b.C[0]/(n+3)*.4,
   clash:(b.K[0]*1.3+b.V[0]*.7)/(n+3)+u((45-S.karma)/45)*.6,
   business:u((b.P||0)/14)*.45+u(Object.keys(S.deal).length/2)*.2+(S.code?.15:0)+u(S.pj.i/4)*.2}}
+/* la part de chaque personnalité, en pourcentage */
+const biPart=()=>{const l=Object.entries(biNotes()).map(([k,v])=>[k,Math.max(.02,v)]).sort((a,b)=>b[1]-a[1]),t=l.reduce((a,x)=>a+x[1],0);return l.map(([k,v])=>[k,Math.round(v/t*100)])};
+/* ce qui a compté, avec les vrais chiffres */
+const s_=(n,m,p=m+'s')=>fmt(n)+' '+(n>1?p:m);
+const biCompte={artiste:()=>`${s_(S.vids,'vidéo')} et ${s_(S.pics,'photo')}`,ange:()=>`Karma de ${Math.round(S.karma)} sur 100, ${s_(S.bil.C[0],'drama calmé','dramas calmés')}`,
+ clash:()=>`${s_(S.bil.K[0],'clash')} et ${s_(S.bil.V[0],'vanne')} en plein drama`,business:()=>`${s_(S.bil.P||0,'contrat signé','contrats signés')} et ${s_(Math.min(4,S.pj.i),'projet terminé','projets terminés')}`};
+/* ---------- revoir le bilan d'avant la pause : on garde juste ce qu'il faut pour le redessiner ---------- */
+const biGarde=()=>JSON.parse(JSON.stringify(Object.fromEntries(['name','av','f','peak','staff','quit','play','earned','vids','pics','lives','taps','bil','dw','karma','enz','pj','am','pr','qd','seen','home','resto','deal','code','com','hab','sw','ex'].map(k=>[k,S[k]]))));
+/* exécute fn comme si on était encore au moment de ce bilan */
+function biAvec(fn){if(!R.biV||!S.rec)return fn();const v=S;S=Object.assign(DEF(),S.rec);try{return fn()}finally{S=v}}
 const biQui=()=>Object.entries(biNotes()).sort((a,b)=>b[1]-a[1])[0][0];
 const biPq={artiste:()=>`${fmt(S.pics+S.vids)} photos et vidéos. Tu crées comme tu respires : fort, et près du micro.`,
  ange:()=>`${Math.round(S.karma)} de karma. Tu t’excuses même quand c’est la faute des autres.`,
@@ -17,7 +27,7 @@ const biPq={artiste:()=>`${fmt(S.pics+S.vids)} photos et vidéos. Tu crées comm
 /* ---------- les moments clés : seulement ce qui est vraiment arrivé ---------- */
 function biMom(){const am=CR.map((_,i)=>i).filter(ami).sort((a,b)=>S.am[b]-S.am[a])[0],v=k=>visage(k),pj=k=>`<span class="bio">${px3(PJI[k])}</span>`,l=[];
  if(S.enz.st>=6)l.push([v('enzo'),'Enzo est revenu','Vous vous êtes réconciliés devant un gratin.']);else if(S.enz.st>=1)l.push([v('enzo'),'Enzo est parti','Il a gardé ton chargeur.']);else if(S.staff.cousin)l.push([v('enzo'),'Enzo, premier employé','Payé en goûters.']);
- if(S.pj.i>=2)l.push([pj('resto'),'Le restaurant a fermé','Comme prévu par tout le monde.']);
+ if(S.pj.i>=2){const r=S.resto,c=r?s_(r.n,'crise'):'';l.push([pj('resto'),...(r?.st===3?['Restaurant sauvé : top 10 %','Huit crises, et ouvert depuis '+dur(r.d)+'.']:r?.st===1?['Ton restaurant tient','Ouvert depuis '+dur(r.d)+', après '+c+'.']:r?.st===2?['Faillite du restaurant','Il a tenu '+dur(r.d)+' et '+c+'.']:['Le restaurant a fermé','Dès le début. Comme prévu par tout le monde.'])])}
  if(am!=null)l.push([visage(CRK[am]),CR[am].n+', ton ami','Un vrai. Sans contrat.']);
  if(S.pr.fall)l.push([visage('sympa'),'La chute de Monsieur Sympa','Le jacuzzi, lui, va bien.']);
  if(S.pj.i>=4)l.push([pj('esport'),'Champions','Capitaine Clavier a repris la coupe deux fois.']);
@@ -30,37 +40,40 @@ function biMom(){const am=CR.map((_,i)=>i).filter(ami).sort((a,b)=>S.am[b]-S.am[
  return l.slice(0,4)}
 const biTps=()=>Object.entries(S.bil.t).filter(([k,v])=>FK_N[k]&&v>=60).sort((a,b)=>b[1]-a[1]);
 /* le personnage en pull gris, pour la pause */
-const biGris=(e=0)=>{const c=[...ART.COUL[clr()]];c[0]='#2f3138';c[1]='#a3a7b0';c[2]='#5b5f69';return ART.dessin({...av(),tenue:ART.PERSOS.client.o.tenue,coul:c,soleil:0},{bouche:e,vb:'-150 -170 900 760'})};
+const biGris=(e=0)=>{const c=[...ART.COUL[clr()]];c[0]='#2f3138';c[1]='#a3a7b0';c[2]='#5b5f69';return ART.dessin({...av(),tenue:ART.HABITS.gris[1],coul:c,soleil:0},{bouche:e,vb:'-150 -170 900 760'})};
 /* ---------- les pages : [clé, fond, contenu, image à partager] ---------- */
-function biPages(){const T=biTps(),b=S.bil,n=b.C[0]+b.K[0]+b.V[0],q=biQui(),p=ART.PROFILS[q],m=biMom(),fig=(e,o)=>`<div class="bif">${o||ART.dessin(av(),{fond:0,bouche:e,vb:'-150 -150 900 900'})}</div>`,
-  li=(a,v)=>`<div><span>${a}</span><b>${v}</b></div>`,l=[];
- l.push(['ab','#ffd23e',`<p class="bis">@${esc(S.name)}</p><h2>${fmt(S.peak)} d’abonnés</h2><p class="bit">Regarde ce que tu as fait. Tout seul. Avec ${Math.max(1,staffN())} personne${staffN()>1?'s':''}.</p>${fig(1)}<button class="btn big" data-a="biN">Voir mon bilan</button>`]);
- l.push(['ar','#8fdc9a',`<h2>Tes gros chiffres</h2><div class="bil">${li('Temps de jeu',dur(S.play).replace(/ (\d\d)$/,' $1'))}${li('Argent gagné',eur(S.earned))}${li('Vidéos SkipAd',fmt(S.vids))}${li('Photos',fmt(S.pics))}${li('Lives',fmt(S.lives))}${li('Clics sur Goldfish',fmt(S.taps))}</div><p class="bit">Tu aurais pu apprendre le piano.</p>`]);
- l.push(T.length?['fa','#ff9fc0',`<p class="bis">Ton appli préférée</p><div class="biA">${icon(T[0][0])}</div><h2>${FK_N[T[0][0]]}</h2><p class="bit">${dur(T[0][1])} ensemble. C’est presque une relation.</p><div class="bib">${T.slice(1,5).map(([k,v])=>`<div>${icon(k)}<i><u style="width:${Math.max(4,v/T[0][1]*100)}%"></u></i><b>${dur(v).replace(/ min.*/,' min')}</b></div>`).join('')}</div>`]:['fa','#ff9fc0',`<p class="bis">Ton appli préférée</p><h2>Mystère</h2><p class="bit">Le jeu vient juste de commencer à compter. Reviens dans quelques minutes.</p>${fig(5)}`]);
- l.push([n||S.dw?'dr':'ka','#ff8d7a',`<h2>${S.dw?fmt(S.dw)+' drama'+(S.dw>1?'s':'')+' éteint'+(S.dw>1?'s':''):'Aucun drama. Suspect.'}</h2>${n?`<div class="bil">${[['C','Calmé'],['K','Clashé'],['V','Vanné']].map(([k,w])=>li(w,b[k][0]+' fois'+(b[k][0]?`<small>${b[k][1]} réussie${b[k][1]>1?'s':''}</small>`:''))).join('')}</div>`:''}<div class="bik"><b>${Math.round(S.karma)}</b><span>de karma<br>${LV[lvl()].n}</span></div>${n?'':fig(4)}`]);
+function biPages(){const T=biTps(),b=S.bil,n=b.C[0]+b.K[0]+b.V[0],q=biQui(),p=ART.PROFILS[q],m=biMom(),h=Math.max(1,S.play),
+  li=(a,v,x)=>`<div><span>${a}<small>${x}</small></span><b>${v}</b></div>`,tous=k=>S[k]?'une toutes les '+dur(h/S[k]).replace(/ (\d\d)$/,''):'aucune, pour l’instant',l=[];
+ /* la personnalité d'abord, puis pourquoi, puis chaque chiffre expliqué */
+ l.push(['pe',p.f,`<p class="bis">@${esc(S.name)}, ${fmt(S.peak)} d’abonnés. Au fond, tu es</p><h2>${p.n}</h2><div class="bif gr">${ART.profil(av(),q,{fond:0,vb:'-150 -240 900 1180'})}</div><p class="bit">${biPq[q]()}</p>`]);
+ l.push(['pq','#fff1d6',`<h2>Pourquoi ${p.n.replace(/^Le /,'le ').replace(/^L’/,'l’')} ?</h2><p class="bit">C’est ce que tu as fait le plus souvent.</p><div class="biq">${biPart().map(([k,v])=>`<div><p><b>${ART.PROFILS[k].n}</b><b>${v} %</b></p><i><u style="width:${v}%;background:${ART.PROFILS[k].f}"></u></i><small>${biCompte[k]()}</small></div>`).join('')}</div>`]);
+ l.push(['ar','#8fdc9a',`<h2>Tes gros chiffres</h2><div class="bil">${li('Temps de jeu',dur(S.play),'le jeu ouvert devant toi')}${li('Argent gagné',eur(S.earned),'environ '+eur(S.earned/h*60)+' par minute')}${li('Vidéos SkipAd',fmt(S.vids),tous('vids'))}${li('Photos',fmt(S.pics),tous('pics'))}${li('Lives',fmt(S.lives),'en direct du sous-sol')}${li('Clics sur Goldfish',fmt(S.taps),'à la main, un par un')}</div>`]);
+ l.push(T.length?['fa','#ff9fc0',`<p class="bis">Ton appli préférée</p><div class="biA">${icon(T[0][0])}</div><h2>${FK_N[T[0][0]]}</h2><p class="bit">${dur(T[0][1])} ouverte devant toi, soit ${Math.round(T[0][1]/T.reduce((a,x)=>a+x[1],0)*100)} % de ton temps dans les applis.</p><div class="bib">${T.slice(1,5).map(([k,v])=>`<div>${icon(k)}<i><u style="width:${Math.max(4,v/T[0][1]*100)}%"></u></i><b>${dur(v).replace(/ min.*/,' min')}</b></div>`).join('')}</div>`]:['fa','#ff9fc0',`<p class="bis">Ton appli préférée</p><h2>Mystère</h2><p class="bit">Le jeu vient juste de commencer à compter. Reviens dans quelques minutes.</p>`]);
+ l.push([S.dw?'dr':'ka','#ff8d7a',`<h2>${S.dw?s_(S.dw,'drama éteint','dramas éteints'):'Aucun drama. Suspect.'}</h2>${n?`<p class="bit">Une réponse est réussie quand le drama se calme.</p><div class="bil">${[['C','Calmer','tu t’excuses'],['K','Clasher','tu attaques'],['V','Vanner','tu en ris']].map(([k,w,x])=>li(w,b[k][0]+' fois',x+(b[k][0]?', '+s_(b[k][1],'réussie'):''))).join('')}</div>`:''}<div class="bik"><b>${Math.round(S.karma)}</b><span>de karma sur 100<br><small>${S.karma>=50?'Au-dessus de 50, les bonnes marques t’aiment.':'Sous 50, seules les marques louches t’aiment.'}</small></span></div>`]);
  l.push(['mo','#a9dcf5',`<h2>Tes moments clés</h2><div class="bim">${m.map(x=>`<div>${x[0]}<b>${x[1]}</b><span>${x[2]}</span></div>`).join('')}</div>`]);
- l.push(['pe',p.f,`<p class="bis">Au fond, tu es</p><h2>${p.n}</h2><div class="bif gr">${ART.profil(av(),q,{fond:0,vb:'-150 -240 900 1180'})}</div><p class="bit">${biPq[q]()}</p>`]);
  l.push(['ge','#17181b',biGen()]);
- l.push(['fi','#22242b',`<div class="big">${biGris()}</div><h2>Et maintenant ?</h2><p class="bit">Tu peux rester au sommet. Ou faire une pause en pull gris, repartir de zéro, et revenir plus fort : +${comGain()*10} % sur tous tes gains, pour toujours.</p><button class="btn big" data-a="leave">Faire une pause</button><button class="btn big sec" data-a="home">Continuer</button>`]);
+ l.push(['fi','#22242b',R.biV?`<div class="big">${biGris(6)}</div><h2>C’était avant la pause</h2><p class="bit">Ton prochain bilan t’attend à 1 million d’abonnés. Avec une autre personnalité, qui sait.</p><button class="btn big" data-a="home">Retour au jeu</button>`:`<div class="big">${biGris()}</div><h2>Et maintenant ?</h2><p class="bit">Tu peux rester au sommet. Ou faire une pause en pull gris, repartir de zéro, et revenir plus fort : +${comGain()*10} % sur tous tes gains, pour toujours.</p><button class="btn big" data-a="leave">Faire une pause</button><button class="btn big sec" data-a="home">Continuer</button>`]);
  return l}
 /* le générique : tout le monde défile */
 const biGen=()=>`<div class="big2"><div class="bir"><h2>Influencer Simulator</h2><p>Avec, dans son propre rôle</p>${portrait(joueur(6),ART.COUL[clr()][0])}<b>@${esc(S.name)}</b>
  ${['maman','enzo',...ART.ORDRE.filter(k=>!['maman','enzo'].includes(k)),'stage','monteur','photo','casting','mini','modo','cm','agent','ferme','algo','mamie','voisine','lune'].map(k=>`<div>${visage(k)}<span>${ART.PERSOS[k].n}</span></div>`).join('')}
  <p>Aucun stagiaire n’a été payé pendant ce tournage.</p><p>Agent Genhar a pris 80 % de ce générique.</p><p>Le chat n’a pas souhaité être crédité.</p><h2>Merci d’avoir liké.</h2></div></div>`;
-V.bi={bar:'#17181b',s:'--b:#17181b;--i:#17181b;--a:#17181b;--ai:#fff',h(){S.seen.bi=1;const l=biPages(),i=Math.min(l.length-1,R.bip||0);
+V.bi={bar:'#17181b',s:'--b:#17181b;--i:#17181b;--a:#17181b;--ai:#fff',h(){if(!R.biV)S.seen.bi=1;const l=biAvec(biPages),i=Math.min(l.length-1,R.bip||0);
  return`<section class="screen bi"><div class="bid${i>5?' cl':''}" aria-hidden="true">${l.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><div class="bis_" id="bis">${l.map(([k,c,x],j)=>`<article class="bip p-${k}" style="background:${c}" aria-label="Page ${j+1} sur ${l.length}"><div class="bic">${x}</div>${PTB[k]?`<button class="bish" data-a="bipart:${j}" aria-label="Partager cette page">${PTI}</button>`:''}</article>`).join('')}</div></section>`}};
 /* l'image à partager pour chaque page */
-const PTB={ab:1,ar:1,fa:1,dr:1,ka:1,mo:1,pe:1};
+const PTB={ar:1,fa:1,dr:1,ka:1,mo:1,pe:1};
 function biCarte(k){if(k==='pe'){const q=biQui(),p=ART.PROFILS[q];return['pe',0,p.f,0,()=>p.n,()=>'c’est ma personnalité',[biPq[q]().replaceAll('Tu crées','Je crée').replaceAll('tu respires','je respire').replaceAll('Tu t’excuses','Je m’excuse').replaceAll('Tu ne cherches','Je ne cherche').replaceAll('ton adresse','mon adresse').replaceAll('Tu as vendu','J’ai vendu').replaceAll('ton prénom','mon prénom')],()=>ART.profil(av(),q,{fond:0,vb:'-150 -190 900 1050',at:'width="900" height="1050"'})]}
  if(k==='mo'){const m=biMom()[0];return['mo',0,'#a9dcf5',2,()=>m[1],()=>'mon moment préféré',[m[2].replace(/\bton\b/g,'mon').replace('plus connue que toi','plus connue que moi').replace('Tu as','J’ai').replace('Pas toi','Pas moi').replace('Vous vous êtes réconciliés','On s’est réconciliés')]]}
  return PTC.find(c=>c[0]===k)||PTC[0]}
-Object.assign(A,{bilan(){if(!biOk())return;closeS();R.bip=0;show('bi',1)},
+Object.assign(A,{bilan(){if(!biOk())return;closeS();R.biV=0;R.bip=0;show('bi',1)},
+ /* le bilan d'avant la dernière pause */
+ bilan2(){if(!S.rec)return;closeS();R.biV=1;R.bip=0;show('bi',1)},
  biN(){const e=$('bis');e?.scrollTo({left:e.clientWidth*(Math.round(e.scrollLeft/e.clientWidth)+1),behavior:'smooth'})},
- bipart(i){R.bip=+i;ptOuvre(biCarte(biPages()[i][0]))}});
+ bipart(i){R.bip=+i;biAvec(()=>ptOuvre(biCarte(biPages()[i][0])))}});
 /* la barre du haut suit la page */
 document.addEventListener('scroll',e=>{if(e.target.id!=='bis')return;const i=Math.round(e.target.scrollLeft/e.target.clientWidth);if(i===R.bip)return;R.bip=i;view.querySelectorAll('.bid i').forEach((x,j)=>x.classList.toggle('on',j<=i));view.querySelector('.bid').classList.toggle('cl',i>5);beep(560+i*40,.04)},true);
 /* prévient une seule fois, quand le joueur est tranquille */
-function biTick(){if(!biOk()||S.seen.biN||S.crisis||R.live||$('modal').innerHTML||R.app==='lock')return;S.seen.biN=1;notify('va','Ton bilan est prêt','Toute ta carrière en huit pages. Touche pour ouvrir.','bi')}
+function biTick(){if(!biOk()||S.seen.biN||S.crisis||R.live||$('modal').innerHTML||R.app==='lock')return;S.seen.biN=1;notify('va','Ton bilan est prêt','Et ta personnalité d’influenceur. Touche pour ouvrir.','bi')}
 
 /* ---------- le retour : tout le monde en parle ---------- */
 QM('mumR','Maman','#c2477f',['Mon chéri, tu es REVENU 😭 Trois mois en pull gris. J’ai lavé le pull. Il est rose maintenant.'],
