@@ -146,3 +146,15 @@ test('chaque marque a son sweat, et les tenues se débloquent', () => {
   jeu("S=DEF();S.name='t';S.peak=2e6;S.comN=1;notify=()=>{};habTick()");
   assert.deepEqual([...jeu('S.hab')].sort(), ['costume', 'gris', 'survet']);
 });
+
+test('après une pause : projets à zéro, sceptiques à convaincre et histoires du retour', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.f.gf=3e6;S.peak=3e6;S.pj.i=3;S.enz.st=6;hideN=show=notify=()=>{};A.leave2()");
+  assert.deepEqual([...jeu('[S.pj.i,S.resto,S.goal,S.ret.n]')], [0, null, 0, 0]);
+  jeu("S.f.sa=5000;S.peak=5000;for(let i=0;i<3;i++){mtAdd({i:0,t:'x',s:'humour'});finish(S.mt.at(-1),1)}");
+  assert.equal(jeu('retOn()'), false);
+  assert.equal(jeu('STORY.rtA[1]()'), true);
+  assert.equal(jeu('STORY.rtB[1]()'), false);
+  jeu("msg('rtA');{const m=S.msgs.find(m=>m.k==='rtA');m.s=m.o.findIndex(q=>q[0]===0);HK.rtA(m)}");
+  assert.equal(jeu('S.staff.cousin'), 1);
+});

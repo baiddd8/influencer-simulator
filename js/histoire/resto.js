@@ -20,7 +20,7 @@ const RSC=[
  ['Le loyer a triplé','Le propriétaire a vu tes stories. Toutes.','Payer le loyer'],
  ['Un mariage est malade','Cent vingt invités, un seul poisson. Il était « du jour ». Lequel, on ne sait pas.','Rembourser le mariage']];
 const rsPrix=n=>{const v=Math.max(500,cashR()*60*RS_MIN[Math.min(n,RS_MIN.length-1)]),p=10**Math.floor(Math.log10(v)-1);return Math.ceil(v/p)*p};
-function rsDebut(q){S.resto=q>=RS_Q?{st:1,d:0,n:0,q,nx:400,cr:null}:{st:0,d:0,n:0,q,nx:0,cr:null}}
+function rsDebut(q){S.resto=q>=RS_Q?{st:1,d:0,n:0,q,nx:S.pr.ic?900:400,cr:null}:{st:0,d:0,n:0,q,nx:0,cr:null}}
 function rsTick(dt){const r=S.resto;if(!rsOuvre()||dt>90)return;r.d+=dt;if(r.st===3)return;
  if(r.cr){r.cr.r-=dt;if(r.cr.r<120&&!r.cr.al){r.cr.al=1;notify('pj','Restaurant : 2 minutes','Il reste '+eur(r.cr.c)+' à payer, ou c’est la faillite.')}if(r.cr.r<=0)rsFin();return}
  if(!present()||S.crisis||R.live||S.pj.s>=0&&pjs()?.m)return;r.nx-=dt;if(r.nx>0)return;
