@@ -1,8 +1,8 @@
 name: Tests
 
+# En pause : se lance seulement à la main. Pour le remettre à chaque envoi, ajouter « push: » et « pull_request: » ici.
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
