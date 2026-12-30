@@ -45,7 +45,7 @@ function auVid(){const q=S.ch.map((_,i)=>[S.mt.filter(p=>p.q===i).length,i]).sor
  mtAdd({q,i:R.fmt===2?2:1,t:x.t,s:x.s,au:1});ideas(c);if(R.app==='sa'&&libreE())show('sa')}
 /* ---------- Envy ---------- */
 function auPhoto(){const L=tl('photo'),r=Math.random(),q=r<auP()?3:r<1-auR()?1.5:.3,s=selfieN(),f=picGain(q)*AUPV;S.film--;S.pics++;gain('en',f);const v=f+rel('photo');S.lastPic=now();
- if(q>1&&S.cote<15+3.5*L)cote(q===3?3:1.2);S.posts.unshift({s,q,f:v,c:picn(s)});S.posts.length=Math.min(120,S.posts.length);
+ if(q>1&&S.cote<15+3.5*L)cote(q===3?3:1.2);S.posts.unshift({t:now(),s,q,f:v,c:picn(s)});S.posts.length=Math.min(120,S.posts.length);
  if(R.app==='en'&&$('res')&&!R.sf){$('res').textContent=who('photo')+' : '+(q===3?'photo parfaite':q>1?'jolie photo':'photo floue')+' +'+fmt(v)}}
 /* ---------- Basement ---------- */
 function auDon(){const l=R.live,e=view.querySelector('#stage .don'),h=mon('ba');let v;if(h){v=l.pool*.02*(.5+.08*tl('modo'));l.pool-=v;earn(v,'ba');v+=rel('modo',.12);l.c+=v}else{v=Math.max(1,liveRate());gain('ba',v);l.f+=v}

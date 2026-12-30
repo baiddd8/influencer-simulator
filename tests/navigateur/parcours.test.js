@@ -272,6 +272,14 @@ test('une photo ratée reste ratée quand on l’ouvre', async () => {
   assert.doesNotMatch(await page.evaluate("sfPho({s:S.posts[0].s,q:1.5,r:[.6,.55]})"), /blur|rotate\(-?[1-9]/, 'une étape en vert doit s’afficher nette');
   await page.evaluate('A.photo(0)');
   assert.match(await style('.gph .pho'), /rotate\(11\.2deg\).*blur\(4\.3px\)/);
+  assert.equal(await page.locator('.pco').count(), 4);
+  const avant = await page.locator('.pub').innerText();
+  await page.evaluate("show('en')");
+  assert.equal(await page.locator('.pub').innerText(), avant, 'les commentaires changent tout seuls');
+  await page.locator('[data-a="plike:0"]').tap();
+  assert.equal(await page.locator('[data-a="plike:0"]').getAttribute('aria-pressed'), 'true');
+  await page.locator('[data-a=photos]').tap();
+  assert.equal(await page.locator('.pub').count(), 0);
   assert.deepEqual(erreurs, []);
 });
 

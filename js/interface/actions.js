@@ -19,7 +19,7 @@ function dpos(){const o=[...$('stage').querySelectorAll('.don')].map(e=>[parseFl
 function endLive(){const l=R.live;if(l.sp)return spEnd();l.c+=rel('modo');if(l.th)misHit(l.th.split(':')[0],'ba');R.live=null;S.lives++;S.liveCd=now()+LIVE_CD*1e3;S.liveLog.push(now());S.liveLog=S.liveLog.slice(-12);notify('ba','Live terminé',l.c||mon('ba')?`+${eur(l.c)} de dons. Ton public va se coucher.`:`+${fmt(l.f)} abonnés Basement. Ton public va se coucher.`);if(R.app==='ba')show('ba')}
 function chatLine(n,s,c){const h=$('chat');if(!h)return;const p=document.createElement('div'),b=document.createElement('b');b.textContent=n+' ';b.style.setProperty('--c',c||pick(NC));p.append(b,s);h.append(p);while(h.childElementCount>12)h.firstChild.remove()}
 const A={
- home(){closeS();R.thread=null;R.etab='p';show('home',1)},
+ home(){closeS();R.thread=null;R.etab='p';R.pho=null;show('home',1)},
  unlock(){beep(520,.08);show(S.name&&S.av?'home':'perso',1)},
  open(k){if(!V[k])return;if(!on(k)){beep(150,.12,'square',.03);return notify(k,FK[k][3]+(k===dlNow()?' se télécharge':' est en attente'),'Prêt à '+fmt(FK[k][1])+' abonnés, encore '+fmt(Math.max(1,FK[k][1]-S.peak))+'.','home')}S.seen['o'+k]=1;if(k==='gh'){R.thread=null;if(S.msgs.some(m=>m.a==null))R.gtab='m'}if(k==='en')R.sf=null;beep(600,.04);show(k,1)},
  locked(k){no(`${P[k].n} s’ouvre à ${fmt(P[k].u)} abonnés.`)},
@@ -71,8 +71,7 @@ const A={
  fired(w){const x=R.fx;if(!x)return closeS();const n=S.staff[x.k]||0,c=fKar(x.k,x.q),pay=fPay(x.k,x.q),lp=fLk(x.k,x.f);if(x.q>n)return closeS();if(w==='sec'&&S.karma<c)return no('Il te faut au moins '+c+' de karma.');if(w==='rup'&&S.cash<pay)return no('Pas assez d’argent pour l’indemnité.');
   S.staff[x.k]=n-x.q;S.ts[x.k]=(S.ts[x.k]||0)*(n-x.q)/n;if(!S.staff[x.k]){S.tr[x.k]=0;S.ts[x.k]=0;if(S.trn?.k===x.k)S.trn=null}R.fx=null;closeS();if(w==='sec')karma(-c,'Licencié '+x.n);if(w==='rup')S.cash-=pay;const sto=x.k==='cousin'&&!S.enz.st;if(w==='dem')S.quit.push({k:x.k,q:x.q,at:now()+18e4});
   const p=w==='rup'?0:lp+(w==='dem'?.25:0);if(sto)enzLeave('vire');else if(Math.random()<p)S.leaks.push({n:x.n,k:x.k,f:x.f,at:now()+rnd(1.5,5)*6e4+(w==='dem'?18e4:0)});beep(200,.2);notify('hu',w==='dem'?x.n+' prépare ses cartons':x.n+' est parti',w==='dem'?'Sa place se libère dans 3 minutes.':sto?'Il a dit : « Tu vas voir. » Lolo attendait en bas, sur un vélo.':'Il '+fresh('bye',BYE));show('hu')},
- etab(k){R.etab=k;show('en',1)},
- photo(i){const p=S.posts[i];if(!p)return;sheet(`<div class="gph">${sfPho(p)}</div><h2 style="font:400 23px/1.2 'Young Serif',serif">${esc(p.c||'Sans légende')}</h2><p>${p.q===3?'★ Selfie parfait':p.q>1?'Selfie correct':'Ratée, mais assumée'} · +${fmt(p.f)} abonnés</p><button class="btn big" data-a="shut">Fermer</button>`)},
+ etab(k){R.etab=k;R.pho=null;show('en',1)},
  fonds(_,e,b,garde){sheet(`<h2>Fond d’écran</h2><div class="fds"><button data-a="fond:0" class="${S.wp?'':'on'}" aria-pressed="${!S.wp}">${fondS(FONDS[S.home])}<span>Automatique</span></button>${FONDS.map((f,i)=>`<button data-a="fond:${i+1}" class="${S.wp===i+1?'on':''}" aria-pressed="${S.wp===i+1}">${fondS(f)}<span>${f[0]}</span></button>`).join('')}</div><p class="note">« Automatique » change quand tu déménages.</p><button class="btn big" data-a="shut">C’est parfait</button>`,garde)},
  fond(i){S.wp=+i;beep(660,.06);save();show('se');A.fonds(0,0,0,1)},
  fireq(q){R.fq=+q;A.fire(R.fx.k,1)},

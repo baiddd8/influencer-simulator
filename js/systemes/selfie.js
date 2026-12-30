@@ -51,7 +51,7 @@ function sfApres(){const f=R.sf,s=f.res[f.ph];beep(s>=.65?880:s>=.4?560:220,.1);
 const sfQ=()=>{const r=R.sf.res,m=(r[0]+r[1])/2;return m>=.66?3:m>=.36?1.5:.3};
 /* la photo part sur le profil */
 function sfFini(){const f=R.sf;if(!f||f.fin||!S.film)return;f.fin=1;f.choix=0;let q=sfQ(),x=1;if(f.res[2]!=null){if(f.res[2]>=.5)x=1.6;else{q=q===3?1.5:.3;x=.8}}
- const c=R.scC;S.film--;S.lastPost=now();let v=picGain(q)*x;S.pics++;gain('en',v);v+=rel('photo');S.lastPic=now();cote((q===3?6:q>1?2.5:-2.5)*(x>1?1.4:1));S.posts.unshift({s:R.sc,q,f:v,c,r:f.res.map(x=>+x.toFixed(2))});S.posts.length=Math.min(120,S.posts.length);
+ const c=R.scC;S.film--;S.lastPost=now();let v=picGain(q)*x;S.pics++;gain('en',v);v+=rel('photo');S.lastPic=now();cote((q===3?6:q>1?2.5:-2.5)*(x>1?1.4:1));S.posts.unshift({t:now(),s:R.sc,q,f:v,c,r:f.res.map(x=>+x.toFixed(2))});S.posts.length=Math.min(120,S.posts.length);
  {const m=misOf('en');if(m)misHit(m.x.th,'en')}q===3?chime():beep(q>1?500:180,.1);
  $('vf')?.classList.add('flash');f.msg=(q===3?x>1?'Chef-d’œuvre':'Selfie parfait':q>1?'Pas mal, on retouchera':'Flou artistique')+' +'+fmt(v);sfUI();
  setTimeout(()=>{if(R.sf===f)R.sf=null;R.sc=null;if(R.app==='en'&&R.etab!=='o'&&!$('modal').innerHTML)show('en')},1500);save()}
