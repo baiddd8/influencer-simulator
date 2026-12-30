@@ -2,14 +2,17 @@
 .gf{padding-block:0}
 .gf .scene{position:absolute;inset:0;width:100%;touch-action:manipulation}
 .scene svg{width:100%;height:100%}
-.scene .me{transform-box:fill-box;transform-origin:50% 100%}.scene.hit .me{animation:hop .18s}
-@keyframes hop{50%{transform:scale(1.05,.95)}}
+.scene .me{transform-box:fill-box;transform-origin:50% 100%}
+/* les calques d'un décor (js/interface/calques.js) */
+.cqs{position:absolute;inset:0}.cq{position:absolute;overflow:hidden;will-change:transform;pointer-events:none}.cq>svg{position:absolute}.cq-gre,.cq-res,.cq-bli,.cq-cligne{will-change:opacity}
+.cq-gre{animation:gre 7s linear infinite}.cq-res{animation:res 5s ease-in-out infinite}.cq-bli{animation:bli 2.4s ease-in-out infinite}.cq-cligne{animation:cli 2.2s linear infinite}.cq-bal{animation:bal 6s ease-in-out infinite}.cq-dod{animation:dod 3.4s ease-in-out infinite}.cq-que{animation:que 2.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.cq-bal{animation:none}}
 .gf::before{content:"";position:absolute;inset:0 0 auto;height:110px;z-index:7;pointer-events:none;background:linear-gradient(#000a,#0000)}
 .gf .top{position:absolute;inset:calc(4px + var(--haut)) 16px auto;z-index:9;pointer-events:none}
 .gauge{height:32px;border-radius:16px;background:#0009;position:relative;overflow:hidden;font-weight:800;font-size:14px}
 .gauge i{position:absolute;inset:0 auto 0 0;background:#ff7a1a}.gauge span{position:relative;display:block;text-align:center;line-height:32px}
 .gf.buzz .gauge i{background:#ffd23e}.gf.buzz .gauge span{color:#1c1200}
-.gf.buzz .scene svg{animation:shake .25s infinite}
+.gf.buzz .scene>*{animation:shake .25s infinite}
 @keyframes shake{50%{transform:scale(1.03) rotate(.6deg)}}
 .rail{position:absolute;right:12px;bottom:228px;z-index:9;display:grid;gap:14px;justify-items:center;font-size:13px;font-weight:800;text-shadow:0 1px 5px #000;pointer-events:none}
 .rail svg{width:32px;height:32px;filter:drop-shadow(0 1px 4px #0008)}

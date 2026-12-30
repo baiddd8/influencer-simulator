@@ -273,3 +273,22 @@ test('une photo ratée reste ratée quand on l’ouvre', async () => {
   assert.match(await style('.gph .pho'), /rotate\(11\.7deg\).*blur\(4\.5px\)/);
   assert.deepEqual(erreurs, []);
 });
+
+test('les calques gardent tout le décor, et le visage change quand on tape', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  const r = await page.evaluate(async () => {
+    document.getElementById('modal').innerHTML = ''; storyTick = () => {}; const o = [];
+    for (let h = 0; h < 6; h++) {
+      S.home = h; const vrai = calque; let n = 0;
+      calque = s => { n = s.querySelectorAll('path,ellipse,rect,circle').length; vrai(s); };
+      show('gf'); calque = vrai;
+      o.push([n, view.querySelectorAll('#scene :is(path,ellipse,rect,circle)').length, view.querySelectorAll('.cq').length]);
+    }
+    const m = () => view.querySelector('.me>g').firstChild, a = m();
+    for (let i = 0; i < 12 && m() === a; i++) { tap({}); await new Promise(k => setTimeout(k, 90)); }
+    return { o, change: m() !== a };
+  });
+  for (const [avant, apres, calques] of r.o) { assert.equal(apres, avant); assert.ok(calques > 1 && calques <= 14); }
+  assert.ok(r.change);
+  assert.deepEqual(erreurs, []);
+});

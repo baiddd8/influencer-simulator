@@ -28,5 +28,5 @@
 .setup{background:#ffd23e;color:#1c1d21;padding-inline:24px;justify-content:center;gap:18px;--bar:#1c1d21}
 .setup h2{font:900 46px/.95 Rubik,sans-serif;letter-spacing:-.045em}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}.gf.buzz .scene svg{animation:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}.gf.buzz .scene>*{animation:none}}
 

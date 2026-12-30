@@ -9,16 +9,18 @@ function glisse(old,y,sens){const l=view.querySelector('.screen>.list,.screen>.s
  old.style.cssText=`position:absolute;left:0;right:0;top:${l.offsetTop}px;height:${l.offsetHeight}px;margin:0;pointer-events:none`;old.setAttribute('aria-hidden','true');old.className=(old.classList.contains('scr')?'scr':'list')+' sort '+(sens>0?'vg':'vd');
  l.after(old);old.scrollTop=y;l.classList.add(sens>0?'ed':'eg');setTimeout(()=>{old.remove();l.classList.remove('ed','eg')},300)}
 function show(a,anim){const tab0=anim&&R.app===a?ongl():-1,old=tab0>=0?view.querySelector('.screen>.list:not(.sort),.screen>.scr:not(.sort)'):null,oy=old?.scrollTop||0;R.app=a;document.documentElement.dataset.ecran=a;const v=V[a];phone.style.cssText=`--bar:${v.bar};${v.s||''}`;const y=anim?0:view.querySelector('.scr,.list')?.scrollTop||0;view.innerHTML=v.h();const tab1=tab0>=0?ongl():-1;if(tab1>=0){if(tab1!==tab0)glisse(old,oy,tab1-tab0)}else if(anim)view.querySelector('.screen')?.classList.add('in');else{const l=view.querySelector('.scr,.list');if(l)l.scrollTop=y}
- $('homebar').hidden=a==='lock'||a==='setup'||a==='perso';$('crack').hidden=S.gear.phone>0;if(a==='en')sfRolls();{const c=view.querySelector('.conv');if(c)c.scrollTop=c.scrollHeight}
+ $('homebar').hidden=a==='lock'||a==='setup'||a==='perso';$('crack').hidden=S.gear.phone>0;calques();if(a==='gf')tetesPrep();if(a==='en')sfRolls();{const c=view.querySelector('.conv');if(c)c.scrollTop=c.scrollHeight}
  if(TIP[a]&&!S.seen['t'+a]&&!(a==='gh'&&R.thread)){const h=view.querySelector('.head'),w=h.parentElement.classList.contains('screen')?h:h.parentElement;w.insertAdjacentHTML('afterend',`<button class="tip" data-a="tip:${a}"><span>${TIP[a]}</span><b>OK</b></button>`)}
  if(anim&&$('notifs').firstChild)$('notifs').firstChild.classList.toggle('mini',a!=='home');fondBas();paint()}
+/* n'écrit dans la page que ce qui a changé : sans ça, le téléphone recalcule l'écran pour rien */
+const larg=(e,v)=>{if(e._l!==v){e._l=v;e.style.width=v+'%'}},attr=(e,k,v)=>{if(e.getAttribute(k)!==v)e.setAttribute(k,v)};
 const mk=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 function txt(e,s){if(e.textContent!==s)e.textContent=s}
 function paint(){vaLive();
  if(R.app==='hu'){const c=$('cons'),x=conseil(),K=consK(x);if(c&&c.dataset.k!==K){c.dataset.k=K;c.innerHTML=consH(x)}}
  for(const e of phone.querySelectorAll('[data-t]')){const[k,...a]=e.dataset.t.split(':');txt(e,T[k](...a))}
- for(const e of phone.querySelectorAll('[data-w]'))e.style.width=Math.max(0,Math.min(100,(([k,...a])=>W[k](...a))(e.dataset.w.split(':'))))+'%';
- for(const e of phone.querySelectorAll('[data-can]')){const[k,a]=e.dataset.can.split(':');e.setAttribute('aria-disabled',!CAN[k](a))}
+ for(const e of phone.querySelectorAll('[data-w]'))larg(e,Math.max(0,Math.min(100,(([k,...a])=>W[k](...a))(e.dataset.w.split(':')))));
+ for(const e of phone.querySelectorAll('[data-can]')){const[k,a]=e.dataset.can.split(':');attr(e,'aria-disabled',String(!CAN[k](a)))}
  sfRolls();
  if(R.app==='home'&&!S.crisis){const g=GOALS[S.goal];if(g){const ok=g[1]()>=1;$('goal').classList.toggle('ok',ok);const em=$('goal').querySelector('em');txt(em,ok?'Encaisser':'+'+eur(g[2]))}}
  if(R.app==='home'){const n={gh:ghN(),ra:S.crisis?1:0,ho:Object.keys(GEAR).filter(k=>S.gear[k]<5&&(!GEAR[k].p||open_(GEAR[k].p))&&(k!=='kit'||on('col'))&&CAN.gear(k)).length,hu:STAFF.some(s=>S.peak>=s[6]&&staffN()<HOME[S.home][3]&&S.cash>=price(s[0])&&!(UNI[s[0]]&&S.staff[s[0]])&&!(s[0]==='cousin'&&S.enz.st)&&!(s[0]==='casting'&&S.staff.casting>=3)||on('form')&&CAN.train(s[0]))?1:0,ev:S.home<5&&CAN.home(S.home+1)?1:0,pj:pjAct(),en:open_('en')&&S.film>=FILM()?1:0,ba:open_('ba')&&S.liveCd<=now()&&!R.live?1:0,sa:open_('sa')&&!S.mt.length?1:0};
@@ -27,7 +29,14 @@ function paint(){vaLive();
   for(const e of view.querySelectorAll('[data-dl]'))e.style.cssText=dlS(dlP(e.dataset.dl));
   const B=busy(),K=B.map(x=>x[0]+x[1]).join(),be=$('busy');if(be.dataset.k!==K){be.dataset.k=K;be.innerHTML=B.map(x=>`<button data-a="to:${x[0]}"><b>${x[1]}</b><span data-t="${x[2]}"></span>${x[3]?`<i data-w="${x[3]}"></i>`:''}</button>`).join('')}}
  if(R.app==='gf'){$('gf').classList.toggle('buzz',R.buzz>now()||R.vir>now());$('gf').classList.toggle('viral',R.vir>now())}}
-function float(x,y,s,c='#fff'){const f=$('fx');if(!f||f.childElementCount>24)return;const b=document.createElement('b');b.textContent=s;b.style.cssText=`left:${x}px;top:${y}px;color:${c}`;f.append(b);setTimeout(()=>b.remove(),850)}
+/* les chiffres qui s'envolent : les mêmes éléments resservent. Un chiffre déjà parti est invisible : on le range en même temps
+   que le suivant arrive, pour ne pas réveiller l'écran deux fois par appui */
+const FLR=[];let flT=0;
+const flRange=(f,n)=>{for(const b of[...f.children])if(n-b._n>=850){b.remove();if(FLR.length<25)FLR.push(b)}};
+function float(x,y,s,c='#fff'){const f=$('fx');if(!f)return;const n=performance.now();flRange(f,n);if(f.childElementCount>24)return;const b=FLR.pop()||document.createElement('b');b.textContent=s;b.style.cssText=`left:${x}px;top:${y}px;color:${c}`;b._n=n;f.append(b);clearTimeout(flT);flT=setTimeout(()=>flRange(f,1/0),900)}
+/* le petit rebond du perso, sans forcer le téléphone à tout remesurer */
+const calme=matchMedia('(prefers-reduced-motion:reduce)');
+function hop(s){const m=s?.querySelector('.cqm')||s?.querySelector('.me');if(!m||calme.matches)return;m._h?.cancel();m._h=m.animate([{transform:'none',easing:'ease'},{transform:'scale(1.05,.95)',easing:'ease'},{transform:'none'}],180)}
 function notify(k,a,b,go=k){R.q.push([k,a,b,go]);if(R.q.length>3)R.q=R.q.slice(-3);if(!R.showing)nextN()}
 function nextN(){clearTimeout(R.nt);const n=R.q.shift();if(!n||R.app==='lock'||R.app==='setup'||R.app==='perso'){R.showing=0;if(n)R.q=[];return}R.showing=1;const e=document.createElement('button');e.className='ntf'+(R.app==='home'?'':' mini');e.dataset.a=n[3]==='claim'?'claim':'open:'+n[3];e.innerHTML=`${ART.SIGNE[n[0]]?moi(n[0]):icon(n[0])}<span><b>${esc(n[1])}</b><p>${esc(n[2])}</p></span>`;$('notifs').replaceChildren(e);beep(880,.12,'sine');R.nt=setTimeout(hideN,R.q.length?1900:n[3]==='claim'?5000:3200)}
 function hideN(){clearTimeout(R.nt);const e=$('notifs').firstChild;if(!e)return nextN();e.classList.add('bye');setTimeout(()=>{if(e.isConnected)e.remove();nextN()},240)}
