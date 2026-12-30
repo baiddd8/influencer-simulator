@@ -129,7 +129,7 @@ const GLF={
   const vise=async s=>{view.querySelector(s)?.scrollIntoView({block:'center'});await attend(120);return await glDoigt(s)&&R.gl===g};
   if(!await vise(`[data-a="rry:${p.at}"]`))return;A.rry(p.at);await attend(380);if(R.gl!==g)return;
   /* sept fois sur dix, il clashe */
-  const f0=fans(),j=Math.random()<GLCLASH?'K':pick(['C','J']);if(!await vise(`[data-a="ract:${j}-${p.at}"]`))return;A.ract(j+'-'+p.at);view.querySelector(`[data-a="rex:${p.at}"]`)?.closest('.rp')?.scrollIntoView({block:'center'});g.f+=Math.max(0,fans()-f0);if(j==='K')g.ko=(g.ko||0)+1;
+  const f0=fans(),j=Math.random()<GLCLASH?'K':pick(['C','V']);if(!await vise(`[data-a="ract:${j}-${p.at}"]`))return;A.ract(j+'-'+p.at);view.querySelector(`[data-a="rex:${p.at}"]`)?.closest('.rp')?.scrollIntoView({block:'center'});g.f+=Math.max(0,fans()-f0);if(j==='K')g.ko=(g.ko||0)+1;
   glDit(j==='K'?pick(['J’ai clashé '+CR[p.i].n+'. Il a commencé. Je crois.','J’ai été franc. Trop.','Clash lancé. De rien.']):j==='C'?pick(['J’ai été gentil. Je ne sais pas pourquoi.','J’ai calmé tout le monde. Bizarre.']):pick(['J’ai fait une blague. Je la note 9 sur 10.','C’était de l’humour. D’après mes calculs.']),j==='K');await attend(1300);R.rx=0},
  async gh(){if(!await glVa('gh','Je réponds à tes messages.'))return;const g=R.gl,q=glMsg(),m=glEnvoie(q),gr=Array.isArray(q[2]);g.ko=(g.ko||0)+1;R.thread=m.id;playTalk(m);show('gh',1);beep(620,.06);
   for(let t=0;t<9000&&R.gl===g&&R.anim?.id===m.id;t+=100)await attend(100);if(R.gl!==g)return;
