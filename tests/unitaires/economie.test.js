@@ -104,3 +104,17 @@ test('la série monte chaque jour, un jour raté retire un cran', () => {
   assert.equal(jour(40), 1);
   assert.equal(jeu('serTick()'), 0);
 });
+
+test('le bilan : la personnalité suit la façon de jouer, et la pause repart de zéro avec un bonus', () => {
+  const jeu = chargerJeu();
+  const qui = etat => jeu(`S=DEF();S.name='t';S.av={...AV0};S.play=20000;S.f.gf=2e6;S.peak=2e6;${etat};biQui()`);
+  assert.equal(qui('S.karma=20;S.bil.K=[12,6]'), 'clash');
+  assert.equal(qui('S.karma=95;S.bil.C=[9,7]'), 'ange');
+  assert.equal(qui('S.bil.P=20;S.pj.i=4;S.deal={cb:.1,am:.1}'), 'business');
+  assert.equal(qui('S.pics=200;S.vids=80;S.bil.F=80'), 'artiste');
+  assert.equal(jeu('biPages().length'), 8);
+  jeu('hideN=show=notify=closeS=()=>{};A.leave2()');
+  assert.equal(jeu('fans()'), 0);
+  assert.ok(jeu('S.com') >= 1 && jeu('S.av.cheveux') && jeu('S.sj.t'));
+  assert.equal(jeu('S.feed.length'), 2);
+});
