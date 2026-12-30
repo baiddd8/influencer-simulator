@@ -78,3 +78,30 @@ test('jouer rapporte toujours plus que s’absenter', () => {
   const [fj, cj] = jeu(`${partie}for(let i=0;i<30;i++)step(60);[fans()-f,S.cash-c]`);
   assert.ok(fj > fa * 5 && cj > ca * 5);
 });
+
+test('la jauge d’équipe : débordée, ça tient, au top', () => {
+  const jeu = chargerJeu();
+  const gains = n => jeu(`S=DEF();gain('gf',1e5);S.staff.stage=${n};S.teT=1;for(let i=0;i<900;i++)teTick(1,now());S.tm`);
+  assert.equal(Math.round(gains(0) * 100), 40);
+  assert.equal(gains(25), 1);
+  assert.equal(gains(40), 1.15);
+  assert.ok(gains(18) > .4 && gains(18) < 1);
+});
+
+test('la jauge ne freine jamais avant 1 000 abonnés, et prévient dix minutes avant', () => {
+  const jeu = chargerJeu();
+  assert.equal(jeu("gain('gf',999);teTick(60,now());S.tm"), 1);
+  assert.equal(jeu("gain('gf',1e5);for(let i=0;i<9;i++)teTick(60,now()+i*6e4);S.tm"), 1);
+  assert.ok(jeu("teTick(60,now()+11*6e4);S.tm") < 1);
+});
+
+test('à chaque étape, une équipe bien formée suffit sans déménager plus tôt que prévu', () => {
+  const jeu = chargerJeu();
+  for (const [abo, logement] of [[1e4, 0], [1e5, 1], [1e6, 2], [1e7, 3], [1e8, 4], [1e9, 5]])
+    assert.ok(jeu(`HOME[${logement}][3]*2.25>=teN(${abo})`), `${abo} abonnés, logement ${logement}`);
+});
+
+test('la limite annoncée par la jauge est la bonne', () => {
+  const jeu = chargerJeu();
+  for (const f of [2e3, 5e4, 7e5, 4e7]) assert.ok(Math.abs(jeu(`teMax(teN(${f}))`) / f - 1) < 1e-6);
+});

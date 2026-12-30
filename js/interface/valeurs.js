@@ -42,7 +42,7 @@ const nxtP=()=>S.ch.map(c=>c.p).filter(Boolean).sort((a,b)=>a.r-b.r)[0];T.bprod=
 /* où aller pour avancer dans chaque objectif */
 const GT=['gf','hu','gh','hu','ho','gf','sa','sa','hu','en','ev','hu','ghc','hu','ba','sa','hu','hu','gh','ev','hu','sa','ghc','ev','hu','hu','hu','hu','ev','hu'];
 /* une astuce par appli, à la première visite seulement */
-const TIP={ra:'Un drama sur toi. Calme, clashe ou vanne : à toi de sentir ce qui passe.',sa:'SkipAd, c’est la durée : chaque vidéo rapporte encore longtemps après sa sortie.',en:'De belles photos font monter ta cote. Plus elle est haute, mieux les marques paient dans Ghosted.',ba:'Basement, c’est l’argent : touche les emotes avant qu’elles disparaissent.',ho:'Le téléphone booste tes clics. Le reste booste un seul réseau.',hu:'Ton équipe gagne des abonnés à ta place. Touche quelqu’un pour le former.',gh:'Les étiquettes donnent la tendance. Presque chaque choix a un prix.',va:'Ta réputation accélère ou freine toute ta croissance.',ev:'Un logement plus grand, c’est plus de places pour ton équipe.'};
+const TIP={ra:'Un drama sur toi. Calme, clashe ou vanne : à toi de sentir ce qui passe.',sa:'SkipAd, c’est la durée : chaque vidéo rapporte encore longtemps après sa sortie.',en:'De belles photos font monter ta cote. Plus elle est haute, mieux les marques paient dans Ghosted.',ba:'Basement, c’est l’argent : touche les emotes avant qu’elles disparaissent.',ho:'Le téléphone booste tes clics. Le reste booste un seul réseau.',hu:'Plus tu as d’abonnés, plus il y a de travail. Si ton équipe ne suit pas, tous tes gains baissent.',gh:'Les étiquettes donnent la tendance. Presque chaque choix a un prix.',va:'Ta réputation accélère ou freine toute ta croissance.',ev:'Un logement plus grand, c’est plus de places pour ton équipe.'};
 const head=(k,n,r='')=>`<header class="head">${icon(k)}<h2>${n}</h2><span>${r}</span></header>`;
 const monC=p=>mon(p)?'':monOk(p)?`<div class="mon ok"><div><b>Monétisation disponible</b><p>${MONT[p]}</p></div><button class="btn" data-a="monet:${p}">Activer</button></div>`:`<div class="mon"><div><b>Pas encore monétisé</b><span data-t="mon:${p}"></span></div><i class="mbar"><i data-w="mon:${p}"></i></i></div>`;
 const MONT={gf:'Tes vidéos vont enfin rapporter. Peu, mais enfin.',sa:'Place aux pubs. Tout le monde va les passer.',en:'Les marques peuvent te payer. Souris.',ba:'Ton public peut te donner de l’argent. Il attendait ça ?'};
@@ -63,4 +63,6 @@ T.mon=p=>fmt(S.f[p])+' / '+fmt(MON[p])+' abonnés';W.mon=p=>S.f[p]/MON[p]*100;
 /* à droite du nom de l'appli : l'argent disponible */
 const sous=()=>`<em class="pas">${t('cash')}</em>`;
 const phd=p=>head(p,P[p].n,`<em class="pas">${t('pf',p)}</em>`);
-
+/* la jauge d'équipe de Humbled */
+T.teE=()=>['Équipe débordée','Ça tient','Équipe au top'][teE(teR())];T.teG=()=>teG(S.tm);
+T.teS=()=>{const r=teR(),c=teC(r),n=now();return r>=1?'Ça tient jusqu’à '+fmt(teMax(teF()))+' abonnés.':S.teT>n?'Tes gains vont baisser dans '+dur((S.teT-n)/1e3)+'.':S.tm>c+.005?'Ça baisse encore, jusqu’à −'+Math.round((1-c)*100)+' %.':'Recrute ou forme pour retrouver tes gains.'};

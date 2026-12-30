@@ -13,7 +13,7 @@ function away(sec){S.lastPic=now();S.conN=Math.max(S.conN||0,now()+9e4);
  return{s:sec,f:fans()-f0,c:Math.max(0,S.cash-c0),v}}
 let last=now(),saveT=0,donT=0,chatT=0;
 function tick(){const n=now();let dt=(n-last)/1000;last=n;musTick();if(dt<=0||!S.name)return paint();
- if(dt>90){if(R.live)endLive();const o=away(dt);notify('va','Pendant ton absence',`+${fmt(o.f)} abonnés, +${eur(o.c)}`)}else step(dt);
+ if(dt>90){if(R.live)endLive();const o=away(dt);notify('va','Pendant ton absence',`+${fmt(o.f)} abonnés, +${eur(o.c)}`)}else{teTick(dt,n);step(dt)}
  /* en restant appuyé, la jauge ne redescend plus et le bonus ×2 dure deux fois plus longtemps */
  if(R.hold==='tap'){if(R.buzz>n)R.buzz+=dt*500}else R.heat=Math.max(0,R.heat-dt*9);S.play+=dt;
 S.buffs=S.buffs.filter(b=>b.e>n);
@@ -59,7 +59,7 @@ function adopt(d){
  if(d&&!d.v7&&d.gv){d={...d};for(const q of['cf','cg','hot','ab','ccd'])d[q]=d[q]?.[13]!=null?{13:d[q][13]}:{};d.sched=[];d.assoc=null;if(d.collab&&+d.collab.i!==13)d.collab=null;d.msgs=(d.msgs||[]).filter(m=>m.k!=='inv'||+m.c===13);d.vlist=(d.vlist||[]).map(v=>+v.d===13?v:{...v,d:undefined});d.lt={}}
 const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(typeof b[k]==='number')b[k]=num(d[k],b[k])}
  b.av=avOk(d.av);b.ex=[...new Set(Array.isArray(d.ex)?d.ex:[])].filter(k=>ART.SIGNE[k]);b.name=String(d.name||'').slice(0,18);for(const k of['f','gear'])for(const q in b[k])b[k][q]=num(d[k]?.[q],0);for(const s of STAFF)if(num(d.staff?.[s[0]],0))b.staff[s[0]]=Math.floor(num(d.staff[s[0]],0));
- for(const q in b.gear)b.gear[q]=Math.min(5,Math.floor(b.gear[q]));b.home=Math.min(5,Math.floor(b.home));b.karma=Math.min(100,b.karma);
+ for(const q in b.gear)b.gear[q]=Math.min(5,Math.floor(b.gear[q]));b.home=Math.min(5,Math.floor(b.home));b.karma=Math.min(100,b.karma);b.tm=Math.max(1-TE_PIRE,Math.min(TE_BON,b.tm));
  const has=a=>MSG.some(m=>m.o.some(g=>g.some(o=>o[5]===a)));
  b.dirt=(d.dirt||[]).filter(x=>has(x.w)).map(x=>({w:x.w,t:num(x.t,0)})).slice(0,6);
  b.klog=(d.klog||[]).map(x=>({w:String(x.w).slice(0,90),d:Math.round(+x.d*10)/10||0})).slice(0,8);

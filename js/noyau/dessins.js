@@ -58,12 +58,29 @@ function leakStart(x){drStart('ex',{n:x.n,f:x.f,w:fresh('lk',LEAK)})}
 const mug=k=>visage(k==='cousin'?'enzo':k);
 const who=k=>UNI[k]||SK[k][1];
 const lvBar=k=>`<span class="lvl" role="img" aria-label="Niveau ${tl(k)} sur ${TMAX(k)}">${mk(TMAX(k),i=>`<i class="${i<tl(k)?'on ':''}${PERK[k].some(p=>p[0]===i+1)?'st':''}"></i>`)}</span>`;
-const prodK=k=>{const s=SK[k];return k==='casting'?`écarts de style −${Math.round(.2*(S.staff.casting||0)*100)} %`:'+'+fmt((S.staff[k]||0)*s[5]*(UNI[k]?1:mile(S.staff[k]||0))*trM(k)*gearM(s[3])*(s[3]==='ba'?1:glob()),1)+(s[3]==='ba'?' €/s':' abo/s')};
+const prodK=k=>{const s=SK[k];return k==='casting'?`écarts de style −${Math.round(.2*(S.staff.casting||0)*100)} %`:'+'+fmt((S.staff[k]||0)*s[5]*(UNI[k]?1:mile(S.staff[k]||0))*trM(k)*gearM(s[3])*(s[3]==='ba'?S.tm:glob()),1)+(s[3]==='ba'?' €/s':' abo/s')};
+/* la jauge : 0 à 45 débordée, 45 à 80 ça tient, 80 à 100 au top */
+const teE=r=>r<1?0:r<TE_TOP?1:2,teX=r=>r<1?45*r:r<TE_TOP?45+35*(r-1)/(TE_TOP-1):Math.min(98,80+(r-TE_TOP)*36),teG=m=>{const p=Math.round((m-1)*100);return p?'Gains '+(p<0?'−':'+')+Math.abs(p)+' %':'Gains normaux'};
+const jauge=()=>`<div class="jau" id="jau" data-e="${teE(teR())}" data-n="${Math.abs(S.tm-1)<.005?1:0}"><div><b data-t="teE"></b><em data-t="teG"></em></div><div class="jz" role="img" aria-label="Jauge de l’équipe"><i></i><i></i><i></i><u style="left:${teX(teR())}%"></u></div><p data-t="teS"></p></div>`;
+/* le conseil : ce qui remonte le plus la jauge pour son prix, en favorisant l'appli la moins bien servie */
+const TEW={gf:3,sa:4,en:.4,ba:1.2};
+function conseil(){if(!teN()||teR()>=TE_TOP)return null;const pl=staffN()<HOME[S.home][3],L=[];
+ for(const s of STAFF){const k=s[0],n=S.staff[k]||0;if(S.peak<s[6]||!open_(s[3]))continue;
+  if(pl&&k!=='casting'&&!(UNI[k]&&n)&&!(k==='cousin'&&S.enz.st))L.push({p:s[3],k,h:1,c:price(k),g:1/price(k)});
+  if(n&&on('form')&&!S.trn&&tl(k)<TMAX(k))L.push({p:s[3],k,h:0,c:trCost(k),g:.25*n/trCost(k)})}
+ const w=p=>STAFF.reduce((a,s)=>s[3]===p?a+teP(s[0]):a,0)/TEW[p],v=x=>x.g/(.5+w(x.p)),o=L.filter(x=>x.c<=S.cash).sort((a,b)=>v(b)-v(a))[0];
+ return o||(!pl&&S.home<5&&(S.trn||!L.length)?{ev:1}:L.sort((a,b)=>a.c-b.c)[0]||(S.trn?{f:1}:null))}
+const consK=x=>x?[x.k,x.h,x.ev,x.f,x.c<=S.cash].join():'';
+const consH=x=>!x?'':x.f?'':x.ev?`<span class="ava">${icon('ev')}</span><p><b>Plus de place</b>Il te faut un logement plus grand.</p><button class="btn" data-a="to:ev">Voir</button>`
+ :`<span class="ava">${mug(x.k)}</span><p><b>À renforcer : ${P[x.p].n}</b>${x.h?'Recrute':'Forme'} : ${who(x.k)}</p>${x.h?cost('staff',x.k,t('price',x.k)):`<button class="btn" data-a="emp:${x.k}">Former</button>`}`;
+/* ce que la prochaine formation va changer */
+const apresF=k=>{const s=SK[k],n=S.staff[k]||0,L=tl(k),a=teR(),b=teR(teF()+.25*n),v=l=>fmt(n*s[5]*(UNI[k]?1:mile(n))*trM(k,l)*gearM(s[3])*(s[3]==='ba'?S.tm:glob()),1),r=(t,x,y)=>`<div><span>${t}</span><b>${x} <i>→</i> <em>${y}</em></b></div>`,g=m=>{const p=Math.round((m-1)*100);return p?(p<0?'−':'+')+Math.abs(p)+' %':'normaux'};
+ return`<div class="apf"><h3>Après la formation</h3>${k==='casting'?'':r(s[3]==='ba'?'Euros par seconde':'Abonnés par seconde',v(L),v(L+1))}${!teN()?'':g(teC(a))!==g(teC(b))?r('Tous tes gains',g(teC(a)),g(teC(b))):r('Ton équipe tient jusqu’à',fmt(teMax(teF())),fmt(teMax(teF()+.25*n))+' abonnés')}</div>`};
 /* fiche d'un employé ou d'une équipe */
-function empSheet(k,keep){const s=SK[k],n=S.staff[k]||0,L=tl(k),mx=TMAX(k),busyT=S.trn?.k===k;if(!n)return closeS();const g=k==='casting'?'':(UNI[k]?'+36 %':'+'+Math.round((trM(k,L+1)/trM(k,L)-1)*100)+' %')+(s[3]==='ba'?' d’argent':' d’abonnés'),nm=[10,25,50,75].find(x=>x>n);
+function empSheet(k,keep){const s=SK[k],n=S.staff[k]||0,L=tl(k),mx=TMAX(k),busyT=S.trn?.k===k;if(!n)return closeS();const nm=[10,25,50,75].find(x=>x>n);
  sheet(`<div class="big-e">${mug(k)}<div><h2 style="font-size:24px">${who(k)}${n>1?' × '+n:''}</h2><p class="note">${UNI[k]?s[1]:s[2]}</p></div></div>
  <div class="effs"><div>Production<b>${prodK(k)}</b></div><div>Réseau<b>${P[s[3]].n}</b></div><div>Niveau<b>${L} / ${mx}</b></div></div>${lvBar(k)}
- ${!on('form')?'<p class="note">La formation s’ouvre à 100 abonnés.</p>':busyT?`<div class="trn" style="margin:0"><b>En formation</b><br>Encore <span data-t="trl"></span>. Production divisée par deux.<i data-w="trn"></i></div>`:L>=mx?'<p><b>Niveau maximum.</b> Il n’y a plus rien à apprendre ici.</p>':`<button class="btn big buy" style="--a:#1463c4" data-a="train:${k}" data-can="train:${k}"><i data-w="buy:train:${k}"></i><span>Former${n>1?' l’équipe':''} · ${eur(trCost(k))}</span><small data-t="wait:train:${k}"></small></button><p class="note">Dure ${dur(trTime(k)).replace(' min 00',' min')}, production divisée par deux pendant ce temps. Ensuite : ${g||'progresse vers le prochain bonus'}.</p>`}
+ ${!on('form')?'<p class="note">La formation s’ouvre à 100 abonnés.</p>':busyT?`<div class="trn" style="margin:0"><b>En formation</b><br>Encore <span data-t="trl"></span>. Production divisée par deux.<i data-w="trn"></i></div>`:L>=mx?'<p><b>Niveau maximum.</b> Il n’y a plus rien à apprendre ici.</p>':`${apresF(k)}<button class="btn big buy" style="--a:#1463c4" data-a="train:${k}" data-can="train:${k}"><i data-w="buy:train:${k}"></i><span>Former${n>1?' l’équipe':''} · ${eur(trCost(k))}</span><small data-t="wait:train:${k}"></small></button><p class="note">Dure ${dur(trTime(k)).replace(' min 00',' min')}, production divisée par deux pendant ce temps.</p>`}
  <div><b>Bonus de formation</b>${PERK[k].map(p=>`<div class="perk ${L>=p[0]?'on':''}"><b>${L>=p[0]?'✓ Actif':'Niveau '+p[0]}</b><span>${p[1]}</span></div>`).join('')}${!UNI[k]&&nm&&k!=='casting'?`<div class="perk"><b>À ${nm}</b><span>Toute l’équipe produit 35 % de plus</span></div>`:''}</div>
  ${on('fire')?`<button class="btn big" style="--a:#ffe3e3;--ai:#96141d" data-a="fire:${k}">Se séparer${UNI[k]?' '+deN(who(k)):n>1?' de quelqu’un':''}</button>`:''}<button class="btn big" style="--a:#e3e5e9;--ai:#17181b" data-a="shut">Fermer</button>`,keep);paint()}
 const FIRE=q=>q===1?2:Math.ceil(q*1.6);

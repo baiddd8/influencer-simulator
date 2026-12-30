@@ -111,7 +111,7 @@ test('sur un iPhone à encoche, le haut coloré descend jusque sous le titre', a
   const { page } = await ouvrir(partieAvancee());
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, bottom: 34 } });
-  for (const [app, fond] of [['gh', 72], ['ho', 72], ['hu', 112]]) {
+  for (const [app, fond] of [['gh', 72], ['ho', 72], ['hu', 142]]) {
     await page.evaluate(a => show(a), app);
     const [bas, image] = await page.evaluate(() => [document.querySelector('.head').getBoundingClientRect().bottom, getComputedStyle(document.querySelector('.screen')).backgroundImage]);
     assert.match(image, new RegExp(`${fond + 59}px`), app);
