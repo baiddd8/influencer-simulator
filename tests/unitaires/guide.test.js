@@ -31,3 +31,11 @@ test('Enzo reste jusqu’à la fin du chapitre 3', () => {
   jeu('S.seen.fba=1;S.lives=1');
   assert.equal(jeu('partOk()'), true);
 });
+
+test('ignorer Maman n’ouvre pas la monétisation : il faut d’abord embaucher Enzo', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';S.av={...AV0};gNeuf();S.f.gf=S.peak=5000;show=sheet=notify=()=>{}");
+  for (const etape of [1, 2, 3]) { jeu(`S.gd=${etape};A.monet('gf')`); assert.equal(jeu("monOk('gf')||mon('gf')"), false, 'étape ' + etape); }
+  jeu("S.gd=4;A.monet('gf')");
+  assert.equal(jeu("mon('gf')"), true);
+});

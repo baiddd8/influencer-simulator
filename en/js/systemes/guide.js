@@ -108,7 +108,7 @@ function gTick(n){if(!S.gd){if(phone.dataset.gd){delete phone.dataset.gd;phone.c
  if(gdDeb())gChap1(n);else gSuite(n)}
 function gChap1(n){const s=S.gd,g=GPAS[s];
  if(s===1){if(S.taps>=GTAPS)gPas(2);return}
- if(s===2){const m=S.msgs.find(m=>m.k==='gdM');if(!m){push({k:'gdM',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev("Mom",'maman',GMAM)}else if(m.a!=null&&!R.anim){S.cash+=15;gPas(3)}else if(m.a==null&&gdDep()>60&&R.app!=='gh'){S.gdT=S.play;notify('@maman',"Mom",GMAM,"fil:Mom")}return}
+ if(s===2){const m=S.msgs.find(m=>m.k==='gdM');if(!m){push({k:'gdM',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev("Mom",'maman',GMAM)}else if(m.a!=null&&!R.anim){S.cash+=15;gPas(3)}else if(m.a==null&&gdDep()>30&&R.app!=='gh'){S.gdT=S.play;notify('@maman',"Mom",GMAM,"fil:Mom")}return}
  if(s===3){if(S.staff.cousin){gPas(4);return gDit('emb')}S.cash=Math.max(S.cash,15)}
  if(s===4&&mon('gf'))return gPas(5);
  /* la batterie lâche quand on a presque de quoi acheter le téléphone */

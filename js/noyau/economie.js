@@ -105,7 +105,8 @@ const teamC=()=>baB()*raw('ba')*gearM('ba');
 /* abonnés à avoir SUR l'appli pour pouvoir activer sa monétisation */
 const MON={gf:500,sa:1000,en:2000,ba:200};
 /* Envy n'a rien à activer : ce sont les marques qui paient, dès que l'appli est installée */
-const mon=p=>p==='en'?open_('en'):!!S.mon[p],monS=p=>p==='gf'&&S.gd?150:MON[p],monOk=p=>open_(p)&&!mon(p)&&S.f[p]>=monS(p);
+const mon=p=>p==='en'?open_('en'):!!S.mon[p],monS=p=>p==='gf'&&S.gd?150:MON[p],/* au tout début, il faut avoir embauché Enzo : c'est lui qui en parle */
+monOk=p=>open_(p)&&!mon(p)&&!(S.gd>0&&S.gd<4&&p==='gf')&&S.f[p]>=monS(p);
 const baseCash=p=>(p==='ba'?open_('ba')?fans():0:S.f[p])**.66*P[p].c*1.7*1.06**S.home*(1+.1*S.com)*(1+.03*S.plq);
 const cashP=p=>mon(p)?baseCash(p)+(p==='ba'?teamC():0):0;
 /* contrats longs et code créateur : une part en plus de tout ce que rapportent les applis */
