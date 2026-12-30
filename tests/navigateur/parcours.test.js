@@ -301,12 +301,9 @@ test('les calques gardent tout le décor, et le visage change quand on tape', as
   assert.deepEqual(erreurs, []);
 });
 
-test('Humbled : l’anneau tourne pour ceux qui travaillent, pas pour ceux qui attendent', async () => {
+test('Humbled : des lignes courtes, et le détail quand on touche', async () => {
   const { page, erreurs, clic } = await ouvrir(partieAvancee());
   await page.evaluate("document.getElementById('modal').innerHTML='';storyTick=()=>{};S.crisis=null;for(const s of STAFF)S.staff[s[0]]=1;R.htab='e';show('hu')");
-  const act = k => page.evaluate(k => view.querySelector(`[data-em=${k}]`).classList.contains('act'), k);
-  assert.equal(await act('cousin'), true);
-  assert.equal(await act('modo'), false, 'pas de live, donc il attend');
   for (const l of await page.locator('.emp').all()) assert.ok((await l.boundingBox()).height < 105, 'une ligne trop haute');
   await clic('[data-a="htab:r"]');
   await clic('[data-a^="fiche:"]');

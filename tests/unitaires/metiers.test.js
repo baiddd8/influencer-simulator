@@ -7,7 +7,13 @@ const partie = (abo, staff) => `S=DEF();S.name='t';S.av={...AV0};S.trend={p:'gf'
 test('chaque métier a un geste, une explication et un effet de formation', () => {
   const jeu = chargerJeu();
   jeu(partie(1e6, {}) + 'for(const s of STAFF)S.staff[s[0]]=1');
-  assert.ok(jeu("STAFF.every(s=>GES[s[0]]().length>8&&GESL[s[0]]&&GESF[s[0]][1](0)!==GESF[s[0]][1](3))"));
+  assert.ok(jeu("STAFF.every(s=>EMT[s[0]].length>8&&GESL[s[0]]&&GESF[s[0]][1](0)!==GESF[s[0]][1](3))"));
+});
+
+test('se former ne baisse jamais le gain d’un geste', () => {
+  const jeu = chargerJeu();
+  jeu(partie(1e6, {}) + 'for(const s of STAFF)S.staff[s[0]]=3');
+  assert.equal(jeu("STAFF.filter(s=>GESN[s[0]]).flatMap(s=>Array.from({length:TMAX(s[0])},(_,L)=>gesG(s[0],L+1)<gesG(s[0],L)*.999&&auT(s[0],L+1)>.71?s[0]+L:'')).filter(Boolean).join()"), '');
 });
 
 test('l’équipe rapporte par ses gestes la même chose qu’avant, sans rien perdre', () => {

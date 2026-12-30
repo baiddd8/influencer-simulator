@@ -5,7 +5,8 @@
 
 /* [secondes entre deux gestes au début, minimum possible] */
 const AU={cousin:[3.2,.8],stage:[5,.7],ferme:[6,2],cm:[20,5],agent:[40,10],algo:[10,4],modo:[4,.8],monteur:[40,5],photo:[30,8],casting:[480,150]};
-const auT=(k,L=tl(k),n=S.staff[k]||1)=>{const[b,m]=AU[k];return Math.max(m,b*.88**L/(1+.12*(n-1)))};
+const AUL={stage:.92,ferme:.92,cm:.92};                    /* à chaque niveau : geste un peu plus rapide, et jamais moins rentable */
+const auT=(k,L=tl(k),n=S.staff[k]||1)=>{const[b,m]=AU[k];return Math.max(m,b*(AUL[k]||.88)**L/(1+.12*(n-1)))};
 const POT=1800;                                            /* au-delà de 30 min sans geste, le surplus est perdu */
 /* réglages qui dépendent du niveau */
 const auV=(L=tl('monteur'))=>.5+.06*L,                     /* part rapportée par une vidéo lancée par le monteur */
@@ -80,10 +81,15 @@ function autoTick(dt,n=now()){const T=R.au=R.au||{},due=k=>{if(!auto(k)){T[k]=un
 
 /* ---------- ce que Humbled raconte ---------- */
 const sec=s=>s<10?fmt(s,1)+' s':dur(s).replace(' min 00',' min'),pct=x=>Math.round(x*100)+'\u00a0%';
+/* un métier = un geste = un gain. Ce que rapporte chaque geste : [son nom, les secondes entre deux] */
+const GESN={cousin:'par vidéo',stage:'par vidéo',ferme:'par clic',monteur:'par vidéo',mini:'par vidéo',photo:'par photo',modo:'par don',cm:'par réponse',agent:'par appel',algo:'par coup'};
+const gesT=(k,L)=>k==='photo'?Math.max(FILMT(),auT(k,L)):k==='monteur'||k==='mini'?FORM[1][1]*vT()/Math.max(1,Math.min(MTEQ,mtNb())):auT(k,L);
+const gesG=(k,L=tl(k),n=S.staff[k]||1)=>{const s=SK[k],v=n*s[5]*(UNI[k]?1:mile(n))*trM(k,L)*gearM(s[3])*(s[3]==='ba'?1:glob())*gesT(k,L);return k==='modo'?Math.max(v,livePool()*.02*(.5+.08*L)):v};
+const gesV=(k,L,n)=>'+'+(SK[k][3]==='ba'?eur(gesG(k,L,n)):fmt(gesG(k,L,n)));
 /* l'explication complète, sur sa fiche et au recrutement */
 const GESL={
- cousin:'Poste sur Goldfish à ta place. C’est ce qui rapporte ses abonnés : ce n’est pas un bonus en plus.',
- stage:'Poste sur Goldfish à ta place. C’est ce qui rapporte ses abonnés : ce n’est pas un bonus en plus.',
+ cousin:'Poste sur Goldfish à ta place.',
+ stage:'Poste sur Goldfish à ta place.',
  monteur:'Monte les vidéos SkipAd que tu choisis, sinon celles de ta miniaturiste. 5 monteurs maximum.',
  photo:'Prend une photo sur Envy quand ton stockage est plein. Les tiennes rapportent plus.',
  casting:'Invite un créateur et organise la collab. Évite les créateurs risqués.',
