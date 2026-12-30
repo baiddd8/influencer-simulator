@@ -202,9 +202,9 @@ const NM=['xX_Tartine_Xx','JeanMich67','lune.sombre','PatéEnCroûte','Kev1n','m
 const NC=['#ffd23e','#7fe9ff','#ff8fb0','#a5e88f','#ff9d5c'];
 const GOALS=[
  ['Poste 15 vidéos sur Goldfish',()=>S.taps/15,15],
- ['Recrute ton petit cousin sur Humbled',()=>(S.staff.cousin||0),10],
+ [()=>S.comN?'Recrute quelqu’un sur Humbled':'Recrute ton petit cousin sur Humbled',()=>S.comN?staffN():S.staff.cousin||0,10],
  ['Réponds à ton premier message sur Ghosted',()=>S.answered,15],
- ['Forme ton petit cousin sur Humbled',()=>S.tr.cousin||0,15],
+ [()=>S.comN?'Forme quelqu’un sur Humbled':'Forme ton petit cousin sur Humbled',()=>S.comN?Object.values(S.tr).reduce((a,x)=>a+x,0):S.tr.cousin||0,15],
  ['Achète un nouveau téléphone sur Hoarder',()=>S.gear.phone,25],
  ['Active la monétisation de Goldfish : 500 abonnés',()=>mon('gf')?1:Math.min(.95,S.f.gf/MON.gf),25],
  ['Installe SkipAd en gagnant des abonnés',()=>S.peak/1000,30],

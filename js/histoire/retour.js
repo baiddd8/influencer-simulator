@@ -17,20 +17,21 @@ const pauL=(t,c,l)=>`<div class="paul ${c}"><b>${t}</b><div>${l.map(([i,n])=>`<s
 const pauH=()=>`<div class="big pau">${biGris(3)}</div><h2>Tu fais une pause ?</h2>${pauL('Tu perds','moins',[[pic('ab'),'Abonnés'],[pic('ar'),'Argent'],[icon('hu'),'Équipe'],[icon('ev'),'Logement'],[icon('pj'),'Projets']])}${pauL('Tu gardes','plus',[[moi(6),'Toi'],[pic('am'),'Amis'],[TEN_,'Tenues'],[icon('va'),'Bilan']])}<div class="top10"><b>+${(S.com+comGain())*10} %</b><span>sur tous tes gains, pour toujours</span></div><button class="btn big" data-a="leave3">Repartir de zéro</button><button class="btn big" style="--a:#e3e5e9;--ai:#17181b" data-a="shut">J’ai changé d’avis</button>`;
 
 /* ---------- les histoires du retour ---------- */
-/* comment ça s'était fini avec Enzo la première fois : 2 = réconciliés, 1 = parti, 0 = resté */
-const retE=()=>{const s=S.rec?.enz?.st||0;return s>=6?2:s>=1?1:0};
+/* Dès la deuxième partie, quoi qu'il se soit passé, Enzo n'est plus dans l'équipe : il a sa chaîne avec Lolo, et il t'écrit pour te le dire.
+   Le ton dépend de la fin de la première partie : 2 = en bons termes (réconciliés, ou lancé grâce à toi), 1 = parti fâché, 0 = il était resté */
+const retE=()=>{const z=S.rec?.enz||{};return z.st>=6||z.st&&z.way==='aide'?2:z.st?1:0};
+const enzSuite=(b,z={})=>{b.staff.cousin=0;b.tr.cousin=0;b.enz={...b.enz,st:6,way:z.way||'part',b:Math.max(2e5,+z.b||0),kept:0};b.seen.egra=1};
 const RH=(k,n,c,x,o,say,cond,f,o2)=>{QM(k,n,c,x,o,say,f,o2);STORY[k]=[1,()=>S.comN>0&&!S.lt[k]&&cond()]};
-const enzoLa=(niv=0)=>{if(!S.staff.cousin&&!S.enz.st){S.staff.cousin=1;S.tr.cousin=niv;notify('hu','Enzo est de retour',niv?'Il revient au niveau '+niv+'. Il a révisé.':'Il a posé son sac. Il est chez lui.')}};
 const EZ={av:'cousin'};
-RH('rtA','Enzo','#2f7d6b',['Yo. T’es revenu. J’ai gardé Lolo, la caméra, et ton tee-shirt. Je l’ai porté. On reprend ?'],
- [['On reprend, et tu es payé cette fois',0,6,0,'Il a encadré sa fiche de paie. Il a 14 ans.'],['On reprend, comme avant',0,2,0,'Comme avant. Il a déjà perdu le trépied.'],['Pas tout de suite',0,-1,0,'Il a répondu « ok » avec un point. Un point.']],
- [['On reprend. Et cette fois, je te paie.','PAYÉ ??? LOLO ON EST DES PROS'],['Comme avant. Toi, moi, Lolo.','Vas-y. J’ai déjà 11 vidéos dans mon téléphone.'],['Laisse-moi souffler un peu','ok.']],()=>S.peak>=300&&retE()===2&&!S.staff.cousin,m=>{const g=m.o[m.s][0];if(g<2)enzoLa(g?1:3)},EZ);
-RH('rtB','Enzo','#2f7d6b',['Tiens. Un revenant. La dernière fois, c’est moi qui suis parti. J’avais raison ou pas ?'],
- [['Tu avais raison',0,8,0,'Il a fait une capture d’écran. Il l’a imprimée.'],['On avait tort tous les deux',0,4,0,'Lolo a pleuré. Les bananes pleurent, en fait.'],['C’est toi qui m’as lâché',0,-5,20,'Il a posté ta réponse. Avec une musique triste.']],
- [['Tu avais raison. J’aurais dû t’écouter.','…Dis-le encore. Lolo filme. Bon, je reviens.'],['On a eu tort tous les deux','Ouais. Surtout toi. Mais ouais. J’arrive.'],['C’est toi qui m’as lâché, Enzo','Wow. Ok. Trois mois de pause pour ça.']],()=>S.peak>=300&&retE()===1&&!S.staff.cousin,m=>{const g=m.o[m.s][0];if(g<2)enzoLa(g?1:3)},EZ);
-RH('rtC','Enzo','#2f7d6b',['T’ES REVENU !!! J’ai attendu devant ta porte. Enfin, ta mère m’a dit de rentrer. J’ai attendu chez moi.'],
- [['Tu reprends ton poste',0,3,0,'Il était déjà en train de poster.'],['Tu as fait tes devoirs ?',0,5,0,'Il a répondu une photo de ses devoirs. Ceux de quelqu’un d’autre.'],['Trouve-toi des copains',0,-4,0,'Il a trouvé Lolo. C’est une banane.']],
- [['Reprends ton poste, champion','JE L’AI JAMAIS QUITTÉ'],['Tu as fait tes devoirs, au moins ?','j’ai fait 14 vidéos. c’est des devoirs filmés'],['Va te faire des copains, Enzo','t’es mon copain toi']],()=>S.peak>=300&&retE()===0&&!S.staff.cousin,m=>{const g=m.o[m.s][0];if(g<2)enzoLa(1)},EZ);
+RH('rtA','Enzo','#2fa7c4',['YO T’ES REVENU !!! Bon, je peux plus bosser pour toi : on a une nouvelle aventure, Lolo et moi. Des bureaux. Un distributeur. Tout ça grâce à toi.'],
+ [['Lui dire que tu es fier',0,5,0,'Il a imprimé ton message. Lolo l’a encadré. À l’envers.'],['Demander une réduction famille',0,1,15,'Il t’a fait −5 %. Sur rien. C’est l’intention.'],['Proposer une vidéo ensemble',0,2,20,'Lolo a déjà 74 idées. Toutes avec une banane.']],
+ [['Je suis fier de toi, Enzo. Vraiment.','ARRÊTE. Lolo pleure. Moi j’ai un truc dans l’œil.'],['Des bureaux ? Et ma réduction famille ?','On t’a mis un tabouret à ton nom.'],['On tourne un truc ensemble, un jour ?','UN JOUR ? On est en bas de chez toi.']],()=>S.peak>=60&&retE()===2,undefined,EZ);
+RH('rtB','Enzo','#2fa7c4',['Tiens. Un revenant. Moi j’ai commencé une nouvelle aventure, avec Lolo. On a des bureaux. Et une plante. Elle est vivante, elle. Voilà. C’était pour info.'],
+ [['T’excuser pour la dernière fois',0,6,0,'Il a fait une capture d’écran. Il l’a imprimée.'],['Lui souhaiter bonne chance',0,3,10,'Il a répondu avec un pouce. Un vrai. En photo.'],['Demander qui arrose la plante',0,1,20,'C’est Lolo. Elle est en plastique.']],
+ [['Désolé pour la dernière fois. T’avais raison.','…Dis-le encore, Lolo filme. Bon. On est quittes.'],['Bonne chance à vous deux','Merci. On n’en a pas besoin. Mais merci.'],['Qui arrose la plante ?','C’est confidentiel.']],()=>S.peak>=60&&retE()===1,undefined,EZ);
+RH('rtC','Enzo','#2fa7c4',['Hé !! Pendant ta pause, je me suis un peu ennuyé. Du coup j’ai commencé une nouvelle aventure avec Lolo : Banane Studio. On filme une banane. Elle a déjà un agent. Tu m’en veux pas ?'],
+ [['L’encourager',0,5,0,'Il a posté ton message. La banane a liké.'],['Faire semblant de pleurer',0,2,15,'Il t’a envoyé un mouchoir. Par la poste. Lolo s’en était déjà servi.'],['Demander à parler à la banane',0,1,25,'Elle te rappellera.']],
+ [['Fonce, champion. Tu vas tout casser.','ON A DÉJÀ CASSÉ LA CAMÉRA'],['Et moi, je fais quoi sans toi ?','Embauche un stagiaire. C’est comme moi, mais ça dit « bonjour ».'],['Passe-moi la banane','Elle est en réunion.']],()=>S.peak>=60&&retE()===0,undefined,EZ);
 RH('rtL','lune.sombre','#3b3f8f',['94 jours. J’ai compté. J’ai relu tes vieilles vidéos, même celle du lit. Tu vas bien, en vrai ?'],
  [['Dire la vérité',0,7,10,'Elle a répondu en trois lignes. Tu les as relues quatre fois.'],['Faire une blague',0,2,20,'Elle a ri. Puis elle a demandé encore.'],['Envoyer un cœur à tout le monde',0,-3,40,'C’était un message groupé. Elle l’a vu.']],
  [['Pas toujours. Mais ça va mieux, là. Merci d’avoir compté.','Ok. Alors prends ton temps. On est là.'],['Je vais bien, j’ai juste changé de pull 47 fois','Haha. Et en vrai ?'],['❤️','…C’est le même cœur que tout le monde, ça.']],()=>S.peak>=2500);

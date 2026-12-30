@@ -55,6 +55,8 @@ const staffN=()=>STAFF.reduce((a,s)=>a+(S.staff[s[0]]||0),0)+S.quit.reduce((a,x)
 /* personnes qui n'existent qu'en un seul exemplaire, et leur prénom */
 /* certains métiers ont un nombre maximum. Mesuré par simulation : au-delà de 5 monteurs, on ne gagne presque plus de temps */
 const MAXE={monteur:5,casting:3},plein=k=>(S.staff[k]||0)>=(MAXE[k]||Infinity);
+/* Enzo ne s'achète qu'à la toute première partie. Une fois parti, ou après une pause, il a sa propre chaîne */
+const enzPas=()=>!!S.enz.st||S.comN>0;
 const UNI={cousin:'Enzo',photo:'Camille',agent:'Agent Genhar',algo:'Numéro 7'};
 const TMAX=k=>UNI[k]?10:5;                                 /* niveaux de formation */
 const tl=k=>S.staff[k]?S.tr[k]||0:0;

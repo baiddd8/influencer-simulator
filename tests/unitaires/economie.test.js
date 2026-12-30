@@ -155,8 +155,6 @@ test('après une pause : projets à zéro, sceptiques à convaincre et histoires
   assert.equal(jeu('retOn()'), false);
   assert.equal(jeu('STORY.rtA[1]()'), true);
   assert.equal(jeu('STORY.rtB[1]()'), false);
-  jeu("msg('rtA');{const m=S.msgs.find(m=>m.k==='rtA');m.s=m.o.findIndex(q=>q[0]===0);HK.rtA(m)}");
-  assert.equal(jeu('S.staff.cousin'), 1);
 });
 
 test('bras de fer : il faut taper vite, et c’est plus dur après une pause', () => {
@@ -188,4 +186,20 @@ test('Glaude : une casserole sur deux au début, le risque monte si on insiste e
   jeu('S.glT-=20*GLREP');
   assert.equal(jeu('glRisque()'), .5);
   assert.ok(jeu('S.cash') < 1e9);
+});
+
+test('à la deuxième partie, Enzo a sa chaîne : on ne peut plus l’embaucher, et il écrit', () => {
+  for (const [enz, msg] of [["{st:0}", 'rtC'], ["{st:3,way:'aide'}", 'rtA'], ["{st:3,way:'vire'}", 'rtB'], ["{st:6}", 'rtA']]) {
+    const jeu = chargerJeu(null, { t: 1.8e12, graine: 5 });
+    jeu(`S=DEF();S.name='t';S.av={...AV0};S.peak=2e6;S.f.gf=2e6;S.staff.cousin=1;Object.assign(S.enz,${enz});hideN=show=notify=()=>{};A.leave2();S.cash=1e4`);
+    assert.equal(jeu('S.comN'), 1);
+    assert.equal(jeu("CAN.staff('cousin')"), false);
+    jeu('S.peak=100');
+    assert.equal(jeu("['rtA','rtB','rtC'].filter(ripe).join()"), msg);
+    assert.ok(!/cousin/.test(jeu('GOALS[1][0]()')));
+  }
+  const vieux = chargerJeu(null, { t: 1.8e12, graine: 5 });
+  vieux("S=DEF();S.name='t';S.av={...AV0};S.comN=1;S.staff.cousin=1;S.cash=0;const d=JSON.parse(JSON.stringify(S));adopt(d)");
+  assert.equal(vieux('S.staff.cousin'), 0);
+  assert.equal(vieux('S.cash'), 15);
 });

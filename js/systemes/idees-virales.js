@@ -28,7 +28,7 @@ const VIE=[
  ['l3',()=>S.pj.i>=3,'défi',['JE TROUVE MON PRODUIT EN MAGASIN SANS ME FAIRE VOIR','MA MARQUE EST EN RAYON : JE ME CACHE DERRIÈRE']],
  ['l4',()=>S.pj.i>=4,'défi',['MON ÉQUIPE A GAGNÉ (JE N’AI RIEN FAIT)']],
  ['n1',()=>S.enz.st>=1,'drama',['MON COUSIN EST PARTI. ON EN PARLE.','ENZO A OUVERT SA CHAÎNE. JE VAIS BIEN.']],
- ['n2',()=>S.enz.st>=6,'humour',['ON S’EST RÉCONCILIÉS DEVANT UN GRATIN']],
+ ['n2',()=>S.enz.st>=6&&!S.comN,'humour',['ON S’EST RÉCONCILIÉS DEVANT UN GRATIN']],
  ['sy',()=>!!S.pr.fall,'drama',['MONSIEUR SYMPA : CE QUE JE SAVAIS (RIEN)']],
  ['cr',()=>!!S.seen.crisis1,'sérieux',['J’AI SURVÉCU À UN SCANDALE. VOICI COMMENT.','JE LIS LES PIRES COMMENTAIRES SUR MOI']],
  ['st',()=>S.offn>=4,'humour',['STUDIO TOUR : MES EMPLOYÉS ONT MAINTENANT DES CHAISES']],
