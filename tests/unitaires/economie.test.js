@@ -113,7 +113,7 @@ test('le bilan : la personnalité suit la façon de jouer, et la pause repart de
   assert.equal(qui('S.bil.P=20;S.pj.i=4;S.deal={cb:.1,am:.1}'), 'business');
   assert.equal(qui('S.pics=200;S.vids=80;S.bil.F=80'), 'artiste');
   assert.equal(jeu('biPages().length'), 8);
-  jeu('hideN=show=notify=closeS=()=>{};A.leave2()');
+  jeu('hideN=show=notify=()=>{};A.leave2()');
   assert.equal(jeu('fans()'), 0);
   assert.ok(jeu('S.com') >= 1 && jeu('S.av.cheveux') && jeu('S.sj.t'));
   assert.equal(jeu('S.feed.length'), 2);
