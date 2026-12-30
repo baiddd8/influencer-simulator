@@ -362,10 +362,10 @@ test('Glaude fait s’affoler le bocal, publie une vidéo, et la canette accél�
   const { page, erreurs } = await ouvrir(partieAvancee());
   await page.evaluate("document.getElementById('modal').innerHTML='';storyTick=drTick=()=>{};S.crisis=null;S.peak=1e6;R.glR=0;glLance();0");
   await page.waitForFunction('R.tb&&R.tb.ph===2', null, { timeout: 15000 });
-  /* canette : trois barres, trois fois de suite, puis Goldfish redevient normal */
+  /* canette : trois barres, cinq fois de suite, puis Goldfish redevient normal */
   const h = await page.evaluate("(()=>{R.gl=null;$('gla')?.remove();R.app='gf';A.card(1);const v=[];let n=0;while(R.tb&&n<400){R.taps=[];const p=R.tb.ph;if(v.at(-1)!==p)v.push(p);tap({});n++}return[v.join(''),n]})()");
-  assert.equal(h[0], '012012012');
-  assert.ok(h[1] > 100 && h[1] < 180, String(h));
+  assert.equal(h[0], '012'.repeat(5));
+  assert.ok(h[1] > 200 && h[1] < 290, String(h));
   /* SkipAd : un appui, une vidéo finie */
   await page.evaluate("S.buffs=[];S.staff={};S.mt=[];S.collab=null;mtAdd({t:'A',s:'humour',i:2});mtAdd({t:'B',s:'humour',i:2});A.card(1);show('sa')");
   await page.locator('.player').click(); await page.waitForFunction('S.mt.length===1', null, { timeout: 3000 });
@@ -379,7 +379,7 @@ test('Glaude fait s’affoler le bocal, publie une vidéo, et la canette accél�
   await page.evaluate('endLive()');
   /* la barre du temps qui reste, sans cacher le bouton rond */
   await page.waitForSelector('#canb', { timeout: 3000 });
-  assert.match(await page.textContent('#canb span'), /^1:(2|3)\d$/);
+  assert.match(await page.textContent('#canb span'), /^0:4\d$/);
   const [bh, bc] = [await page.locator('#homebar').boundingBox(), await page.locator('#canb').boundingBox()];
   assert.ok(bh.y + bh.height <= bc.y + 1, 'le bouton rond est caché');
   /* Envy sous canette : un appui = une photo publiée */

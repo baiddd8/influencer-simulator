@@ -92,8 +92,8 @@ const regul=()=>now()-S.lastPost<3e5?1.2:1;            /* publier souvent accél
 const teP=k=>(S.staff[k]||0)*(1+.25*tl(k));
 const glob=()=>1.12**S.home*(1+.1*S.com)*LV[lvl()].g*regul()*serM()*drM()*(S.mood.L>now()?.7:1);
 const gearM=p=>{const k=Object.keys(GEAR).find(k=>GEAR[k].p===p);return k?1.25**S.gear[k]:1};
-/* la canette de Cardiac : pendant 1 min 30, tout accélère à vue d'œil. canX(5) vaut 5 pendant la canette, 1 sinon */
-const CANT=9e4,canOn=()=>S.buffs.some(b=>b.k==='card'&&b.e>now()),canX=x=>canOn()?x:1;
+/* la canette de Cardiac : pendant 45 secondes, tout accélère à vue d'œil. canX(5) vaut 5 pendant la canette, 1 sinon */
+const CANT=45e3,canOn=()=>S.buffs.some(b=>b.k==='card'&&b.e>now()),canX=x=>canOn()?x:1;
 const buff=p=>Math.min(3,S.buffs.reduce((m,b)=>b.e>now()&&(b.p==='*'||b.p===p)?m*b.m:m,1)*(S.trend.p===p&&S.trend.e>now()?(has('algo',3)?1.7:1.5):1));
 const raw=p=>STAFF.reduce((a,s)=>s[3]===p?a+(S.staff[s[0]]||0)*s[5]*(UNI[s[0]]?1:mile(S.staff[s[0]]||0))*trM(s[0]):a,0)*(1+(S.offb||0));
 const rate=(p,b=1)=>p==='ba'?0:raw(p)*gearM(p)*glob()*(b?buff(p):1);

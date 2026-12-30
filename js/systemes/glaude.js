@@ -87,7 +87,7 @@ async function glTape(sel,n,fait,ms=72){const g=R.gl,b=view.querySelector(sel),d
  const D=[d,...[1,2].map(()=>{const e=d.cloneNode(false);e.removeAttribute('id');e.className='gd2';$('gla').append(e);return e})];D.forEach((e,i)=>{e.style.left=x+[-24,2,26][i]+'px';e.style.top=y+[8,-16,10][i]+'px'});
  for(let i=0;i<n&&R.gl===g;i++){const f=fait(i);if(f===1)break;if(f>1)n=f;D[i%3].animate([{transform:'none'},{transform:'scale(.62)',background:'#fff'},{transform:'none'}],150);await attend(ms)}
  D.slice(1).forEach(e=>e.remove())}
-/* barre orange, bocal, viral, trois fois, à une vitesse qu'aucun pouce n'atteint */
+/* barre orange, bocal, viral, cinq fois, à une vitesse qu'aucun pouce n'atteint */
 function glRafale(){const g=R.gl;R.tb=tbNeuf(1);let ph=-1;return glTape('.rec',400,i=>{if(!tbOn())return 1;if(R.tb.ph!==ph){ph=R.tb.ph;glDit(['Barre orange.','Le bocal s’affole. C’est moi.','C’est viral. C’est encore moi.'][ph])}
   const x=tbTap(11),v=tapV()*GLX*x,c=tapC()*GLX*x;gain('gf',v);earn(c,'gf');g.f+=v;g.c+=c;S.taps++;if(i%2===0)vuGf(v);paint();if(i%3===0){hop($('scene'));beep(440+x*70+i%9*25,.025)}},34)}
 /* sur Goldfish, sa barre passe en haut : le bouton reste visible */
@@ -99,10 +99,10 @@ const GLF={
  async sa(){if(!open_('sa')||!await glVa('sa','J’applique le modèle '+pick(['Montage 9000','Ciseaux Pro Max','Coupe-Tout 4','Zoom Zoom Zoom'])+'.'))return;const g=R.gl;
   const f0=fans(),c0=S.cash,fin=[];let nul=0;
   /* rien en montage : il lance des documentaires, avec les idées qui collent le mieux à ta chaîne */
-  if(!S.mt.length&&!S.collab){const fm=R.fmt;await glDoigt('[data-a="fmt:2"]');R.fmt=2;show('sa',1);glDit('Rien à monter ? Je tourne des documentaires.');for(let i=0;i<TBNEUF&&R.gl===g;i++){const c=cur();if(!c.id.length)ideas(c);const x=[...c.id].sort((a,b)=>vidGain(2,c,b.s).f-vidGain(2,c,a.s).f)[0];await glDoigt(`[data-a="film:${c.id.indexOf(x)}"]`);if(R.gl!==g)break;mtAdd({t:x.t.toUpperCase(),s:x.s,i:2,q:S.chA});ideas(c);show('sa',1)}R.fmt=fm;if(R.gl!==g)return}
+  if(!S.mt.length&&!S.collab){const fm=R.fmt;await glDoigt('[data-a="fmt:2"]');R.fmt=2;show('sa',1);glDit('Rien à monter ? Je tourne des documentaires.');for(let i=0;i<TBQ&&R.gl===g;i++){const c=cur();if(!c.id.length)ideas(c);const x=[...c.id].sort((a,b)=>vidGain(2,c,b.s).f-vidGain(2,c,a.s).f)[0];await glDoigt(`[data-a="film:${c.id.indexOf(x)}"]`);if(R.gl!==g)break;mtAdd({t:x.t.toUpperCase(),s:x.s,i:2,q:S.chA});ideas(c);show('sa',1)}R.fmt=fm;if(R.gl!==g)return}
   /* il choisit une vidéo, appuie une fois : elle est finie. Puis la suivante */
-  while(R.gl===g&&S.mt.length){const p=mtSel();R.mv=p.id;show('sa',1);if(!await glDoigt('.player'))return;if(!nul&&glRate()){nul=1;p.de=(p.de||1)*.4}if(!await mtCoup(p))break;fin.push(S.vlist[0]);show('sa',1);await attend(60)}
-  if(S.collab&&R.gl===g){colEnd(1);fin.push(S.vlist[0])}
+  while(R.gl===g&&S.mt.length&&fin.length<TBQ){const p=mtSel();R.mv=p.id;show('sa',1);if(!await glDoigt('.player'))return;if(!nul&&glRate()){nul=1;p.de=(p.de||1)*.4}if(!await mtCoup(p))break;fin.push(S.vlist[0]);show('sa',1);await attend(60)}
+  if(S.collab&&R.gl===g&&fin.length<TBQ){colEnd(1);fin.push(S.vlist[0])}
   if(fin.length)glRateIA(fin.find(x=>x.d==null)||fin[0]);
   if(R.gl!==g||!fin.length)return;const v=Math.max(0,fans()-f0),a=fin.find(x=>x.ia)||fin.at(-1);g.f+=v;g.c+=Math.max(0,S.cash-c0);show('sa');
   const e=document.createElement('div');e.className='glpub';e.innerHTML=`<div class="th">${mini(a.h??S.home,{mood:'shock',graine:a.t,duo:a.d,bare:1,vb:MINI,cat:0})}${iaMain(a)}</div><b>${esc(a.t)}</b><span>${fin.length>1?fin.length+' vidéos en ligne':nul?'En ligne, à moitié ratée':'En ligne'} · +${fmt(v)} abonnés</span>`;$('gla').prepend(e);nul?beep(190,.18,'square',.04):chime();glDit(a.ia===1?'Six doigts. C’est un de plus. Bonus.':nul?pick(['J’en ai monté une à l’envers. C’est un style.','Il y a 3 minutes d’écran noir. Au début.']):pick(['En ligne. Je n’ai pas regardé.','J’ai coupé tout ce qui était bien.']),nul);await attend(1300);e.remove()},
@@ -117,7 +117,7 @@ const GLF={
    await attend(55);if(R.fast&&k>5)endLive()}
   g.f+=Math.max(0,fans()-f0);g.c+=Math.max(0,S.cash-c0);await attend(300)},
  /* toutes les photos de la pellicule, une par une. Une seule peut rater */
- async en(){if(!open_('en')||!S.film||!await glVa('en','Je vide la pellicule.'))return;const g=R.gl,n=S.film;let nul=0;for(let i=0;i<n&&R.gl===g&&S.film>0;i++){if(!await glDoigt('.obt'))return;const x=!nul&&glRate();if(x)nul=1;fixSc();const q=x?.3:3,v=picGain(q);S.film--;S.lastPic=S.lastPost=now();gain('en',v);g.f+=v;S.pics++;cote(x?-1:1);S.posts.unshift({t:now(),s:R.sc,q,f:v,c:x?'Un pouce. Le tien, je crois.':'Légende écrite par Glaude : « humain heureux »',r:x?[1,.1]:[1,1]});S.posts.length=Math.min(120,S.posts.length);$('res').textContent='+'+fmt(v);if(x){const e=$('sfi');if(e)e.style.filter='blur(9px)';await glAie('Flou. C’est artistique, un pouce ?')}beep(520+i*70,.06);R.sc=null;await attend(60);if(R.gl===g)show('en')}
+ async en(){if(!open_('en'))return;S.film=Math.max(S.film,FILM());if(!await glVa('en','Je vide la pellicule.'))return;const g=R.gl,n=S.film;let nul=0;for(let i=0;i<n&&R.gl===g&&S.film>0;i++){if(!await glDoigt('.obt'))return;const x=!nul&&glRate();if(x)nul=1;fixSc();const q=x?.3:3,v=picGain(q);S.film--;S.lastPic=S.lastPost=now();gain('en',v);g.f+=v;S.pics++;cote(x?-1:1);S.posts.unshift({t:now(),s:R.sc,q,f:v,c:x?'Un pouce. Le tien, je crois.':'Légende écrite par Glaude : « humain heureux »',r:x?[1,.1]:[1,1]});S.posts.length=Math.min(120,S.posts.length);$('res').textContent='+'+fmt(v);if(x){const e=$('sfi');if(e)e.style.filter='blur(9px)';await glAie('Flou. C’est artistique, un pouce ?')}beep(520+i*70,.06);R.sc=null;await attend(60);if(R.gl===g)show('en')}
   if(R.gl===g){glDit(n>1?n+' photos. Il n’y en a plus.':'Une photo. Il n’y en a plus.');await attend(700)}},
  async ra(){if(!await glVa('ra','Je donne ton avis. Sur tout.'))return;const g=R.gl,l=view.querySelector('.list,.scr');
   /* il fait défiler le fil, à toute vitesse */
