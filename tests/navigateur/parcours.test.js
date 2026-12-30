@@ -261,3 +261,15 @@ test('Glaude prend le téléphone, publie, plante et rend la main', async () => 
   assert.equal(await page.locator('#gla').count() + await page.locator('#glx').count(), 0);
   assert.deepEqual(erreurs, []);
 });
+
+test('une photo ratée reste ratée quand on l’ouvre', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';storyTick=()=>{};S.posts.unshift({s:'S:plage:6::1',q:.3,f:1,c:'x',r:[.1,.1]});save()");
+  await page.reload();
+  await page.evaluate("document.getElementById('modal').innerHTML='';storyTick=()=>{};R.etab='o';show('en')");
+  const style = s => page.locator(s).first().getAttribute('style');
+  assert.match(await style('.pics .pho'), /rotate\(11\.7deg\).*blur/);
+  await page.evaluate('A.photo(0)');
+  assert.match(await style('.gph .pho'), /rotate\(11\.7deg\).*blur\(4\.5px\)/);
+  assert.deepEqual(erreurs, []);
+});

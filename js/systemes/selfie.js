@@ -34,17 +34,22 @@ function sfBoucle(t){R.sfR=0;const f=R.sf,im=$('sfi');if(!f||R.app!=='en'||!im){
  const b=document.querySelector(`#sfs i:nth-child(${f.ph+1}) u`);if(b)b.style.width=Math.min(100,f.t/SFT*100)+'%';
  if(f.t>=SFT){f.run=0;f.res[f.ph]=Math.min(1,f.ok/(SFT-.5));return sfApres()}
  R.sfR=requestAnimationFrame(sfBoucle)}
+/* le défaut d'une photo, gardé avec elle : r = [cadre, netteté, zoom]. Le profil et la photo en grand montrent le même raté */
+const sfTr=(x,ang,zo,flou)=>`transform:translateX(${x.toFixed(1)}%) rotate(${ang.toFixed(1)}deg) scale(${zo.toFixed(3)});${flou>.15?`filter:blur(${flou.toFixed(1)}px)`:''}`;
+const sfSg=c=>String(c).endsWith(':0')?-1:1;                    /* le raté penche du même côté que le selfie, sinon il ne se voit pas */
+const sfR=p=>p.r||(p.q<1?[(p.s.length*7+String(p.c).length)%5/10,.05]:[1,1]);
+const sfPho=(p,k=1)=>{const r=sfR(p),a=1-r[0],g=sfSg(p.s),ang=a*13;return`<div class="pho" style="${sfTr(a*3.5*g,ang*g,(r[2]==null?1.06:r[2]>=.5?1.32:1.75)+ang*.024,(1-r[1])*5*k)}">${scene(p.s)}</div>`};
 /* l'image montre le réglage en direct : penchée, floue ou mal zoomée tant que le trait est hors de la zone */
 function sfVue(d=0,e=0){const f=R.sf,im=$('sfi');if(!im)return;const r=f?.res||[],raté=i=>r[i]==null?0:1-r[i],ph=f?.run?f.ph:-1,
- ang=ph===0?d*32:raté(0)*9,flou=ph===1?e*26:ph===0?0:raté(1)*4,zo=ph===2?1.32+d*.9:r[2]==null?1.06:r[2]>=.5?1.32:1.75;
- im.style.transform=`translateX(${(ph===0?d*40:raté(0)*12).toFixed(1)}px) rotate(${ang.toFixed(1)}deg) scale(${(zo+Math.abs(ang)*.024+(ph===0?Math.abs(d)*.25:0)).toFixed(3)})`;im.style.filter=flou>.15?`blur(${flou.toFixed(1)}px)`:''}
+ ang=ph===0?d*32:raté(0)*13*sfSg(R.sc),flou=ph===1?e*26:ph===0?0:raté(1)*5,zo=ph===2?1.32+d*.9:r[2]==null?1.06:r[2]>=.5?1.32:1.75;
+ im.style.transform=`translateX(${(ph===0?d*40:raté(0)*12*sfSg(R.sc)).toFixed(1)}px) rotate(${ang.toFixed(1)}deg) scale(${(zo+Math.abs(ang)*.024+(ph===0?Math.abs(d)*.25:0)).toFixed(3)})`;im.style.filter=flou>.15?`blur(${flou.toFixed(1)}px)`:''}
 function sfApres(){const f=R.sf,s=f.res[f.ph];beep(s>=.65?880:s>=.4?560:220,.1);sfVue();
  if(f.ph===0)return setTimeout(()=>{if(R.sf===f&&R.app==='en'){sfPhase(1);sfUI()}},260);
  if(f.ph===1){f.choix=1;return sfUI()}sfFini()}
 const sfQ=()=>{const r=R.sf.res,m=(r[0]+r[1])/2;return m>=.66?3:m>=.36?1.5:.3};
 /* la photo part sur le profil */
 function sfFini(){const f=R.sf;if(!f||f.fin||!S.film)return;f.fin=1;f.choix=0;let q=sfQ(),x=1;if(f.res[2]!=null){if(f.res[2]>=.5)x=1.6;else{q=q===3?1.5:.3;x=.8}}
- const c=R.scC;S.film--;S.lastPost=now();let v=picGain(q)*x;S.pics++;gain('en',v);v+=rel('photo');S.lastPic=now();cote((q===3?6:q>1?2.5:-2.5)*(x>1?1.4:1));S.posts.unshift({s:R.sc,q,f:v,c});S.posts.length=Math.min(120,S.posts.length);
+ const c=R.scC;S.film--;S.lastPost=now();let v=picGain(q)*x;S.pics++;gain('en',v);v+=rel('photo');S.lastPic=now();cote((q===3?6:q>1?2.5:-2.5)*(x>1?1.4:1));S.posts.unshift({s:R.sc,q,f:v,c,r:f.res.map(x=>+x.toFixed(2))});S.posts.length=Math.min(120,S.posts.length);
  {const m=misOf('en');if(m)misHit(m.x.th,'en')}q===3?chime():beep(q>1?500:180,.1);
  $('vf')?.classList.add('flash');f.msg=(q===3?x>1?'Chef-d’œuvre':'Selfie parfait':q>1?'Pas mal, on retouchera':'Flou artistique')+' +'+fmt(v);sfUI();
  setTimeout(()=>{if(R.sf===f)R.sf=null;R.sc=null;if(R.app==='en'&&R.etab!=='o'&&!$('modal').innerHTML)show('en')},1500);save()}
