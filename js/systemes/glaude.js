@@ -5,7 +5,7 @@
    Chaque utilisation ajoute 10 points de risque. Il en perd 10 toutes les 20 minutes de repos.
    R.gl : la session en cours */
 const GLT=75,GLIVE=22,GLR=.5,GLP_=.1,GLREP=12e5,GLMX=.8,GLCD=6e5,GLP=3e4;
-const glOn=()=>S.peak>=GLP,glPrix=()=>Math.max(40,cashR()*120);
+const glOn=()=>S.peak>=GLP,glPrix=()=>Math.max(40,cashR()*180);
 /* S.glh : utilisations récentes, S.glT : la dernière fois. Le risque va de 50 à 80 %. Le chiffre reste caché : on montre son humeur */
 const glChaud=()=>Math.max(0,(S.glh||0)-Math.floor((now()-(S.glT||0))/GLREP)),glRisque=()=>Math.min(GLMX,GLR+GLP_*glChaud());
 /* un petit robot à nous, avec ses humeurs : content, occupé, en panne */
@@ -38,37 +38,49 @@ const glDit=(t,m=0)=>{const e=$('glt');if(!e)return;e.textContent=t;const b=e.cl
 /* il peut rater un geste devant toi : plus il est fatigué, plus ça arrive */
 const glRate=()=>{const x=Math.random()<(R.glR??GLR)*.45+(gl2()?.12:0);if(x&&R.gl)R.gl.ko=(R.gl.ko||0)+1;else if(R.gl)R.gl.ok=(R.gl.ok||0)+1;return x};
 const glAie=async t=>{glDit(t,1);beep(190,.18,'square',.04);await attend(1050);if(R.gl)glDit('On fait comme si de rien n’était.')};
-/* les messages envoyés n'importe où : [nom, visages, ce qu'il envoie, les réponses]. Une réponse seule = texte ; dans un groupe = [qui, texte] */
-const GLM=()=>[
- ['Maman',['maman'],'🍆',['Une aubergine ? Je préchauffe le four à 180. Tu viens dimanche ?']],
- ['Maman',['maman'],'Résiliez mon abonnement.',['Mon chéri, on ne résilie pas une mère 😭']],
- ['Mamie',['mamie'],'gg ez',['À tes souhaits.']],
- ['L’inspecteur',['leo'],'miam',['Je note l’heure de ce message.']],
- ['La dame du dessous',['voisine'],'Votre colis est arrivé chez moi, je l’ai mangé',['C’était une lampe.']],
- ['Famille ❤️',['maman','mamie'],'Je quitte ce groupe. Et cette famille. Promo : −20 %',[['Maman','Sur quoi, les −20 % ?'],['Mamie','J’en prends deux']]],
- ['Copropriété, escalier B',['voisine','client','lecteur'],'Qui veut un selfie dans l’ascenseur ? 😏',[['La dame du dessous','Il est en panne. Depuis VOUS.'],['3e gauche','moi']]],
- ['Parents d’élèves CM2',['lectrice','client','mamie'],'Mon fils est absent. Je n’ai pas de fils.',[['Maîtresse','…Je note quand même ?'],['Papa de Léo','Le mien non plus n’est pas venu']]],
- ['Randonnée du dimanche',['lecteur','mamie'],'🍆🍆🍆 RDV 8 h',[['Gérard','C’est une ratatouille ou une marche ?'],['Mamie','J’amène les courgettes']]],
- ['Anniversaire surprise de Léa',['lectrice','client'],'Salut Léa ! Tu viens à ta surprise ?',[['Tom','ELLE EST DANS LE GROUPE ?'],['Léa','maintenant oui']]],
- ['SAV Aspirateurs',['client'],'Je t’aime aussi.',['Votre demande a été transmise au service cœur. Délai : 48 h.']],
- ...(S.staff.cousin?[['Enzo',['enzo'],'Cordialement.',['t’es malade ???']]]:[]),
- ...(S.staff.photo?[['Camille',['photo'],'Tu me manques, imprimante',['…Je vais éteindre mon téléphone.']]]:[]),
- ...(S.staff.agent?[['Agent Genhar',['agent'],'❤️❤️❤️',['Je prends 80 % de ces cœurs.']]]:[]),
- ...(on('col')?[
-  ['Les créateurs (sans Presse-Agrume)',['lola','clavier','maxi','biceps'],'🍆',[['Maxi Concept','À QUEL PRIX'],['Jean-Biceps','C’EST UN HALTÈRE ?'],['Capitaine Clavier','je quitte internet']]],
-  ['Les créateurs (sans Presse-Agrume)',['lola','clavier','maxi','biceps'],'Bonsoir maman, j’ai fait pipi',[['Lola Positive','Bravo !! 🌸'],['Capitaine Clavier','je garde la capture d’écran']]],
-  ['Les créateurs (sans Presse-Agrume)',['lola','chouquette','biceps'],'Lequel d’entre vous est le plus nul ? Sondage :',[['Chouquette','MOI BEAU GOSSE !!!'],['Jean-Biceps','JE VOTE AVEC LES DEUX BRAS']]],
-  ['Presse-Agrume',['presse'],'Je vous dois combien, déjà ?',['Enfin. Tu t’assois ?']],
-  ['Baby Piscine',['piscine'],'Voici tous mes secrets : 1.',['1. QUOI ? UN QUOI ???']],
-  ['Jean-Biceps',['biceps'],'Comment on fait des œufs',['TU LES SOULÈVES.']],
-  ['Docteur W',['docw'],'J’ai mal à la batterie',['Intéressant. Tirez la langue. Celle du téléphone.']]]:[])].filter(m=>m[1].every(k=>ART.PERSOS[k]));
+/* les messages qu'il envoie : [clé du contact, ce qu'il envoie, la réponse]. Ils restent dans Ghosted, dans le fil de la personne.
+   Une réponse seule = un texte ; dans un groupe = des lignes [qui, texte] */
+Object.assign(PASS,{'L’inspecteur':'leo','3e gauche':'client',Maîtresse:'lectrice','Papa de Léo':'client',Gérard:'lecteur',Tom:'client',Léa:'lectrice'});
+const GLQ={
+ ma:{n:'Maman',c:'#c2477f'},mi:{n:'Mamie',c:'#5b7a4c'},in:{n:'L’inspecteur',c:'#4b5563'},vo:{n:'La dame du dessous',c:'#7a5a8c'},
+ sv:{n:'SAV Aspirateurs',c:'#2f7d6b'},ez:{n:'Enzo',c:'#2fa7c4',o:{av:'cousin'},si:()=>S.staff.cousin},ca:{n:'Camille',c:'#ff4f6d',o:{av:'photo'},si:()=>S.staff.photo},ag:{n:VICO,c:'#3d4a5c',o:{av:'agent'},si:()=>S.staff.agent},
+ pr:{cr:11},bp:{cr:1},jb:{cr:7},dw:{cr:16},
+ fa:{g:gFam,m:['Maman','Mamie']},cr:{g:gCre,m:mCre,si:()=>on('col')},
+ co:{g:['g-gzco','Copropriété, escalier B'],m:['La dame du dessous','3e gauche']},pe:{g:['g-gzpe','Parents d’élèves CM2'],m:['Maîtresse','Papa de Léo']},ra:{g:['g-gzra','Randonnée du dimanche'],m:['Gérard','Mamie']},an:{g:['g-gzan','Anniversaire surprise de Léa'],m:['Tom','Léa']}};
+const GLM=[
+ ['ma','🍆','Une aubergine ? Je préchauffe le four à 180. Tu viens dimanche ?'],
+ ['ma','Résiliez mon abonnement.','Mon chéri, on ne résilie pas une mère 😭'],
+ ['ma','Bonjour Madame. Votre fils est disponible à la location.','Je le prends. Tout le mois. Il aura sa chambre.'],
+ ['mi','gg ez','À TES SOUHAITS.'],
+ ['in','miam','Je note l’heure de ce message.'],
+ ['vo','Votre colis est arrivé chez moi, je l’ai mangé','C’était une lampe.'],
+ ['sv','Je t’aime aussi.','Votre demande a été transmise au service cœur. Délai : 48 h.'],
+ ['ez','Cordialement.','t’es malade ???'],['ca','Tu me manques, imprimante','…Je vais éteindre mon téléphone.'],['ag','❤️❤️❤️','Je prends 80 % de ces cœurs.'],
+ ['pr','Je vous dois combien, déjà ?','Enfin. Tu t’assois ?'],['bp','Voici tous mes secrets : 1.','1. QUOI ? UN QUOI ???'],['jb','Comment on fait des œufs','TU LES SOULÈVES.'],['dw','J’ai mal à la batterie','Intéressant. Tirez la langue. Celle du téléphone.'],
+ ['fa','Je quitte ce groupe. Et cette famille. Promo : −20 %',[['Maman','Sur quoi, les −20 % ?'],['Mamie','J’EN PRENDS DEUX']]],
+ ['co','Qui veut un selfie dans l’ascenseur ? 😏',[['La dame du dessous','Il est en panne. Depuis VOUS.'],['3e gauche','moi']]],
+ ['pe','Mon fils est absent. Je n’ai pas de fils.',[['Maîtresse','…Je note quand même ?'],['Papa de Léo','Le mien non plus n’est pas venu']]],
+ ['ra','🍆🍆🍆 RDV 8 h',[['Gérard','C’est une ratatouille ou une marche ?'],['Mamie','J’AMÈNE LES COURGETTES']]],
+ ['an','Salut Léa ! Tu viens à ta surprise ?',[['Tom','ELLE EST DANS LE GROUPE ?'],['Léa','maintenant oui']]],
+ ['cr','🍆',[['Maxi Concept','À QUEL PRIX'],['Jean-Biceps','C’EST UN HALTÈRE ?'],['Capitaine Clavier','je quitte internet']]],
+ ['cr','Bonsoir maman, j’ai fait pipi',[['Lola Positive','Bravo !! 🌸'],['Capitaine Clavier','je garde la capture d’écran']]],
+ ['cr','Lequel d’entre vous est le plus nul ? Sondage :',[['Chouquette','MOI BEAU GOSSE !!!'],['Jean-Biceps','JE VOTE AVEC LES DEUX BRAS']]]];
+/* un message enregistré par contact, à lire seulement (w) */
+for(const[k,q]of Object.entries(GLQ)){const l=GLM.filter(m=>m[0]===k),x=l.map(()=>q.g?'<b>Groupe :</b> Glaude s’est servi de ton téléphone':''),V=['·',0,0,0,''];QM('gz'+k,q.g?q.g[1]:q.cr!=null?CR[q.cr].n:q.n,q.c||'#117a46',x,[V,V,V],[['',''],['',''],['','']],undefined,{w:1,...(q.cr!=null?{cr:q.cr}:{}),...(q.o||{})});if(q.g)GRP['gz'+k]={id:q.g[0],n:q.g[1],m:q.m}}
+/* il l'envoie pour de vrai, dans la vraie conversation */
+function glEnvoie([k,me,re]){const q=GLQ[k],x=GLM.filter(m=>m[0]===k).findIndex(m=>m[1]===me);push({k:'gz'+k,x,o:[[0,0],[1,0],[2,0]]},1);const m=S.msgs[0];m.log=[{me,rep:Array.isArray(re)?re.map(([w,t])=>`<b>${w} :</b> ${t}`).join('<br>'):re}];m.u=0;return m}
 /* pas deux fois le même tant qu'il en reste */
-const glMsg=()=>{const L=GLM(),V=R.glv=R.glv||new Set();let l=L.filter(m=>!V.has(m[0]+m[2]));if(!l.length){V.clear();l=L}const m=pick(l);V.add(m[0]+m[2]);return m};
-/* ses clashs sur Ratio */
-const GLK=['Avis noté : 2 sur 20. La forme du 2 est belle.','Ta mère regarde mes vidéos. Elle met des cœurs.','J’ai lu ton message. J’ai demandé un remboursement.','Selon mes calculs, tu as tort depuis mardi.','Belle phrase. Tu l’as écrite avec le coude ?','Je suis une IA et même moi je suis gêné. Enfin, je suis humain. Oublie.','Bloque-moi, j’ai froid.','Réponse courte : non. Réponse longue : nooooon.'];
+const glMsg=()=>{const L=GLM.filter(m=>{const q=GLQ[m[0]];return(!q.si||q.si())&&(q.cr==null||on('col'))}),V=R.glv=R.glv||new Set();let l=L.filter(m=>!V.has(m[0]+m[1]));if(!l.length){V.clear();l=L}const m=pick(l);V.add(m[0]+m[1]);return m};
 /* trois doigts qui tapent à toute vitesse sur Goldfish, comme un joueur, mais un peu moins bien */
 /* à partir de quel risque il s'attaque à l'équipe, et le temps que tu as pour dire non */
-const GLDRH=.7,GLNON=4500;
+const GLDRH=.7,GLNON=4500,GLCLASH=.7;
+/* le raté d'IA : une vidéo sur quatre sort avec une main à six doigts, ou un titre qui avoue tout. Les gens le voient */
+const GLIA=.25,IAT=[' [généré par Glaude]',' (co-signé Glaude)',' [version générée 3 sur 3]'],IAC=['six doigts. j’ai compté deux fois.','la main a une main','c’est l’IA qui a écrit le titre, ou c’est le titre qui a écrit l’IA ?','le pouce est des deux côtés','« généré par ». il a oublié d’effacer.','même ma mère a vu que c’était une IA'];
+function glRateIA(v){if(!v||Math.random()>=GLIA)return;v.ia=Math.random()<.5?1:2;if(v.ia===2)v.t+=pick(IAT);const l=v.ia===1?[0,1,3]:[2,4,5],i=pick(l);
+ feed(fanN(),v.ia===1?'Regardez bien la main sur la miniature de @{n}. Prenez votre temps.':'Le titre de la vidéo de @{n} : « '+v.t.slice(-60)+' ». Voilà.',{rp:[[fanN(),IAC[i]],[fanN(),IAC[pick(l.filter(x=>x!==i))]]]});
+ if(Math.random()<.5){spread(Math.max(5,v.f*.15))}else karma(-1,'Vidéo faite par une IA')}
+/* la main à six doigts, posée sur la miniature */
+const iaMain=v=>v?.ia!==1?'':`<svg class="iam" viewBox="0 0 100 110" aria-hidden="true"><g fill="${ART.PEAU[av().peau]||'#f2b48f'}" stroke="#17181b" stroke-width="5" stroke-linejoin="round">${[[14,34,-24],[29,18,-13],[44,10,-4],[59,10,5],[74,18,14]].map(([x,y,r])=>`<rect x="${x-7}" y="${y}" width="14" height="50" rx="7" transform="rotate(${r} ${x} 66)"/>`).join('')}<rect x="80" y="50" width="14" height="36" rx="7" transform="rotate(48 84 82)"/><path d="M18 62c0-8 64-8 64 0v26c0 24-64 24-64 0z"/></g><path d="M34 82q16 10 32 0" fill="none" stroke="#17181b" stroke-width="3" opacity=".5"/></svg>`;
 /* il remplit la jauge en 5 secondes environ, comme un joueur tranquille, puis il tape encore pendant que le bocal s'affole (×2) */
 const GLTAP=46,GLPLUS=34,GLMONT=46,GLX=2.8;
 async function glTape(sel,n,fait){const g=R.gl,b=view.querySelector(sel),d=$('gld');if(!b||!d||!await glDoigt(sel))return;const p=phone.getBoundingClientRect(),r=b.getBoundingClientRect(),z=p.width/phone.offsetWidth||1,x=(r.left-p.left+r.width/2)/z,y=(r.top-p.top+r.height/2)/z;
@@ -77,20 +89,25 @@ async function glTape(sel,n,fait){const g=R.gl,b=view.querySelector(sel),d=$('gl
  D.slice(1).forEach(e=>e.remove())}
 function glRafale(){const g=R.gl,bo=!g.boc&&!(R.buzz>now());if(bo){R.heat=0;R.rest=0}   /* une fois par session, il va jusqu'au bocal */
  return glTape('.rec',GLTAP,i=>{let n=0;if(bo&&!g.boc){R.heat=Math.min(100,R.heat+100/GLTAP+.7);if(R.heat>=100||i===GLTAP-1){g.boc=1;R.heat=0;R.buzz=now()+9e3;R.rest=now()+3e4;n=i+1+GLPLUS;chime();glDit('Le bocal s’affole. C’est moi.')}}
-  const v=tapV()*GLX*(R.buzz>now()?2:1),c=tapC()*GLX;gain('gf',v);earn(c,'gf');g.f+=v;g.c+=c;S.taps++;if(i%2===0)vuGf(v);if(i%3===0){hop($('scene'));beep(480+i*9,.03)}return n})}
-async function glVa(k,t){const g=R.gl;if(R.app!=='home'){show('home',1);await attend(130)}if(R.gl!==g)return 0;glDit(t);if(!await glDoigt(`[data-a="open:${k}"]`))return 0;R.thread=null;if(k==='en')R.etab='p';show(k,1);await attend(210);return R.gl===g}
+  const v=tapV()*GLX*(R.buzz>now()?2:1),c=tapC()*GLX;gain('gf',v);earn(c,'gf');g.f+=v;g.c+=c;S.taps++;if(i%2===0){vuGf(v);paint()}if(i%3===0){hop($('scene'));beep(480+i*9,.03)}return n})}
+/* sur Goldfish, sa barre passe en haut : le bouton reste visible */
+const glApp=()=>{const e=$('gla');if(e)e.dataset.app=R.app};
+async function glVa(k,t){const g=R.gl;if(R.app!=='home'){show('home',1);glApp();await attend(130)}if(R.gl!==g)return 0;glDit(t);if(!await glDoigt(`[data-a="open:${k}"]`))return 0;R.thread=null;if(k==='en')R.etab='p';show(k,1);glApp();await attend(210);return R.gl===g}
 /* ce qu'il sait faire, appli par appli. Tout compte pour de vrai */
 const GLF={
  async gf(){if(!await glVa('gf','Je poste. Beaucoup.'))return;if(glRate()){for(let i=0;i<5&&R.gl;i++)await glDoigt('.low .qui');await glAie('J’ai liké ta propre vidéo. Cinq fois.');if(!R.gl)return}await glRafale()},
- async sa(){if(!open_('sa')||!await glVa('sa','Je monte une vidéo. Très vite.'))return;const g=R.gl;let a=mtMoi()[0]||mtLeurs()[0];
+ async sa(){if(!open_('sa')||!await glVa('sa','J’applique le modèle '+pick(['Montage 9000','Ciseaux Pro Max','Coupe-Tout 4','Zoom Zoom Zoom'])+'.'))return;const g=R.gl;
   /* rien en montage : il lance une vidéo, sans toucher à ton idée virale */
-  if(!a){await glDoigt('.idee:not(.vir)');if(R.gl!==g)return;const c=cur();if(!c.id.length)ideas(c);const x=pick(c.id);a=mtAdd({t:x.t.toUpperCase()+' (PAR GLAUDE)',s:x.s,i:1,q:S.chA,de:.7});ideas(c)}
-  R.mv=a.id;show('sa',1);const f0=fans(),c0=S.cash,nul=glRate(),pas=a.r/GLMONT;
-  /* il tape sur le montage à la même vitesse que sur Goldfish, jusqu'à ce que la vidéo soit finie */
-  await glTape('.player',GLMONT,i=>{if(!S.mt.includes(a))return 1;a.r=Math.max(.01,a.r-pas);if(i%3===0){beep(700,.03);hop(view.querySelector('.player .scene'))}if(i%5===0)float(phone.clientWidth/2+rnd(-110,110),rnd(230,330),'−'+fmt(Math.max(1,pas*5))+' s')});
-  if(R.gl!==g)return;if(S.mt.includes(a)){if(nul)a.de=(a.de||1)*.4;finish(a,1)}
-  const v=Math.max(0,fans()-f0);g.f+=v;g.c+=Math.max(0,S.cash-c0);show('sa');
-  const e=document.createElement('div');e.className='glp';e.innerHTML=`<div class="th">${mini(a.h??S.home,{mood:'shock',graine:a.t,bare:1,vb:MINI,cat:0})}</div><b>${esc(a.t)}</b><span>${nul?'En ligne, à moitié ratée':'En ligne'} · +${fmt(v)} abonnés</span>`;$('gla').prepend(e);nul?beep(190,.18,'square',.04):chime();glDit(nul?pick(['Je l’ai montée à l’envers. C’est un style.','Il y a 3 minutes d’écran noir. Au début.']):pick(['En ligne. Je n’ai pas regardé.','J’ai coupé tout ce qui était bien.']),nul);await attend(1100);e.remove()},
+  if(!S.mt.length&&!S.collab){await glDoigt('.idee:not(.vir)');if(R.gl!==g)return;const c=cur();if(!c.id.length)ideas(c);const x=pick(c.id);mtAdd({t:x.t.toUpperCase(),s:x.s,i:1,q:S.chA,de:.7});ideas(c)}
+  /* toutes les vidéos en attente filent jusqu'au bout, l'une après l'autre */
+  const F=[...S.mt.map(p=>()=>S.mt.includes(p)&&p),...(S.collab?[(c=>()=>S.collab===c&&c)(S.collab)]:[])],N=F.length,n=Math.max(7,Math.ceil(GLMONT/N)),f0=fans(),c0=S.cash;let q=0,z=0,pas=0,fin=[],nul=0;
+  if(S.mt[0]){R.mv=S.mt[0].id;show('sa',1)}
+  await glTape(view.querySelector('.player')?'.player':'.mtg>*,.mtr',n*N+N,()=>{const a=q<N&&F[q]();if(!a){q++;z=0;return q>=N?1:0}
+   const col=a===S.collab;if(!z){if(!col){R.mv=a.id;show('sa',1)}pas=a.r/n}z++;a.r=Math.max(.01,a.r-pas);paint();
+   if(z%3===0){beep(700,.03);hop(view.querySelector('.player .scene'))}if(z%4===0)float(phone.clientWidth/2+rnd(-110,110),rnd(230,330),'−'+fmt(Math.max(1,pas*4))+' s');
+   if(z>=n){q++;z=0;if(col)colEnd(1);else{const r=!nul&&glRate();if(r){nul=1;a.de=(a.de||1)*.4}finish(a,1);glRateIA(S.vlist[0])}fin.push(S.vlist[0]);beep(880,.06)}});
+  if(R.gl!==g||!fin.length)return;const v=Math.max(0,fans()-f0),a=fin.find(x=>x.ia)||fin.at(-1);g.f+=v;g.c+=Math.max(0,S.cash-c0);show('sa');
+  const e=document.createElement('div');e.className='glp';e.innerHTML=`<div class="th">${mini(a.h??S.home,{mood:'shock',graine:a.t,duo:a.d,bare:1,vb:MINI,cat:0})}${iaMain(a)}</div><b>${esc(a.t)}</b><span>${fin.length>1?fin.length+' vidéos en ligne':nul?'En ligne, à moitié ratée':'En ligne'} · +${fmt(v)} abonnés</span>`;$('gla').prepend(e);nul?beep(190,.18,'square',.04):chime();glDit(a.ia===1?'Six doigts. C’est un de plus. Bonus.':nul?pick(['J’en ai monté une à l’envers. C’est un style.','Il y a 3 minutes d’écran noir. Au début.']):pick(['En ligne. Je n’ai pas regardé.','J’ai coupé tout ce qui était bien.']),nul);await attend(1300);e.remove()},
  /* il lance un petit live et attrape les emotes. Ton repos vocal et ton public n'en souffrent pas */
  async ba(){if(!open_('ba')||S.crisis||R.live||!await glVa('ba','Je lance un live. Bonjour le chat.'))return;const g=R.gl;await glDoigt('[data-a=golive]');if(R.gl!==g||R.live)return;const p0=livePool(),f0=fans(),c0=S.cash;R.live={e:now()+GLIVE*1e3,v:Math.max(3,S.f.ba**.8*.3),f:0,c:0,p0,pool:p0,gm:gameK()||undefined,gl:[S.liveCd,[...S.liveLog]]};chime();show('ba',1);
   let k=0;
@@ -103,14 +120,18 @@ const GLF={
  async ra(){if(!await glVa('ra','Je donne ton avis. Sur tout.'))return;const g=R.gl,l=view.querySelector('.list,.scr');
   /* il fait défiler le fil, à toute vitesse */
   if(l){const h=Math.min(1500,l.scrollHeight-l.clientHeight);for(let i=1;i<=14&&R.gl===g;i++){l.scrollTop=h*i/14;await attend(28)}for(let i=13;i>=0&&R.gl===g;i--){l.scrollTop=h*i/14;await attend(16)}}if(R.gl!==g)return;
-  const P_=S.feed.filter(p=>typeof p.a==='number'&&CR[p.a]).slice(0,5),p=P_.length&&Math.random()<.7?pick(P_):null;
-  if(!p){feed('me',pick(['Bonjour les humains. Je suis moi, et je suis humain.','Mon avis sur la pluie : oui.','En tant que personne avec des coudes, je dis bravo.','Merci à mes abonnés, ces 100 % de gens.']),{rp:[[fanN(),'il va bien ?'],[fanN(),'il a écrit « coudes »']]});show('ra');if(l)view.querySelector('.list,.scr').scrollTop=0;return attend(750)}
-  /* il répond à un créateur, et ça passe ou ça casse */
-  glDit('Je réponds à '+CR[p.a].n+'. Je clashe.');await glDoigt(`[data-a="rex:${p.at}"]`);if(R.gl!==g)return;const t=pick(GLK),raté=glRate();p.rp=[['me',t],...(p.rp||[]),[p.a,raté?pick(['Pardon ?','Je fais une vidéo sur toi. Demain. 40 minutes.','Capture d’écran faite.']):pick(['…OK, celle-là est bonne.','Je vais m’asseoir.','Je n’ai pas de réponse. Je me tais.'])]].slice(0,8);R.rx=p.at;show('ra');view.querySelector(`[data-a="rex:${p.at}"]`)?.scrollIntoView({block:'center'});
-  if(raté){karma(-2,'Clash de Glaude');await glAie('Clash raté : −2 karma.')}else{const v=Math.max(20,rateAll(0)*12);spread(v);g.f+=v;chime();glDit('Clash réussi : +'+fmt(v)+' abonnés.');await attend(950)}R.rx=0},
- async gh(){if(!await glVa('gh','Je réponds à tes messages.'))return;const g=R.gl,m=glMsg(),gr=m[1].length>1,e=document.createElement('div');e.className='glm';e.innerHTML=`<header><span class="glv">${m[1].slice(0,3).map(k=>visage(k)).join('')}</span><b>${m[0]}</b></header><div class="conv"><div></div></div>`;$('gla').prepend(e);const c=e.querySelector('.conv>div');g.ko=(g.ko||0)+1;await attend(380);if(R.gl!==g)return;c.innerHTML=`<div class="bub me new">${m[2]}</div>`;beep(620,.06);
-  for(const x of m[3]){await attend(780);if(R.gl!==g)return;c.insertAdjacentHTML('beforeend',`<div class="bub new">${gr?`<small>${x[0]}</small>${x[1]}`:x}</div>`);beep(520,.06)}
-  glDit(gr?pick(['Mauvais groupe. Bon moment.','Ils sont contents. Je crois.','Je me sens intégré.']):pick(['Mauvais destinataire. Bon message.','C’était pour quelqu’un d’autre.','Je crois qu’on est proches, maintenant.']),1);await attend(1250);e.remove()},
+  /* il cherche un vrai bouton « Répondre ». S'il n'y en a pas, un créateur vient de lancer un sujet */
+  const vif=()=>S.feed.slice(0,16).find(p=>p.i!=null&&!p.c&&now()-p.at<85e4&&CR[p.i]);let p=vif();
+  if(!p){const l=PLOTS.map((_,i)=>i).filter(i=>PLOTS[i].v!=null&&CR[PLOTS[i].v]&&!hot(PLOTS[i].v)&&PLOTS[i].t.every(x=>raOk(x[0])));if(l.length){plotGo(pick(l));p=vif()}show('ra')}
+  if(!p){feed('me',pick(['Bonjour les humains. Je suis moi, et je suis humain.','Mon avis sur la pluie : oui.']),{rp:[[fanN(),'il va bien ?']]});show('ra');return attend(750)}
+  const vise=async s=>{view.querySelector(s)?.scrollIntoView({block:'center'});await attend(120);return await glDoigt(s)&&R.gl===g};
+  if(!await vise(`[data-a="rry:${p.at}"]`))return;A.rry(p.at);await attend(380);if(R.gl!==g)return;
+  /* sept fois sur dix, il clashe */
+  const f0=fans(),j=Math.random()<GLCLASH?'K':pick(['C','J']);if(!await vise(`[data-a="ract:${j}-${p.at}"]`))return;A.ract(j+'-'+p.at);view.querySelector(`[data-a="rex:${p.at}"]`)?.closest('.rp')?.scrollIntoView({block:'center'});g.f+=Math.max(0,fans()-f0);if(j==='K')g.ko=(g.ko||0)+1;
+  glDit(j==='K'?pick(['J’ai clashé '+CR[p.i].n+'. Il a commencé. Je crois.','J’ai été franc. Trop.','Clash lancé. De rien.']):j==='C'?pick(['J’ai été gentil. Je ne sais pas pourquoi.','J’ai calmé tout le monde. Bizarre.']):pick(['J’ai fait une blague. Je la note 9 sur 10.','C’était de l’humour. D’après mes calculs.']),j==='K');await attend(1300);R.rx=0},
+ async gh(){if(!await glVa('gh','Je réponds à tes messages.'))return;const g=R.gl,q=glMsg(),m=glEnvoie(q),gr=Array.isArray(q[2]);g.ko=(g.ko||0)+1;R.thread=m.id;playTalk(m);show('gh',1);beep(620,.06);
+  for(let t=0;t<9000&&R.gl===g&&R.anim?.id===m.id;t+=100)await attend(100);if(R.gl!==g)return;
+  glDit(gr?pick(['Mauvais groupe. Bon moment.','Ils sont contents. Je crois.','Je me sens intégré.']):pick(['Mauvais destinataire. Bon message.','C’était pour quelqu’un d’autre.','Je crois qu’on est proches, maintenant.']),1);await attend(1250);R.thread=null},
  /* trop chaud, il se prend pour le DRH : il pousse quelqu'un à la démission, sauf si tu l'arrêtes à temps */
  async hu(){const g=R.gl,ch=R.glR??GLR;if(ch<(gl2()?.5:GLDRH)||!on('fire')||g.drh>1)return;const l=STAFF.map(s=>s[0]).filter(k=>S.staff[k]&&k!=='cousin'&&(!UNI[k]||ch>=GLMX));if(!l.length||!await glVa('hu','J’optimise ton équipe.'))return;g.drh=(g.drh||0)+1;
   const k=pick(l),nom=UNI[k]||pick(PRE),qui=UNI[k]?nom:nom+', '+EMN[k].toLowerCase();view.querySelector(`[data-a="emp:${k}"]`)?.scrollIntoView({block:'center'});await attend(200);await glDoigt(`[data-a="emp:${k}"]`);if(R.gl!==g)return;
@@ -149,5 +170,5 @@ CAN.glaude=()=>S.cash>=glPrix()&&!(S.glCd>now())&&!S.crisis&&!R.live&&!R.gl;
 const GLHU=['En pleine forme','Un peu fatigué','Fatigué, il devient bizarre','En surchauffe'],glHum=()=>Math.min(3,Math.round((glRisque()-GLR)/GLP_));
 T.glrq=()=>GLHU[glHum()];T.glaude=()=>S.glCd>now()?'Il redémarre · '+dur((S.glCd-now())/1e3):eur(glPrix());W.glaude=()=>Math.min(100,S.cash/glPrix()*100);
 /* la carte dans Hoarder, sous la canette */
-const glC=()=>!glOn()?'':`<article class="pd large can" id="o-glaude"><div class="pi gl">${glTete(glHum()>2?2:glHum()>1?1:0)}</div><div><b>${glNom()}, l’IA qui fait tout</b><p class="pt">${gl2()?'La nouvelle version. Encore plus rapide. Testée par personne.':'Il joue à ta place pendant 1 min 15. Très vite.'}</p><p class="glw h${glHum()}"><span>${[0,1,2,3].map(i=>`<i class="${i<=glHum()?'on':''}"></i>`).join('')}</span><b data-t="glrq"></b></p>${pvDuo(`<button class="btn buy" data-a="glaude" data-can="glaude"><i data-w="glaude"></i><span data-t="glaude"></span></button>`,'gl')}<small class="gle">${glNom()} est une IA. Il peut faire des bêtises. Surveille-le.</small></div></article>`;
+const glC=()=>!glOn()?'':`<article class="pd large can" id="o-glaude"><div class="pi gl">${glTete(glHum()>2?2:glHum()>1?1:0)}</div><div><b>${glNom()}, l’IA qui fait tout</b><p class="pt">${gl2()?'Pendant 1 min 15, il joue à ta place. Encore plus vite. Testé par personne.':'Pendant 1 min 15, il joue à ta place, à toute vitesse.'}</p><p class="glw h${glHum()}"><span>${[0,1,2,3].map(i=>`<i class="${i<=glHum()?'on':''}"></i>`).join('')}</span><b data-t="glrq"></b></p>${pvDuo(`<button class="btn buy" data-a="glaude" data-can="glaude"><i data-w="glaude"></i><span data-t="glaude"></span></button>`,'gl')}<small class="gle">${glNom()} est une IA. Il peut faire des bêtises. Surveille-le.</small></div></article>`;
 function glTick(){if(S.glx&&!$('modal').innerHTML&&!R.gl&&!R.live){if(R.glb)return A.glok();R.glb=S.glx;return glPanne()}if(glOn()&&!S.seen.gl){S.seen.gl=1;notify('ho','Nouveau : '+glNom()+', l’IA qui fait tout','Elle est rapide. Elle est sûre d’elle. C’est le problème.')}}

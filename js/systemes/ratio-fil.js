@@ -217,7 +217,7 @@ const raAv=a=>typeof a==='number'?`<span class="av">${face(a)}</span>`:a==='me'?
 const raN=a=>typeof a==='number'?CR[a].n:a==='me'?'@'+esc(S.name):a==='S'?'Supérette':esc(a);
 const ago=t=>{const s=(now()-t)/1e3;return s<60?'à l’instant':s<3600?Math.floor(s/60)+' min':s<86400?Math.floor(s/3600)+' h':Math.floor(s/86400)+' j'};
 const cnt=(p,k)=>fmt(Math.max(3,((Math.floor(p.at/10)*k)%97+10)*Math.min(400,3+(now()-p.at)/4e3)));
-const nm_=x=>esc(x).replaceAll('{n}',esc(S.name));
+const nm_=x=>esc(jetons(x)).replaceAll('{n}',esc(S.name));
 const raR=(l)=>l.map(([a,x])=>`<div class="rr">${raAv(a)}<p><b>${raN(a)}</b> ${nm_(x)}</p></div>`).join('');
 /* les conséquences, comme à la fin d'une conversation Ghosted : une phrase, puis des pastilles.
  Marche aussi avec les anciens textes gardés dans la sauvegarde (« Bilan : +3 k abonnés, −4 karma, … ») */

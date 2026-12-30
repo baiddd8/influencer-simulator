@@ -57,7 +57,8 @@ const LEAK=['tu fais écrire tes blagues par ta mère','le café du bureau est d
 const lkP=f=>Math.min(.6,.05+f/Math.max(1,fans())*3);
 const rs=p=>(p>=.3?'risque élevé qu’il parle : ':'peut parler : ')+Math.round(p*100)+' %';
 /* plus quelqu'un est formé, plus il est cher à faire partir et plus il en sait */
-const fKar=(k,q)=>FIRE(q)+Math.ceil(tl(k)*(UNI[k]?.6:.8)*(q>1?1.5:1));
+/* Enzo et Camille font le même travail que les autres, mais ils comptent plus : les renvoyer coûte trois fois plus de karma */
+const COEUR=new Set(['cousin','photo']),fKar=(k,q)=>FIRE(q)*(COEUR.has(k)?3:1)+Math.ceil(tl(k)*(UNI[k]?.6:.8)*(q>1?1.5:1));
 const fPay=(k,q)=>Math.max(20,Math.ceil(price(k)*.5*q+(S.ts[k]||0)*.4*q/Math.max(1,S.staff[k]||1)));
 const fLk=(k,f)=>Math.min(.75,lkP(f)+tl(k)*(UNI[k]?.025:.04));
 const kSt=k=>SK[k][1];
@@ -71,7 +72,7 @@ function conseil(){const pl=staffN()<HOME[S.home][3],L=[];
  /* les montages s'entassent : un monteur d'abord */
  if(pl&&mtV()<1&&!plein('monteur')&&S.peak>=SK.monteur[6]&&S.cash>=price('monteur'))return{p:'sa',k:'monteur',h:1,c:price('monteur'),v:1};
  for(const s of STAFF){const k=s[0],n=S.staff[k]||0;if(S.peak<s[6]||!open_(s[3]))continue;
-  if(pl&&k!=='casting'&&!plein(k)&&!(UNI[k]&&n)&&!(k==='cousin'&&enzPas()))L.push({p:s[3],k,h:1,c:price(k),g:1/(price(k)+S.cash*.1)});
+  if(pl&&k!=='casting'&&!plein(k)&&!(UNI[k]&&n)&&!pasLa(k))L.push({p:s[3],k,h:1,c:price(k),g:1/(price(k)+S.cash*.1)});
   if(n&&on('form')&&!S.trn&&tl(k)<TMAX(k))L.push({p:s[3],k,h:0,c:trCost(k),g:.25*n/(trCost(k)+S.cash*.1)})}
  const w=p=>STAFF.reduce((a,s)=>s[3]===p?a+teP(s[0]):a,0)/TEW[p],v=x=>x.g/(.5+w(x.p)),o=L.filter(x=>x.c<=S.cash).sort((a,b)=>v(b)-v(a))[0];
  return o||(!pl&&S.home<5&&(S.trn||!L.length)?{ev:1}:L.sort((a,b)=>a.c-b.c)[0]||(S.trn?{f:1}:null))}

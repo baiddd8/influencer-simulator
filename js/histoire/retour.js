@@ -15,12 +15,12 @@ const retC=()=>!retOn()?'':`<div class="retc"><div class="retv">${S.ret.l.map((i
 /* ---------- l'écran pour recommencer : des icônes, un mot chacune, et le bonus ---------- */
 const TEN_='<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M20 8L6 18l7 12 6-4v26h22V26l6 4 7-12L40 8c-3 7-17 7-20 0z" fill="#a3a7b0" stroke="#17181b" stroke-width="3" stroke-linejoin="round"/></svg>';
 const pauL=(t,c,l)=>`<div class="paul ${c}"><b>${t}</b><div>${l.map(([i,n])=>`<span><i>${i}</i>${n}</span>`).join('')}</div></div>`;
-const pauH=()=>`<div class="big pau">${biGris(3)}</div><h2>Tu fais une pause ?</h2>${pauL('Tu perds','moins',[[pic('ab'),'Abonnés'],[pic('ar'),'Argent'],[icon('hu'),'Équipe'],[icon('ev'),'Logement'],[icon('pj'),'Projets']])}${pauL('Tu gardes','plus',[[moi(6),'Toi'],[pic('am'),'Amis'],[TEN_,'Tenues'],[icon('va'),'Bilan']])}<div class="top10"><b>+${(S.com+comGain())*10} %</b><span>sur tous tes gains, pour toujours</span></div><button class="btn big" data-a="leave3">Repartir de zéro</button><button class="btn big" style="--a:#e3e5e9;--ai:#17181b" data-a="shut">J’ai changé d’avis</button>`;
+const pauH=()=>`<div class="big pau">${biGris(3)}</div><h2>Tu fais une pause ?</h2>${pauL('Tu perds','moins',[[pic('ab'),'Abonnés'],[pic('ar'),'Argent'],[icon('hu'),'Équipe'],[icon('ev'),'Logement'],[icon('pj'),'Projets']])}${pauL('Tu gardes','plus',[[moi(6),'Toi'],[pic('am'),'Amis'],[TEN_,'Tenues'],[icon('va'),'Bilan']])}<div class="top10"><b>+${(S.com+comGain())*10} %</b><span>sur tous tes gains, pour toujours. Et +${Math.round((RETX-1)*100)} % d’abonnés pendant 5 minutes.</span></div><button class="btn big" data-a="leave3">Repartir de zéro</button><button class="btn big" style="--a:#e3e5e9;--ai:#17181b" data-a="shut">J’ai changé d’avis</button>`;
 
 /* ---------- les histoires du retour ---------- */
 /* Dès la deuxième partie, quoi qu'il se soit passé, Enzo n'est plus dans l'équipe : il a sa chaîne avec Lolo, et il t'écrit pour te le dire.
    Le ton dépend de la fin de la première partie : 2 = en bons termes (réconciliés, ou lancé grâce à toi), 1 = parti fâché, 0 = il était resté */
-const retE=()=>{const z=S.rec?.enz||{};return z.st>=6||z.st&&z.way==='aide'?2:z.st?1:0};
+const retE=()=>avant('enzoFin')||0;
 const enzSuite=(b,z={})=>{b.staff.cousin=0;b.tr.cousin=0;b.enz={...b.enz,st:6,way:z.way||'part',b:Math.max(b.comN>=3?2e8:b.comN===2?8e7:2e5,+z.b||0),kept:0};b.cf[13]=b.enz.b;b.seen.egra=1};
 const RH=(k,n,c,x,o,say,cond,f,o2)=>{QM(k,n,c,x,o,say,f,o2);STORY[k]=[1,()=>S.comN>0&&!S.lt[k]&&cond()]};
 const EZ={av:'cousin'};

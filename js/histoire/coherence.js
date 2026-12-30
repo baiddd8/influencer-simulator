@@ -27,10 +27,11 @@ const deskS=()=>(S.deal.cb?'<g transform="translate(14 292)"><rect width="20" he
 const MCAP={livre:['Le livre. En vrai. Il pèse son poids.','Je lis. Enfin, je tiens.','Couverture validée par Maman'],marque:['Oh, tiens, mon produit','Posé là par hasard, 14 fois','Il me suit partout']};
 const scOk=i=>typeof i==='number'?SC.includes(i):/^(M:[a-z]+\d?(:\d{1,3})?|C[0-3])$/.test(i)||String(i).startsWith('S:')&&sfOk(i);
 const scX=i=>i[0]==='S'?sfDessin(i):i[0]==='C'?ART.photoChat(+i[1],clr(),CHATS[(S.cat||1)-1]):setRoom(i.split(':')[1],{prop:i.slice(2),mood:'smile',graine:i,vb:'photo',cadre:'350 0 900 900'});
-/* le prochain cliché : la mission en cours, sinon un selfie */
-const nextSc=()=>{const m=misOf('en');if(m)return'M:'+misCode(m.x);if(S.evm&&now()-S.evm.t<24e5&&SETS[S.evm.k]&&Math.random()<.15)return'M:'+S.evm.k;return selfieN()};
-const fixSc=()=>{const m=misOf('en'),c=String(R.sc);if(typeof R.sc!=='string'||!scOk(R.sc)||(m?c!=='M:'+misCode(m.x):c[0]==='M'&&S.evm?.k!==c.slice(2))){R.sc=nextSc();R.scC=picn(R.sc)}return''};
-const picn=i=>typeof i==='number'?PICN[i]:i[0]==='S'?sfCap(i):i[0]==='C'?CATN[S.cat]+'. '+CATCAP[S.pics%6]:(l=>l[S.pics%l.length])(MCAP[i.split(':')[1]]||['En plein travail']);
+/* le prochain cliché : souvent la mission en cours, parfois un événement tout récent, sinon un selfie. Toute photo compte pour la mission */
+const nextSc=()=>{const m=misOf('en');if(m&&Math.random()<.6)return'M:'+misCode(m.x);if(S.evm&&now()-S.evm.t<24e5&&SETS[S.evm.k]&&Math.random()<.15)return'M:'+S.evm.k;return selfieN()};
+/* le cliché préparé ne va plus : la mission a changé, l'événement est passé, ou tu as déménagé */
+const fixSc=()=>{const m=misOf('en'),c=String(R.sc),k=m?misCode(m.x):'';if(typeof R.sc!=='string'||!scOk(R.sc)||(R.scM||'')!==k||!k&&c[0]==='M'&&S.evm?.k!==c.slice(2)||/^S:h/.test(c)&&c.split(':')[1]!==lieuActuel()){R.sc=nextSc();R.scM=k;R.scC=picn(R.sc)}return''};
+const picn=i=>jetons(picn0(i)),picn0=i=>typeof i==='number'?PICN[i]:i[0]==='S'?sfCap(i):i[0]==='C'?CATN[S.cat]+'. '+CATCAP[S.pics%6]:(l=>l[S.pics%l.length])(MCAP[i.split(':')[1]]||['En plein travail']);
 /* ---------- descriptions Goldfish qui parlent de ta vie du moment ---------- */
 const CX=[
  [()=>S.pj.i===0&&S.pj.s>=0,['J’écris un livre. Page 1. Depuis mardi.','POV : tu cherches un synonyme de « voilà »','L’écrivain au travail (il mange des chips)']],
@@ -48,8 +49,8 @@ const CX=[
  [()=>S.enz.st>=3,['Je regarde la chaîne de mon cousin. Pour l’info.']],
  [()=>!!S.staff.photo,['Mon ex me photographie. J’ai l’air coupable partout.']],
  [()=>S.home>=2,['Room tour. Cette fois il y a une vraie room.']]];
-const MAMC=['Mamie souffle ses bougies. Partie 1 sur 82.','POV : Mamie a trouvé le micro','Mamie danse. Elle a demandé « moins fort ». Puis « plus fort ».','Elle a cru que la caméra était une lampe','Mamie goûte un bubble tea : « il y a des yeux dedans »','Enzo a mis le quad dans la liste de cadeaux. Trois fois.','Mamie réagit à mes vidéos. Elle réagit très fort.','Le gâteau est tombé. Mamie a dit un mot. Je ne savais pas qu’elle le connaissait.'];
-const capNow=n=>{if(qs()?.j==='gf')return MAMC[n%MAMC.length];if(S.cat&&n%9===4)return[CATN[S.cat]+' a marché sur mon téléphone. C’est cette vidéo.',CATN[S.cat]+' fait plus de vues que moi, partie 88',CATN[S.cat]+' me regarde travailler. Il est déçu.','POV : ton chat a un meilleur profil que toi'][Math.floor(n/9)%4];const l=CX.filter(c=>c[0]()).flatMap(c=>c[1]);if(l.length&&n%4===1)return l[Math.floor(n/4)*7%l.length];return capAt(n)};
+const MAMC=['Mamie souffle ses bougies. Partie 1 sur {age}.','POV : Mamie a trouvé le micro','Mamie danse. Elle a demandé « moins fort ». Puis « plus fort ».','Elle a cru que la caméra était une lampe','Mamie goûte un bubble tea : « il y a des yeux dedans »','Enzo a mis le quad dans la liste de cadeaux. Trois fois.','Mamie réagit à mes vidéos. Elle réagit très fort.','Le gâteau est tombé. Mamie a dit un mot. Je ne savais pas qu’elle le connaissait.'];
+const capNow=n=>jetons(capNow0(n)),capNow0=n=>{if(qs()?.j==='gf')return MAMC[n%MAMC.length];if(S.cat&&n%9===4)return[CATN[S.cat]+' a marché sur mon téléphone. C’est cette vidéo.',CATN[S.cat]+' fait plus de vues que moi, partie 88',CATN[S.cat]+' me regarde travailler. Il est déçu.','POV : ton chat a un meilleur profil que toi'][Math.floor(n/9)%4];const l=CX.filter(c=>c[0]()).flatMap(c=>c[1]);if(l.length&&n%4===1)return l[Math.floor(n/4)*7%l.length];return capAt(n)};
 /* ---------- Frérot : pourquoi il t'écrit à toi ---------- */
 MK.ftA.x.splice(0,9,'Salut, on se connaît pas. J’ai écrit à tout le monde dans le classement. Personne répond. Léo Résume m’a mis un pouce, je crois que c’était une erreur. Toi t’es nouveau et t’as l’air sympa. Question bête : SkipAd, ça rapporte de l’argent en fait ?','Re. C’est encore le gars du canapé. C’est dur, ce milieu, tout le monde fait semblant d’être pote. Toi au moins tu lis. Du coup… y a vraiment des gens PAYÉS sur SkipAd ?');
 PS('ftD',10,['Mec. J’ai croisé Léo Résume. Il m’a expliqué le bouton « Activer ». En 90 secondes. Tu savais. T’étais le seul à me répondre, et tu savais.'],

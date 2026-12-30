@@ -1,0 +1,7 @@
+/* mode bêta */
+#btb{position:absolute;right:8px;top:calc(2px + var(--haut,0px));z-index:60;background:#5b3fd6;color:#fff;font:800 13px Figtree,sans-serif;border-radius:12px;padding:4px 12px}
+.btr{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-bottom:8px}.bt .btn{padding:0 6px;min-height:48px}.bt .sec{--a:#dcd6fb;--ai:#1d1838}
+.bt select{width:100%;min-height:48px;font-size:16px;border:2px solid #5b3fd6;border-radius:14px;padding:0 10px;background:#fff;color:#1d1838}
+.atc{background:#fff;border-radius:20px;padding:12px;display:grid;gap:6px}.atc p{margin:0}.atc i{font-style:normal;font-weight:800}.ati{border-radius:14px;overflow:hidden}.ati>*{width:100%;height:auto;display:block}
+.btt{overflow-x:auto;background:#fff;border-radius:16px;margin-bottom:8px}.btt table{border-collapse:collapse;font-size:14px;width:100%}.btt :is(td,th){padding:8px;text-align:left;border-bottom:1px solid #1d183816;vertical-align:top}.btt small{display:block;color:#5a5570;font-size:12px;min-width:120px}
+#btp{width:100%;border:2px solid #b9bdc6;border-radius:14px;padding:12px;font-size:20px}

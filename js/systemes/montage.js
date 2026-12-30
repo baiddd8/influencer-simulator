@@ -19,6 +19,11 @@ const mtSel=()=>S.mt.find(p=>p.id===R.mv)||mtMoi()[0]||S.mt[0]||null;
 function mtAdd(o){const i=o.i??R.fmt,p={id:(S.mtn=(S.mtn||0)+1),q:0,c:0,h:S.home,...o,i,r:FORM[i][1]*vT()};S.mt.push(p);if(!o.au){R.mv=p.id;mtPrend()}return p}
 /* fait avancer tous les montages de `sec` secondes */
 function mtTick(sec,loin){const v=mtV()*canX(5);let fini=0;for(const p of[...S.mt]){p.r-=sec*v;if(p.r<=0){finish(p,loin||p.au&&R.app!=='sa');fini=1}}if(S.collab){S.collab.r-=sec*v;if(S.collab.r<=0)colEnd(loin)}return fini}
+/* sous canette : un appui fait avancer toutes les vidéos en même temps, et la collab. Une vidéo part en une centaine d'appuis au plus */
+const MTTAP=110;
+function mtTurbo(ev){const n0=S.mt.length;for(const p of[...S.mt]){p.r-=FORM[p.i][1]*vT()/MTTAP;if(p.r<=0)finish(p,1)}if(S.collab){S.collab.r-=COLT/MTTAP;if(S.collab.r<=0)colEnd(1)}
+ beep(600+Math.random()*250,.03);const r=phone.getBoundingClientRect(),z=view.querySelector('.player .scene');float((ev?.clientX||200)-r.left+rnd(-20,20),(ev?.clientY||200)-r.top,'Turbo !','#ffd23e');if(z)hop(z);
+ if(S.mt.length<n0){chime();if(!R.auto)R.fin=now()+450;if(R.app==='sa'&&!$('modal').innerHTML)show('sa')}else paint()}
 /* temps réel restant, en comptant le ralentissement */
 const mtR=r=>r/mtV()/canX(5);
 

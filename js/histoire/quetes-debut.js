@@ -11,20 +11,20 @@ Object.assign(MCAP,{mai:['La maison. Vue du seul angle rangé.','Quatre créateu
 PROPS.mai=()=>'<path d="M50 8 6 46h12v44h64V46h12z" fill="#e8553d"/><path d="M18 46h64v44H18z" fill="#fff3d6"/><path d="M40 62h20v28H40z" fill="#8a5a2b"/><rect x="24" y="54" width="12" height="12" fill="#8fd0ef"/><rect x="64" y="54" width="12" height="12" fill="#8fd0ef"/>';
 PROPS.clb=()=>'<path d="M50 88C-10 48 24 4 50 30c26-26 60 18 0 58z" fill="#e2475b"/><text x="50" y="60" font-size="26" font-weight="900" text-anchor="middle" fill="#fff">50k</text>';
 Object.assign(QE,{
- mam:()=>['Mamie est virale','Elle a soufflé 82 bougies et dit : « C’est qui, le monsieur avec la lampe ? » Le monsieur, c’est toi. La vidéo a fait dix fois tes scores habituels.',12,60,3],
+ mam:()=>['Mamie est virale','Elle a soufflé '+mamieAge()+' bougies et dit : « C’est qui, le monsieur avec la lampe ? » Le monsieur, c’est toi. La vidéo a fait dix fois tes scores habituels.',12,60,3],
  cha:q=>q.v?[`Bienvenue, ${CATN[S.cat]||'le chat'} !`,'Il vit chez toi, maintenant. Il passera dans tes vidéos quand il en aura envie, et parfois sur Envy.',10,60,5]:['Mauvais coupable','Le chat était ailleurs. Il est rentré tout seul, avec une saucisse, et il t’a regardé de haut. Il se perdra sûrement encore.',4,30,0],
  clb:()=>['Le club est né','Trois créateurs, une promesse et 14 autocollants. Ils ont tous parlé de toi.',9,70,3],
  mai:q=>['La maison ferme',['Tout le monde a pleuré. Puis tout le monde a cherché ses chaussettes.','Vous avez rendu les clés. Le propriétaire a demandé ce qu’était « cette odeur ». Personne ne sait.'][q.v?0:1],8,180,3]});
 /* 1. Mamie */
 const gFam=['g-fam','Famille ❤️ (ne pas quitter)'],mFam=['Maman','Enzo','Mamie'];
-GQ('mmA',...gFam,mFam,G('S:Maman t’a ajouté au groupe','M:Coucou mes amours ! Samedi, Mamie a 82 ans ! On lui offre quoi ? 🎂','m:JE SUIS DANS LE GROUPE','M:Oh. Bonjour Maman.','E:UN QUAD','E:mamie tu veux un quad','m:QU’EST CE QU’UN QUAD','M:Mon chéri, tu as une idée ?'),[
+GQ('mmA',...gFam,mFam,G('S:Maman t’a ajouté au groupe','M:Coucou mes amours ! Samedi, Mamie a {age} ans ! On lui offre quoi ? 🎂','m:JE SUIS DANS LE GROUPE','M:Oh. Bonjour Maman.','E:UN QUAD','E:mamie tu veux un quad','m:QU’EST CE QU’UN QUAD','M:Mon chéri, tu as une idée ?'),[
  ['Une fête, tous ensemble','On fait une fête. Et je filme un peu.',G('m:JE METS MA ROBE VERTE','M:C’est la meilleure idée du monde 🥰','E:ET LE QUAD ?'),0,2,0,'Rendez-vous sur Goldfish pour filmer la fête.','Q'],
  ['Un smartphone','Un téléphone ! Comme ça elle verra mes vidéos',G('m:J’EN AI UN. JE T’ÉCRIS AVEC.','E:mdr mamie','M:Alors une fête, et tu filmes ? 🎈'),0,0,8,'Rendez-vous sur Goldfish pour filmer la fête.','Q'],
  ['Le quad','Enzo a raison : un quad',G('E:JE LE SAVAIS','m:JE LE PRENDS EN VERT','M:Non. NON. On fait une fête.'),-3,1,14,'Mamie a gardé le catalogue. Rendez-vous sur Goldfish pour filmer la fête.','Q']],()=>qStart('mam'));
 GQ('mmB',...gFam,mFam,G('E:MAMIE','E:MAMIE T’ES EN TENDANCE','E:MAMIE T’AS 400 000 VUES','m:C’EST BEAUCOUP ?','M:C’est plus que lui en un mois 🙈','m:DES GENS M’ENVOIENT DES CŒURS. J’EN FAIS QUOI ?'),[
  ['Lui dire d’en profiter','Tu les gardes, Mamie. Ils sont à toi.',G('m:JE LES METS DANS LE TIROIR','M:Je pleure dans le gratin','React:❤️'),0,4,0,'Elle a imprimé 60 cœurs. Le tiroir ne ferme plus.'],
  ['Lui proposer une chaîne','Mamie, tu devrais ouvrir une chaîne !',G('m:JE PRÉFÈRE LA TIENNE. ELLE A BESOIN D’AIDE.','E:OUUUUH','React:😂'),0,1,22,'Internet demande Mamie dans toutes tes vidéos.'],
- ['Être un peu jaloux','400 000 ? Avec une bougie ?',G('m:82 BOUGIES.','E:elle t’a eu','M:Mon chéri, tu es très bien aussi 💛'),0,-1,12,'Mamie t’a envoyé un cœur. Du tiroir.']],()=>{if(S.q?.k==='mam')qNext()});
+ ['Être un peu jaloux','400 000 ? Avec une bougie ?',G('m:{age} BOUGIES.','E:elle t’a eu','M:Mon chéri, tu es très bien aussi 💛'),0,-1,12,'Mamie t’a envoyé un cœur. Du tiroir.']],()=>{if(S.q?.k==='mam')qNext()});
 une('mmA',()=>S.peak>=200&&S.taps>=20&&qNew('mam'));
 /* 2. le chat de l'immeuble */
 const gImm=['g-imm','Immeuble B, URGENT'],mImm=['La dame du dessous','M. Prigent','Le gardien'];

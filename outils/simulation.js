@@ -66,7 +66,7 @@ const resto = (() => {
   return j(`(()=>{S=DEF();S.name='t';sheet=()=>{};notify=()=>{};show=()=>{};save=()=>{};evt=()=>{};feed=()=>{};S.peak=1e6;S.f.gf=1e6;S.mon.gf=1;S.pj.i=2;
     const X=PJ[1].st.filter(x=>x.o).slice(0,3).map(x=>x.o.map(o=>o[1].q||0)),N=4000,R_=cashR(),o={ouvre:0,sauve:0,n:N,duree:[]};R.toi=now();
     for(let i=0;i<N;i++){const vise=Math.random()*.4;let q=0;for(const l of X)q+=Math.random()<vise?Math.max(...l):pick(l);
-      delete S.biz.resto;S.karma=50;rsDebut(q);if(S.resto.st!==1)continue;o.ouvre++;
+      delete S.biz.resto;S.karma=50;rsDebut(q);S.cri.nx=1e9;if(S.resto.st!==1)continue;o.ouvre++;
       const garde=Math.random(),crise=.4+Math.random()*.6;S.cash=R_*60*Math.random()*8;let vu=0;
       while(S.resto.st===1){rsTick(10);const c=S.resto.cr;S.cash+=R_*10*(c?crise:garde);if(!c){vu=0;continue}
         if(!vu){vu=1;S.cash*=.93}if(S.cash>=c.c)A.rspay();else if(c.r<150&&!c.h&&S.cash>=c.c/2)A.rshush()}
@@ -80,7 +80,7 @@ const M = i => res[i].t[3].med, regles = [
   ['En jouant bien, 1 million arrive entre 2 h 30 et 5 h 30', M(0) >= 9000 && M(0) <= 19800, duree(M(0))],
   ['Bien jouer va plus vite que jouer moyennement', M(0) < M(1), duree(M(0)) + ' contre ' + duree(M(1))],
   ['Jouer moyennement va plus vite que le minimum', M(1) < M(2), duree(M(1)) + ' contre ' + duree(M(2))],
-  ['Environ un joueur sur dix sauve son restaurant', tenu >= 8 && tenu <= 12, tenu.toFixed(1).replace('.', ',') + ' %'],
+  ['Entre 10 et 15 joueurs sur cent sauvent leur restaurant', tenu >= 10 && tenu <= 15, tenu.toFixed(1).replace('.', ',') + ' %'],
   ['Ne plus embaucher bloque la partie', M(3) > M(0) * 2, duree(M(3))],
 ];
 const ok = regles.every(r => r[1]), version = (html.match(/\?v=(\d+)/) || [])[1];

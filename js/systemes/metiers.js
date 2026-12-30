@@ -14,8 +14,6 @@ const auV=(L=tl('monteur'))=>.5+.06*L,                     /* part rapportée pa
  auP=(L=tl('photo'))=>.1+.05*L,                            /* chance d'une photo parfaite de Camille */
  auR=(L=tl('photo'))=>Math.max(.05,.5-.045*L),             /* chance qu'elle la rate : une sur deux au début, une sur vingt à la fin */
  AUPV=.75,                                                 /* ses photos rapportent moins que les tiennes, même parfaites */
- AUCM=.75,                                                 /* une réponse du community manager rapporte moins que la tienne */
- auC=(L=tl('cm'))=>Math.max(45,240*.8**L),                 /* secondes avant que le community manager réponde */
  auA=(L=tl('agent'))=>.6+.03*L,auAt=(L=tl('agent'))=>Math.max(60,300*.85**L), /* part du prix, secondes avant de signer */
  auB=(L=tl('mini'))=>L>=5?1.2:L>=3?1.1:1,                    /* ce que ses idées rapportent en plus */
  auF=(L=tl('ferme'),n=S.staff.ferme||1)=>Math.min(14,(2.5+.8*L)*(1+.1*(n-1))*(L>=5?1.3:L>=3?1.15:1));  /* jauge de Goldfish, en % par seconde */
@@ -50,7 +48,10 @@ function auPhoto(){const L=tl('photo'),r=Math.random(),q=r<auP()?3:r<1-auR()?1.5
  if(q>1&&S.cote<15+3.5*L)cote(q===3?3:1.2);S.posts.unshift({t:now(),s,q,f:v,c:picn(s)});S.posts.length=Math.min(120,S.posts.length);
  if(R.app==='en'&&$('res')&&!R.sf)auMontre(S.posts[0],who('photo')+' : '+(q===3?'photo parfaite':q>1?'jolie photo':'photo ratée')+' +'+fmt(v))}
 /* sur Envy, on la voit travailler : flash, sa photo, sa tête dans le coin, puis ton prochain selfie revient */
-function auMontre(p,t){const i=$('sfi'),v=$('vf');if(!i||!v)return;const x=i.innerHTML,c=$('res').textContent;i.innerHTML=sfPho(p);v.classList.remove('flash');void v.offsetWidth;v.classList.add('flash');$('res').textContent=t;const m=document.createElement('span');m.className='aut';m.innerHTML=visage('photo');v.append(m);beep(900,.05);
+/* le community manager : une photo à chaque geste. Ton profil n'en garde qu'une par minute, pour ne pas noyer les tiennes */
+function cmPhoto(v,n){if(!v||!open_('en'))return;const s=selfieN(),p={t:n,s,q:1.5,f:v,c:'« Force à toi. » (écrit par ton community manager)'};if(!(R.cmP>n)){R.cmP=n+6e4;S.posts.unshift(p);S.posts.length=Math.min(120,S.posts.length)}
+ if(R.app==='en'&&$('res')&&!R.sf&&!canOn()&&libreE()&&!(R.cmV>n)){R.cmV=n+8e3;auMontre(p,'Ton community manager : +'+fmt(v),'cm')}}
+function auMontre(p,t,q='photo'){const i=$('sfi'),v=$('vf');if(!i||!v)return;const x=i.innerHTML,c=$('res').textContent;i.innerHTML=sfPho(p);v.classList.remove('flash');void v.offsetWidth;v.classList.add('flash');$('res').textContent=t;const m=document.createElement('span');m.className='aut';m.innerHTML=visage(q);v.append(m);beep(900,.05);
  setTimeout(()=>{m.remove();if($('sfi')!==i||R.sf)return;i.innerHTML=x;$('res').textContent=c},2200)}
 /* ---------- Basement ---------- */
 function auDon(){const l=R.live,e=view.querySelector('#stage .don'),h=mon('ba');let v;if(h){v=l.pool*.02*(.5+.08*tl('modo'));l.pool-=v;earn(v,'ba');v+=rel('modo',.12);l.c+=v}else{v=Math.max(1,liveRate());gain('ba',v);l.f+=v}
@@ -60,11 +61,9 @@ function auCol(){const l=CR.map((_,i)=>i).filter(i=>libre(i)&&!CP[i]?.no&&!CP[i]
  const i=pick(l.sort((a,b)=>v(b)-v(a)).slice(0,3)),s=CR[i].s;if(Math.random()>yesP()){S.ccd[i]=now()+3e5;return}
  startCol(i,s,pick(CON[s]).replace('{c}',CR[i].n));S.collab.au=1;notify('sa','Tournage avec '+CR[i].n,'Ton agent de casting a tout organisé.')}
 /* ---------- Ghosted ---------- */
-const SIMPLE=new Set(['fan1','hate','jour','mini','mair','cire']);     /* le reste compte dans l'histoire : c'est à toi de répondre */
 const lu=m=>R.app==='gh'&&R.thread===m.id;
 const optL=m=>m.o.map(([g,z],i)=>({i,o:MK[m.k].o[g][z]}));
 function auRep(m,x,o,ctx){m.s=x.i;m.a=x.i;const t=talk(m);m.a=null;m.log=[{me:t.me,rep:t.rep}];finishTalk(m,o,ctx)}
-function auCm(m){const x=optL(m).filter(x=>x.o[1]>=0&&x.o[2]>=0&&!(x.o[3]<0)&&!x.o[5]).sort((a,b)=>b.o[2]+b.o[3]/10-a.o[2]-a.o[3]/10)[0];if(!x)return m.cm0=1;const o=[...x.o];for(const i of[1,3])if(o[i]>0)o[i]*=AUCM;auRep(m,x,o,'Ton community manager a répondu à ta place. Toi, tu aurais eu plus.')}
 function auAg(m){const c0=S.earned;if(CTR.has(m.k)){m.n=negNew(m);m.n.v*=auA();ctrStep(m,0)}else{const x=optL(m).filter(x=>x.o[1]>0&&x.o[2]>=-3&&!(x.o[3]<0)&&!x.o[5]).sort((a,b)=>b.o[1]-a.o[1])[0];if(!x)return m.cm0=1;const o=[...x.o];o[1]*=auA();auRep(m,x,o,'')}
  m.ctx='Signé par Agent Genhar. Il a gardé sa part.';notify('gh',MK[m.k].n+' : Genhar a signé','+'+eur(Math.max(0,S.earned-c0))+'. En négociant toi-même, tu aurais eu plus.')}
 const bonAd=m=>MK[m.k]?.ad&&m.a==null&&!m.n&&!m.nd&&!m.cm0&&!LOUCHE.has(m.k)&&!DLV[m.k]&&!/^(rv|vo|sa[A-Z]|ca[A-Z]|cb[A-Z])/.test(m.k);
@@ -72,7 +71,7 @@ const bonAd=m=>MK[m.k]?.ad&&m.a==null&&!m.n&&!m.nd&&!m.cm0&&!LOUCHE.has(m.k)&&!D
 /* ---------- la boucle des gestes ---------- */
 function autoTick(dt,n=now()){const T=R.au=R.au||{},due=k=>{if(!auto(k)){T[k]=undefined;return 0}T[k]=(T[k]??auT(k))-dt;if(T[k]>0)return 0;T[k]=auT(k);return 1};
  const B=R.buzz>n?1.5:1;let v=0;for(const k of['cousin','stage','ferme'])if(due(k))v+=rel(k,1,B);vuGf(v);
- if(due('cm'))rel('cm');if(due('algo'))rel('algo');if(due('agent'))rel('agent');
+ if(due('cm'))cmPhoto(rel('cm'),n);if(due('algo'))rel('algo');if(due('agent'))rel('agent');
  if(R.live&&!R.live.sp&&due('modo'))auDon();
  /* les monteurs libres prennent tes vidéos d'abord. S'il en reste, la miniaturiste leur choisit une idée */
  if(open_('sa')&&mtAttend()&&mtLibre()>0){mtPrend();if(R.app==='sa'&&libreE())show('sa')}
@@ -80,13 +79,12 @@ function autoTick(dt,n=now()){const T=R.au=R.au||{},due=k=>{if(!auto(k)){T[k]=un
  if(auto('photo')&&open_('en')&&S.film>=FILM()&&!R.sf&&due('photo'))auPhoto();
  if(on('col')&&!S.collab&&!S.crisis&&due('casting'))auCol();
  if(!R.anim&&!S.crisis&&!R.live&&!(T.gh>n)){T.gh=n+2e3;
-  if(auto('cm')){const m=S.msgs.find(m=>m.a==null&&!m.nd&&!m.cm0&&SIMPLE.has(m.k)&&n-m.at>auC()*1e3&&!lu(m));if(m)auCm(m)}
   if(auto('agent')&&adsN()<2){const m=S.msgs.find(m=>bonAd(m)&&n-m.at>auAt()*1e3&&!lu(m));if(m)auAg(m)}}}
 
 /* ---------- ce que Humbled raconte ---------- */
 const sec=s=>s<10?fmt(s,1)+' s':dur(s).replace(' min 00',' min'),pct=x=>Math.round(x*100)+'\u00a0%';
 /* un métier = un geste = un gain. Ce que rapporte chaque geste : [son nom, les secondes entre deux] */
-const GESN={cousin:'par vidéo',stage:'par vidéo',ferme:'par clic',monteur:'par vidéo',mini:'par vidéo',photo:'par photo',modo:'par don',cm:'par réponse',agent:'par appel',algo:'par coup'};
+const GESN={cousin:'par vidéo',stage:'par vidéo',ferme:'par clic',monteur:'par vidéo',mini:'par vidéo',photo:'par photo',modo:'par don',cm:'par photo',agent:'par appel',algo:'par coup'};
 const gesT=(k,L)=>k==='photo'?Math.max(FILMT(),auT(k,L)):k==='monteur'||k==='mini'?FORM[1][1]*vT()/Math.max(1,Math.min(MTEQ,mtNb())):auT(k,L);
 const gesG=(k,L=tl(k),n=S.staff[k]||1)=>{const s=SK[k],v=n*s[5]*(UNI[k]?1:mile(n))*trM(k,L)*gearM(s[3])*(s[3]==='ba'?1:glob())*gesT(k,L);return k==='modo'?Math.max(v,livePool()*.02*(.5+.08*L)):v};
 const gesV=(k,L,n)=>'+'+(SK[k][3]==='ba'?eur(gesG(k,L,n)):(v=>fmt(v,v<20?1:0))(gesG(k,L,n)));
@@ -99,7 +97,7 @@ const GESL={
  casting:'Invite un créateur et organise la collab. Évite les créateurs risqués.',
  mini:'Choisit une idée et sa miniature pour tes monteurs libres. Tes choix rapportent plus.',
  modo:'Ramasse les dons pendant tes lives. Sans live, ses dons t’attendent.',
- cm:'Répond aux messages simples de Ghosted si tu ne le fais pas. Tes réponses rapportent plus.',
+ cm:'Publie des photos de toi sur Envy, même quand tu dors.',
  agent:'Signe les bons sponsos de Ghosted si tu ne réponds pas. Jamais les louches.',
  ferme:'Remplit toute seule la jauge ×2 de Goldfish.',
  algo:'Pousse l’appli qui est en tendance.'};
@@ -107,5 +105,5 @@ const GESL={
 const GESF={
  cousin:['Une vidéo toutes les',L=>sec(auT('cousin',L))],stage:['Une vidéo toutes les',L=>sec(auT('stage',L))],
  monteur:['Une idée de ta miniaturiste rapporte',L=>pct(auV(L))+(L===tl('monteur')?'':' des tiennes')],photo:['Photos réussies',L=>pct(1-auR(L))],casting:['Une collab toutes les',L=>sec(auT('casting',L))],
- mini:['Bonne idée',L=>pct(auI(L))],modo:['Un don toutes les',L=>sec(auT('modo',L))],cm:['Répond en',L=>sec(auC(L))],agent:['Part du prix obtenue',L=>pct(auA(L))],
+ mini:['Bonne idée',L=>pct(auI(L))],modo:['Un don toutes les',L=>sec(auT('modo',L))],cm:['Une photo toutes les',L=>sec(auT('cm',L))],agent:['Part du prix obtenue',L=>pct(auA(L))],
  ferme:['Jauge remplie en',L=>sec(100/auF(L))],algo:['Un coup de pouce toutes les',L=>sec(auT('algo',L))]};

@@ -1,5 +1,7 @@
 /* ========== TROIS PERSONNAGES QUI TE SUIVENT TOUT LE JEU ========== */
-const HIST=(n,c,img,l)=>l.forEach(([k,cond,x,o,f],j)=>{const[,xx,oo,say]=DISC(k,x,o);QM(k,n,c,xx,oo,say,f,img);STORY[k]=[1,()=>!S.lt[k]&&(!j||k==='vi1'||!!S.lt[l[j-1][0]])&&cond()]});
+/* vu dans cette partie ou dans une autre */
+const vuQ=k=>!!S.lt[k]||dejaVu(k);
+const HIST=(n,c,img,l)=>l.forEach(([k,cond,x,o,f],j)=>{const[,xx,oo,say]=DISC(k,x,o);QM(k,n,c,xx,oo,say,f,img);STORY[k]=[1,()=>!S.lt[k]&&!dejaVu(k)&&(!j||k==='vi1'||vuQ(l[j-1][0]))&&cond()]});
 HIST(VICO,'#3d4a5c',{av:'agent'},[
  ['vi0',()=>S.peak>=2e6&&!S.staff.agent,'C’est qui qui gère tes contrats ? TA MÈRE ? Non mais putain, à deux millions d’abonnés ? Je suis Agent Genhar. Embauche-moi avant qu’elle accepte un partenariat avec des napperons.',[
   ['Dire que tu vas y réfléchir','Je vais y réfléchir','Réfléchis vite, bordel. Je prends 80 %. C’est amical.',0,0,0,'Agent Genhar t’attend dans Humbled. Les plus gros contrats passent par lui.'],

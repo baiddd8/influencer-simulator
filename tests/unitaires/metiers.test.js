@@ -75,13 +75,14 @@ test('Genhar signe les bons sponsos, jamais les louches', () => {
   for (const k of ['casi', 'rug', 'land', 'mob', 'form']) assert.equal(etat(k), null, k);
 });
 
-test('le community manager ne touche ni à Maman ni aux histoires', () => {
+test('le community manager publie sur Envy, et ne répond à personne', () => {
   const jeu = chargerJeu();
-  jeu(partie(3e5, { cm: 1 }) + "for(const k of ['fan1','mumA','impo','cous']){msg(k);S.msgs[0].at=now()-36e5}");
-  jeu("for(let i=0;i<20;i++){R.au.gh=0;autoTick(1)}");
-  const etat = k => jeu(`S.msgs.find(m=>m.k==='${k}').a`);
-  assert.notEqual(etat('fan1'), null);
-  for (const k of ['mumA', 'impo', 'cous']) assert.equal(etat(k), null, k);
+  jeu("S.name='t';S.peak=2e6;for(const p of PK)S.f[p]=5e5;S.staff={cm:2};S.msgs=[];msg('fan1');S.msgs[0].at=now()-9e6;R.au={};R.toi=now();");
+  const avant = jeu('S.f.en');
+  jeu("for(let i=0;i<60;i++){pots(1);autoTick(1)}");
+  assert.ok(jeu('S.f.en') > avant);
+  assert.ok(jeu('S.posts.length') >= 1);
+  assert.equal(jeu('S.msgs.find(m=>m.k==="fan1").a'), null);
 });
 
 test('une ancienne partie garde ses vidéos en cours', () => {

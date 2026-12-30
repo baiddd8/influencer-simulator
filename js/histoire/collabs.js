@@ -1,5 +1,6 @@
 /* ========== DEMANDES DE COLLAB : elles partent dans Ghosted, comme un vrai message ========== */
-const cName=i=>i===13?'Enzo et Lolo':CR[i].n;
+/* Enzo et Lolo n'ont qu'un seul nom et un seul fil de messages : celui de leur chaîne */
+const cName=i=>CR[i].n;
 const DEM=['Salut ! J’ai une idée de vidéo : « {t} ». Tu en es ?','Hey ! « {t} », toi et moi, chez moi. Ça te dit ?','Coucou ! Je prépare « {t} » et il me manque quelqu’un comme toi.','Yo ! On tourne « {t} » ensemble ?'];
 const DEM0=['Salut ! Ça te dirait qu’on fasse une vidéo ensemble ?','Hello ! Je sais que tu es très pris, mais… une collab ?','Coucou, je retente ma chance : une vidéo, tous les deux ?'];
 /* chacun accepte à sa façon */

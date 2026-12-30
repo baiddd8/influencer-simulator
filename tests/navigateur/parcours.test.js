@@ -40,7 +40,7 @@ test('une nouvelle partie démarre et Goldfish fait gagner des abonnés', async 
   await clic('[data-a=unlock]');
   await clic('.perso [data-a="peH"]');
   await clic('.perso [data-a="peO"]');
-  await clic('.setup button');
+  await clic('.setup .btn.big');
   await page.waitForTimeout(4500);
   await clic('#homebar');
   await clic('.app[data-a="open:gf"]');
@@ -161,9 +161,9 @@ test('sur Envy, rien à activer : on prend une photo et elle rejoint la grille',
   assert.equal(await page.locator('.mon').count(), 0);
   const avant = await page.evaluate('S.pics');
   await page.locator('.obt').tap();
-  for (let i = 0; i < 40 && !await page.locator('[data-a=sfpub]').count(); i++) { await page.locator('.obt').tap({ timeout: 1000 }).catch(() => {}); await page.waitForTimeout(250); }
+  /* plus on tape, plus c'est net : la photo part toute seule à la fin */
+  for (let i = 0; i < 90 && !await page.evaluate('!!R.sf?.fin'); i++) { await page.locator('.obt').tap({ timeout: 1000 }).catch(() => {}); await page.waitForTimeout(60); }
   assert.ok(await page.evaluate('R.sf.n') > 3, 'les appuis ne comptent pas');
-  await page.locator('[data-a=sfpub]').tap();
   await page.waitForTimeout(1700);
   assert.equal(await page.evaluate('S.pics'), avant + 1);
   await page.evaluate("document.getElementById('modal').innerHTML='';A.etab('o')");
@@ -204,7 +204,7 @@ test('on crée son personnage, et il est gardé après avoir rouvert', async () 
   await clic('[data-a="peT"]');
   await clic('.perso [data-a="peO"]');
   await page.fill('#pseudo', 'moi');
-  await clic('.setup button');
+  await clic('.setup .btn.big');
   await page.reload();
   await clic('[data-a=unlock]');
   assert.deepEqual(await page.evaluate(() => [S.av.cheveux, S.av.coul, R.app]), ['couettes', 2, 'home']);
@@ -368,9 +368,13 @@ test('Glaude fait s’affoler le bocal, publie une vidéo, et la canette accél�
   await page.locator('.obt').tap(); await page.waitForTimeout(260); await page.locator('.obt').tap();
   assert.equal(await page.evaluate('S.posts.length'), n + 2);
   /* une vidéo en montage est publiée par Glaude */
-  await page.evaluate("S.buffs=[];S.mt=[];mtAdd({t:'MA VIDÉO',s:'humour',i:2});R.gl={t0:now(),f:0,c:0,k:0};(()=>{const e=document.createElement('div');e.id='gla';e.innerHTML='<div class=glb><svg></svg><b id=glt></b></div><div id=gld></div>';phone.append(e)})();R.glR=0;GLF.sa();0");
-  await page.waitForSelector('.glp', { timeout: 8000 });
-  assert.equal(await page.evaluate("S.mt.length+' '+S.vlist[0].t"), '0 MA VIDÉO');
+  await page.evaluate("S.buffs=[];S.mt=[];S.collab=null;S.staff={};mtAdd({t:'AUTRE',s:'humour',i:1});mtAdd({t:'MA VIDÉO',s:'humour',i:2});R.gl={t0:now(),f:0,c:0,k:0};(()=>{const e=document.createElement('div');e.id='gla';e.innerHTML='<div class=glb><svg></svg><b id=glt></b></div><div id=gld></div>';phone.append(e)})();R.glR=0;GLF.sa();0");
+  await page.waitForSelector('.glp', { timeout: 12000 });
+  assert.equal(await page.evaluate("S.mt.length+' '+S.vlist.slice(0,2).some(v=>v.t.startsWith('MA VIDÉO'))"), '0 true');
+  /* ses messages restent dans Ghosted après un rechargement, et sur Ratio il répond avec le vrai bouton */
+  assert.equal(await page.evaluate("(()=>{const m=glEnvoie(GLM[0]),d=JSON.parse(JSON.stringify(S));adopt(d);const x=S.msgs.find(z=>z.k==='gzma');return who1(x)+'|'+x.log[0].me+'|'+x.a})()"), 'Maman|🍆|0');
+  await page.evaluate("S.feed=[];R.gl={t0:now(),f:0,c:0,k:0};GLF.ra();0");
+  await page.waitForFunction("S.feed.some(p=>p.c)", null, { timeout: 12000 });
   assert.deepEqual(erreurs, []);
 });
 
@@ -384,5 +388,17 @@ test('la musique accélère avec une canette et passe en électronique avec Glau
     return { a, b, c, palier: GameMusic.state().wanted === p };
   });
   assert.ok(n.b > n.a * 1.15 && n.c > n.a && n.palier, JSON.stringify(n));
+  assert.deepEqual(erreurs, []);
+});
+
+test('e-sport : la manche se joue dans Basement', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';storyTick=drTick=()=>{};S.crisis=null;S.peak=1e8;S.plq=PLQ.length;S.pj={...S.pj,i:3,s:PJ[3].st.findIndex(x=>x.m),q:6};pjInit();show('pj')");
+  await page.locator('[data-a=baeq]').tap();
+  await page.locator('[data-a=tfgo]').tap();
+  await page.waitForSelector('.tfb.go', { timeout: 5000 });
+  await page.evaluate('for(let i=0;i<30;i++)tfTap()');
+  await page.waitForSelector('[data-a=masuite]');
+  assert.equal(await page.evaluate("R.app+S.pj.win"), 'ba1');
   assert.deepEqual(erreurs, []);
 });

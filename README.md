@@ -23,7 +23,7 @@ Pour jouer en local, ouvre `index.html` dans un navigateur.
 
 - Pour changer un prix ou un seuil, commence par `js/noyau/economie.js`.
 - Les fichiers partagent leurs variables et se chargent dans l'ordre de `index.html`. Un nouveau fichier doit y être ajouté au bon endroit.
-- À chaque mise en ligne, change le numéro `?v=88` partout dans `index.html`, sinon les téléphones peuvent garder d'anciens fichiers.
+- À chaque mise en ligne, change le numéro `?v=89` partout dans `index.html`, sinon les téléphones peuvent garder d'anciens fichiers.
 - La partie est enregistrée dans le navigateur, sur le téléphone. Elle ne change pas d'adresse toute seule : il faut passer par le code des Réglages.
 
 ## Tests
@@ -41,3 +41,7 @@ npm run simulation          # joue des parties entières, écrit rapport/bilan.h
 À chaque envoi, GitHub prépare aussi un **bilan de test** : le temps pour atteindre chaque palier selon la façon de jouer. Il se lit en bas de la page de l'exécution (onglet Actions), et se télécharge sous le nom `bilan-de-test`.
 
 Si tu changes exprès un réglage vérifié par un test (un prix, un seuil), change aussi le test.
+
+## La mémoire des parties
+
+Les choix et l'état des personnages sont rangés par partie dans `S.tours` (voir `js/histoire/memoire.js`). `node outils/arbre.js` fabrique l'arbre des choix, partie par partie, dans `rapport/arbre.html`.

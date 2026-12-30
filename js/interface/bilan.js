@@ -16,7 +16,7 @@ const s_=(n,m,p=m+'s')=>fmt(n)+' '+(n>1?p:m);
 const biCompte={artiste:()=>`${s_(S.vids,'vidéo')} et ${s_(S.pics,'photo')}`,ange:()=>`Karma de ${Math.round(S.karma)} sur 100, ${s_(S.bil.C[0],'drama calmé','dramas calmés')}`,
  clash:()=>`${s_(S.bil.K[0],'clash')} et ${s_(S.bil.V[0],'vanne')} en plein drama`,business:()=>`${s_(S.bil.P||0,'contrat signé','contrats signés')} et ${s_(Math.min(4,S.pj.i),'projet terminé','projets terminés')}`};
 /* ---------- revoir le bilan d'avant la pause : on garde juste ce qu'il faut pour le redessiner ---------- */
-const biGarde=()=>JSON.parse(JSON.stringify(Object.fromEntries(['name','av','f','peak','staff','quit','play','earned','vids','pics','lives','taps','bil','dw','karma','enz','pj','am','pr','qd','seen','home','resto','deal','code','com','hab','sw','ex'].map(k=>[k,S[k]]))));
+const biGarde=()=>JSON.parse(JSON.stringify(Object.fromEntries(['name','av','f','peak','staff','quit','play','earned','vids','pics','lives','taps','bil','dw','karma','enz','pj','am','pr','qd','seen','home','resto','deal','code','com','comN','hab','sw','ex'].map(k=>[k,S[k]]))));
 /* exécute fn comme si on était encore au moment de ce bilan */
 function biAvec(fn){if(!R.biV||!S.rec)return fn();const v=S;S=Object.assign(DEF(),S.rec);try{return fn()}finally{S=v}}
 const biQui=()=>Object.entries(biNotes()).sort((a,b)=>b[1]-a[1])[0][0];
@@ -28,12 +28,12 @@ const biPq={artiste:()=>`${fmt(S.pics+S.vids)} photos et vidéos. Tu crées comm
 function biMom(){const am=CR.map((_,i)=>i).filter(ami).sort((a,b)=>S.am[b]-S.am[a])[0],v=k=>visage(k),/* toi, dans le lieu du projet ; un restaurant fermé est éteint */
   pj=(k,m=6,eteint=0)=>`<span class="bio${eteint?' et':''}">${vignette('bi'+JSON.stringify([k,m,av(),S.pj.a]),()=>setRoom(k,{mood:m,vb:'photo',cadre:'400 60 800 800'}))}</span>`,l=[];
  if(S.comN&&S.enz.st>=6)l.push([v('enzo'),'Enzo a sa propre chaîne',selon({2:'Avec Lolo. Et une banane qui a un agent.',3:'214 employés. Il répond en trois mots.',4:'Et Lolo est ministre des Fruits.'})]);else if(S.enz.st>=6)l.push([v('enzo'),'Enzo est revenu','Vous vous êtes réconciliés devant un gratin.']);else if(S.enz.st>=1)l.push([v('enzo'),'Enzo est parti','Il a gardé ton chargeur.']);else if(S.staff.cousin)l.push([v('enzo'),'Enzo, premier employé','Payé en goûters.']);
- if(S.pj.i>=2){const r=S.resto,c=r?s_(r.n,'crise'):'';l.push([pj('resto',r?.st===3?1:r?.st===1?6:3,r?.st!==1&&r?.st!==3),...(r?.st===3?['Restaurant sauvé : top 10 %','Huit crises, et il est toujours là.']:r?.st===1?['Ton restaurant tient','Ouvert depuis '+dur(r.d)+', après '+c+'.']:r?.st===2?['Faillite du restaurant','Il a tenu '+dur(r.d)+' et '+c+'.']:['Le restaurant a fermé','Dès le début. Comme prévu par tout le monde.'])])}
+ if(S.pj.i>=2){const r=S.resto,c=r?s_(r.n,'crise'):'';l.push([pj('resto',r?.st===3?1:r?.st===1?6:3,r?.st!==1&&r?.st!==3),...(r?.st===3?['Restaurant sauvé : top 10 %',dur(r.d)+' d’ouverture et '+c+'. Il est toujours là.']:r?.st===1?['Ton restaurant tient','Ouvert depuis '+dur(r.d)+', '+c+(r.n>1?' réglées.':' réglée.')]:r?.st===2?['Faillite du restaurant','Il a tenu '+dur(r.d)+' et '+c+'.']:['Le restaurant a fermé','Dès le début. Comme prévu par tout le monde.'])])}
  if(am!=null)l.push([visage(CRK[am]),CR[am].n+', ton ami','Un vrai. Sans contrat.']);
  if(S.pr.fall)l.push([visage('sympa'),'La chute de Monsieur Sympa','Le jacuzzi, lui, va bien.']);
  if(S.pj.i>=4)l.push([pj('esport',1),'Champions','Capitaine Clavier a repris la coupe deux fois.']);
  if(S.pj.i>=3)l.push([pj('marque'),'Ta marque en rayon','Entre les éponges et les piles.']);
- if(S.qd.mam)l.push([v('mamie'),'Les 82 ans de Mamie','Elle est plus connue que toi.']);
+ if(S.qd.mam)l.push([v('mamie'),'Les '+mamieAge()+' ans de Mamie','Elle est plus connue que toi.']);
  if(S.qd.zev)l.push([visage('zero'),'54 heures de direct','Tu as dormi sur un câble.']);
  if(S.pj.i>=1)l.push([pj('livre'),'Tu as écrit un livre','Des gens l’ont lu. Exprès.']);
  if(S.seen.crisis1||S.dw)l.push([moi(4),'Ton premier drama','Internet a oublié. Pas toi.']);
@@ -84,7 +84,7 @@ QM('mumR','Maman','#c2477f',['Mon chéri, tu es REVENU 😭 Trois mois en pull g
  [['Je suis revenu pour de bon',0,3,0,'Elle a prévenu la voisine, la boulangère et le facteur.'],['Tu m’as vraiment manqué',0,5,0,'Elle a mis ce message en fond d’écran.'],['Le pull ? C’est parfait pour ma vidéo',0,1,30,'Le pull a déjà ses propres fans.']],
  [['Je suis là, Maman. Pour de bon, cette fois.','TANT MIEUX. Il reste du gratin. Il est de septembre.'],['Tu m’as manqué. Le wifi aussi. Mais surtout toi.','Oh mon cœur 😭 Je le relis à ton père.'],['Garde le pull, je tourne avec demain !','Tu vois que je t’aide, pour ton travail !']]);
 function retour(){const t=pick(selon({2:['JE SUIS DE RETOUR (ET J’AI CHANGÉ DE PULL)','POURQUOI J’AI DISPARU. TOUTE LA VÉRITÉ. PRESQUE.','3 MOIS SANS INTERNET : JE SUIS DEVENU QUELQU’UN D’AUTRE (NON)'],3:['JE REVIENS. ENCORE. PROMIS C’EST LA BONNE.','2 PAUSES, 1 PULL : MON HISTOIRE'],4:['MON RETOUR (ÉPISODE '+S.comN+')','J’AI UN ABONNEMENT AUX PAUSES. JE RÉSILIE.']}));
- S.sj={t,s:'sérieux',e:now()+72e5};S.buffs.push({p:'*',m:2,e:now()+3e5});
+ S.sj={t,s:'sérieux',e:now()+72e5};S.buffs.push({p:'*',m:RETX,e:now()+RETT});
  feed('S',selon({2:'@{n} est de retour après une longue pause. Trois mois selon ses proches, un week-end selon son frigo.',3:'@{n} revient. Encore. Notre rédaction a ressorti le même article et changé la date.',4:'@{n} revient pour la '+S.comN+'e fois. Nous avons un bouton pour ça, maintenant.'}),{rp:[[2,'IL EST REVENUUUU ! ON REFAIT UNE VIDÉO QUAND ?'],[8,'Résumé de son absence en 90 secondes : rien. Merci.'],[10,'moi aussi j’ai fait une pause. je suis toujours dedans']]});
  feed(7,selon({2:'@{n} EST REVENU. J’AI PLEURÉ. MES LARMES ONT FAIT 20 POMPES.',3:'@{n} EST REVENU. MES LARMES CONNAISSENT LE PROGRAMME.',4:'@{n} EST REVENU. JE NE PLEURE PLUS. JE FAIS DES GAMMES.'}))}
 /* l'annonce, en pull gris, puis l'écran noir */

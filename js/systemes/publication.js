@@ -2,7 +2,7 @@
    On touche une photo du profil, et on fait défiler toutes les autres. Chaque publication montre qui, où, la photo, les likes, le nombre de commentaires et la légende.
    Rien n'est tiré au hasard à l'affichage : une même photo garde toujours les mêmes chiffres. */
 const PUL={plage:'La plage, 14 degrés',montagne:'Tout en haut',nuit:'En ville, trop tard',toit:'Un toit interdit',salle:'La salle, 4 minutes',avion:'Quelque part au-dessus',courses:'Rayon frais',concert:'Près des toilettes',voiture:'Sur le parking',lit:'Le lit, 14 h 20'};
-const puLieu=s=>{const l=String(s).split(':')[1]||'';return PUL[l]||(l[0]==='h'?'À la maison':'En tournage')};
+const puLieu=s=>{const l=String(s).split(':')[1]||'';return PUL[l]||(l[0]==='h'?'À la maison':LIEUX[l]?.n||'En tournage')};
 const puH=(p,k=0)=>[...(p.s+(p.c||'')+k)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 const puLikes=p=>Math.max(3,Math.round(p.f*(6+puH(p)%7)*(p.q===3?1.5:p.q<1?.4:1)));
 const puCom=p=>Math.max(1,Math.round(puLikes(p)*(.01+puH(p,1)%30/1e3)));

@@ -1,6 +1,6 @@
 /* ================= LES SELFIES D'ENVY =================
  Un selfie = un lieu, une tête, zéro à deux invités, un penché. Tout se mélange, donc on ne revoit presque jamais le même.
- Les lieux : les logements déjà habités, les événements déjà vécus, et ces dix décors dessinés ici (600 × 600, sans aucun texte). */
+ Les lieux et leurs variantes sont dans contenu/base-decors.js. Ici : les dix fonds dessinés (600 × 600, sans aucun texte). */
 const SFD=(()=>{const X='#111',r=(x,y,w,h,f,q=0,s=5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"${s?` stroke="${X}" stroke-width="${s}"`:''}/>`,p=(d,f,s=5)=>`<path d="${d}" fill="${f}"${s?` stroke="${X}" stroke-width="${s}"`:''}/>`,c=(x,y,q,f,s=5)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}"${s?` stroke="${X}" stroke-width="${s}"`:''}/>`,n=(k,f)=>Array.from({length:k},(_,i)=>f(i)).join('');
  const foule=(y,f)=>n(9,i=>c(i*76-4,y+(i%3)*14,44,f,0)+r(i*76-52,y+26+(i%3)*14,96,300,f,40,0));
  return{

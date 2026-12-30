@@ -4,7 +4,7 @@ Object.assign(WHO,{P:'Papy Manette',b:'Baby Piscine',D:'Chouquette',X:'Maxi Conc
 const PASS={Mamie:'mamie','La dame du dessous':'voisine','M. Prigent':'prigent','Le gardien':'gardien',Basile:'basile',Nadège:'nadege',Titouan:'titouan',Maman:'maman'};
 /* un groupe où tu réponds, et un groupe que tu regardes seulement */
 const GQ=(k,id,n,m,x,o,f,o2)=>{const[,xx,oo,say]=DISC(k,x,o);QM(k,n,'#117a46',xx,oo,say,f,o2);GRP[k]={id,n,m}};
-const GW=(k,id,n,m,x,cond)=>{QM(k,n,'#117a46',Array.isArray(x)?x:[x],[['·',0,0,0,''],['·',0,0,0,''],['·',0,0,0,'']],[['',''],['',''],['','']],undefined,{w:1});GRP[k]={id,n,m};STORY[k]=[1,()=>!S.lt[k]&&cond()]};
+const GW=(k,id,n,m,x,cond)=>{QM(k,n,'#117a46',Array.isArray(x)?x:[x],[['·',0,0,0,''],['·',0,0,0,''],['·',0,0,0,'']],[['',''],['',''],['','']],undefined,{w:1});GRP[k]={id,n,m};STORY[k]=[1,()=>!S.lt[k]&&!dejaVu(k)&&cond()]};
 const une=(k,cond,pr=1)=>{STORY[k]=[1,()=>!S.lt[k]&&cond(),pr]};
 /* ---------- le chat ---------- */
 const CATC=[['#f0963c','#fff'],['#2b2f3a','#fff'],['#b9bcc4','#fff']],CATN=['','Saucisse','Wifi','Monsieur Croquette'];
