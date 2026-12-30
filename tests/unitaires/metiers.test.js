@@ -104,3 +104,22 @@ test('le lien collé dans le groupe ouvre le produit demandé', () => {
   jeu('S.off.caf=1');
   assert.match(jeu('gHtml(S.msgs[0].tx)'), /Livré/);
 });
+
+test('un créateur ne repropose pas de collab pendant ni juste après la vôtre', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';gain('gf',1e6);startCol(4,'défi','x')");
+  assert.equal(jeu('relance(4)'), false);
+  jeu('colEnd(1);S.apq=[];S.msgs=[]');
+  assert.equal(jeu('relance(4)'), false);
+  jeu('S.der[4]=now()-COLCD-1');
+  assert.equal(jeu('relance(4)'), true);
+  jeu("S.apq=[{k:Object.keys(MK).find(k=>MK[k].cr===4),at:0}]");
+  assert.equal(jeu('relance(4)'), false);
+});
+
+test('les quatre profils du bilan se dessinent avec toutes les coupes', () => {
+  const jeu = chargerJeu();
+  for (const c of ['casquette', 'couettes', 'bonnet'])
+    for (const k of jeu('Object.keys(ART.PROFILS)'))
+      assert.doesNotMatch(jeu(`ART.profil({...AV0,cheveux:'${c}'},'${k}')`), /undefined|NaN/);
+});

@@ -15,7 +15,7 @@ let last=now(),saveT=0,donT=0,chatT=0;
 function tick(){const n=now();let dt=(n-last)/1000;last=n;musTick();if(dt<=0||!S.name)return paint();
  if(dt>90){if(R.live)endLive();const o=away(dt);notify('va','Pendant ton absence',`+${fmt(o.f)} abonnés, +${eur(o.c)}`)}else step(dt)
  /* en restant appuyé, la jauge ne redescend plus et le bonus ×2 dure deux fois plus longtemps */
- if(R.hold==='tap'){if(R.buzz>n)R.buzz+=dt*500}else if(!auHeat(dt,n))R.heat=Math.max(0,R.heat-dt*9);S.play+=dt;
+ if(R.hold==='tap'){if(R.buzz>n)R.buzz+=dt*500}else if(!auHeat(dt,n))R.heat=Math.max(0,R.heat-dt*9);S.play+=dt;if(R.app.length===2&&present())S.bil.t[R.app]=(S.bil.t[R.app]||0)+dt;   /* pour le bilan : temps passé sur chaque appli */
 S.buffs=S.buffs.filter(b=>b.e>n);
  if(S.trend.e<=n){trend();if(S.peak>=1000&&R.app==='home')notify('va','Nouvelle tendance',P[S.trend.p].n+' ×1,5 pendant 2 min 30.',S.trend.p)}
  if(dt<=90)mtTick(dt)
@@ -73,7 +73,7 @@ const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(ty
   if(UNI[k]&&n>1){if(!d.tr)b.tr[k]=Math.min(10,Math.round((n-1)*.7));b.staff[k]=1}
   /* anciennes parties : les employés en trop sont remboursés */
   if(n>(MAXE[k]||n)){if(k==='monteur')for(let i=MAXE[k];i<Math.min(n,80);i++)R.remb=(R.remb||0)+x[4]*1.2**i;b.staff[k]=MAXE[k]}}
- if(R.remb)b.cash+=R.remb;b.jr={d:num(d.jr?.d,0),n:Math.min(SMAX,Math.floor(num(d.jr?.n,0))),r:num(d.jr?.r,0)};
+ if(R.remb)b.cash+=R.remb;for(const k in d.der||{})if(CR[k])b.der[k]=num(d.der[k],0);for(const k in d.bil?.t||{})if(/^[a-z]{2}$/.test(k))b.bil.t[k]=num(d.bil.t[k],0);for(const k of'CKV')b.bil[k]=[0,1].map(i=>num(d.bil?.[k]?.[i],0));b.jr={d:num(d.jr?.d,0),n:Math.min(SMAX,Math.floor(num(d.jr?.n,0))),r:num(d.jr?.r,0)};
  if(d.trn&&b.staff[d.trn.k])b.trn={k:d.trn.k,r:num(d.trn.r,1),t:num(d.trn.t,60)||60};
  for(const k in b.mood)b.mood[k]=num(d.mood?.[k],0);b.later=(d.later||[]).filter(x=>MK[x.k]&&/^[RN]$/.test(x.t)).map(x=>({k:x.k,t:x.t,at:num(x.at,0)})).slice(0,20);
  for(const k in b.enz)b.enz[k]=k==='way'?(ENZ.voies[d.enz?.way]?d.enz.way:''):num(d.enz?.[k],0);b.enz.st=Math.min(6,b.enz.st|0);

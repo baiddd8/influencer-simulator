@@ -73,7 +73,7 @@ function dessin(o,{vb='-80 -134 760 1064',at='',fond=1,bouche=0}={}){const[B,T,P
  const h=(CHEVEUX[o.cheveux]||[0,{}])[1],b=o.tenue||(HABITS[o.habit]||[0,{j:[],p:[]}])[1],HX='<g transform="translate(300 330) rotate(2) scale(1.16) translate(-300 -346)">';
  let r=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" ${at} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${fond?`<rect x="-900" y="-900" width="2400" height="2700" fill="${B}"/>`:''}${t(o.fond)}${o.libre?t(o.libre)+'</svg>':''}${HX}${t(h.b)}</g>${t(b.a)}${b.dessus?BAS+t(b.p)+t(b.j)+'</g>':t(b.j)+BAS+t(b.p)+'</g>'}${t(b.t)}${HX}${t(h.m)}`;
  if(e.rouge)F.S=mel(F.S,e.rouge,[232,40,30]);
- r+=t(D('M130 190C98 180 80 200 82 228C86 260 108 272 136 258Z','S'))+t(D('M116 212C102 210 98 224 108 230C116 236 112 246 104 246','N',F_))+(o.boucles?t(ACC.boucles[1].o):'')+t(o.oreilles)+un([HAUT+e.m,'S'])+(o.barbe?(i=>`<clipPath id="${i}"><path d="${HAUT+e.m}"/></clipPath><g clip-path="url(#${i})"><path d="${BARBE}" fill="${o.barbe}" stroke="${NOIR}" stroke-width="${F_}"/></g>${l(HAUT+e.m,NOIR)}`)('zc'+(++nid)):'')+t(e.y)+(o.barbe&&parseInt(o.barbe.slice(1,3),16)<130?e.b.filter(p=>p[1]==='N'&&p[2]>7).map(p=>l(p[0],mel(o.barbe,.5,[255,235,220]),p[2]+9)).join(''):'')+t(e.b)+t(h.f)+(o.soleil?`<g transform="translate(0 ${{casquette:-34,couettes:-18,bonnet:-48}[o.cheveux]})">${t(ACC.soleil[1].o)}</g>`:'')+t(e.s)+(o.lunettes?t(ACC.lunettes[1].o):'')+t(o.plus);
+ r+=t(D('M130 190C98 180 80 200 82 228C86 260 108 272 136 258Z','S'))+t(D('M116 212C102 210 98 224 108 230C116 236 112 246 104 246','N',F_))+(o.boucles?t(ACC.boucles[1].o):'')+t(o.oreilles)+un([HAUT+e.m,'S'])+(o.barbe?(i=>`<clipPath id="${i}"><path d="${HAUT+e.m}"/></clipPath><g clip-path="url(#${i})"><path d="${BARBE}" fill="${o.barbe}" stroke="${NOIR}" stroke-width="${F_}"/></g>${l(HAUT+e.m,NOIR)}`)('zc'+(++nid)):'')+t(e.y)+(o.barbe&&parseInt(o.barbe.slice(1,3),16)<130?e.b.filter(p=>p[1]==='N'&&p[2]>7).map(p=>l(p[0],mel(o.barbe,.5,[255,235,220]),p[2]+9)).join(''):'')+t(e.b)+t(h.f)+(o.soleil?`<g transform="translate(0 ${{casquette:-34,couettes:-18,bonnet:-48}[o.cheveux]??-44})">${t(ACC.soleil[1].o)}</g>`:'')+t(e.s)+(o.lunettes?t(ACC.lunettes[1].o):'')+t(o.plus);
  return o.libre?r.slice(0,r.indexOf('</svg>')+6):r+'</g></svg>'}
 /* ===== ENZO : le petit cousin, bonnet à pompon et bananes ===== */
 CHEVEUX.enzo=['Enzo',{m:D('M150 130C96 158 78 226 88 304L110 284L118 320L138 292L152 310L170 200Z','H'),f:[...D('M146 146C144 176 150 190 160 204C172 194 180 184 184 170C196 184 208 184 222 172C230 166 236 156 240 142Z','H'),[PAST(300,-34,40),'W'],['M286 -46C292 -38 302 -36 310 -42M300 -22C308 -18 316 -20 322 -28','N',F_],['M124 112C118 26 200 -14 300 -14C400 -14 482 26 476 112Z','T'],['M126 74C180 38 420 38 474 74L477 100C420 66 180 66 123 100Z','W',F_],['M100 152C94 124 104 106 120 102C230 78 370 78 480 102C496 106 506 124 500 152C496 170 482 172 468 168C360 142 240 142 132 168C118 172 104 170 100 152Z','T'],['M148 102L152 152M186 95L189 146M224 90L226 141M262 88L263 139M300 87V138M338 88L337 139M376 90L374 141M414 95L411 146M452 102L448 152','N',F_]]}];
@@ -250,4 +250,37 @@ EQ('joueur1','Joueur',4,{cheveux:'clavier',peau:'#f0c9a6',coul:['#fff','#2f6fe0'
 EQ('joueur2','Joueuse',5,{cheveux:'couettes',peau:'#c98a62',coul:['#fff','#2f6fe0','#2b2b33','#ffd23e','#e08a3c','#dfe4ec'],tenue:PERSOS.clavier.o.tenue});
 EQ('client','Une cliente',2,{cheveux:'lola',peau:'#f7cdb0',coul:['#fff','#4b6a8c','#5d8fd0','#ffd23e','#e08a3c','#ffc93c'],tenue:ten(PANT('W'),BASKET('W','T'),SWEAT())});
 SIGNE.oeuf={n:'Rien',m:J.large,y:D('M212 232H212.1','N',26),b:[],s:[]};
-return{PT,M,D,ov,pt,bl,LU,RO,re,etoile,mel,dessin,perso,PERSOS,SIGNE,EMO,COUL,PEAU,CHEVEUX,HABITS,ACC,ORDRE,VUE}})();
+/* ================= LES QUATRE PROFILS DU BILAN =================
+ Le joueur garde sa coupe, sa peau, ses cheveux et ses lunettes ; le profil apporte la couleur, la tenue et l'accessoire. */
+/* un objet tenu se dessine avant la main : le poing passe devant */
+const PINCEAU=[['M196 610L62 372','k',24],['M196 610L62 372','#e0a24a',13],['M80 404L58 366','k',34],['M80 404L58 366','#c9cdd5',22],['M46 382C16 362 8 318 24 276C52 298 82 318 88 356C80 374 64 384 46 382Z','#ff4f6d'],['M34 306C38 324 46 340 58 352','w',7]];
+const PALETTE=[['M396 520C440 470 560 474 596 536C624 590 586 650 520 654C492 656 498 626 474 624C446 622 440 648 412 636C376 618 374 556 396 520Z','#e3b06a'],[ov(536,528,19),'#ff4f6d',F_],[ov(574,570,18),'#ffd23e',F_],[ov(552,616,18),'#3fc3d8',F_]];
+const MALLETTE=[['M396 566V540C396 526 404 520 418 520H468C482 520 490 526 490 540V566','k',24],['M396 566V540C396 526 404 520 418 520H468C482 520 490 526 490 540V566','#7a4726',12],['M352 562H534C548 562 556 570 556 584V690C556 704 548 712 534 712H352C338 712 330 704 330 690V584C330 570 338 562 352 562Z','#8f5530'],['M330 628H556','N',F_],['M424 612H462V648H424Z','M'],['M352 588H392','w',7]];
+const BILLETS=G_('rotate(-14 160 610)',[['M92 560H232V640H92Z','#58b368'],['M104 572H220V628H104Z','#7fd08c',F_],[ov(162,600,20),'#d9f5dc',F_]]);
+/* les gants remplacent les mains */
+const GANTS=c=>D('M160 446C206 446 238 476 238 524C238 572 204 602 156 602C106 602 78 568 80 522C82 476 114 446 160 446Z',c).concat(D('M222 486C244 494 250 524 236 546C224 562 204 554 206 534C208 514 212 498 222 486Z',c),D('M106 496C112 480 126 470 142 468','w',10),D('M118 446C142 462 184 464 212 450L216 418C186 430 146 428 122 412Z','W'));
+const AILES=D('M236 420C180 330 90 250 -30 236C-84 232 -96 268 -70 292C-110 296 -112 336 -80 350C-110 364 -98 402 -62 406C-80 428 -58 456 -24 450C-26 474 6 486 34 470C90 520 190 500 236 470Z','#ffffff').concat(D('M-70 292C-20 296 40 320 84 354M-80 350C-26 350 36 370 80 396M-62 406C-20 402 30 410 70 430','N',F_));
+const HALO=[['M300 -122C390 -122 438 -106 438 -86C438 -66 390 -50 300 -50C210 -50 162 -66 162 -86C162 -106 210 -122 300 -122','k',30],['M300 -122C390 -122 438 -106 438 -86C438 -66 390 -50 300 -50C210 -50 162 -66 162 -86C162 -106 210 -122 300 -122','#ffd23e',19],['M206 -104C226 -112 252 -116 278 -117','w',6]];
+const BERET=[['M122 146C58 122 36 40 118 -14C190 -62 330 -74 430 -40C548 0 574 96 486 146C380 112 220 112 122 146Z','#8a2c42'],['M296 -56C292 -78 298 -92 314 -98C322 -84 320 -68 314 -56Z','#8a2c42'],['M118 40C136 12 170 -8 208 -16','w',10],['M118 148C220 108 380 108 490 148L486 172C376 134 228 134 122 172Z','#5f1b2c']];
+const BANDEAU=[['M474 134L556 96L540 146L572 186L482 172Z','#e6002d'],['M114 172C200 126 400 126 486 172L484 128C400 84 200 84 116 128Z','#e6002d'],['M122 150C204 106 396 106 478 150','w',8]];
+const TACHE=(x,y,r,c)=>[PAST(x,y,r),c,F_];
+const ECLAIR='M320 384L262 446H296L276 496L344 428H308L330 384Z';
+const PROFILS={
+ artiste:{n:'L’Artiste',f:'#c9b4ff',e:SIGNE.lola,chapeau:BERET,
+  c:['#ffffff','#2f4a86','#ffc93c'],
+  tenue:ten(PANT('#8a5a34'),VILLE('#8a5a34'),[[TORSE,'T'],['M206 350H394M202 384H398M198 420H402M196 456H404M194 490H406','#2b3a67',13],[TORSE,'N'],G_('rotate(-13 160 520)',PINCEAU),...PALETTE,...TC,...ROND,['M240 392H360L376 498C330 512 270 512 224 498Z','#f3e3c3'],['M242 392L228 330M358 392L372 330','k',17],['M242 392L228 330M358 392L372 330','#f3e3c3',8],TACHE(272,430,15,'#ff4f6d'),TACHE(324,462,18,'#3fc3d8'),TACHE(334,420,9,'#ffd23e'),TACHE(262,476,9,'#7b4dff')])},
+ ange:{n:'L’Ange',f:'#a9dcf5',e:SIGNE.sympa,fond:AILES,plus:HALO,
+  c:['#ffffff','#f4f1e6','#ffd23e'],
+  tenue:ten(PANT('W',...PLIS),BASKET('W','#ffd23e','W','#ffd23e'),[[TORSE,'T'],['M194 484C250 468 350 468 406 484','k',22],['M194 484C250 468 350 468 406 484','#ffd23e',12],[COEUR,'#ff7f9f',F_],...MAINS('T',[...D('M136 440C158 456 194 458 218 444','#ffd23e',10),...POIGN]),...CAPU])},
+ clash:{n:'Le Clasheur',f:'#ff8d7a',e:EMO[4],plus:BANDEAU,
+  c:['#24262e','#e6002d','#dfe4ec'],
+  tenue:ten({a:SHORT[0],j:SHORT[1]},BOOTS,[[TORSE,'T'],[ECLAIR,'#ffd23e'],...TC,...ROND,...GANTS('#e6002d')])},
+ business:{n:'Le Businessman',f:'#9fdca4',e:SIGNE.presse,
+  c:['#1f5a45','#1f5a45','#ffc93c'],
+  tenue:ten(PANT('#17181b',...PLIS),VILLE('#17181b','#5a5f6b'),[...MALLETTE.slice(2),BILLETS,...COSTUME('#174634','#ffd23e'),...MALLETTE.slice(0,2),['M440 460C474 460 500 486 500 520C500 554 474 580 440 580C406 580 380 554 380 520C380 486 406 460 440 460Z','S'],['M470 462C448 476 410 478 386 464','N',F_],['M336 404L372 398L376 428L340 432Z','#58b368',F_]])}};
+/* k : profil, o : le personnage du joueur */
+const profil=(o,k,x={})=>{const p=PROFILS[k],b=COUL[o.coul]||o.coul,nom='profil_'+o.cheveux,h=CHEVEUX[o.cheveux][1];
+ /* un béret prend la place de la casquette ou du bonnet, jamais des cheveux */
+ let cheveux=o.cheveux;if(p.chapeau){CHEVEUX[nom]=['',{...h,f:[...(o.cheveux==='casquette'?h.f.slice(0,2):o.cheveux==='bonnet'?[]:h.f),...p.chapeau]}];cheveux=nom}
+ return dessin({...o,cheveux,coul:[p.f,p.c[0],p.c[1],b[3],b[4],p.c[2]],tenue:p.tenue,fond:p.fond,plus:p.plus},{vb:VUE,bouche:p.e,...x})};
+return{PT,M,D,ov,pt,bl,LU,RO,re,etoile,mel,dessin,perso,PERSOS,SIGNE,EMO,COUL,PEAU,CHEVEUX,HABITS,ACC,ORDRE,VUE,PROFILS,profil}})();
