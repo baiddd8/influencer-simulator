@@ -161,7 +161,10 @@ test('sur Envy, rien à activer : on prend une photo et elle rejoint la grille',
   assert.equal(await page.locator('.mon').count(), 0);
   const avant = await page.evaluate('S.pics');
   await page.locator('.obt').tap();
-  await page.waitForTimeout(1100);
+  for (let i = 0; i < 40 && !await page.locator('[data-a=sfpub]').count(); i++) { await page.locator('.obt').tap({ timeout: 1000 }).catch(() => {}); await page.waitForTimeout(250); }
+  assert.ok(await page.evaluate('R.sf.n') > 3, 'les appuis ne comptent pas');
+  await page.locator('[data-a=sfpub]').tap();
+  await page.waitForTimeout(1700);
   assert.equal(await page.evaluate('S.pics'), avant + 1);
   await page.evaluate("document.getElementById('modal').innerHTML='';A.etab('o')");
   assert.equal(await page.locator('.scr:not(.sort) .pics>button').count(), 1);

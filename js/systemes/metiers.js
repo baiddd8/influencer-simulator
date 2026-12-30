@@ -41,9 +41,9 @@ function auVid(){const q=S.ch.map((_,i)=>[S.mt.filter(p=>p.q===i).length,i]).sor
  const g=x=>vidGain(1,c,x.s).f,best=[...l].sort((a,b)=>g(b)-g(a))[0],x=S.staff.mini&&Math.random()<auI()?best:pick(l);
  mtAdd({q,i:R.fmt===2?2:1,t:x.t,s:x.s,au:1});ideas(c);if(R.app==='sa'&&libreE())show('sa')}
 /* ---------- Envy ---------- */
-function auPhoto(){const L=tl('photo'),r=Math.random(),q=r<auP()?3:r<auP()+.55?1.5:.3,s=Math.random()*SC.length|0,f=picGain(q);S.film--;S.pics++;gain('en',f);const v=f+rel('photo');S.lastPic=now();
+function auPhoto(){const L=tl('photo'),r=Math.random(),q=r<auP()?3:r<auP()+.55?1.5:.3,s=selfieN(),f=picGain(q);S.film--;S.pics++;gain('en',f);const v=f+rel('photo');S.lastPic=now();
  if(q>1&&S.cote<15+3.5*L)cote(q===3?3:1.2);S.posts.unshift({s,q,f:v,c:picn(s)});S.posts.length=Math.min(120,S.posts.length);
- if(R.app==='en'&&$('res')&&now()>R.shot){$('res').textContent=who('photo')+' : '+(q===3?'photo parfaite':q>1?'jolie photo':'photo floue')+' +'+fmt(v)}}
+ if(R.app==='en'&&$('res')&&!R.sf){$('res').textContent=who('photo')+' : '+(q===3?'photo parfaite':q>1?'jolie photo':'photo floue')+' +'+fmt(v)}}
 /* ---------- Basement ---------- */
 function auDon(){const l=R.live,e=view.querySelector('#stage .don'),h=mon('ba');let v;if(h){v=l.pool*.02*(.5+.08*tl('modo'));l.pool-=v;earn(v,'ba');v+=rel('modo',.12);l.c+=v}else{v=Math.max(1,liveRate());gain('ba',v);l.f+=v}
  if(R.app==='ba'&&e){float(parseFloat(e.style.left)/100*$('stage').clientWidth,parseFloat(e.style.top)/100*$('stage').clientHeight,'+'+(h?eur(v):fmt(v)),'#bfe3ff');e.remove()}}
@@ -68,7 +68,7 @@ function autoTick(dt,n=now()){const T=R.au=R.au||{},due=k=>{if(!auto(k)){T[k]=un
  if(R.live&&!R.live.sp&&due('modo'))auDon();
  /* chaque monteur prend une vidéo : ta place à toi reste libre */
  if(open_('sa')&&R.live?.sp!=='zev'&&S.mt.length-mtMoi().length<Math.min(MTEQ,mtNb())&&due('monteur'))auVid();
- if(auto('photo')&&open_('en')&&S.film>=FILM()&&due('photo'))auPhoto();
+ if(auto('photo')&&open_('en')&&S.film>=FILM()&&!R.sf&&due('photo'))auPhoto();
  if(on('col')&&!S.collab&&!S.crisis&&due('casting'))auCol();
  if(!R.anim&&!S.crisis&&!R.live&&!(T.gh>n)){T.gh=n+2e3;
   if(auto('cm')){const m=S.msgs.find(m=>m.a==null&&!m.nd&&!m.cm0&&SIMPLE.has(m.k)&&n-m.at>auC()*1e3&&!lu(m));if(m)auCm(m)}

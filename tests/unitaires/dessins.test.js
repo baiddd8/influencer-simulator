@@ -26,3 +26,13 @@ test('les effets deviennent des pictogrammes, le reste garde ses mots', () => {
   for (const x of ['lance une quête', 'Goldfish interdit 3 min', 'overdose de pubs : −3 k abonnés, −3 karma', '2 min 30 de tournage']) assert.equal(p(x), '');
   assert.ok(!/\d/.test(jeu("apercu(tchips([['pos','Karma ++'],['neg','Argent −'],['neg','très risqué']]))").replace(/<[^>]*>/g, '')));
 });
+
+test('selfies d’Envy : tous les lieux et tous les invités se dessinent, et ça ne se répète pas', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.home=5;S.pj.i=4;S.enz.st=6;for(const s of STAFF)S.staff[s[0]]=1;CR.forEach((c,i)=>S.rel[i]=1)");
+  for (const l of jeu('sfLieux()')) assert.doesNotMatch(jeu(`sfDessin('S:${l}:6:maman:1')`), /undefined|NaN/, l);
+  for (const k of jeu('sfGens()')) assert.doesNotMatch(jeu(`sfDessin('S:plage:enzo:${k}:0')+sfCap('S:plage:1:${k}:0')`), /undefined|NaN/, k);
+  const vus = Array.from({ length: 40 }, () => jeu("R.sc=selfieN()"));
+  assert.ok(vus.every(c => jeu(`scOk('${c}')`)));
+  assert.ok(new Set(vus).size > 34);
+});

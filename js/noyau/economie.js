@@ -67,7 +67,7 @@ const PERK={
  cousin:[[3,'Appui long : 3 vidéos par seconde au lieu de 2'],[6,'La jauge de Goldfish monte 40 % plus vite'],[10,'Le bonus ×2 de Goldfish dure 4 s de plus']],
  stage:[[3,'Chaque clic rapporte 20 % d’abonnés en plus'],[5,'Encore 30 % d’abonnés en plus par clic']],
  monteur:[[3,'Montages 15 % plus courts'],[5,'Montages 30 % plus courts']],
- photo:[[3,'2 photos de plus avant que le stockage soit plein'],[6,'Zone de lumière parfaite plus large'],[10,'Une place libérée toutes les 20 s au lieu de 30']],
+ photo:[[3,'2 photos de plus avant que le stockage soit plein'],[6,'Selfies : zone verte plus large'],[10,'Une place libérée toutes les 20 s au lieu de 30']],
  casting:[[3,'Les créateurs acceptent plus souvent (+10 points)'],[5,'Risque de scandale en collab réduit d’un quart']],
  mini:[[3,'Vidéos SkipAd : 10 % d’abonnés en plus'],[5,'Vidéos SkipAd : 25 % d’abonnés en plus']],
  modo:[[3,'Dons des lives : +15 %'],[5,'Ton public se fatigue deux fois moins vite']],

@@ -9,7 +9,7 @@ function glisse(old,y,sens){const l=view.querySelector('.screen>.list,.screen>.s
  old.style.cssText=`position:absolute;left:0;right:0;top:${l.offsetTop}px;height:${l.offsetHeight}px;margin:0;pointer-events:none`;old.setAttribute('aria-hidden','true');old.className=(old.classList.contains('scr')?'scr':'list')+' sort '+(sens>0?'vg':'vd');
  l.after(old);old.scrollTop=y;l.classList.add(sens>0?'ed':'eg');setTimeout(()=>{old.remove();l.classList.remove('ed','eg')},300)}
 function show(a,anim){const tab0=anim&&R.app===a?ongl():-1,old=tab0>=0?view.querySelector('.screen>.list:not(.sort),.screen>.scr:not(.sort)'):null,oy=old?.scrollTop||0;R.app=a;document.documentElement.dataset.ecran=a;const v=V[a];phone.style.cssText=`--bar:${v.bar};${v.s||''}`;const y=anim?0:view.querySelector('.scr,.list')?.scrollTop||0;view.innerHTML=v.h();const tab1=tab0>=0?ongl():-1;if(tab1>=0){if(tab1!==tab0)glisse(old,oy,tab1-tab0)}else if(anim)view.querySelector('.screen')?.classList.add('in');else{const l=view.querySelector('.scr,.list');if(l)l.scrollTop=y}
- $('homebar').hidden=a==='lock'||a==='setup'||a==='perso';$('crack').hidden=S.gear.phone>0;if(a==='en')setZone();{const c=view.querySelector('.conv');if(c)c.scrollTop=c.scrollHeight}
+ $('homebar').hidden=a==='lock'||a==='setup'||a==='perso';$('crack').hidden=S.gear.phone>0;if(a==='en')sfRolls();{const c=view.querySelector('.conv');if(c)c.scrollTop=c.scrollHeight}
  if(TIP[a]&&!S.seen['t'+a]&&!(a==='gh'&&R.thread)){const h=view.querySelector('.head'),w=h.parentElement.classList.contains('screen')?h:h.parentElement;w.insertAdjacentHTML('afterend',`<button class="tip" data-a="tip:${a}"><span>${TIP[a]}</span><b>OK</b></button>`)}
  if(anim&&$('notifs').firstChild)$('notifs').firstChild.classList.toggle('mini',a!=='home');fondBas();paint()}
 const mk=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -19,7 +19,7 @@ function paint(){vaLive();
  for(const e of phone.querySelectorAll('[data-t]')){const[k,...a]=e.dataset.t.split(':');txt(e,T[k](...a))}
  for(const e of phone.querySelectorAll('[data-w]'))e.style.width=Math.max(0,Math.min(100,(([k,...a])=>W[k](...a))(e.dataset.w.split(':'))))+'%';
  for(const e of phone.querySelectorAll('[data-can]')){const[k,a]=e.dataset.can.split(':');e.setAttribute('aria-disabled',!CAN[k](a))}
- const fl=$('film');if(fl){const h=mk(FILM(),i=>`<i class="${i<FILM()-S.film?'on':''}"></i>`);if(fl.dataset.n!==FILM()+'/'+S.film){fl.dataset.n=FILM()+'/'+S.film;fl.innerHTML=h}}
+ sfRolls();
  if(R.app==='home'&&!S.crisis){const g=GOALS[S.goal];if(g){const ok=g[1]()>=1;$('goal').classList.toggle('ok',ok);const em=$('goal').querySelector('em');txt(em,ok?'Encaisser':'+'+eur(g[2]))}}
  if(R.app==='home'){const n={gh:ghN(),ra:S.crisis?1:0,ho:Object.keys(GEAR).filter(k=>S.gear[k]<5&&(!GEAR[k].p||open_(GEAR[k].p))&&(k!=='kit'||on('col'))&&CAN.gear(k)).length,hu:STAFF.some(s=>S.peak>=s[6]&&staffN()<HOME[S.home][3]&&S.cash>=price(s[0])&&!(UNI[s[0]]&&S.staff[s[0]])&&!(s[0]==='cousin'&&S.enz.st)&&!(s[0]==='casting'&&S.staff.casting>=3)||on('form')&&CAN.train(s[0]))?1:0,ev:S.home<5&&CAN.home(S.home+1)?1:0,pj:pjAct(),en:open_('en')&&S.film>=FILM()?1:0,ba:open_('ba')&&S.liveCd<=now()&&!R.live?1:0,sa:open_('sa')&&!S.mt.length?1:0};
   {for(const k in MON)if(monOk(k))n[k]=1;const o=[S.q&&qs()?qApp():'',...Object.keys(MON).filter(monOk),'pj',vieOk()?'sa':'','ho','ev','hu','sa','ba','en'].filter((k,i,l)=>k&&n[k]&&k!=='gh'&&k!=='ra'&&l.indexOf(k)===i);for(const k of o.slice(3))n[k]=0}
