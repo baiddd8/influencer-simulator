@@ -18,9 +18,9 @@ const mtPlein=()=>mtMoi().length>=MTMOI&&mtLibre()<=0;
 const mtSel=()=>S.mt.find(p=>p.id===R.mv)||mtMoi()[0]||S.mt[0]||null;
 function mtAdd(o){const i=o.i??R.fmt,p={id:(S.mtn=(S.mtn||0)+1),q:0,c:0,h:S.home,...o,i,r:FORM[i][1]*vT()};S.mt.push(p);if(!o.au){R.mv=p.id;mtPrend()}return p}
 /* fait avancer tous les montages de `sec` secondes */
-function mtTick(sec,loin){const v=mtV();let fini=0;for(const p of[...S.mt]){p.r-=sec*v;if(p.r<=0){finish(p,loin||p.au&&R.app!=='sa');fini=1}}if(S.collab){S.collab.r-=sec*v;if(S.collab.r<=0)colEnd(loin)}return fini}
+function mtTick(sec,loin){const v=mtV()*canX(5);let fini=0;for(const p of[...S.mt]){p.r-=sec*v;if(p.r<=0){finish(p,loin||p.au&&R.app!=='sa');fini=1}}if(S.collab){S.collab.r-=sec*v;if(S.collab.r<=0)colEnd(loin)}return fini}
 /* temps réel restant, en comptant le ralentissement */
-const mtR=r=>r/mtV();
+const mtR=r=>r/mtV()/canX(5);
 
 /* ---------- l'affichage ---------- */
 const mtQui=()=>'Par toi';

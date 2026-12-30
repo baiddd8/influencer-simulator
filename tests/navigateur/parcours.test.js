@@ -356,3 +356,33 @@ test('une vidéo contre une canette : gratuite si on regarde tout, rien si on qu
   assert.equal(await page.locator('#pubv').count(), 0);
   assert.deepEqual(erreurs, []);
 });
+
+test('Glaude fait s’affoler le bocal, publie une vidéo, et la canette accélère tout', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';storyTick=drTick=()=>{};S.crisis=null;S.peak=1e6;R.glR=0;glLance();0");
+  await page.waitForFunction('R.buzz>now()', null, { timeout: 15000 });
+  const h = await page.evaluate("(()=>{R.gl=null;const f=()=>{R.heat=0;R.buzz=R.rest=R.vir=0;R.virN=now()+1e6;R.taps=[];tap({});return R.heat};R.app='gf';const a=f();A.card(1);return[a,f()]})()");
+  assert.ok(Math.abs(h[1] - 3 * h[0]) < .01 && h[0] > 0, String(h));
+  /* Envy sous canette : un appui = une photo publiée */
+  const n = await page.evaluate("(()=>{R.gl=null;document.getElementById('gla')?.remove();R.sf=null;S.film=3;R.etab='p';show('en');return S.posts.length})()");
+  await page.locator('.obt').tap(); await page.waitForTimeout(260); await page.locator('.obt').tap();
+  assert.equal(await page.evaluate('S.posts.length'), n + 2);
+  /* une vidéo en montage est publiée par Glaude */
+  await page.evaluate("S.buffs=[];S.mt=[];mtAdd({t:'MA VIDÉO',s:'humour',i:2});R.gl={t0:now(),f:0,c:0,k:0};(()=>{const e=document.createElement('div');e.id='gla';e.innerHTML='<div class=glb><svg></svg><b id=glt></b></div><div id=gld></div>';phone.append(e)})();R.glR=0;GLF.sa();0");
+  await page.waitForSelector('.glp', { timeout: 8000 });
+  assert.equal(await page.evaluate("S.mt.length+' '+S.vlist[0].t"), '0 MA VIDÉO');
+  assert.deepEqual(erreurs, []);
+});
+
+test('la musique accélère avec une canette et passe en électronique avec Glaude, sans changer de palier', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  const n = await page.evaluate(async () => {
+    const compte = async () => { let k = 0; const o = AudioContext.prototype.createOscillator; AudioContext.prototype.createOscillator = function () { k++; return o.call(this); }; await new Promise(f => setTimeout(f, 2600)); AudioContext.prototype.createOscillator = o; return k; };
+    S.mus = 1; S.volM = .5; R.arm = 1; musTick(); const p = GameMusic.state().wanted, a = await compte();
+    A.card(1); musTick(); const b = await compte();
+    S.buffs = []; R.gl = {}; musTick(); const c = await compte(); R.gl = null;
+    return { a, b, c, palier: GameMusic.state().wanted === p };
+  });
+  assert.ok(n.b > n.a * 1.15 && n.c > n.a && n.palier, JSON.stringify(n));
+  assert.deepEqual(erreurs, []);
+});

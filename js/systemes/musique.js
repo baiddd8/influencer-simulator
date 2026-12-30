@@ -31,6 +31,7 @@ const GameMusic = (() => {
   const SCALE = [0, 2, 4, 5, 7, 9, 11];
   const thirdBelow = m => { const i = SCALE.indexOf(m % 12); return m - m % 12 + (i < 2 ? SCALE[i + 5] - 12 : SCALE[i - 2]); };
   let level = 0, wanted = 0;
+  let vite = 1, robot = false; // canette : même morceau, plus rapide · Glaude : même morceau, joué par des machines
   let ctx, out, master, bus, noise, timer, step, next, theme, vol = .7;
   const hz = m => 440 * 2 ** ((m - 69) / 12);
 
@@ -44,6 +45,7 @@ const GameMusic = (() => {
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
   function tone(type, midi, t, dur, v, cut) {
+    if (robot) { if (type !== 'sawtooth') { type = 'square'; v *= .42; } dur *= .55; cut = Math.min(cut || 6000, 2600); }
     const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
     o.type = type; o.frequency.value = hz(midi);
     f.type = 'lowpass'; f.frequency.value = cut || 6000;
@@ -66,8 +68,12 @@ const GameMusic = (() => {
     s.connect(f).connect(g).connect(bus); s.start(t); s.stop(t + dur + .02);
   }
   function playStep(T, n, t) {
-    const s = n % 16, bar = Math.floor(n / 16), six = 15 / T.bpm, c = T.chords[bar];
-    if (s % 2) t += T.swing * six;
+    const s = n % 16, bar = Math.floor(n / 16), six = 15 / T.bpm / vite, c = T.chords[bar];
+    if (s % 2 && !robot) t += T.swing * six;
+    if (robot) { // petite séquence de synthé et grosse caisse régulière par-dessus
+      tone('sawtooth', c[[0, 2, 1, 2][s % 4]] + (s % 8 > 5 ? 24 : 12), t, six * 1.3, .04, 2400);
+      if (s % 4 === 0) kick(t); if (s % 4 === 2) hiss(t, .05, .07, 8000);
+    }
     if (T.layers) return layered(T, s, bar, six, c, t);
     if (T.kick[s] === 'x') kick(t);
     if (T.snare[s] === 'x') hiss(t, .16, .2, 1500);
@@ -119,7 +125,7 @@ const GameMusic = (() => {
     if (next < ctx.currentTime) next = ctx.currentTime + .05;
     while (next < ctx.currentTime + .15) {
       playStep(theme, step, next);
-      next += 15 / theme.bpm;
+      next += 15 / theme.bpm / vite;
       step = (step + 1) % 128;
     }
   }
@@ -138,12 +144,12 @@ const GameMusic = (() => {
     theme = THEMES[id]; step = 0; level = wanted; next = ctx.currentTime + .08;
     timer = setInterval(tick, 25);
   }
-  return { wake(){ if(ctx&&ctx.state!=='running') ctx.resume(); }, sleep(){ if(ctx) ctx.suspend(); }, state(){ return {on:!!timer,level,wanted,ctx:ctx&&ctx.state,v:master&&master.gain.value}; }, THEMES, LEVELS, subscribers(n) { wanted = LEVELS.filter(x => n >= x).length - 1; }, play, stop, volume(v) { vol = v; if (master) master.gain.value = v; } };
+  return { wake(){ if(ctx&&ctx.state!=='running') ctx.resume(); }, sleep(){ if(ctx) ctx.suspend(); }, state(){ return {on:!!timer,level,wanted,ctx:ctx&&ctx.state,v:master&&master.gain.value}; }, THEMES, LEVELS, mode(v, r) { vite = v; robot = r; }, subscribers(n) { wanted = LEVELS.filter(x => n >= x).length - 1; }, play, stop, volume(v) { vol = v; if (master) master.gain.value = v; } };
 })();
 
 
 /* le thème d'accueil s'enrichit avec les abonnés, les lives ont le leur */
-function musTick(){const w=!R.arm||!S.mus||!S.volM||document.hidden||!S.name?'':R.live?'live':'accueil';GameMusic.subscribers(S.peak);GameMusic.volume(S.volM);if(w===(R.mz||''))return;R.mz=w;try{w?GameMusic.play(w):GameMusic.stop()}catch{}}
+function musTick(){const w=!R.arm||!S.mus||!S.volM||document.hidden||!S.name?'':R.live?'live':'accueil';GameMusic.subscribers(S.peak);GameMusic.volume(S.volM);GameMusic.mode(canX(1.45),!!R.gl);if(w===(R.mz||''))return;R.mz=w;try{w?GameMusic.play(w):GameMusic.stop()}catch{}}
 /* l'iPhone n'autorise le son qu'après un appui */
 const arme=()=>{R.arm=1;if(S&&S.mus){musTick();GameMusic.wake()}};
 for(const e of['touchend','click'])document.addEventListener(e,arme,{passive:true});

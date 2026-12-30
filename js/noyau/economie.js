@@ -90,6 +90,8 @@ const regul=()=>now()-S.lastPost<3e5?1.2:1;            /* publier souvent accél
 const teP=k=>(S.staff[k]||0)*(1+.25*tl(k));
 const glob=()=>1.12**S.home*(1+.1*S.com)*LV[lvl()].g*regul()*serM()*drM()*(S.mood.L>now()?.7:1);
 const gearM=p=>{const k=Object.keys(GEAR).find(k=>GEAR[k].p===p);return k?1.25**S.gear[k]:1};
+/* la canette de Cardiac : pendant une minute, tout accélère à vue d'œil. canX(5) vaut 5 pendant la canette, 1 sinon */
+const canOn=()=>S.buffs.some(b=>b.k==='card'&&b.e>now()),canX=x=>canOn()?x:1;
 const buff=p=>Math.min(3,S.buffs.reduce((m,b)=>b.e>now()&&(b.p==='*'||b.p===p)?m*b.m:m,1)*(S.trend.p===p&&S.trend.e>now()?(has('algo',3)?1.7:1.5):1));
 const raw=p=>STAFF.reduce((a,s)=>s[3]===p?a+(S.staff[s[0]]||0)*s[5]*(UNI[s[0]]?1:mile(S.staff[s[0]]||0))*trM(s[0]):a,0)*(1+(S.offb||0));
 const rate=(p,b=1)=>p==='ba'?0:raw(p)*gearM(p)*glob()*(b?buff(p):1);
@@ -170,9 +172,9 @@ function idle(sec){const H=HOME[S.home][4],h=Math.min(sec/3600,H),b=1,x=1+dealV(
  for(const p of PK)d[p]=cashP(p)*x*3600*offW(p,h)*b;for(const[p,v]of g)gain(p,v*k);for(const p of PK)earn(d[p],'');
  S.filmT+=sec;while(S.filmT>=FILMT()&&S.film<FILM()){S.filmT-=FILMT();S.film++}if(S.film>=FILM())S.filmT=0;return d}
 /* les abonnés et l'argent de l'équipe attendent un geste : voir systemes/metiers.js */
-function step(dt,b=1){if(b){pots(dt);autoTick(dt)}else for(const p of PK)gain(p,rate(p,b)*dt);if(b&&dt<=90){for(const p of PK)src(p,(cashP(p)-(p==='ba'&&mon('ba')?teamC():0))*dt);const B=cashB()-(mon('ba')?teamC():0),z=bizV();src('pj',B*z*dt);src('pub',(cashR()-teamA()-B*(1+z))*dt)}earn((cashR()-(b?teamA():0))*dt,'');if(b){const x=tailR();gain('sa',x.f*dt);earn(x.c*dt,'sa')}
+function step(dt,b=1){if(b){pots(dt);autoTick(dt*canX(3))}else for(const p of PK)gain(p,rate(p,b)*dt);if(b&&dt<=90){for(const p of PK)src(p,(cashP(p)-(p==='ba'&&mon('ba')?teamC():0))*dt);const B=cashB()-(mon('ba')?teamC():0),z=bizV();src('pj',B*z*dt);src('pub',(cashR()-teamA()-B*(1+z))*dt)}earn((cashR()-(b?teamA():0))*dt,'');if(b){const x=tailR();gain('sa',x.f*dt);earn(x.c*dt,'sa')}
  if(S.crisis&&b)lose(S.crisis.h*DRA.perte*dt);                                 /* un drama à 50° coûte environ 0,9 % par minute */
- if(S.film>FILM())S.film=FILM();if(S.film<FILM()){S.filmT+=dt;while(S.filmT>=FILMT()&&S.film<FILM()){S.filmT-=FILMT();S.film++}}}
+ if(S.film>FILM())S.film=FILM();if(S.film<FILM()){S.filmT+=dt*canX(60);while(S.filmT>=FILMT()&&S.film<FILM()){S.filmT-=FILMT();S.film++}}}
 /* créateurs : nom, abonnés, style préféré, phrase, couleur du pull, cheveux, peau */
 /* probabilité qu'une vidéo avec ce créateur te retombe dessus plus tard (même ordre que la liste) */
 const RK=[.03,.05,.08,0,.18,.03,.12,.14,.02,.1,.06,.03,0,.06,.04,.1,.03,.12,.01];

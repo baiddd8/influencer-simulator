@@ -17,8 +17,10 @@ function tick(){const n=now();let dt=(n-last)/1000;last=n;musTick();if(dt<=0||!S
  /* en restant appuyé, la jauge ne redescend plus et le bonus ×2 dure deux fois plus longtemps */
  if(R.hold==='tap'){if(R.buzz>n)R.buzz+=dt*500}else if(!auHeat(dt,n))R.heat=Math.max(0,R.heat-dt*9);S.play+=dt;if(R.app.length===2&&present())S.bil.t[R.app]=(S.bil.t[R.app]||0)+dt;   /* pour le bilan : temps passé sur chaque appli */
 S.buffs=S.buffs.filter(b=>b.e>n);
+ /* la canette est finie : on montre ce qu'elle a donné */
+ if(R.canF!=null&&!canOn()&&!R.gl){const g=fans()-R.canF;R.canF=null;if(R.app==='en'&&!R.sf&&$('sfb'))sfUI();if(g>=1)notify('ho','Canette finie','+'+fmt(g)+' abonnés en 1 minute. Ton cœur te remercie. Doucement.')}
  if(S.trend.e<=n){trend();if(S.peak>=1000&&R.app==='home')notify('va','Nouvelle tendance',P[S.trend.p].n+' ×1,5 pendant 2 min 30.',S.trend.p)}
- if(dt<=90)mtTick(dt)
+ if(dt<=90){mtTick(dt);if(canOn()&&S.liveCd>n)S.liveCd-=dt*4e3}
  for(const p of PK)if(monOk(p)&&!S.seen['m'+p]&&!R.live){S.seen['m'+p]=1;notify(p,P[p].n+' : monétisation disponible','Touche pour l’activer.');if(R.app===p&&!$('modal').innerHTML)show(R.app)}
  for(const f of FEAT)if(!S.seen['f'+f[0]]&&on(f[0])){S.seen['f'+f[0]]=1;chime();notify(f[2],DL.includes(f[0])?f[3]+' est installé':'Nouveau : '+f[3],f[4],f[2]);if(DL.includes(f[0]))R.inst=f[0];if(R.app==='home')show('home')}
  S.ads=S.ads.filter(x=>n-x<6e5);
@@ -28,7 +30,7 @@ S.buffs=S.buffs.filter(b=>b.e>n);
  if(S.name&&serTick())notify('va',...serT());
  if(S.name&&R.app!=='bi'&&!R.tf&&!R.sf?.run&&!R.gl&&!R.pv&&!$('glx')){   /* rien n'interrompt le bilan ni un mini-jeu */
   biTick();exTick();habTick();glTick();storyTick(n);versTick(dt,n);pjTick(n);rsTick(dt);qTick(n);apTick(n);stuTick(n);echTick(n);vqTick(n);ctTick(n);vieTick(n)}if(dt<=90){conTick(n,dt);ignTick(dt)}if(S.name&&n-(R.born||n)>4e3)enzTick(n);if(S.enz.st===2&&CR[B].f>fans()*1.02){S.enz.st=3;enzMsg('enO')}
- if(S.trn&&dt<=90){S.trn.r-=dt;if(S.trn.r<=0)trEnd()}
+ if(S.trn&&dt<=90){S.trn.r-=dt*canX(5);if(S.trn.r<=0)trEnd()}
  if(dt<=90){drTick(dt,n);hzTick(dt)}
  if(!(R.cfT>n)){if(R.cfT){drift();ranks()}else ranks(1);R.cfT=n+2e4}
  if(!(R.snT>n)){R.snT=n+6e4;R.snap=CR.map(c=>c.f)}

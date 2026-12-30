@@ -56,17 +56,22 @@ function sfFini(){const f=R.sf;if(!f||f.fin||!S.film)return;f.fin=1;f.choix=0;le
  $('vf')?.classList.add('flash');f.msg=(q===3?x>1?'Chef-d’œuvre':'Selfie parfait':q>1?'Pas mal, on retouchera':'Flou artistique')+' +'+fmt(v);sfUI();
  setTimeout(()=>{if(R.sf===f)R.sf=null;R.sc=null;if(R.app==='en'&&R.etab!=='o'&&!$('modal').innerHTML)show('en')},1500);save()}
 
+/* sous canette : ni cadre ni netteté, un appui = un selfie parfait publié, et le suivant est déjà là */
+function sfVite(){const n=now();if(!S.film||n-(R.sfV||0)<230)return;R.sfV=n;S.film--;S.lastPost=n;const v=picGain(3)*.5;S.pics++;gain('en',v);S.lastPic=n;cote(1);S.posts.unshift({t:n,s:R.sc,q:3,f:v,c:R.scC,r:[1,1]});S.posts.length=Math.min(120,S.posts.length);
+ {const m=misOf('en');if(m)misHit(m.x.th,'en')}R.sfN=(R.sfN||0)+1;beep(520+R.sfN%8*70,.06);float(phone.clientWidth/2+rnd(-90,90),rnd(230,330),'+'+fmt(v),'#ffd23e');
+ R.sc=null;fixSc();const i=$('sfi');if(i)i.innerHTML=scene(R.sc);$('res').textContent=R.scC;if(i&&!calme.matches)i.animate([{transform:'scale(1.12)',filter:'brightness(1.5)'},{transform:'none',filter:'none'}],{duration:170,easing:'ease-out'});paint()}
+
 /* ---------- l'écran ---------- */
 /* les photos qui restent : une petite carte par photo, la suivante se remplit sous tes yeux */
 function sfRolls(){const e=$('rolls');if(!e)return;const n=FILM(),k=n+'/'+S.film;if(e.dataset.k!==k){e.dataset.k=k;e.setAttribute('aria-label',S.film+' photo'+(S.film>1?'s':'')+' sur '+n);e.innerHTML=mk(n,i=>`<i class="${i<S.film?'on':''}"><u></u></i>`)}
  const u=e.children[S.film]?.firstChild;if(u)u.style.height=Math.min(100,S.filmT/FILMT()*100)+'%'}
 /* boutons et consigne : selon l'étape, une seule chose à faire */
 const sfBas=()=>{const f=R.sf;if(f?.fin)return'';if(f?.choix)return`<div class="sfc"><button class="btn big" data-a="sfpub">Publier</button><button class="btn big sec" data-a="sfzoom">Zoomer<small>×1,6 ou raté</small></button></div>`;
- return`<button class="obt" data-a="shoot" data-sf data-can="film" aria-label="${f?'Tapoter':'Prendre un selfie'}"><i></i></button><p class="sfa">${f?'Tapote pour rester dans le vert':S.film?'Touche pour commencer':'Une photo revient bientôt'}</p>`};
+ return`<button class="obt" data-a="shoot" data-sf data-can="film" aria-label="${f?'Tapoter':'Prendre un selfie'}"><i></i></button><p class="sfa">${f?'Tapote pour rester dans le vert':canOn()?'Publie ! Publie ! Publie !':S.film?'Touche pour commencer':'Une photo revient bientôt'}</p>`};
 function sfUI(){const e=$('sfb');if(!e)return;e.innerHTML=sfBas();$('vf').classList.toggle('joue',sfOn());$('sfs').classList.toggle('vu',!!R.sf&&!R.sf.fin);$('sfs').innerHTML=SFN.map((n,i)=>`<i class="${R.sf&&(R.sf.res[i]!=null)?R.sf.res[i]>=.5?'ok':'ko':''}"><b>${n}</b><u></u></i>`).slice(0,R.sf?.ph===2||R.sf?.res[2]!=null?3:2).join('');if(R.sf?.msg)$('res').textContent=R.sf.msg;$('res').hidden=!!R.sf&&!R.sf.msg;paint()}
 const sfEcran=()=>`<div class="view en-view" id="vf" data-a="shoot" data-sf><div id="sfi">${scene(R.sc)}</div><div id="sfs" class="sfs"></div><div class="sfm" aria-hidden="true"><i id="sfz"></i><b id="sfk"></b></div><output id="res">${esc(R.scC)}</output></div><div class="rolls" id="rolls" role="img"></div><div class="sfb" id="sfb">${sfBas()}</div>`;
 Object.assign(A,{
- shoot(_,ev){if(sfOn()){if(ev&&ev.detail===0)sfTap();return}if(R.sf||stuck())return;if(!S.film)return no();R.sf={res:[],ph:0};sfPhase(0);sfUI();beep(740,.05)},
+ shoot(_,ev){if(sfOn()){if(ev&&ev.detail===0)sfTap();return}if(R.sf||stuck())return;if(canOn())return sfVite();if(!S.film)return no();R.sf={res:[],ph:0};sfPhase(0);sfUI();beep(740,.05)},
  sfpub(){if(R.sf?.choix)sfFini()},
  sfzoom(){if(!R.sf?.choix)return;R.sf.choix=0;sfPhase(2);sfUI()}});
 /* on tapote sur la photo ou sur le bouton : c'est le doigt posé qui compte, pas le doigt levé */
