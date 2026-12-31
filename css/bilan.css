@@ -81,3 +81,4 @@
 #glx.boot i{width:190px;height:9px;border-radius:5px;background:#ffffff2e;overflow:hidden}
 #glx.boot u{display:block;height:100%;background:#7ff0e0;animation:glb2 1.6s linear forwards}
 @media (prefers-reduced-motion:reduce){#glx :is(svg,img),#glx b,.glb :is(svg,img){animation:none}}
+@keyframes fondu{from{opacity:0}}

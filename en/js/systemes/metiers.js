@@ -70,7 +70,7 @@ const bonAd=m=>MK[m.k]?.ad&&m.a==null&&!m.n&&!m.nd&&!m.cm0&&!LOUCHE.has(m.k)&&!D
 
 /* ---------- la boucle des gestes ---------- */
 function autoTick(dt,n=now()){const T=R.au=R.au||{},due=k=>{if(!auto(k)){T[k]=undefined;return 0}T[k]=(T[k]??auT(k))-dt;if(T[k]>0)return 0;T[k]=auT(k);return 1};
- /* quand le joueur a rempli la jauge, l'équipe en profite aussi */const B=R.buzz>n?1.5:1;let v=0;for(const k of['cousin','stage','ferme'])if(due(k))v+=rel(k,1,B);vuGf(v);
+ /* quand le joueur a rempli la jauge, l'équipe en profite aussi */const B=R.buzz>n?1.5:1;let v=0;for(const k of['cousin','stage','ferme'])if(due(k)){v+=rel(k,1,B);if(k==='cousin'&&R.app==='gf'&&S.gev<99)S.gev++}vuGf(v);
  if(due('cm'))cmPhoto(rel('cm'),n);if(due('algo'))rel('algo');if(due('agent'))rel('agent');
  if(R.live&&!R.live.sp&&due('modo'))auDon();
  /* les monteurs libres prennent tes vidéos d'abord. S'il en reste, la miniaturiste leur choisit une idée */

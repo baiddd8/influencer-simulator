@@ -1,7 +1,5 @@
 /* ========== LE DÉBUT DU JEU : la bulle d'Enzo, la batterie, l'œuf ========== */
-/* une notification tombe toujours du même endroit, avec la même taille */
-.phone:has(#gf) .notifs,#phone:has(#gf) .notifs,#phone:has(#gf .mon.ok) .notifs{top:var(--haut)}
-.ntf>:is(svg,img):first-child{border-radius:12px}@keyframes gui{from{transform:translateY(-130%)}}
+.ntf>:is(svg,img):first-child{border-radius:12px}.ntf.vis>:is(svg,img):first-child{border-radius:50%}@keyframes gui{from{transform:translateY(-130%)}}
 .gux{width:44px;height:44px;font-size:23px;line-height:1;color:#6a6f7a}
 /* le lien sous un message d'Enzo */
 .gua{display:grid;grid-template-columns:50px 1fr auto;gap:12px;align-items:center;width:min(100%,310px);background:#fff;border-radius:18px;padding:11px 12px;margin:8px 0}.gua>svg{width:50px;height:50px;border-radius:12px}.gua b{display:block;font-size:16.500px;line-height:1.2}.gua small{font-size:14px;color:#55615a}

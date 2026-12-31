@@ -83,18 +83,18 @@ test('une partie bloquée sur la formation d’Enzo repart, et le début garde s
   const b = chargerJeu(a('JSON.parse(localStorage.getItem("influsim2"))'));
   b('sheet=show=notify=()=>{};gTick(now())'); assert.ok(b("on('form')&&CAN.train('cousin')"));
   b("A.train('cousin')"); assert.equal(b('S.trn&&S.trn.k'), 'cousin');
-  a('S.seen.gv=1;S.gd=7.6;S.gsk=15000;save()'); const c = chargerJeu(a('JSON.parse(localStorage.getItem("influsim2"))'));
-  assert.equal(c('S.gd'), 7.6); assert.equal(c('S.gsk'), 15000);
+  a('S.seen.gv=1;S.gd=7.3;S.gsk=15000;save()'); const c = chargerJeu(a('JSON.parse(localStorage.getItem("influsim2"))'));
+  assert.equal(c('S.gd'), 7.3); assert.equal(c('S.gsk'), 15000);
 });
 
 test('au début, une seule quête à la fois : Mamie attend le palier de Goldfish, puis la caméra, et Enzo attend la fin de la mission', () => {
   const jeu = chargerJeu();
-  jeu("S=DEF();S.name='t';S.av={...AV0};S.seen.gv=1;S.staff.cousin=1;S.tr.cousin=1;S.gear.phone=1;S.mon.gf=1;S.gd=7.6;S.seen.fgh=1;S.gdT=S.play=100;S.f.gf=S.peak=3000;S.staff.stage=1;R.app='home';show=sheet=notify=()=>{};gLibre=()=>1;gChap1(now());S.play+=300;gChap1(now())");
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.seen.gv=1;S.staff.cousin=1;S.tr.cousin=1;S.gear.phone=1;S.mon.gf=1;S.gd=7.3;S.seen.fgh=1;S.gdT=S.play=100;S.f.gf=S.peak=3000;R.app='home';show=sheet=notify=()=>{};gLibre=()=>1;gChap1(now());S.play+=300;gChap1(now())");
   assert.equal(jeu('hudG().k'), 'd8a');
   assert.equal(jeu("S.msgs.some(m=>m.k==='gdK')"), false, 'le palier n’est pas atteint : Enzo ne parle pas de Mamie');
   jeu('S.f.gf=S.peak=gPal();S.play+=10;gChap1(now())');
   assert.equal(jeu("S.msgs.filter(m=>m.k==='g_va').length"), 1, 'on approche du dernier du classement : Enzo envoie Vanity');
-  assert.equal(jeu('hudG().k'), 'd8v');
+  assert.equal(jeu('hudG().g'), 'd8v');
   jeu("S.seen.fva=1;A.open('va');R.app='home';S.play+=300;gChap1(now())"); assert.equal(jeu('R.vtab'), 'c');
   assert.equal(jeu('hudG().t'), 'Dépasse Papy Manette');
   assert.equal(jeu("S.msgs.some(m=>m.k==='gdK')"), false, 'pas de Mamie avant de l’avoir dépassé');
@@ -111,7 +111,7 @@ test('au début, une seule quête à la fois : Mamie attend le palier de Goldfis
   assert.equal(jeu("S.msgs.some(m=>m.k==='g_ra')"), false, 'Ratio attend la fin de la mission');
   jeu("S.msgs.find(m=>m.k==='mmA').a=0;qStart('mam')"); tours(3);
   assert.equal(jeu("S.msgs.some(m=>m.k==='g_ra')"), false);
-  jeu("S.q=null;S.qd.mam=1;S.qw=0"); tours(2);
+  jeu("S.q=null;S.qd.mam=1;S.qw=0;S.cash=20"); tours(1);
   assert.ok(jeu("S.msgs.some(m=>m.k==='g_ra')"));
   assert.equal(jeu("qNew('cha')"), false, 'le chat attend que l’œuf soit défendu');
   jeu('S.seen.fra=S.seen.ora=1;S.staff.stage=1;S.peak=S.f.gf=1000;S.home=1');
@@ -125,4 +125,18 @@ test('si Papy Manette est déjà dépassé, le premier rival est le suivant, et 
     assert.equal(jeu('gRiv().n'), nom); assert.ok(jeu('gPal()<gRiv().f&&gSkp()>gRiv().f*1.05'));
   }
   jeu("S=DEF();S.f.gf=S.peak=30000;gCible()"); assert.ok(jeu('fans()>gRiv().f&&gSkp()<=5e4'), 'très en avance : pas de rival à 120 000');
+});
+
+test('après l’embauche, on regarde Enzo poster tout seul, puis on le forme ; le stagiaire vient après la fête de Mamie', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.seen.gv=S.seen.fgh=S.seen.fhu=1;S.gear.phone=1;S.mon.gf=1;S.gd=7;S.gdT=S.play=100;S.f.gf=S.peak=2500;S.cash=40;show=sheet=notify=()=>{};gLibre=()=>1;R.app='gf';A.staff('cousin');gChap1(now())");
+  assert.equal(jeu('S.staff.cousin'), 1); assert.equal(jeu('hudG().k'), 'd7b');
+  jeu('S.play+=200;gChap1(now())'); assert.equal(jeu("S.msgs.some(m=>m.k==='g_form')"), false, 'pas de formation avant de l’avoir vu poster');
+  jeu("for(let i=0;i<60;i++){S.pot.cousin=1;autoTick(1,now()+i)}"); assert.ok(jeu('S.gev>=GEV')); assert.equal(jeu('hudG().k'), 'd7.3');
+  jeu('R.app="home";S.play+=20;gChap1(now())'); assert.ok(jeu("S.msgs.some(m=>m.k==='g_form')"));
+  jeu("S.tr.cousin=1;gChap1(now())"); assert.equal(jeu('S.gd'), 8, 'on enchaîne sans demander de stagiaire');
+  jeu("S.gd=10;S.vids=1;S.gear.cam=1;S.qd.mam=1;S.f.gf=S.peak=2e4;S.cash=300;for(const k of ['sa','ho','va','form'])S.seen['f'+k]=1;S.play=S.gdN+1;gSuite(now())");
+  assert.ok(jeu("S.msgs.some(m=>m.k==='g_csta')")); assert.equal(jeu('hudS().k'), 'ssta'); assert.equal(jeu("price('stage')"), 45);
+  jeu('S.play=S.gdN+1;gSuite(now())'); assert.equal(jeu("S.msgs.some(m=>m.k==='g_ra')"), false, 'Ratio attend le stagiaire');
+  jeu('S.staff.stage=1;S.play=S.gdN+1;gSuite(now());S.play=S.gdN+1;gSuite(now())'); assert.ok(jeu("S.msgs.some(m=>m.k==='g_ra')"));
 });

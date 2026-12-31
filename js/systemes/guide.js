@@ -1,7 +1,7 @@
 /* ========== LE DÉBUT DU JEU, ET ENZO QUI TE GUIDE ==========
    Tout passe par un seul endroit : Ghosted. Enzo t'écrit, et le lien pour installer l'appli est dans sa conversation.
    S.gd : 0 = pas de guide (anciennes parties, et à partir de la partie 2 : les applis arrivent selon les abonnés)
-          1 taper · 2 (ancienne étape Vanity : on passe à 3) · 3 être payé, à 2 000 abonnés · 4 la batterie · 5 Maman · 6 le téléphone · 7 embaucher Enzo · 7,3 le former · 7,6 un stagiaire : Goldfish tourne tout seul · 8 SkipAd · 9 la caméra · 10 = la suite, Enzo présente chaque nouveauté quand elle arrive
+          1 taper · 2 (ancienne étape Vanity : on passe à 3) · 3 être payé, à 2 000 abonnés · 4 la batterie · 5 Maman · 6 le téléphone · 7 embaucher Enzo · 7,3 le regarder poster 10 vidéos tout seul, puis le former · 7,6 (ancienne étape du stagiaire : il vient maintenant bien après, voir GCON) · 8 SkipAd · 9 la caméra · 10 = la suite, Enzo présente chaque nouveauté quand elle arrive
    Une seule quête à la fois : la suivante n'arrive que quand celle d'avant est finie
    S.gdT : moment où l'étape a commencé · S.gdN : prochaine nouveauté possible (les deux en secondes de jeu, comme S.play)
    R.dl : l'appli qui se télécharge · R.pan : la batterie est vide */
@@ -10,7 +10,7 @@ const gdDeb=()=>S.gd>0&&S.gd<GDF;
 /* une partie toute neuve : il n'y a que Ghosted et Réglages. Enzo t'écrit, surexcité : il a vu un œuf */
 const gNeuf=()=>{S.gd=1;S.seen.fgh=S.seen.gv=1;if(!S.msgs.some(m=>m.k==='gdE')){S.msgs=S.msgs.filter(m=>m.k!=='g_gf');push({k:'gdE',x:0,o:[[0,0],[1,0],[2,0]]},1)}};
 /* une partie commencée avec l'ancien début reprend à la première étape pas encore faite */
-const gReprise=()=>{if(!gdDeb()||S.seen.gv)return;S.seen.gv=1;S.gd=fans()<GFANS&&!mon('gf')?1:!mon('gf')?3:!S.gear.phone?6:!S.staff.cousin?7:on('sa')?S.vids?9:8:S.staff.stage?8:S.tr.cousin?7.6:7.3};
+const gReprise=()=>{if(!gdDeb()||S.seen.gv)return;S.seen.gv=1;S.gd=fans()<GFANS&&!mon('gf')?1:!mon('gf')?3:!S.gear.phone?6:!S.staff.cousin?7:on('sa')?S.vids?9:8:S.staff.stage||S.tr.cousin?8:7.3};
 /* plus on a d'abonnés, plus une vidéo en rapporte : on sent la boule de neige jusqu'à 2 000. Ensuite l'équipe prend le relais */
 const gEl=()=>S.gd?1+4*Math.min(S.peak/2000,2000/Math.max(1,S.peak)):1;
 const gdDep=()=>S.play-S.gdT;
@@ -57,10 +57,10 @@ const gAch=k=>()=>{R.gpr=k;A.open('ho');view.querySelector('.pd.gpr')?.scrollInt
 const GPAS={
  /* 2 : plus envoyé, gardé pour les conversations déjà commencées */
  2:{m:7,ins:'va',ap:'va',t:['YO, ça MONTE ! À 2 000 abonnés, on te PAYE. Regarde tes stats ici, c’est trop pratique.','T’as vu tes stats ? Moi je les regarde pour toi. En maths.'],b:'Voir mes stats',go(){R.vtab='n';A.open('va')}},
- 3:{m:4,si:()=>monOk('gf'),t:['2 000 ! Clique. CLIQUE. On va te PAYER.','Même Mamie est payée pour garder le chat. Clique.','L’œuf, lui, il est payé. C’est un ŒUF.'],b:'Être payé',go(){show('gf',1)}},
+ 3:{m:4,si:()=>monOk('gf')&&(R.app!=='gf'||now()-(R.moT||now())>15e3),t:['2 000 ! Clique. CLIQUE. On va te PAYER.','Même Mamie est payée pour garder le chat. Clique.','L’œuf, lui, il est payé. C’est un ŒUF.'],b:'Être payé',go(){show('gf',1)}},
  6:{m:6,ins:'ho',ap:'ho',pr:'phone',t:['Mec. Ton téléphone, il date de Mamie. Tiens, j’en ai trouvé un pas cher.','Je t’ai appelé 14 fois. T’étais éteint. Prends celui-là.'],b:'Voir',go:gAch('phone')},
  7:{m:3,ins:'hu',ap:'hu',si:()=>gdDep()>25,t:['Mec, je veux du VRAI argent. Pas de l’argent de poche. 15 €, et je poste à ta place.','Allô ? J’ai mis une chemise. Je suis prêt à bosser.'],b:'Embaucher Enzo',go:gVoir('hu')},
-'7.3':{m:'form',ap:'hu',si:()=>gdDep()>10,t:['Je sais faire qu’une seule tête. Paye-moi une formation, et je ramène plus de monde.','Ma formation ! Je veux apprendre une DEUXIÈME tête.'],b:'Former Enzo',go(){A.open('hu');if(S.staff.cousin)empSheet('cousin')}},
+'7.3':{m:'form',ap:'hu',si:()=>S.gev>=GEV,t:['T’as vu ? Ça monte même quand tu fais RIEN. Mais je sais faire qu’une tête. Paye-moi une formation, et je ramène plus de monde.','Ma formation ! Je veux apprendre une DEUXIÈME tête.'],b:'Former Enzo',go(){A.open('hu');if(S.staff.cousin)empSheet('cousin')}},
  '7.6':{m:'stg',ap:'hu',si:()=>gdDep()>12,t:['On est débordés. Mon pote cherche un stage. 45 €, prix d’ami. Et Goldfish tourne tout seul.','Mon pote attend devant la porte. Depuis hier. Embauche-le.'],b:'Le recruter',go:()=>gRec()},
  8:{m:8,ins:'sa',ap:'sa',si:()=>!!S.seen.gmam&&fans()>=gSkp(),t:['MEC. T’es PRÊT. Ta chaîne SkipAd est là. Choisis une idée, tape dessus pour la monter, et elle part toute seule.','Mamie a déjà sorti trois vidéos. Dans une, elle dort. Faut y aller, mec.'],b:'Tourner une vidéo',go:gVoir('sa')},
  9:{m:9,ap:'ho',pr:'cam',si:()=>gdDep()>6,t:['50 € pour une vidéo toute FLOUE ! Imagine avec une caméra.','Mec, une caméra. Ma tante a cru que t’étais un fantôme.'],b:'Voir',go:gAch('cam')}};
@@ -95,7 +95,7 @@ const gRec=()=>{R.htab='r';A.open('hu')};
 const GCON=[
  ['lum',()=>S.pics>0&&!S.gear.light,'C’est toi, ou c’est la nuit ? On voit que tes dents.','Voir',gAch('light'),'light'],
  ['mic',()=>S.lives>0&&!S.gear.mic,'Mec, je sais pas si t’as vu, mais ILS T’ENTENDENT PAS.','Voir',gAch('mic'),'mic'],
- ['sta',()=>S.peak>=300&&S.cash>=price('stage')&&!S.staff.stage,'J’ai mal au pouce. Prends un stagiaire. C’est moi le chef, hein.','Recruter',gRec],
+ ['sta',()=>S.peak>=300&&S.cash>=price('stage')&&!S.staff.stage,'J’ai mal au pouce. Mon pote cherche un stage. 45 €, prix d’ami. C’est moi le chef, hein.','Recruter',gRec],
  ['pub',()=>S.msgs.some(m=>m.ag==='M'&&m.a==null),'Une marque t’a écrit. Ta mère peut gérer, si t’as pas le temps. Au marché, elle fait peur.','Lire l’offre',()=>{const m=S.msgs.find(m=>m.ag==='M'&&m.a==null);A.open('gh');if(m)A.thread(m.id)}],
  ['mon',()=>S.vids>=2&&S.cash>=price('monteur')&&S.peak>=1000&&!S.staff.monteur,'Je connais un mec qui dort jamais. Il fait du montage. Ça tombe bien.','Le rencontrer',gRec],
  ['cam',()=>S.pics>=3&&S.cash>=price('photo')*.6&&!S.staff.photo&&!pasLa('photo'),'J’ai croisé ton ex, Camille. Elle demande de tes nouvelles. Et du boulot.','La recruter',gRec]];
@@ -170,19 +170,20 @@ function gChap1(n){const s=S.gd,g=GPAS[s];
  if(s===6){if(S.gear.phone)return gPas(7);if(!R.pan&&gdDep()>150&&gLibre()&&['gf','home'].includes(R.app))return panBas()}
  /* on a assez tapé tout seul : Enzo propose de poster à ta place */
  if(s===7){if(S.staff.cousin){gPas(7.3);return gDit('emb')}S.cash=Math.max(S.cash,15)}
- /* Goldfish d'abord : on forme Enzo, puis un stagiaire. SkipAd n'arrive qu'une fois que Goldfish tourne tout seul */
- if(s===7.3){if(S.trn||S.tr.cousin)return gPas(7.6);S.cash=Math.max(S.cash,trCost('cousin'))}
- if(s===7.6&&S.staff.stage){gCible();gPas(8);return gDit('auto')}
+ /* Goldfish d'abord : on regarde Enzo poster à notre place, puis on le forme. Le stagiaire, c'est pour bien plus tard */
+ if(s===7.3||s===7.6){if(S.trn||S.tr.cousin){gCible();return gPas(8)}if(S.gev>=GEV)S.cash=Math.max(S.cash,trCost('cousin'))}
  /* on approche du premier rival : Vanity. Le rival est dépassé : Enzo parle de Mamie, on répond, et le but suivant apparaît */
  if(s===8&&!S.seen.gmam&&!on('sa')){const m=S.msgs.find(m=>m.k==='gdK');if(!m){if(fans()<gPal()&&!S.seen.ova)return;const ok=gdDep()>6&&gLibre()&&!gLit()&&!R.dl&&R.app!=='va';
   if(!S.seen.ova){if(ok&&S.play>=(R.gx||0)){R.gx=S.play+GRE;const i=R.gz||0;R.gz=i+1;gDit('va',fans()>gRiv().f?3:i?2+i%2:S.gri?1:0)}return}
-  if(fans()>gRiv().f&&ok){S.gsk=Math.max(S.gsk,gBut(1.15));push({k:'gdK',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev('Enzo','enzo',MK.gdK.x[0].replace('|',' '))}}else if(m.a!=null&&!R.anim){S.seen.gmam=1;R.gx=R.gz=0;save()}else if(m.a==null&&gdDep()>125&&R.app!=='gh'){S.gdT=S.play-26;notify('@enzo','Enzo','Eh. Pour Mamie, t’as pas répondu.','fil:Enzo')}return}
+  if(fans()>gRiv().f&&ok){S.gsk=Math.max(S.gsk,gBut(1.15));S.gdT=S.play;push({k:'gdK',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev('Enzo','enzo',MK.gdK.x[0].replace('|',' '))}}else if(m.a!=null&&!R.anim){S.seen.gmam=1;R.gx=R.gz=0;save()}else if(m.a==null&&gdDep()>125&&R.app!=='gh'){S.gdT=S.play-26;notify('@enzo','Enzo','Eh. Pour Mamie, t’as pas répondu.','fil:Enzo')}return}
  if(s===8&&S.vids){S.cash+=GVID;return gPas(9)}
  if(s===9&&(S.gear.cam||gdDep()>GFLOU)){S.gdN=S.play+GDA;gPas(GDF);return gDit('fin')}
  /* pas encore fait : il réécrit de temps en temps, avec une autre phrase */
  if(!g||g.si&&!g.si()||R.pan||R.dl||S.play<(R.gx||0)||g.ap&&g.ap===R.app||gLit()||!gLibre())return;
  R.gx=S.play+GRE;const i=R.gz||0;R.gz=i+1;gDit(g.m,i%g.t.length)}
-const GRE=100,GMAM='Mon chéri, la voisine t’a vu danser sur Internet…';
+/* Enzo a proposé un stagiaire : on finit ça avant de passer à autre chose */
+const gSta=()=>S.gd===GDF&&enzLa()&&!S.staff.stage&&staffN()<HOME[S.home][3]&&S.msgs.some(m=>m.k==='g_csta');
+const GEV=10,GRE=100,GMAM='Mon chéri, la voisine t’a vu danser sur Internet…';
 /* la bonne nouveauté au bon moment : jamais deux à la suite, et pas avant d'avoir ouvert la dernière appli */
 /* la prochaine appli qu'Enzo doit nous faire comprendre. La capsule du haut lit la même chose : elle ne demande jamais autre chose que lui */
 const gCur=()=>{const i=GSUI.findIndex((x,i)=>!on(x[0])||!gFait(x[0],i));return GSUI[i]&&S.peak>=FK[GSUI[i][0]][1]?GSUI[i][0]:''};
@@ -192,6 +193,7 @@ const GMIS=['mmA','chA','clA','maA','pxA','zeA','tuA','fuA','trA','raP'],gInv=k=
  gPris=()=>S.gd===GDF&&enzLa()&&!!hudS(),gMami=()=>S.gd===GDF&&enzLa()&&!S.qd.mam&&!S.lt.mmA&&!S.q;
 function gSuite(n){if(R.dl||S.play<S.gdN||S.crisis||!gLibre()||gLit())return;
  if(S.q)return;{const m=gInv();if(m&&(m.k==='mmA'||n-m.at<3e5)){S.gdN=S.play+GRE;return m.k==='mmA'&&n-m.at>6e4?notify('@maman',MK.mmA.n,'Mon chéri, tu as une idée ?','filG:1'):0}}
+ if(gSta()){S.gdN=S.play+GRE;return gDit('csta')}
  if(gMami()){if(gPris())return;S.gdN=S.play+GDA;S.stL=n;return storyGo('mmA')}
  const i=GSUI.findIndex((x,i)=>!on(x[0])||!gFait(x[0],i)),f=GSUI[i],k=f?.[0],la=enzLa(),pret=f&&S.peak>=FK[k][1],c=la&&GCON.find(x=>!S.seen['g'+x[0]]&&x[1]());
  if(c&&(!pret||!R.gc)){R.gc=1;S.seen['g'+c[0]]=1;S.gdN=S.play+GDA;return gDit('c'+c[0])}
@@ -208,7 +210,7 @@ function gSuite(n){if(R.dl||S.play<S.gdN||S.crisis||!gLibre()||gLit())return;
  if(k==='ba'&&S.lives>0){S.seen.gmic=1;return gDit('cmic')}
  const j=R.gn=(R.gn||0)+(R.gk===k?1:0);R.gk=k;gDit(k,j%t.length)}
 /* ---------- le doigt : il montre le seul geste utile, la première fois, si on hésite. Jamais de texte ---------- */
-const GDOI={sa:[()=>S.mt.length?'.player':R.sav?'.idee':'.sac',()=>!S.vids],hu:[()=>S.gd===7.6?'[data-a="staff:stage"]':S.gd===7.3?'[data-a="emp:cousin"]':'[data-a="staff:cousin"]',()=>!S.staff.cousin||S.gd===7.3||S.gd===7.6],ho:[()=>'.pd.gpr [data-a^="gear:"]',()=>!!R.gpr],en:[()=>'.obt',()=>!S.pics&&!R.sf],ba:[()=>'[data-a=golive]',()=>!S.lives&&!R.live]};
+const GDOI={sa:[()=>S.mt.length?'.player':R.sav?'.idee':'.sac',()=>!S.vids],hu:[()=>gSta()?'[data-a="staff:stage"]':S.gd===7.3?'[data-a="emp:cousin"]':'[data-a="staff:cousin"]',()=>!S.staff.cousin||S.gd===7.3&&S.gev>=GEV||gSta()],ho:[()=>'.pd.gpr [data-a^="gear:"]',()=>!!R.gpr],en:[()=>'.obt',()=>!S.pics&&!R.sf],ba:[()=>'[data-a=golive]',()=>!S.lives&&!R.live]};
 function gDoigt(n){let e=$('dgt');const d=GDOI[R.app],t=S.gd&&d&&d[1]()&&!$('modal').innerHTML&&!R.pan&&n-(R.pdT||0)>1600&&view.querySelector(d[0]());if(!t){e?.remove();return}
  const r=t.getBoundingClientRect(),p=phone.getBoundingClientRect(),y=r.top+r.height*(r.height>120?.55:.7)-p.top;if(y>p.height-40||y<60){e?.remove();return}
  if(!e){e=document.createElement('div');e.id='dgt';e.innerHTML=DOIGT;phone.append(e)}e.classList.toggle('vite',R.app==='sa'&&!!S.mt.length);e.style.left=r.left-p.left+r.width*(r.width>200?.72:.6)+'px';e.style.top=y+'px'}
@@ -227,8 +229,8 @@ const oeDrama=()=>drStart('oeuf',{a:'kev.du.73',h:30,mx:30,rp:[['Josiane','Il a 
 const gAdieu=w=>gDit(['aide','vire'].includes(w)?w:'part');
 Object.assign(A,{
  /* une notification ouvre directement la bonne conversation */
- filG(){hideN();const m=S.msgs.find(m=>m.k==='mmA');A.open('gh');if(m)A.thread(m.id)},
- fil(nom){hideN();const m=headOf(nom);A.open('gh');if(m)A.thread(m.id)},
+ filG(){const m=S.msgs.find(m=>m.k==='mmA');A.open('gh');if(m)A.thread(m.id)},
+ fil(nom){const m=headOf(nom);A.open('gh');if(m)A.thread(m.id)},
  glien(k){const l=GLIEN[k];if(!l)return;hideN();beep(620,.06);if(l.ins&&!gOn(l.ins))return gCharge(l.ins);R.gx=S.play+GRE;l.go?.()},
  /* le fil, avant d'avoir un compte : on peut aimer, et commenter */
  oelike(){const l=R.oel=R.oel||[],v=R.oev||0;l[v]=!l[v];beep(l[v]?760:420,.06);show('oeuf')},

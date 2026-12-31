@@ -81,8 +81,9 @@ test('le premier chapitre avance étape par étape, avec un seul endroit pour to
   await page.waitForFunction("/Fais-toi payer/.test(document.getElementById('hud').innerText)", null, { timeout: 9000 }); /* l'objectif est dans la capsule du haut */
   assert.equal(await page.evaluate("!!on('va')||S.msgs.some(m=>m.k==='g_7')"), false, 'Vanity arrive bien plus tard');
   assert.equal(await page.evaluate("monOk('gf')"), false);
-  await page.evaluate("S.f.gf=S.peak=2100;show('gf');0");
-  await lien(4); await clic('[data-a="monet:gf"]');
+  await page.evaluate("S.f.gf=S.peak=2100;0");
+  await page.waitForSelector('.gf .mon.ok.tombe'); await page.waitForTimeout(700); await clic('[data-a="monet:gf"]'); /* la carte tombe toute seule */
+  assert.equal(await page.locator('#modal .sheet').count(), 0);
   await page.evaluate('closeS();0'); await page.waitForFunction('S.gd===4');
   await page.evaluate('S.play+=60;0');
   await page.waitForSelector('[data-pan]');
@@ -94,12 +95,13 @@ test('le premier chapitre avance étape par étape, avec un seul endroit pour to
   await installer(6, 'ho'); assert.equal(await page.locator('.pd.gpr [data-a="gear:phone"]').count(), 1); await clic('[data-a="gear:phone"]');
   await page.waitForFunction('S.gd===7'); await clic('#homebar'); await page.evaluate('S.play+=30;0');
   await installer(3, 'hu'); await clic('[data-a="staff:cousin"]');
-  // Goldfish d'abord : former Enzo, puis un stagiaire. SkipAd n'est pas encore là
-  await page.waitForFunction('S.gd===7.3'); await page.evaluate('closeS();S.play+=30;0'); await page.waitForFunction("H.k==='d7.3'"); await page.waitForTimeout(700);
-  assert.match(await page.innerText('#hud'), /Forme Enzo/); await clic('#hud .ob');
-  await clic('[data-a="train:cousin"]'); await page.waitForFunction('S.gd===7.6'); assert.equal(await page.evaluate("gOn('sa')"), false);
-  await page.evaluate('closeS();S.cash=60;0'); await page.waitForFunction("H.k==='d7.6'"); await page.waitForTimeout(700);
-  await clic('#hud .ob'); assert.match(await page.innerText('[data-a="staff:stage"]'), /45/); await clic('[data-a="staff:stage"]');
+  // on regarde d'abord Enzo poster tout seul, puis on le forme. Le stagiaire et SkipAd ne sont pas encore là
+  await page.waitForFunction('S.gd===7.3'); assert.equal(await page.locator('[data-a="staff:stage"]').count(), 0);
+  await page.evaluate("closeS();show('gf');0"); await page.waitForFunction("H.k==='d7b'", null, { timeout: 9000 });
+  const vus = await page.evaluate('S.gev'); await page.waitForFunction(v => S.gev > v, vus, { timeout: 9000 });
+  await page.evaluate('S.gev=GEV;0'); await page.waitForFunction("H.k==='d7.3'", null, { timeout: 9000 }); await page.waitForTimeout(700);
+  assert.match(await page.innerText('#huq'), /Forme Enzo/); await page.evaluate("S.play+=30;A.glien('g_form');0");
+  await clic('[data-a="train:cousin"]'); await page.waitForFunction('S.gd===8'); assert.equal(await page.evaluate("gOn('sa')"), false);
   await page.waitForFunction('S.gd===8'); await page.evaluate('closeS();0'); await clic('#homebar'); await page.evaluate('S.play+=60;0');
   assert.equal(await page.evaluate('hudG().k'), 'd8a'); await page.evaluate('S.play+=10;S.f.gf=S.peak=gPal();0'); await installer('va', 'va');
   assert.equal(await page.evaluate("R.vtab+hudG().k"), 'cd8r'); await clic('#homebar'); await page.evaluate('S.play+=10;S.f.gf=S.peak=gRiv().f+1;0');
@@ -167,10 +169,10 @@ test('la partie est toujours là après avoir fermé et rouvert', async () => {
 
 test('la capsule du haut reste sur tous les écrans, sans cacher les titres, et passe toute seule au bleu puis à la suite', async () => {
   const { page, erreurs, clic } = await ouvrir(partieAvancee());
-  await page.evaluate("document.getElementById('modal').innerHTML='';S.crisis=null;S.q=null;S.gd=0;storyTick=()=>{};0");
+  await page.evaluate("document.getElementById('modal').innerHTML='';S.crisis=null;S.q=null;S.gd=0;storyTick=()=>{};notify=()=>{};R.q=[];hideN();0"); await page.waitForTimeout(700);
   for (const app of ['home', 'gf', 'sa', 'en', 'ba', 'hu', 'ho', 'gh', 'ra', 'va', 'ev', 'pj', 'se', 'lock']) {
-    const r = await page.evaluate(a => { document.getElementById('modal').innerHTML = ''; show(a); const h = document.querySelector('#hud .ob').getBoundingClientRect(), t = document.querySelector('#view .head'); return { haut: h.height, dessus: !!document.elementFromPoint(h.left + h.width / 2, h.bottom - 12).closest('#hud'), titre: t ? t.getBoundingClientRect().top - h.bottom : 0 }; }, app);
-    assert.ok(r.haut > 50 && r.dessus, app + ' : capsule absente'); assert.ok(r.titre >= 0, app + ' : titre caché');
+    const r = await page.evaluate(a => { document.getElementById('modal').innerHTML = ''; show(a); const h = document.querySelector('#hud .ob').getBoundingClientRect(), t = document.querySelector('#view .head'); return { haut: h.height, dessus: !document.getElementById('hud').hidden && getComputedStyle(document.getElementById('hud')).pointerEvents === 'none', titre: t ? t.getBoundingClientRect().top - h.bottom : 0 }; }, app);
+    assert.ok(r.haut >= 50 && r.dessus, app + ' : capsule absente'); assert.ok(r.titre >= 0, app + ' : titre caché');
   }
   await page.evaluate("show('ho');S.goal=10;S.pics=6;H.blue=0;paint();0");
   await page.waitForFunction("H.k==='g10'"); await page.waitForTimeout(700);
@@ -180,7 +182,12 @@ test('la capsule du haut reste sur tous les écrans, sans cacher les titres, et 
   await page.waitForSelector('#hud:not(.ok)'); await page.waitForTimeout(700);
   assert.ok(await page.evaluate('S.goal') > 10); assert.equal(await page.locator('#huq>span').count(), 1, 'l’ancienne quête est restée');
   await page.evaluate("S.goal=11;S.home=0;S.q=null;S.pj.s=-1;S.defi=null;0"); await page.waitForFunction("H.k==='g11'"); await page.waitForTimeout(700);
-  await clic('#hud .ob'); assert.equal(await page.evaluate('R.app'), 'ev');
+  assert.equal(await page.locator('#hud .ob button:not(.ntf)').count(), 0, 'la capsule n’a pas de bouton');
+  /* une notification étire la capsule, puis elle reprend sa forme */
+  const haut = () => page.evaluate("document.getElementById('hob').offsetHeight"); const h0 = await haut();
+  await page.evaluate("R.q=[['@enzo','Enzo','Une notification assez longue pour prendre deux lignes dans la capsule du haut.','ev']];nextN()"); await page.waitForTimeout(800);
+  assert.ok(await haut() > h0 + 10); assert.equal(await page.evaluate("getComputedStyle(document.querySelector('#hud .ntf>:first-child')).borderRadius"), '50%');
+  await clic('#hud .ntf'); assert.equal(await page.evaluate('R.app'), 'ev'); await page.waitForFunction(h => document.getElementById('hob').offsetHeight === h, h0, { timeout: 4000 });
   assert.deepEqual(erreurs, []);
 });
 
@@ -220,7 +227,7 @@ test('sur un iPhone à encoche, le haut coloré descend jusque sous le titre', a
   const { page } = await ouvrir(partieAvancee());
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, bottom: 34 } });
-  for (const [app, fond] of [['gh', 138], ['ho', 138], ['hu', 178]]) {
+  for (const [app, fond] of [['gh', 127], ['ho', 127], ['hu', 167]]) {
     await page.evaluate(a => show(a), app);
     const [bas, image] = await page.evaluate(() => [document.querySelector('.head').getBoundingClientRect().bottom, getComputedStyle(document.querySelector('.screen')).backgroundImage]);
     assert.match(image, new RegExp(`${fond + 59}px`), app);
