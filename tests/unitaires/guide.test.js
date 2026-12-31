@@ -52,7 +52,7 @@ test('la monétisation attend qu’on ait compris Goldfish', () => {
 
 test('une appli n’arrive que quand la précédente est comprise, et Enzo relance sans se vexer', () => {
   const jeu = chargerJeu();
-  jeu("S=DEF();S.name='t';S.av={...AV0};S.gd=10;S.staff.cousin=1;S.tr.cousin=1;S.qd.mam=1;S.peak=S.f.gf=9000;S.seen.fform=S.seen.fgh=S.seen.fra=S.seen.fsa=S.seen.fho=S.seen.fva=1;S.gear.cam=1;R.app='home';show=sheet=notify=()=>{};gLibre=()=>1");
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.gd=10;S.staff.cousin=1;S.tr.cousin=1;S.qd.mam=1;S.peak=S.f.gf=9000;S.seen.fform=S.seen.fgh=S.seen.fra=S.seen.fsa=S.seen.fho=S.seen.fva=1;S.gear.cam=1;S.seen.ova=1;R.app='home';show=sheet=notify=()=>{};gLibre=()=>1");
   const tours = n => { for (let i = 0; i < n; i++) jeu('S.play=S.gdN+1;gSuite(now())'); };
   tours(4);
   assert.equal(jeu("!!on('ev')||S.msgs.some(m=>m.k==='g_ev')"), false, 'Oxybed attend le premier drama');
@@ -89,10 +89,16 @@ test('une partie bloquée sur la formation d’Enzo repart, et le début garde s
 
 test('au début, une seule quête à la fois : Mamie attend le palier de Goldfish, puis la caméra, et Enzo attend la fin de la mission', () => {
   const jeu = chargerJeu();
-  jeu("S=DEF();S.name='t';S.av={...AV0};S.seen.gv=1;S.staff.cousin=1;S.tr.cousin=1;S.gear.phone=1;S.mon.gf=1;S.gd=7.6;S.gdT=S.play=100;S.f.gf=S.peak=3000;S.staff.stage=1;R.app='home';show=sheet=notify=()=>{};gLibre=()=>1;gChap1(now());S.play+=300;gChap1(now())");
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.seen.gv=1;S.staff.cousin=1;S.tr.cousin=1;S.gear.phone=1;S.mon.gf=1;S.gd=7.6;S.seen.fgh=1;S.gdT=S.play=100;S.f.gf=S.peak=3000;S.staff.stage=1;R.app='home';show=sheet=notify=()=>{};gLibre=()=>1;gChap1(now());S.play+=300;gChap1(now())");
   assert.equal(jeu('hudG().k'), 'd8a');
   assert.equal(jeu("S.msgs.some(m=>m.k==='gdK')"), false, 'le palier n’est pas atteint : Enzo ne parle pas de Mamie');
-  jeu('S.f.gf=S.peak=gPal();gChap1(now())');
+  jeu('S.f.gf=S.peak=gPal();S.play+=10;gChap1(now())');
+  assert.equal(jeu("S.msgs.filter(m=>m.k==='g_va').length"), 1, 'on approche du dernier du classement : Enzo envoie Vanity');
+  assert.equal(jeu('hudG().k'), 'd8v');
+  jeu("S.seen.fva=1;A.open('va');R.app='home';S.play+=300;gChap1(now())"); assert.equal(jeu('R.vtab'), 'c');
+  assert.equal(jeu('hudG().t'), 'Dépasse Papy Manette');
+  assert.equal(jeu("S.msgs.some(m=>m.k==='gdK')"), false, 'pas de Mamie avant de l’avoir dépassé');
+  jeu('S.f.gf=S.peak=gRiv().f+1;gChap1(now())');
   assert.equal(jeu('hudG().k'), 'd8b');
   jeu("S.msgs.find(m=>m.k==='gdK').a=0;gChap1(now())");
   assert.equal(jeu('hudG().k'), 'd8'); assert.ok(jeu('gSkp()>fans()'), 'le but suivant est plus haut');
@@ -110,4 +116,13 @@ test('au début, une seule quête à la fois : Mamie attend le palier de Goldfis
   assert.equal(jeu("qNew('cha')"), false, 'le chat attend que l’œuf soit défendu');
   jeu('S.seen.fra=S.seen.ora=1;S.staff.stage=1;S.peak=S.f.gf=1000;S.home=1');
   assert.equal(jeu("!!hudS()||qNew('cha')"), true);
+});
+
+test('si Papy Manette est déjà dépassé, le premier rival est le suivant, et SkipAd vient toujours après lui', () => {
+  const jeu = chargerJeu();
+  for (const [abo, nom] of [[3000, 'Papy Manette'], [9500, 'Baby Piscine']]) {
+    jeu(`S=DEF();S.name='t';S.f.gf=S.peak=${abo};gCible()`);
+    assert.equal(jeu('gRiv().n'), nom); assert.ok(jeu('gPal()<gRiv().f&&gSkp()>gRiv().f*1.05'));
+  }
+  jeu("S=DEF();S.f.gf=S.peak=30000;gCible()"); assert.ok(jeu('fans()>gRiv().f&&gSkp()<=5e4'), 'très en avance : pas de rival à 120 000');
 });

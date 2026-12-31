@@ -42,7 +42,8 @@ function flGf(v,c='#fff'){const e=view.querySelector('.gf .abo [data-t]');if(!e)
 /* le petit rebond du perso, sans forcer le téléphone à tout remesurer */
 const calme=matchMedia('(prefers-reduced-motion:reduce)');
 function hop(s){const m=s?.querySelector('.cqm')||s?.querySelector('.me');if(!m||calme.matches)return;m._h?.cancel();m._h=m.animate([{transform:'none',easing:'ease'},{transform:'scale(1.05,.95)',easing:'ease'},{transform:'none'}],180)}
-function notify(k,a,b,go=k){R.q.push([k,a,b,go]);if(R.q.length>3)R.q=R.q.slice(-3);if(!R.showing)nextN()}
+/* tant que Vanity n'est pas installée, ses nouvelles arrivent au nom de Goldfish */
+function notify(k,a,b,go=k){if(S.gd&&!on('va')){if(k==='va')k='gf';if(go==='va')go='home'}R.q.push([k,a,b,go]);if(R.q.length>3)R.q=R.q.slice(-3);if(!R.showing)nextN()}
 function nextN(){clearTimeout(R.nt);const n=R.q.shift();if(!n||R.app==='lock'||R.app==='setup'||R.app==='perso'||R.app==='oeuf'){R.showing=0;if(n)R.q=[];return}R.showing=1;const e=document.createElement('button');e.className='ntf';e.dataset.a=n[3].includes(':')?n[3]:'open:'+n[3];e.innerHTML=`${n[0][0]==='@'?visage(n[0].slice(1),1):ART.SIGNE[n[0]]?moi(n[0]):icon(n[0])}<span><b>${esc(n[1])}</b><p>${esc(n[2])}</p></span>`;$('notifs').replaceChildren(e);beep(880,.12,'sine');R.nt=setTimeout(hideN,n[0][0]==='@'?7000:R.q.length?1900:3200)}
 function hideN(){clearTimeout(R.nt);const e=$('notifs').firstChild;if(!e)return nextN();e.classList.add('bye');setTimeout(()=>{if(e.isConnected)e.remove();nextN()},240)}
 $('notifs').addEventListener('pointerdown',e=>{R.ny=e.clientY});$('notifs').addEventListener('pointermove',e=>{if(R.ny!=null&&R.ny-e.clientY>14){R.ny=null;hideN()}});addEventListener('pointerup',()=>{R.ny=null});

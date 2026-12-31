@@ -26,7 +26,7 @@ document.addEventListener('input',e=>{if(e.target.id==='codebox'&&e.target.value
 const A={
  home(){closeS();R.thread=null;R.etab='p';R.pho=null;show('home',1)},
  unlock(){beep(520,.08);show(S.name&&S.av||S.gd&&!S.name?'home':'perso',1)},
- open(k){if(!V[k])return;if(k==='gf'&&!gOn('gf'))return;if(k==='gf'&&!S.name){S.seen.ogf=1;return show('oeuf',1)}if(!on(k)){beep(150,.12,'square',.03);if(S.gd)return;return notify(k,FK[k][3]+(k===dlNow()?' se télécharge':' est en attente'),'Prêt à '+fmt(FK[k][1])+' abonnés, encore '+fmt(Math.max(1,FK[k][1]-S.peak))+'.','home')}S.seen['o'+k]=1;if(k==='sa')R.sav=0;if(k==='gh'){R.thread=null;if(S.msgs.some(m=>m.a==null))R.gtab='m'}if(k==='en')R.sf=null;beep(600,.04);show(k,1)},
+ open(k){if(!V[k])return;if(k==='gf'&&!gOn('gf'))return;if(k==='gf'&&!S.name){S.seen.ogf=1;return show('oeuf',1)}if(!on(k)){beep(150,.12,'square',.03);if(S.gd)return;return notify(k,FK[k][3]+(k===dlNow()?' se télécharge':' est en attente'),'Prêt à '+fmt(FK[k][1])+' abonnés, encore '+fmt(Math.max(1,FK[k][1]-S.peak))+'.','home')}if(k==='va'&&!S.seen.ova)R.vtab='c';S.seen['o'+k]=1;if(k==='sa')R.sav=0;if(k==='gh'){R.thread=null;if(S.msgs.some(m=>m.a==null))R.gtab='m'}if(k==='en')R.sf=null;beep(600,.04);show(k,1);if(k==='va'&&R.vtab==='c')vaMoi()},
  locked(k){no(`${P[k].n} s’ouvre à ${fmt(P[k].u)} abonnés.`)},
  wid(t){if(!on('va'))return beep(500,.05);R.vtab=t;A.open('va')},
  to(k){if(k==='nx'){const f=FEAT.find(f=>!on(f[0]));return f&&notify(f[2],'Bientôt : '+f[3],'À '+fmt(f[1])+' abonnés. '+f[4],'home')}if(!on(k==='ghc'?'col':k))k='gf';if(k==='ghc')return A.creators();if(P[k]&&!open_(k))k='gf';A.open(k)},
@@ -80,7 +80,7 @@ const A={
  card(f){if(f!==1){if(!CAN.card())return no();S.cash-=cardP()}S.buffs.push({k:'card',p:'*',m:2,e:now()+CANT});S.cardCd=now()+6e5;S.cans++;R.canF=fans();R.rest=0;R.tb=tbNeuf();R.tbN=0;S.film=Math.max(S.film,FILM());lvCourt();R.bought='card';R.boT=now();chime();notify('ho','Cardiac','Tu entends les couleurs. Pendant 45 s, un appui suffit partout. Sauf pour la digestion.');if(R.app==='ho')show('ho')},
  move(i){if(!CAN.home(i))return no();S.cash-=HOME[i][2];S.home=+i;evt('dem');chime();notify('ev','Bienvenue chez toi',HOME[i][0]);show('ev')},
  
- vtab(k){R.vtab=k;show('va',1)},gtab(k){R.gtab=k;show('gh',1)},creators(){R.sav=0;if(!on('col'))return no('Les créateurs te répondront à 10 000 abonnés.');R.thread=null;R.gtab='c';show('gh',1)},
+ vtab(k){R.vtab=k;show('va',1);if(k==='c')vaMoi()},gtab(k){R.gtab=k;show('gh',1)},creators(){R.sav=0;if(!on('col'))return no('Les créateurs te répondront à 10 000 abonnés.');R.thread=null;R.gtab='c';show('gh',1)},
  off(k){if(OFF[k])offBuy(k)},
  /* lien collé par un employé : ouvre Hoarder sur le bon produit */
  voir(k){if(!OFF[k])return;A.open('ho');const e=$('o-'+k);if(!e)return;e.scrollIntoView({block:'center'});e.classList.add('vu')},

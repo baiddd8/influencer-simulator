@@ -24,3 +24,5 @@ function pieC(){const{t,sum,now_}=pieD(),l=SK6.map(k=>[k,t[k]||0]).filter(x=>x[1
 function hzPt(e){const c=e.target.closest?.('#lnw');if(!c)return;const r=c.querySelector('svg').getBoundingClientRect();if(e.clientY>r.bottom+6)return;R.hx=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));c.innerHTML=lineC()}
 phone.addEventListener('pointerdown',hzPt);phone.addEventListener('pointermove',e=>{if(R.hx!=null)hzPt(e)});for(const k of ['pointerup','pointercancel'])addEventListener(k,()=>{if(R.hx!=null){R.hx=null;const c=$('lnw');if(c)c.innerHTML=lineC()}});
 function vaLive(){if(R.app!=='va'||R.hx!=null||now()-(R.vaT||0)<1500)return;R.vaT=now();const c=$('lnw')||$('piw');if(c)c.innerHTML=c.id==='lnw'?lineC():pieC()}
+/* le classement s'ouvre sur ta ligne, pas sur celle de l'œuf */
+const vaMoi=()=>view.querySelector('.stat.you')?.scrollIntoView({block:'center'});

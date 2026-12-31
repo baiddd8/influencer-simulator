@@ -77,9 +77,9 @@ test('le premier chapitre avance étape par étape, avec un seul endroit pour to
   const lien = async k => { await page.waitForFunction(`S.msgs.some(m=>m.k==='g_${k}')`, null, { timeout: 9000 }); await page.evaluate("A.fil('Enzo');0"); await page.waitForSelector(`[data-a="glien:g_${k}"]`); await clic(`[data-a="glien:g_${k}"]`); };
   const installer = async (e, k) => { await lien(e); await page.waitForFunction(`gOn('${k}')&&!!document.querySelector('[data-a="glien:g_${e}"]')`, null, { timeout: 9000 }); await clic(`[data-a="glien:g_${e}"]`); assert.equal(await page.evaluate('R.app'), k); };
   await page.evaluate("R.fast=1;S.msgs[0].a=0;S.name='lea';S.av={...AV0};S.taps=20;S.f.gf=S.peak=600;S.play=60;S.gdT=1;show('gf');0");
-  await page.waitForFunction('S.gd===2'); await installer(7, 'va');
-  assert.match(await page.innerText('#hud'), /Regarde tes stats|Fais-toi payer/, 'l’objectif est dans la capsule du haut');
-  await clic('#homebar'); await page.waitForFunction('S.gd===3');
+  await page.waitForFunction('S.gd===3');
+  await page.waitForFunction("/Fais-toi payer/.test(document.getElementById('hud').innerText)", null, { timeout: 9000 }); /* l'objectif est dans la capsule du haut */
+  assert.equal(await page.evaluate("!!on('va')||S.msgs.some(m=>m.k==='g_7')"), false, 'Vanity arrive bien plus tard');
   assert.equal(await page.evaluate("monOk('gf')"), false);
   await page.evaluate("S.f.gf=S.peak=2100;show('gf');0");
   await lien(4); await clic('[data-a="monet:gf"]');
@@ -101,12 +101,14 @@ test('le premier chapitre avance étape par étape, avec un seul endroit pour to
   await page.evaluate('closeS();S.cash=60;0'); await page.waitForFunction("H.k==='d7.6'"); await page.waitForTimeout(700);
   await clic('#hud .ob'); assert.match(await page.innerText('[data-a="staff:stage"]'), /45/); await clic('[data-a="staff:stage"]');
   await page.waitForFunction('S.gd===8'); await page.evaluate('closeS();0'); await clic('#homebar'); await page.evaluate('S.play+=60;0');
-  assert.equal(await page.evaluate('hudG().k'), 'd8a'); await page.evaluate('S.play+=10;S.f.gf=S.peak=gPal();0'); await page.waitForFunction("S.msgs.some(m=>m.k==='gdK')"); await page.evaluate("A.fil('Enzo');0");
+  assert.equal(await page.evaluate('hudG().k'), 'd8a'); await page.evaluate('S.play+=10;S.f.gf=S.peak=gPal();0'); await installer('va', 'va');
+  assert.equal(await page.evaluate("R.vtab+hudG().k"), 'cd8r'); await clic('#homebar'); await page.evaluate('S.play+=10;S.f.gf=S.peak=gRiv().f+1;0');
+  await page.waitForFunction("S.msgs.some(m=>m.k==='gdK')"); await page.evaluate("A.fil('Enzo');0");
   await page.waitForSelector('[data-a="answer:0"]', { timeout: 12000 }); await clic('[data-a="answer:0"]');
   await page.waitForFunction('!!S.seen.gmam', null, { timeout: 12000 });
   await page.evaluate("show('gf');0"); await page.waitForFunction("/SkipAd/.test(document.getElementById('hud').innerText)", null, { timeout: 9000 }); /* la quête d'avant est fêtée, puis l'objectif SkipAd arrive */
   assert.equal(await page.evaluate("S.msgs.some(m=>m.k==='g_8')"), false);
-  await page.evaluate('S.f.gf=S.peak=20100;S.play+=30;0');
+  await page.evaluate('S.f.gf=S.peak=gSkp()+100;S.play+=30;0');
   await installer(8, 'sa'); await clic('[data-a=sacre]'); await clic('[data-a^="film:"]');
   assert.equal(await page.locator('.player').count(), 1, 'après le choix, on revient au fil avec le montage');
   await page.evaluate('finish(S.mt[0]);0'); await page.waitForFunction('S.gd===9');
