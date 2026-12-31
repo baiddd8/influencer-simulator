@@ -67,3 +67,22 @@ test('une appli n’arrive que quand la précédente est comprise, et Enzo relan
   assert.ok(jeu("S.msgs.some(m=>m.k==='g_ev')"));
   assert.equal(jeu("S.msgs.some(m=>m.k==='g_en')"), false, 'Envy attend Oxybed');
 });
+
+test('la capsule ne demande jamais une chose impossible : l’appli est installée et la fonction ouverte', () => {
+  const jeu = chargerJeu();
+  const applis = ['ra', 'ev', 'va', 'en', 'col', 'fire', 'pj', 'ba', 'brand'];
+  for (let n = 0; n <= applis.length; n++) for (const abonnes of [900, 6e3, 12e3, 26e3, 6e4, 2e6]) for (let but = 0; but < 36; but++) {
+    jeu(`S=DEF();S.name='t';S.av={...AV0};S.gd=10;S.staff.cousin=1;S.staff.stage=1;S.vids=1;S.gear.phone=1;S.gear.cam=1;S.mon.gf=1;S.peak=S.f.gf=${abonnes};S.goal=${but};S.cash=50;for(const k of ['gh','ho','sa','form',...${JSON.stringify(applis.slice(0, n))}])S.seen['f'+k]=1`);
+    const o = JSON.parse(jeu('JSON.stringify(hudO())')), ou = { ghc: 'col', form: 'form', light: 'ho', mic: 'ho', cam: 'ho' }[o.a] || o.a;
+    if (/^(ra|ev|en|pj|ba|sa|col|form|ho|gh)$/.test(ou)) assert.ok(jeu(`!!on('${ou}')`), `${o.t} : ${ou} n’est pas ouvert (${n} applis, ${abonnes} abonnés, objectif ${but})`);
+  }
+});
+
+test('une partie bloquée sur la formation d’Enzo repart, et le début garde sa place après un rechargement', () => {
+  const a = chargerJeu(); a("S.name='t';S.av={...AV0};S.gd=10;S.staff.cousin=1;S.f.gf=S.peak=9000;S.cash=500;S.goal=3;save()");
+  const b = chargerJeu(a('JSON.parse(localStorage.getItem("influsim2"))'));
+  b('sheet=show=notify=()=>{};gTick(now())'); assert.ok(b("on('form')&&CAN.train('cousin')"));
+  b("A.train('cousin')"); assert.equal(b('S.trn&&S.trn.k'), 'cousin');
+  a('S.seen.gv=1;S.gd=7.6;S.gsk=15000;save()'); const c = chargerJeu(a('JSON.parse(localStorage.getItem("influsim2"))'));
+  assert.equal(c('S.gd'), 7.6); assert.equal(c('S.gsk'), 15000);
+});

@@ -94,13 +94,19 @@ test('le premier chapitre avance étape par étape, avec un seul endroit pour to
   await installer(6, 'ho'); assert.equal(await page.locator('.pd.gpr [data-a="gear:phone"]').count(), 1); await clic('[data-a="gear:phone"]');
   await page.waitForFunction('S.gd===7'); await clic('#homebar'); await page.evaluate('S.play+=30;0');
   await installer(3, 'hu'); await clic('[data-a="staff:cousin"]');
-  await page.waitForFunction('S.gd===8'); await clic('#homebar'); await page.evaluate('S.play+=30;0');
+  // Goldfish d'abord : former Enzo, puis un stagiaire. SkipAd n'est pas encore là
+  await page.waitForFunction('S.gd===7.3'); await page.evaluate('closeS();S.play+=30;0'); await page.waitForFunction("H.k==='d7.3'"); await page.waitForTimeout(700);
+  assert.match(await page.innerText('#hud'), /Forme Enzo/); await clic('#hud .ob');
+  await clic('[data-a="train:cousin"]'); await page.waitForFunction('S.gd===7.6'); assert.equal(await page.evaluate("gOn('sa')"), false);
+  await page.evaluate('closeS();S.cash=60;0'); await page.waitForFunction("H.k==='d7.6'"); await page.waitForTimeout(700);
+  await clic('#hud .ob'); assert.match(await page.innerText('[data-a="staff:stage"]'), /45/); await clic('[data-a="staff:stage"]');
+  await page.waitForFunction('S.gd===8'); await page.evaluate('closeS();0'); await clic('#homebar'); await page.evaluate('S.play+=60;0');
   await page.waitForFunction("S.msgs.some(m=>m.k==='gdK')"); await page.evaluate("A.fil('Enzo');0");
   await page.waitForSelector('[data-a="answer:0"]', { timeout: 12000 }); await clic('[data-a="answer:0"]');
   await page.waitForFunction('!!S.seen.gmam', null, { timeout: 12000 });
-  await page.evaluate("show('gf');0"); assert.match(await page.innerText('#hud'), /SkipAd|Embauche Enzo/, 'l’objectif SkipAd est dans la capsule du haut');
+  await page.evaluate("show('gf');0"); assert.match(await page.innerText('#hud'), /SkipAd|stagiaire/, 'l’objectif SkipAd est dans la capsule du haut');
   assert.equal(await page.evaluate("S.msgs.some(m=>m.k==='g_8')"), false);
-  await page.evaluate('S.f.gf=S.peak=4100;S.play+=30;0');
+  await page.evaluate('S.f.gf=S.peak=20100;S.play+=30;0');
   await installer(8, 'sa'); await clic('[data-a=sacre]'); await clic('[data-a^="film:"]');
   assert.equal(await page.locator('.player').count(), 1, 'après le choix, on revient au fil avec le montage');
   await page.evaluate('finish(S.mt[0]);0'); await page.waitForFunction('S.gd===9');
