@@ -206,7 +206,7 @@ test('on peut quitter et activer la monétisation avec un doigt encore posé sur
   const { page, erreurs } = await ouvrir(partieAvancee());
   await page.evaluate("document.getElementById('modal').innerHTML='';show('gf')");
   const cdp = await page.context().newCDPSession(page);
-  const milieu = async s => { const b = await page.locator(s).first().boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+  const milieu = async s => { let b = null; for (let i = 0; !b && i < 20; i++) { b = await page.locator(s).first().boundingBox(); if (!b) await page.waitForTimeout(50); } /* l'écran peut se redessiner juste à cet instant */ return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
   const deuxiemeDoigt = async cible => {
     const a = { x: 195, y: 400, id: 1 }, b = { ...(await milieu(cible)), id: 2 };
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [a] });

@@ -89,7 +89,7 @@ function push(m,quiet){S.msgs.unshift({id:'m'+now()+m.k,a:null,out:'',fx:'',...m
  /* tu lis déjà ce fil et tu avais répondu : le message arrive sous tes yeux */
  const cu=S.msgs.find(x=>x.id===R.thread);if(cu&&cu.a!=null&&!R.anim&&who1(cu)===who1(S.msgs[0]))openT(S.msgs[0])}
 function openT(m){R.thread=m.id;if(isG(m)&&m.a==null&&!m.log&&!(R.rd=R.rd||{})[m.id]){R.rd[m.id]=1;playOpen(m)}show('gh')}
-function msg(k){const ti=tier();if(!k){const ok=MSG.filter(m=>!(m.k==='vpn'&&S.deal.np)&&!(m.k==='cous'&&!S.staff.cousin)&&!(m.k==='card'&&(S.cans<4||S.deal.am))&&ti>=m.t[0]&&ti<=m.t[1]&&(!m.kr||S.karma>=m.kr[0]&&S.karma<=m.kr[1])&&!S.msgs.filter(x=>x.k!=='spa').some((x,i)=>x.k===m.k&&(x.a==null||i<14))),ads=ok.filter(m=>m.ad),oth=ok.filter(m=>!m.ad);
+function msg(k){const ti=tier();if(!k){const ok=MSG.filter(m=>!inconnu(m.k)&&!(m.k==='vpn'&&S.deal.np)&&!(m.k==='cous'&&!S.staff.cousin)&&!(m.k==='card'&&(S.cans<4||S.deal.am))&&ti>=m.t[0]&&ti<=m.t[1]&&(!m.kr||S.karma>=m.kr[0]&&S.karma<=m.kr[1])&&!S.msgs.filter(x=>x.k!=='spa').some((x,i)=>x.k===m.k&&(x.a==null||i<14))),ads=ok.filter(m=>m.ad),oth=ok.filter(m=>!m.ad);
   /* plus on est connu, plus les marques écrivent */
   const pool=ads.length&&(Math.random()<.18+ti*.09||!oth.length)?ads:oth;if(!pool.length)return;k=oldest(pool.map(m=>m.k));if(S.staff.agent&&VNO[k]&&Math.random()<(k==='sav'||k==='luxe'?.12:.45))return vnoGo(k)}
  const d=MK[k];push({k,x:freshI(k+'x',d.x),o:shuffle(d.o.map((g,i)=>[i,i===1&&NEG[k]!=null&&Math.random()<.7?NEG[k]-2:freshI(k+i,g)]))})}

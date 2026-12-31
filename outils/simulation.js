@@ -39,8 +39,8 @@ function partie(p, graine) {
     const rang = j('tier()');
     if (j('S.peak') > 150) {
       pub += PAS;
-      if (pub >= 150 - rang * 15) { pub = 0; j(`earn(fee(50,'sav')*${.57 * (.18 + rang * .09) * [0, .5, .57, .62, .6, .67][rang] * RANG[rang] * p.prix})`); }
-      if (rang >= 2 && (photo += PAS) >= 390) { photo = 0; j(`earn(fee(${[0, 42, 42, 55, 70, 70][rang]},'sav')*${RANG[rang] * p.prix})`); }
+      if (pub >= 150 - rang * 15) { pub = 0; j(`if(S.peak>=CELEB)earn(fee(50,'sav')*${.57 * (.18 + rang * .09) * [0, .5, .57, .62, .6, .67][rang] * RANG[rang] * p.prix})`); }
+      if (rang >= 2 && (photo += PAS) >= 390) { photo = 0; j(`if(S.peak>=CELEB)earn(fee(${[0, 42, 42, 55, 70, 70][rang]},'sav')*${RANG[rang] * p.prix})`); }
     }
     if (!(p.stop && j('fans()') > p.stop)) for (let k = 0; k < 6 && j(ACHAT); k++);
     while (i < PALIERS.length && j('fans()') >= PALIERS[i]) { temps[i] = t; i++; }
