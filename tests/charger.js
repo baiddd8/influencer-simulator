@@ -15,6 +15,7 @@ function fauxElement() {
       if (k in t && k !== 'name' && k !== 'length') return t[k];
       if (k === 'innerHTML' || k === 'textContent' || k === 'value' || k === 'className') return '';
       if (k === 'length') return 0;
+      if (k === 'lastChild') return null;
       if (k === 'querySelector' || k === 'closest') return () => null;
       if (k === 'querySelectorAll') return () => [];
       if (typeof k === 'string' && /^(style|dataset|classList|children|parentNode)$/.test(k)) return (t[k] = fauxElement());

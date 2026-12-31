@@ -1,5 +1,4 @@
 /* ---------- actions ---------- */
-function pay(){const g=goalVu();if(!g?.[4])return 0;S.cash+=g[2];S.earned+=g[2];src('pj',g[2]);for(const i of g[5])S.gok[i]=1;goalSuit();R.gn='';chime();return g[2]}
 function virEnd(){if(R.virS){notify('gf','Vidéo virale : +'+fmt(R.virS)+' abonnés','Internet passe déjà à autre chose.');R.virS=0}}
 /* tes têtes sur Goldfish : dessinées une fois, gardées prêtes, puis simplement échangées. Au plus 14, pour ne pas remplir la mémoire */
 const TPR=new Map();
@@ -30,7 +29,6 @@ const A={
  open(k){if(!V[k])return;if(k==='gf'&&!gOn('gf'))return;if(k==='gf'&&!S.name){S.seen.ogf=1;return show('oeuf',1)}if(!on(k)){beep(150,.12,'square',.03);if(S.gd)return;return notify(k,FK[k][3]+(k===dlNow()?' se télécharge':' est en attente'),'Prêt à '+fmt(FK[k][1])+' abonnés, encore '+fmt(Math.max(1,FK[k][1]-S.peak))+'.','home')}S.seen['o'+k]=1;if(k==='sa')R.sav=0;if(k==='gh'){R.thread=null;if(S.msgs.some(m=>m.a==null))R.gtab='m'}if(k==='en')R.sf=null;beep(600,.04);show(k,1)},
  locked(k){no(`${P[k].n} s’ouvre à ${fmt(P[k].u)} abonnés.`)},
  wid(t){if(!on('va'))return beep(500,.05);R.vtab=t;A.open('va')},
- claim(){const g=pay();if(!g)return hideN();$('notifs').replaceChildren();R.showing=0;const x=goalVu();notify('va','+'+eur(g),x?'Ensuite : '+x[0]:'Tu as tout accompli.','home');paint()},
  to(k){if(k==='nx'){const f=FEAT.find(f=>!on(f[0]));return f&&notify(f[2],'Bientôt : '+f[3],'À '+fmt(f[1])+' abonnés. '+f[4],'home')}if(!on(k==='ghc'?'col':k))k='gf';if(k==='ghc')return A.creators();if(P[k]&&!open_(k))k='gf';A.open(k)},
  tip(k){S.seen['t'+k]=1;view.querySelector('.tip')?.remove();save()},
  pjstart(){if(S.pj.s>=0||!pjOpen())return;S.pj.s=0;S.pj.l='';pjInit();chime();if(pjEsp())R.btab='e';show(pjA(),1)},

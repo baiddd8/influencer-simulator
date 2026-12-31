@@ -34,7 +34,7 @@ function partie(p, graine) {
       if(open_('sa')&&S.mt.filter(p=>!p.au).length<(${p.videos}?Math.min(${p.videos},mtMain()):S.staff.monteur?0:1)){ideas(cur());const x=pick(cur().id);mtAdd({i:1,t:x.t,s:x.s})}
       if(${p.photos}&&${t % 40}===0&&open_('en')&&S.film){S.film--;gain('en',picGain(1.8))}
       if(open_('ba')&&${t % p.live}===0)earn(livePool()*${p.dons}+rel('modo'));
-      while(GOALS[S.goal]&&S.goal<30&&(GOALS[S.goal][1]()>=1||/Réponds|Tourne|vidéo|photos|live|livre|Donne|image|Irrép|restaurant/.test(GOALS[S.goal][0]))){earn(GOALS[S.goal][2]);S.goal++}
+      while(GOALS[S.goal]&&S.goal<30&&(GOALS[S.goal][1]()>=1||/Réponds|Tourne|vidéo|photos|live|livre|Donne|image|Irrép|restaurant/.test(GOALS[S.goal][0])))S.goal++
       S.plq=PLQ.filter(p=>S.peak>=p[0]).length;S.collab=null;S.msgs=[]}`);
     const rang = j('tier()');
     if (j('S.peak') > 150) {

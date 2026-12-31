@@ -1,15 +1,41 @@
-/* la barre du haut, sur tous les écrans. --haut descend tout le reste d'autant */
-.phone.hud{--haut:calc(var(--sur) + 76px);--sur:calc(6px + env(safe-area-inset-top))}
-@media(min-width:601px){.phone.hud{--sur:16px}}
-#hud{position:absolute;inset:0 0 auto;z-index:71;display:grid;gap:5px;padding:var(--sur) 10px 7px;background:#17181b;color:#fff}#hud[hidden]{display:none}
-#hud>div{display:grid;grid-template-columns:1fr 1fr .72fr;gap:6px}
-#hud button{min-width:0;display:flex;align-items:center;color:#fff}
-#hud>div button{gap:6px;height:32px;justify-content:center}#hud svg{flex:none;width:19px;height:19px}#hud>div b{font:800 18px/1 Rubik,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-#hud .hab svg{color:#7fc4ff}#hud .har svg{color:#5fe39a}#hud .hka svg{color:#ffd23e}
-#hud .huo{position:relative;height:28px;border-radius:14px;overflow:hidden;background:#3a3d45;padding:0 12px;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}
-#hud .huo i{position:absolute;inset:0 auto 0 0;background:#14703f;transition:width .3s}#hud .huo :is(span,b){position:relative;white-space:nowrap}#hud .huo span{overflow:hidden;text-overflow:ellipsis}
-#hud.ok .huo{color:#17181b}#hud.ok .huo i{background:#ffd23e}#hud.ok .huo{animation:hudok 1.2s ease-in-out infinite}@keyframes hudok{50%{box-shadow:0 0 0 3px #ffd23e80}}
+/* la capsule du haut : l'objectif en cours, sur tous les écrans. --haut descend tout le reste d'autant */
+.phone.hud{--sur:calc(8px + env(safe-area-inset-top));--haut:calc(var(--sur) + 68px)}
+@media(min-width:601px){.phone.hud{--sur:14px}}
+.phone.hud .home{padding-top:calc(var(--haut) + 4px)}
 .phone.hud .sheet{max-height:calc(100% - var(--haut))}
-.wids:not(:has(.wid+.wid)) .wid{grid-column:1/-1}
-@media(prefers-reduced-motion:reduce){#hud.ok .huo{animation:none}}
-.phone.hud .home{padding-top:calc(var(--haut) + 6px)}
+#hud{position:absolute;inset:var(--sur) 8px auto;z-index:71;color:#17181b;pointer-events:none;--e:cubic-bezier(.3,1.25,.45,1);--v:#12924a}#hud[hidden]{display:none}
+#hud .ob{pointer-events:auto;position:relative;isolation:isolate;transform:translateZ(0);width:min(336px,100%);height:60px;margin:0 auto;padding:0 7px 0 8px;border-radius:30px;overflow:hidden;background:#fff;color:inherit;text-align:left;box-shadow:0 0 0 1px #17181b17,0 5px 18px #0000003d;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;transition:color .2s .1s}
+#hud .ob>*{position:relative}
+/* réussi : un disque bleu grandit depuis le bout droit, puis y retourne. Un vrai disque, pas une découpe : sinon un trait reste au bord */
+#hud .bl{position:absolute;z-index:-1;right:-280px;top:50%;width:620px;height:620px;margin-top:-310px;border-radius:50%;background:#1f6ae0;transform:scale(0);opacity:0;will-change:transform;transition:transform .42s cubic-bezier(.35,0,.3,1),opacity .05s .37s}
+#hud.ok .bl{transform:scale(1);opacity:1;transition:transform .42s cubic-bezier(.35,0,.3,1),opacity 0s}
+#hud.ok .ob,#hud.ok small{color:#fff}
+/* qui, et quoi */
+#hud .qo{height:60px}#hud .qo>span{position:absolute;inset:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+#hud .ob b,#hud small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hud .ob b{font-size:17px;line-height:1.2;font-weight:800}#hud small{font-size:14px;line-height:1.3;font-weight:600;color:#5a5e68;transition:color .25s}
+#hud .te{display:flex}#hud .av{width:44px;height:44px;border-radius:50%;overflow:hidden;background:#fff}#hud .av>:is(svg,img){width:100%;height:100%;display:block;border-radius:50%}
+#hud .gr .av{width:42px;height:42px;border:2px solid #fff;margin:0 0 0 -2px}#hud .gr .av+.av{margin-left:-21px}#hud .gr+span b{font-size:16px}
+#hud .pl{display:grid;place-items:center;background:#e4e7ec;color:#17181b;font:800 15px Rubik,sans-serif}
+/* les projets Bankrupt : pas de tête, mais une frise grise. Un rond par étape, et le trait continue tant qu'il en reste */
+#hud .qo>.fr{grid-template-columns:10px minmax(0,1fr);gap:13px;padding-left:13px}
+#hud .fz{position:relative;height:60px}#hud .fz::before{content:"";position:absolute;left:4px;width:2px;top:-14px;bottom:-14px;background:#cfd3db}#hud .fz.deb::before{top:30px}#hud .fz.fin::before{bottom:30px}
+#hud .fz::after{content:"";position:absolute;left:0;top:25px;width:10px;height:10px;border-radius:50%;background:#8b909b;box-shadow:0 0 0 3px #fff}#hud.ok .fz{opacity:0;transition:opacity .15s}
+/* l'ancienne quête sort par le haut, la nouvelle arrive par le bas. Mêmes personnes : seul le texte défile */
+#hud .part>*{animation:hpart .28s cubic-bezier(.5,0,.9,.5) both}#hud .vient>*{animation:hvient .5s var(--e) .14s both}#hud .part>*+*{animation-delay:.04s}#hud .vient>*+*{animation-delay:.2s}
+#hud .fixe>.te{animation:none}#hud .fixe.part>.te{visibility:hidden}
+/* étape suivante d'un projet : le texte et la frise avancent ensemble, d'une hauteur de capsule */
+#hud .fixe.fr.part>*{animation:hmonteA .55s cubic-bezier(.45,.05,.2,1) both}#hud .fixe.fr.vient>*{animation:hmonteB .55s cubic-bezier(.45,.05,.2,1) both}
+@keyframes hpart{to{transform:translateY(-46px) scale(.85);opacity:0}}@keyframes hvient{from{transform:translateY(50px) scale(.85);opacity:0}}@keyframes hmonteA{to{transform:translateY(-60px)}}@keyframes hmonteB{from{transform:translateY(60px)}}
+/* le bout droit : toujours le même objet. an = anneau · ja = jauge d'argent · ca = case · bo = bouton */
+#hud .dr{height:46px;width:46px;border-radius:23px;margin-left:auto;overflow:hidden;transition:width .4s var(--e),background .25s,color .25s}
+#hud .dr>*{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .2s,transform .35s var(--e)}
+#hud .t-an>.an,#hud .t-ja>.ja,#hud .t-ca>.ca,#hud .t-bo>.bo{opacity:1;transform:none}
+#hud .an svg{width:46px;height:46px}#hud circle{fill:none;stroke-width:4;stroke:#e0e3e9;transition:stroke .25s,stroke-dasharray .5s}#hud .v{stroke:var(--v);stroke-linecap:round;stroke-dasharray:var(--p,0) 200}#hud .s{stroke-linecap:round}#hud .s.f{stroke:var(--v)}
+#hud .an i{position:absolute;font:800 13px Rubik,sans-serif;letter-spacing:-.02em}#hud .an i.pt{font-size:11.500px}
+#hud .dr.t-ja{width:50px;height:50px;overflow:visible}#hud .ja{font:800 12.500px/1 Rubik,sans-serif}#hud .ja svg.g{position:absolute;inset:0;width:50px;height:50px}#hud .ja circle{stroke-linecap:round;stroke-dasharray:66.7 200}#hud .ja .v{stroke-dasharray:calc(var(--p,0)*.667) 200}
+#hud .eu{position:absolute;left:15px;top:12px;color:var(--v)}#hud .eu svg{width:20px;height:20px;display:block}#hud .ja i{position:absolute;bottom:1px;left:-10px;right:-10px;text-align:center;font-style:normal;white-space:nowrap}
+#hud .ca u{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:3px solid #858a95;transition:.25s var(--e)}#hud .ca svg{width:26px;height:26px}#hud .ca path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .3s .1s}
+#hud .coche u{background:var(--v);border-color:var(--v);transform:scale(1.1)}#hud .coche path{stroke-dashoffset:0}
+#hud .dr.t-bo{width:var(--w,94px);background:#17181b;color:#fff}#hud .bo{font:800 16px Figtree,sans-serif;white-space:nowrap}
+#hud.pt .ob b{font-size:15.500px}#hud.pt .fr b{font-size:14.500px}#hud.pt .dr.t-bo{width:min(86px,var(--w,94px))}#hud.pt .bo{font-size:15px}
+@media(prefers-reduced-motion:reduce){#hud *{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}

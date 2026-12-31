@@ -1,17 +1,77 @@
-/* ---------- la barre du haut ---------- abonnés, argent, karma, et l'objectif en cours. Elle reste sur tous les écrans, dès qu'on a un compte.
-   Tout se lit ici : les applis ne répètent ni l'argent ni l'objectif */
-/* les objectifs en quelques mots, dans le même ordre que GOALS */
-const GCOURT=["Post 15 videos","Hire Enzo","Reply to a message","Train Enzo","Get a new phone","Get paid on Goldfish","Get SkipAd","Release a video","3 videos of the same kind","Get Envy","Take 8 photos","Leave the bedroom","10,000 followers","Film with someone","Get Basement","Go live","Publish your book","Get paid on Basement","Your channel’s image","Silver plaque","A team of 20","Reach 75 karma","The brick apartment","Gold plaque","Open a restaurant",'',"Film with 6 creators","The studio loft","Diamond plaque","Launch your brand","Pass Chill Bro","Ruby plaque","The esports team","Pass Juicer","Move into your tower","Beat the egg"];
+/* ---------- la capsule du haut ---------- l'objectif en cours : qui le donne, quoi faire, et à droite l'avancée.
+   Le bout droit change de forme. f : p anneau en% · x anneau avec un compte · e anneau en étapes · t temps restant · j jauge d'argent · c case · b bouton
+   Une quête : k (étape), g (la quête entière), w (les têtes), t et s (les deux lignes), v sur n, l (texte du bouton), a (où aller), lg (place dans la frise) */
+const H={k:'',o:null,blue:0};
+const hab=(t,v,n,a='gf')=>({f:'p',t,s:fmt(Math.min(v,n))+" of "+fmt(n)+" followers",v,n,a}),
+ hnb=(t,v,n,s,a)=>({f:n===1?'c':n>6?'x':'e',t,s,v:Math.min(n,Math.floor(v)),n,a}),
+ hun=(t,s,a,l)=>({f:l?'b':'c',t,s,a,l,v:0,n:1}),
+ hach=(t,p,l,a)=>({f:S.cash>=p?'b':'j',t,s:"Price: "+eur(p),v:Math.max(0,S.cash),n:p,l,a}),
+ hpay=p=>monOk(p)?hun("Get paid","On "+P[p].n,p,"Activate"):hab("Get paid",S.f[p],monS(p),p),
+ hlog=(i,t)=>S.home+1>=i?hach(t,HOME[i][2],"Take a look",'ev'):hnb(t,S.home,i,"One home at a time",'ev');
+/* un projet pas encore commencé, ou qui attend quelque chose */
+const HPJ=["Write a book","Open a restaurant","Launch your brand","Build your team"],HPF=["Your book","Your restaurant","Your brand","Your team"];
+function hpj(){const i=S.pj.i,x=pjs();if(!pjc())return null;if(x?.w)return{...hpS(),f:'t',v:x.w*S.pj.w-(S.pj.e-now())/1e3,n:x.w*S.pj.w};
+ return pjOpen()&&on('pj')?hun(HPJ[i],"On Bankrupt",'pj',"Go"):S.peak>=pjc().at?hun(HPJ[i],"Someone will text you",'gh'):hab(HPJ[i],S.peak,pjc().at)}
+/* les étapes de chaque projet, dans l'ordre de PJ */
+const HPE=[[["Pick your book","A publisher insists"],["Find a writer","Not you, if possible"],["The book gets written","You hear a fridge"],["Pay the printer","He knows you"],["Take 4 photos","Show the cover"],["Release 2 videos","Announce the launch"],["Sign your books","900 fans, one pen"]],
+ [["Pick the concept","Your partner insists"],["Pick the chef","He can cook. Maybe"],["Pick the place","With walls"],["Pay for the works","The sign is huge"],["Release 3 videos","Announce the opening"],["Go live","Film the opening"],["The line gets longer","Looking for the salt"],["Decide fast","Three weeks later"]],
+ [["Pick a product","Three samples"],["Pick the quality","Or don’t"],["Pay the factory","A million at once"],["Release 4 videos","Act natural"],["Take 8 photos","With the product"],["The trucks leave","They’re honking"],["Out of stock","Decide fast"]],
+ [["Pick the game","For practice"],["Pick the team","They don’t sleep"],["Pick the coach","He yells loud"],["Pay for the room","Blue lights"],["Do 2 lives","Introduce the team"],["The team trains","Click click click"],["Play the final","Against Keyboard"]]];
+function hpS(){const i=S.pj.i,s=S.pj.s,x=pjs(),n=pjc().st.length-1,[t,p]=x.fin?["See the results","It’s over"]:HPE[i][s];return{k:'p'+i+'.'+s,g:'p'+i,w:[],t,s:p,a:'pj',lg:s?x.fin?'fin':'mil':'deb'}}
+function hudPj(){const x=on('pj')&&pjc()?pjs():null;if(!x||x.w)return null;const o=hpS();
+ return x.p?{...hach(o.t,pjCost(),"Pay",'pj'),...o}:x.j?{...hnb('',pjN(),x.n,'',x.j),...o,a:x.j}:{...hun('','','pj',x.fin?"View":x.m?"Play":"Choose"),...o}}
+/* les missions avec d'autres : les têtes concernées, puis une phrase par étape */
+const HQ={pix:[['clavier','papy','fourchette'],["Answer the group","Pixel war"],["Save the drawing","Pixel war"]],tub:[['titouan'],["Film the music video","Budget: €14"],["The song is climbing","Titouan plays the triangle"]],foo:[['frerot','biceps','leo'],["Find 4 players","The Soccer Match"],["Talk to the team","The Soccer Match"],["Win the match","With your feet"]],rac:[['presse'],["Release 3 videos","The Race to #1"]],
+ zev:[['zero','lola','chouquette'],["Answer the group","The Big Stream"],["Do the live","For a good cause"],["Keep your promises","You promised"]],tro:[['presse','maxi','fourchette','enzo'],["Your scooter","Choose it well"],["Answer the group","Rule: stay polite"],["Fall 40 times","On camera"],["Answer Pif","One tip is false",'pif'],["Get carried","John Biceps trains you",'biceps'],["Pass the trials","With a basket"],["Win the race",'60 000 places'],["Read your message","It’s the CEO"]],
+ mam:[['maman','enzo','mamie'],["Film the party","40 videos on Goldfish"],["Answer the group","Grandma is trending"]],cha:[['voisine','gardien'],["Find the cat","A video to film"],["Read the message","He was spotted"],["Answer fast","He likes the sausage"]],clb:[['papy','piscine','chouquette'],["Help your friends","2 videos on SkipAd"],["Answer the group","They’re crying of joy"]],mai:[['lola','clavier','maxi'],["Show the house","2 photos on Envy"],["Answer the group","The dishes, again"],["Film together","2 videos on SkipAd"],["Answer the group","Who finished the milk?"]]};
+function hudQ(){const q=S.q,x=qs();if(!x||!HQ[q.k])return null;if(x.fin)return H.o?.g==='q'+q.k?{...H.o,wait:1}:null;
+ const h=HQ[q.k],[t,s,w]=h[q.s+1]||[QST[q.k].n,''],b={k:'q'+q.k+q.s,g:'q'+q.k,w:w?[w]:q.k==='rac'&&q.c===7?['biceps']:h[0],t,s,a:qApp()},l=R.live;
+ if(x.live&&l?.sp===x.live)return x.live==='pix'||x.live==='zev'?{...b,f:'p',v:W.purse(),n:100}:{...b,f:'t',v:(x.live==='race'?70:65)-(l.e-now())/1e3,n:x.live==='race'?70:65};
+ if(x.j)return{...hnb('',qN(),x.n,'',x.j),...b,...(q.e?{s:"Left: "+dur(Math.max(0,(q.e-now())/1e3))}:{})};
+ if(x.w)return{...b,f:'t',v:x.w-(q.e-now())/1e3,n:x.w};
+ if(x.prom)return{...hnb('',(q.pr||[]).filter(z=>z===2).length,(q.pr||[1]).length,'',''),...b};
+ if(x.vid&&S.shoot?.k==='q')return{...b,s:"Shoot in progress",f:'c',v:0,n:1};
+ return{...hun('','','',x.shop?"Choose":x.vid?"Shoot":x.live?"Start":x.team?"Choose":0),...b}}
 /* pendant le début guidé, l'objectif suit l'étape. fil : le lien est dans la conversation d'Enzo */
-const hudG=()=>{const s=S.gd,f=fans(),x=(n,p,a)=>({n,p:Math.min(1,p),a});
- return s===1?x("Your first 100 followers",f/GFANS,'gf'):s<4?x("Get paid",f/monS('gf'),'gf'):s<7?x("A real phone",S.cash/GEAR.phone.c[0],on('ho')?'ho':'fil'):s===7?x("Hire Enzo",S.cash/15,on('hu')?'hu':'fil'):s===8?on('sa')?x("Your first video",S.mt.length?1-S.mt[0].r/FORM[S.mt[0].i][1]:0,'sa'):x("Your SkipAd channel",f/GSKIP,f<GSKIP?'gf':'fil'):x("A camera",S.cash/GEAR.cam.c[0],'ho')};
-/* n : le texte · p : l'avancée, de 0 à 1 · a : où aller · ok : réussi, à encaisser */
-function hudO(){if(gdDeb())return hudG();const g=goalVu();if(!g)return{n:"World no. 1. Even the egg follows you",p:1,a:''};
- return g[4]?{n:g[5].length>1?g[5].length+" goals completed":GCOURT[g[5][0]],p:1,ok:g[2]}:{n:GCOURT[S.goal],p:Math.min(1,g[1]),a:g[3]}}
-T.hun=()=>hudO().n;T.hup=()=>{const o=hudO();return o.ok?"Collect "+eur(o.ok):Math.floor(o.p*100)+'%'};W.hup=()=>hudO().p*100;T.huk=()=>String(Math.round(S.karma));
-$('hud').innerHTML=`<div>${[['ab','fans','n',"Followers"],['ar','cash','a',"Money"],['ka','huk','k','Karma']].map(([i,v,a,n])=>`<button class="h${i}" data-a="hud:${a}" aria-label="${n}">${pic(i)}<b data-t="${v}"></b></button>`).join('')}</div><button class="huo" data-a="hud:o"><i data-w="hup"></i><span data-t="hun"></span><b data-t="hup"></b></button>`;
-function hudMaj(){const v=!!S.name;$('hud').hidden=!v;phone.classList.toggle('hud',v);if(v)$('hud').classList.toggle('ok',!gdDeb()&&!!goalVu()?.[4])}
-/* la barre se lit partout, mais elle ne coupe jamais un live, une fenêtre ou une scène */
-const hudLibre=()=>!R.live&&!R.gl&&!R.pan&&!$('modal').innerHTML&&!['lock','perso','setup'].includes(R.app);
-Object.assign(A,{hud(k){if(!hudLibre())return;if(k==='n'||k==='a')return A.wid(k);if(k==='k')return on('ra')?A.open('ra'):beep(500,.05);
- const o=hudO();if(o.ok)return A.claim();if(!o.a)return;beep(620,.05);o.a==='fil'?A.fil('Enzo'):A.to(o.a)}});
+function hudG(){const s=S.gd,f=fans(),o=(g,x)=>({k:'d'+g,g:'d'+g,w:['enzo'],...x}),fil=k=>on(k)?k:'fil';
+ return s===1?o(1,hab("Your first 100",f,GFANS)):s===2?o(2,hun("Check your stats","Enzo texted you",fil('va'))):s===3?o(3,hpay('gf')):s<7?o(4,hach("A real phone",GEAR.phone.c[0],"Buy",fil('ho'))):s===7?o(7,hach("Hire Enzo",15,"Hire",fil('hu'))):
+  s===8?on('sa')||f>=GSKIP&&S.seen.gmam?o(9,S.mt.length?{f:'p',t:"Your first video",s:"Editing",v:FORM[S.mt[0].i][1]-S.mt[0].r,n:FORM[S.mt[0].i][1],a:'sa'}:hun("Your first video","On SkipAd",fil('sa'))):o(8,hab(S.seen.gmam?"Your SkipAd channel":"4,000 followers",f,GSKIP)):o(10,{...hach("A camera",GEAR.cam.c[0],"Buy",'ho'),a:'cam'})}
+/* les objectifs de la partie, dans le même ordre que GOALS */
+const HG=[()=>hnb("Post 15 videos",S.taps,15,"On Goldfish",'gf'),()=>hach("Hire Enzo",price('cousin',1),"Hire",'hu'),()=>hun("Reply to someone","On Ghosted",'gh'),()=>hun("Train Enzo","He only has one face",'hu',CAN.train('cousin')?"Train":0),()=>hach("A real phone",GEAR.phone.c[0],"Buy",'ho'),
+ ()=>hpay('gf'),()=>hab("Your SkipAd channel",S.peak,1000),()=>hun("Release a video","On SkipAd",'sa'),()=>({f:'p',t:"Find your style",s:"3 videos of the same kind",v:GOALS[8][1](),n:1,a:'sa'}),()=>hab("Install Envy",S.peak,5e3),()=>hnb("Take 8 photos",S.pics,8,"On Envy",'en'),()=>hlog(1,"Leave the bedroom"),
+ ()=>hab("10,000 followers",S.peak,1e4),()=>S.collab?{f:'t',t:"Film with someone",s:"Shoot in progress",v:COLT-mtR(S.collab.r),n:COLT,a:'ghc'}:hun("Film with someone","With a creator",'ghc'),()=>hab("Install Basement",S.peak,3e4),()=>hun("Go live","On Basement",'ba'),()=>hpj(),()=>hpay('ba'),
+ ()=>S.peak>=5e4?hun("Your channel’s image","On SkipAd",'sa'):hab("Your channel’s image",S.peak,5e4),()=>hab("The silver plaque",S.peak,1e5),()=>hnb("A team of 20",staffN(),20,"On Humbled",'hu'),()=>hnb("75 karma",S.karma,75,"Become spotless",'ra'),()=>hlog(2,"The brick apartment"),()=>hab("The gold plaque",S.peak,1e6),()=>hpj(),()=>null,
+ ()=>hnb("Film with 6 stars",Object.keys(S.rel).length,6,"6 different creators",'ghc'),()=>hlog(3,"The studio loft"),()=>hab("The diamond plaque",S.peak,1e7),()=>hpj(),()=>hab("Pass "+CR[10].n,fans(),CR[10].f),()=>hab("The ruby plaque",S.peak,1e8),()=>hpj(),()=>hab("Pass "+CR[11].n,fans(),CR[11].f),()=>hlog(5,"Your tower"),()=>hab("Dethrone the egg",fans(),CR[12].f)];
+/* une seule quête à la fois : d'abord ce qui presse, puis la mission, puis le projet, puis l'objectif. Un projet qui attend laisse sa place */
+function hudO(){if(gdDeb())return hudG();
+ if(S.defi)return{k:'defi',g:'defi',w:['billet'],t:"Zero Goldfish",s:"Don’t even touch it",f:'t',v:0,n:Math.max(1,(S.defi.e-now())/1e3),a:''};
+ if(on('pj')&&criEn())return{k:'cri',g:'cri',w:[],...hun(criNom(),"Things are heating up",'pj',"Fix it")};
+ const o=hudQ()||hudPj();if(o)return o;const i=S.goal,x=HG[i]?.();
+ return x?{k:'g'+i,g:'g'+i,w:x.k?[]:[enzLa()&&!enzPas()?'enzo':'maman'],...x,...(x.k?{k:'g'+i,g:'g'+i}:{})}:{k:'fin',g:'fin',w:['oeuf'],t:'N° 1 mondial',s:"Even the egg follows you",f:'c',v:1,n:1,a:''}}
+/* la quête affichée est-elle réussie ? Une mission abandonnée ou un restaurant fermé s'en vont sans bleu */
+function hudFini(){const o=H.o,g=o?.g||'';if(!o||o.k==='fin')return 0;if(g==='defi'||g==='cri')return 0;if(g==='d8')return S.gd>8||S.gd===8&&hudG().g!==g;if(g[0]==='d')return S.gd>{1:1,2:2,3:3,4:6,7:7,9:8,10:9}[g.slice(1)];
+ if(g[0]==='g')return GOALS[+g.slice(1)][1]()>=1;if(g[0]==='q')return!S.q&&S.qd[g.slice(1)]===1;if(g[0]==='p')return S.pj.i>+g.slice(1)&&(g!=='p1'||!!rsOuvre());return 0}
+const hArc=n=>{const C=125.66,l=n>1?C/n-8:C;return mk(n,i=>`<circle class="s" cx="23" cy="23" r="20" stroke-dasharray="${l.toFixed(1)} 200" transform="rotate(${(-90+360/n*(i+.5)-l/C*180).toFixed(1)} 23 23)"/>`)},HAN='<circle cx="23" cy="23" r="20"/><circle class="v" cx="23" cy="23" r="20" pathLength="100" transform="rotate(-90 23 23)"/>';
+$('hud').innerHTML=`<button class="ob" data-a="hud"><i class="bl"></i><span class="qo" id="huq"></span><span class="dr" id="hud1"><span class="an"><svg viewBox="0 0 46 46" id="hua"></svg><i id="hu1"></i></span><span class="ja"><svg class="g" viewBox="0 0 50 50"><circle cx="25" cy="25" r="21" pathLength="100" transform="rotate(150 25 25)"/><circle class="v" cx="25" cy="25" r="21" pathLength="100" transform="rotate(150 25 25)"/></svg><span class="eu">${pic('ar')}</span><i id="hu2"></i></span><span class="ca"><u><svg viewBox="0 0 26 26"><path d="M6 14l5 5 9-11"/></svg></u></span><span class="bo" id="hu3"></span></span></button>`;
+/* une grosse somme s'écrit court : 12 k €, 934 k € */
+const hSou=v=>v>=1e4&&v<1e6?Math.floor(v/1e3)+' k €':eur(v);
+/* le bout droit et le texte, à jour. z : l'avancée à montrer (0 au départ, pour que l'anneau se remplisse) */
+function hudVal(o,z){const d=$('hud1'),p=Math.max(0,Math.min(1,(z?0:o.v)/o.n||0)),q=$('huq').lastChild;if(!q)return;txt(q.querySelector('b'),o.t);txt(q.querySelector('small'),H.blue>1?"Done!":o.s);if(H.blue>1){d.className='dr';return}
+ d.style.setProperty('--p',(p*100).toFixed(1));const F={p:'an',x:'an',e:'an',t:'an',j:'ja',c:'ca',b:'bo'}[o.f];const c='dr t-'+F+(o.f==='c'&&o.v>=o.n?' coche':'');if(d.className!==c)d.className=c;
+ if(F==='an'){const m=o.f==='e'?'e'+o.n:'r',a=$('hua');if(a._m!==m){a._m=m;a.innerHTML=o.f==='e'?hArc(o.n):HAN}const v=z?0:o.v;if(o.f==='e')[...a.children].forEach((e,i)=>e.classList.toggle('f',i<v));const s=o.f==='p'?Math.floor(p*100)+'%':o.f==='t'?mss(Math.max(0,o.n-o.v)):v+'/'+o.n;txt($('hu1'),s);$('hu1').className=s.length>4?'pt':''}
+ if(F==='ja')txt($('hu2'),hSou(z?0:o.v));if(F==='bo'){txt($('hu3'),o.l);d.style.setProperty('--w',Math.max(76,o.l.length*9.5+34)+'px')}}
+/* une nouvelle quête prend la place de l'ancienne */
+function hudVa(o,net){const b=$('huq'),vx=b.lastChild,n=document.createElement('span'),pt=phone.clientWidth<372,W_=o.w,m=pt?2:3,K=W_.join(),fixe=!net&&vx?.dataset.k===K&&(!!o.lg===!!H.o?.lg)&&(!o.lg||o.g===H.o.g);
+ $('hud').classList.toggle('pt',pt);n.dataset.k=K;const t=W_.length>m?[...W_.slice(0,m-1).map(k=>`<span class="av">${visage(k,1)}</span>`),`<span class="av pl">+${W_.length-m+1}</span>`]:W_.map(k=>`<span class="av">${visage(k,1)}</span>`);
+ n.innerHTML=(o.lg?`<i class="fz ${o.lg}"></i>`:t.length?`<span class="te${t.length>1?' gr':''}">${t.join('')}</span>`:'')+'<span><b></b><small></small></span>';if(!o.lg&&!t.length)n.style.cssText='grid-template-columns:1fr;padding-left:14px';
+ for(const x of[...b.children].slice(0,-1))x.remove();const c=(fixe?' fixe':'')+(o.lg?' fr':'');
+ if(vx&&!net){vx.className='part'+(fixe?' fixe':'')+(H.o?.lg?' fr':'');n.className='vient'+c;setTimeout(()=>vx.remove(),570)}else{vx?.remove();n.className=c}
+ b.append(n);H.k=o.k;H.o=o;R.hk=o.k;hudVal(o,!net);if(!net){H.z=1;clearTimeout(H.t);H.t=setTimeout(()=>{H.z=0;hudVal(H.o)},420)}}
+/* réussi : l'anneau se termine ou la case se coche, le bleu se répand, puis la suite arrive */
+function hudBleu(){const o=H.o;H.blue=1;H.z=0;clearTimeout(H.t);if(o.f==='b')o.f='c';o.v=o.n;if(o.g[0]==='p')o.t=HPF[+o.g[1]];if(o.g[0]==='q')o.t=QST[o.g.slice(1)].n;hudVal(o);
+ setTimeout(()=>{H.blue=2;chime();$('hud').classList.add('ok');hudVal(o)},600);setTimeout(()=>{H.blue=0;R.hk='';$('hud').classList.remove('ok');goalSuit();if(S.name)hudVa(hudO())},1950)}
+function hudMaj(){const v=!!S.name;$('hud').hidden=!v;phone.classList.toggle('hud',v);if(!v){H.k=R.hk='';H.o=null;return}if(H.blue)return;
+ if(!H.k){goalSuit();return hudVa(hudO(),1)}if(hudFini())return hudBleu();const o=hudO();if(o.wait)return;if(o.k!==H.k)return hudVa(o);H.o=o;if(!H.z)hudVal(o)}
+/* on la voit partout, mais elle ne coupe jamais un live, une fenêtre ou une scène */
+const hudLibre=()=>!H.blue&&!R.live&&!R.gl&&!R.pan&&!$('modal').innerHTML&&!['lock','perso','setup'].includes(R.app);
+Object.assign(A,{hud(){const o=H.o;if(!o?.a||!hudLibre())return;beep(620,.05);if(o.a==='fil')return A.fil('Enzo');if(o.a==='cam')return gAch('cam')();A.to(o.a)}});

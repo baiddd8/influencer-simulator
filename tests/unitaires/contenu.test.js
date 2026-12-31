@@ -19,6 +19,6 @@ test('chaque projet a au moins un choix et une fin', () => {
   assert.deepEqual([...jeu('PJ.filter(p=>!p.st.some(e=>e.o)||!p.st.at(-1).fin||!p.end).map(p=>p.k)')], []);
 });
 
-test('chaque objectif a un texte et une récompense', () => {
-  assert.equal(jeu("GOALS.every(g=>g[0]&&g[2]>0)"), true);
+test('chaque objectif a un texte et une avancée', () => {
+  assert.equal(jeu("GOALS.every(g=>g[0]&&typeof g[1]()==='number')"), true);
 });

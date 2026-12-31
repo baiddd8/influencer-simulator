@@ -2,17 +2,27 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const { chargerJeu } = require('../charger');
 
-test('un objectif oublié ne bloque plus les suivants, et ils s’encaissent ensemble', () => {
+test('un objectif déjà réussi est passé en silence, sans argent, et celui qu’on voit attend d’être fêté', () => {
   const jeu = chargerJeu();
-  jeu("S=DEF();S.name='t';S.taps=20;S.answered=1;S.gear.phone=1;show=notify=()=>{}");
-  assert.equal(jeu('goalOk().join()'), '0,2,4', 'recruter et former Enzo manquent');
-  const avant = jeu('S.cash'), prix = jeu('GOALS[0][2]+GOALS[2][2]+GOALS[4][2]');
-  jeu('pay()');
-  assert.equal(jeu('S.cash') - avant, prix);
-  assert.equal(jeu('S.goal'), 1);
-  assert.equal(jeu('goalOk().length'), 0);
-  jeu('S.staff.cousin=1;pay()');
-  assert.equal(jeu('S.goal'), 3, 'le n° 2 était déjà payé');
+  jeu("S=DEF();S.name='t';S.taps=20;S.gear.phone=1;R.hk='';show=notify=()=>{}");
+  const avant = jeu('S.cash');
+  jeu('goalSuit()'); assert.equal(jeu('S.goal'), 1, 'les 15 vidéos sont faites, il faut embaucher Enzo');
+  jeu("R.hk='g1';S.staff.cousin=1;goalSuit()"); assert.equal(jeu('S.goal'), 1, 'la capsule le fête d’abord');
+  jeu("R.hk='';S.answered=1;S.tr.cousin=1;goalSuit()"); assert.equal(jeu('S.goal'), 5);
+  assert.equal(jeu('S.cash'), avant, 'les objectifs ne donnent plus d’argent');
+});
+
+test('la capsule du haut sait quoi montrer pour chaque objectif, mission et étape de projet', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.gd=0;S.staff.cousin=1;S.peak=S.f.gf=9e7;S.cash=5e3;show=notify=sheet=push=()=>{}");
+  assert.equal(jeu('HG.length'), jeu('GOALS.length'));
+  assert.equal(jeu('QST&&Object.keys(QST).every(k=>HQ[k]&&HQ[k].length===QST[k].st.length)'), true, 'une phrase par étape de mission');
+  assert.equal(jeu('PJ.every((p,i)=>HPE[i].length===p.st.length-1)'), true, 'une phrase par étape de projet');
+  const bon = o => { assert.ok(o.t && o.s != null && 'pxetjcb'.includes(o.f), JSON.stringify(o)); assert.ok(o.f !== 'b' || o.l, 'bouton vide : ' + o.t); assert.ok(o.f === 'b' || o.n > 0, 'rien à compter : ' + o.t); };
+  for (let i = 0; i < jeu('GOALS.length'); i++) { jeu(`S.goal=${i}`); if (i !== 25) bon(JSON.parse(jeu('JSON.stringify(hudO())'))); }
+  for (const [i, n] of jeu('PJ.map((p,i)=>[i,p.st.length])')) for (let s = 0; s < n; s++) { jeu(`S.pj.i=${i};S.pj.s=${s};pjInit();S.goal=20`); const o = JSON.parse(jeu('JSON.stringify(hudO())')); bon(o); assert.equal(o.w.length === 0, !jeu('!!pjs().w'), 'un projet n’a pas de tête'); }
+  jeu('S.pj.s=-1');
+  for (const k of jeu('Object.keys(QST)')) for (let s = 0; s < jeu(`QST.${k}.st.length-1`); s++) { jeu(`S.q={k:'${k}',s:${s},n0:0,e:now()+9e4}`); const o = JSON.parse(jeu('JSON.stringify(hudO())')); bon(o); assert.ok(o.w.length, k); }
 });
 
 test('une ancienne partie garde ses applis, et n’a pas de guide', () => {

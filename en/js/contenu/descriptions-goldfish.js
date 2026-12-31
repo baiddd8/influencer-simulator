@@ -201,48 +201,43 @@ const CHBAD=["is this the scandal guy?","i’m staying, but i’m pouting","he l
 const NM=['xX_Tartine_Xx',"BigRandy67",'lune.sombre',"MeatloafKing",'Kev1n','mamie_ultra','noob2laRoute','DrPamplemousse'];
 const NC=['#ffd23e','#7fe9ff','#ff8fb0','#a5e88f','#ff9d5c'];
 const GOALS=[
- ["Post 15 videos on Goldfish",()=>S.taps/15,15],
- ["Recruit your little cousin on Humbled",()=>S.staff.cousin||0,10],
- ["Answer your first message on Ghosted",()=>S.answered,15],
- ["Train your little cousin on Humbled",()=>S.tr.cousin||0,15],
- ["Buy a new phone on Hoarder",()=>S.gear.phone,25],
- ["Turn on Goldfish monetization: 500 followers",()=>mon('gf')?1:Math.min(.95,S.f.gf/MON.gf),25],
- ["Install SkipAd by gaining followers",()=>S.peak/1000,30],
- ["Release your first video on SkipAd",()=>S.vids,30],
- ["Give your channel a style: shoot the same genre 3 times",()=>cat(S.ch[0])?1:Math.min(.95,lean(S.ch[0]).p*lean(S.ch[0]).t/2.4),70],
- ["Install Envy by gaining followers",()=>S.peak/5e3,120],
- ["Take 8 photos on Envy",()=>S.pics/8,120],
- ["Move out of your room at Mom’s",()=>S.home,250],
- ["Reach 10,000 followers to invite creators",()=>S.peak/1e4,200],
- ["Shoot a video with a creator",()=>S.colls,200],
- ["Install Basement by gaining followers",()=>S.peak/3e4,600],
- ["Do your first live on Basement",()=>S.lives,500],
- ["Publish your book with Bankrupt",()=>S.pj.i>0?1:S.pj.i<0?0:Math.max(0,S.pj.s)/PJ[0].st.length,900,'pj'],
- ["Turn on Basement monetization: 200 followers",()=>mon('ba')?1:Math.min(.95,S.f.ba/MON.ba),500],
- ["Create your channel’s image on SkipAd",()=>S.ch[0].br?1:S.peak/5e4*.9,600],
- ["Get the silver plaque: 100,000 followers",()=>S.peak/1e5,1500],
- ["Have 20 people on your team",()=>staffN()/20,2500],
- ["Become “Spotless” (karma 75)",()=>S.karma/75,4000],
- ["Move into the brick apartment",()=>S.home/2,6000],
- ["Get the gold plaque: 1 million followers",()=>S.peak/1e6,15000],
- ["Open a restaurant with Bankrupt",()=>S.pj.i>1?1:S.pj.i<1?0:Math.max(0,S.pj.s)/PJ[1].st.length,20000,'pj'],
- ["(old goal, kept so runs don’t shift)",()=>0,1],
- ["Shoot with 6 different creators",()=>Object.keys(S.rel).length/6,25000],
- ["Move into the loft studio",()=>S.home/3,60000],
- ["Diamond plaque: 10 million followers",()=>S.peak/1e7,120000],
- ["Launch your brand with Bankrupt",()=>S.pj.i>2?1:S.pj.i<2?0:Math.max(0,S.pj.s)/PJ[2].st.length,300000,'pj'],
- ["Pass Chill Bro",()=>fans()/CR[10].f,300000],
- ["Ruby plaque: 100 million followers",()=>S.peak/1e8,600000],
- ["Build your esports team with Bankrupt",()=>S.pj.i>3?1:S.pj.i<3?0:Math.max(0,S.pj.s)/PJ[3].st.length,2500000.0,'pj'],
- ["Pass Juicer",()=>fans()/CR[11].f,1.2e6],
- ["Move into your tower",()=>S.home/5,3e6],
- ["Dethrone An Egg and become no. 1 in the world",()=>fans()/CR[12].f,2e7]];
+ ["Post 15 videos on Goldfish",()=>S.taps/15],
+ ["Recruit your little cousin on Humbled",()=>S.staff.cousin||0],
+ ["Answer your first message on Ghosted",()=>S.answered],
+ ["Train your little cousin on Humbled",()=>S.tr.cousin||0],
+ ["Buy a new phone on Hoarder",()=>S.gear.phone],
+ ["Turn on Goldfish monetization: 500 followers",()=>mon('gf')?1:Math.min(.95,S.f.gf/MON.gf)],
+ ["Install SkipAd by gaining followers",()=>S.peak/1000],
+ ["Release your first video on SkipAd",()=>S.vids],
+ ["Give your channel a style: shoot the same genre 3 times",()=>cat(S.ch[0])?1:Math.min(.95,lean(S.ch[0]).p*lean(S.ch[0]).t/2.4)],
+ ["Install Envy by gaining followers",()=>S.peak/5e3],
+ ["Take 8 photos on Envy",()=>S.pics/8],
+ ["Move out of your room at Mom’s",()=>S.home],
+ ["Reach 10,000 followers to invite creators",()=>S.peak/1e4],
+ ["Shoot a video with a creator",()=>S.colls],
+ ["Install Basement by gaining followers",()=>S.peak/3e4],
+ ["Do your first live on Basement",()=>S.lives],
+ ["Publish your book with Bankrupt",()=>S.pj.i>0?1:S.pj.i<0?0:Math.max(0,S.pj.s)/PJ[0].st.length,'pj'],
+ ["Turn on Basement monetization: 200 followers",()=>mon('ba')?1:Math.min(.95,S.f.ba/MON.ba)],
+ ["Create your channel’s image on SkipAd",()=>S.ch[0].br?1:S.peak/5e4*.9],
+ ["Get the silver plaque: 100,000 followers",()=>S.peak/1e5],
+ ["Have 20 people on your team",()=>staffN()/20],
+ ["Become “Spotless” (karma 75)",()=>S.karma/75],
+ ["Move into the brick apartment",()=>S.home/2],
+ ["Get the gold plaque: 1 million followers",()=>S.peak/1e6],
+ ["Open a restaurant with Bankrupt",()=>S.pj.i>1?1:S.pj.i<1?0:Math.max(0,S.pj.s)/PJ[1].st.length,'pj'],
+ ["(old goal, kept so runs don’t shift)",()=>0],
+ ["Shoot with 6 different creators",()=>Object.keys(S.rel).length/6],
+ ["Move into the loft studio",()=>S.home/3],
+ ["Diamond plaque: 10 million followers",()=>S.peak/1e7],
+ ["Launch your brand with Bankrupt",()=>S.pj.i>2?1:S.pj.i<2?0:Math.max(0,S.pj.s)/PJ[2].st.length,'pj'],
+ ["Pass Chill Bro",()=>fans()/CR[10].f],
+ ["Ruby plaque: 100 million followers",()=>S.peak/1e8],
+ ["Build your esports team with Bankrupt",()=>S.pj.i>3?1:S.pj.i<3?0:Math.max(0,S.pj.s)/PJ[3].st.length,'pj'],
+ ["Pass Juicer",()=>fans()/CR[11].f],
+ ["Move into your tower",()=>S.home/5],
+ ["Dethrone An Egg and become no. 1 in the world",()=>fans()/CR[12].f]];
 /* objectifs sautés sans être montrés : ceux d'Enzo dès qu'il n'est plus là, et l'ancien objectif des sous-chaînes */
 const GSAUT=[[1,()=>enzPas()],[3,()=>enzPas()],[25,()=>1]];
-function goalSuit(){while(S.gok[S.goal]||GSAUT.some(([i,f])=>i===S.goal&&f())){delete S.gok[S.goal];S.goal++}}
-/* un objectif réussi en avance compte tout de suite, et tous ceux qui sont réussis s'encaissent ensemble : un objectif oublié ne bloque plus rien */
-const goalOk=()=>{const l=[];for(let i=S.goal;i<Math.min(GOALS.length,S.goal+10);i++)if(!S.gok[i]&&!GSAUT.some(([j,f])=>j===i&&f())&&GOALS[i][1]()>=1)l.push(i);return l};
-/* ce qu'on affiche : [texte, avancée, récompense, où aller, réussi, les objectifs à encaisser] */
-function goalVu(){if(gdDeb())return null;
- const l=goalOk();if(l.length)return[l.length>1?l.length+" goals completed":GOALS[l[0]][0],1,l.reduce((a,i)=>a+GOALS[i][2],0),'',true,l];
- const g=GOALS[S.goal];return g?[g[0],g[1](),g[2],GT[S.goal]||'gf',false]:null}
+/* un objectif déjà réussi est passé en silence, sauf celui qu'on a sous les yeux : la capsule du haut le fête d'abord */
+function goalSuit(){while(S.goal<GOALS.length&&R.hk!=='g'+S.goal&&(S.gok[S.goal]||GSAUT.some(([i,f])=>i===S.goal&&f())||GOALS[S.goal][1]()>=1)){delete S.gok[S.goal];S.goal++}}

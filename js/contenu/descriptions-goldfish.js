@@ -201,48 +201,43 @@ const CHBAD=['c’est lui le mec du scandale ?','je reste, mais je boude','il a
 const NM=['xX_Tartine_Xx','JeanMich67','lune.sombre','PatéEnCroûte','Kev1n','mamie_ultra','noob2laRoute','DrPamplemousse'];
 const NC=['#ffd23e','#7fe9ff','#ff8fb0','#a5e88f','#ff9d5c'];
 const GOALS=[
- ['Poste 15 vidéos sur Goldfish',()=>S.taps/15,15],
- ['Recrute ton petit cousin sur Humbled',()=>S.staff.cousin||0,10],
- ['Réponds à ton premier message sur Ghosted',()=>S.answered,15],
- ['Forme ton petit cousin sur Humbled',()=>S.tr.cousin||0,15],
- ['Achète un nouveau téléphone sur Hoarder',()=>S.gear.phone,25],
- ['Active la monétisation de Goldfish : 500 abonnés',()=>mon('gf')?1:Math.min(.95,S.f.gf/MON.gf),25],
- ['Installe SkipAd en gagnant des abonnés',()=>S.peak/1000,30],
- ['Sors ta première vidéo sur SkipAd',()=>S.vids,30],
- ['Donne un style à ta chaîne : tourne 3 fois le même genre',()=>cat(S.ch[0])?1:Math.min(.95,lean(S.ch[0]).p*lean(S.ch[0]).t/2.4),70],
- ['Installe Envy en gagnant des abonnés',()=>S.peak/5e3,120],
- ['Prends 8 photos sur Envy',()=>S.pics/8,120],
- ['Quitte la chambre chez maman',()=>S.home,250],
- ['Atteins 10 000 abonnés pour inviter des créateurs',()=>S.peak/1e4,200],
- ['Tourne une vidéo avec un créateur',()=>S.colls,200],
- ['Installe Basement en gagnant des abonnés',()=>S.peak/3e4,600],
- ['Fais ton premier live sur Basement',()=>S.lives,500],
- ['Publie ton livre avec Bankrupt',()=>S.pj.i>0?1:S.pj.i<0?0:Math.max(0,S.pj.s)/PJ[0].st.length,900,'pj'],
- ['Active la monétisation de Basement : 200 abonnés',()=>mon('ba')?1:Math.min(.95,S.f.ba/MON.ba),500],
- ['Crée l’image de ta chaîne sur SkipAd',()=>S.ch[0].br?1:S.peak/5e4*.9,600],
- ['Décroche la plaque d’argent : 100 000 abonnés',()=>S.peak/1e5,1500],
- ['Aie 20 personnes dans ton équipe',()=>staffN()/20,2500],
- ['Deviens « Irréprochable » (karma 75)',()=>S.karma/75,4000],
- ['Emménage dans l’appart en briques',()=>S.home/2,6000],
- ['Décroche la plaque d’or : 1 million d’abonnés',()=>S.peak/1e6,15000],
- ['Ouvre un restaurant avec Bankrupt',()=>S.pj.i>1?1:S.pj.i<1?0:Math.max(0,S.pj.s)/PJ[1].st.length,20000,'pj'],
- ['(ancien objectif, gardé pour ne pas décaler les parties)',()=>0,1],
- ['Tourne avec 6 créateurs différents',()=>Object.keys(S.rel).length/6,25000],
- ['Emménage dans le loft-studio',()=>S.home/3,60000],
- ['Plaque de diamant : 10 millions d’abonnés',()=>S.peak/1e7,120000],
- ['Lance ta marque avec Bankrupt',()=>S.pj.i>2?1:S.pj.i<2?0:Math.max(0,S.pj.s)/PJ[2].st.length,300000,'pj'],
- ['Dépasse Frérot Tranquille',()=>fans()/CR[10].f,300000],
- ['Plaque de rubis : 100 millions d’abonnés',()=>S.peak/1e8,600000],
- ['Monte ton équipe d’e-sport avec Bankrupt',()=>S.pj.i>3?1:S.pj.i<3?0:Math.max(0,S.pj.s)/PJ[3].st.length,2500000.0,'pj'],
- ['Dépasse Presse-Agrume',()=>fans()/CR[11].f,1.2e6],
- ['Installe-toi dans ta tour',()=>S.home/5,3e6],
- ['Détrône Un œuf et deviens n° 1 mondial',()=>fans()/CR[12].f,2e7]];
+ ['Poste 15 vidéos sur Goldfish',()=>S.taps/15],
+ ['Recrute ton petit cousin sur Humbled',()=>S.staff.cousin||0],
+ ['Réponds à ton premier message sur Ghosted',()=>S.answered],
+ ['Forme ton petit cousin sur Humbled',()=>S.tr.cousin||0],
+ ['Achète un nouveau téléphone sur Hoarder',()=>S.gear.phone],
+ ['Active la monétisation de Goldfish : 500 abonnés',()=>mon('gf')?1:Math.min(.95,S.f.gf/MON.gf)],
+ ['Installe SkipAd en gagnant des abonnés',()=>S.peak/1000],
+ ['Sors ta première vidéo sur SkipAd',()=>S.vids],
+ ['Donne un style à ta chaîne : tourne 3 fois le même genre',()=>cat(S.ch[0])?1:Math.min(.95,lean(S.ch[0]).p*lean(S.ch[0]).t/2.4)],
+ ['Installe Envy en gagnant des abonnés',()=>S.peak/5e3],
+ ['Prends 8 photos sur Envy',()=>S.pics/8],
+ ['Quitte la chambre chez maman',()=>S.home],
+ ['Atteins 10 000 abonnés pour inviter des créateurs',()=>S.peak/1e4],
+ ['Tourne une vidéo avec un créateur',()=>S.colls],
+ ['Installe Basement en gagnant des abonnés',()=>S.peak/3e4],
+ ['Fais ton premier live sur Basement',()=>S.lives],
+ ['Publie ton livre avec Bankrupt',()=>S.pj.i>0?1:S.pj.i<0?0:Math.max(0,S.pj.s)/PJ[0].st.length,'pj'],
+ ['Active la monétisation de Basement : 200 abonnés',()=>mon('ba')?1:Math.min(.95,S.f.ba/MON.ba)],
+ ['Crée l’image de ta chaîne sur SkipAd',()=>S.ch[0].br?1:S.peak/5e4*.9],
+ ['Décroche la plaque d’argent : 100 000 abonnés',()=>S.peak/1e5],
+ ['Aie 20 personnes dans ton équipe',()=>staffN()/20],
+ ['Deviens « Irréprochable » (karma 75)',()=>S.karma/75],
+ ['Emménage dans l’appart en briques',()=>S.home/2],
+ ['Décroche la plaque d’or : 1 million d’abonnés',()=>S.peak/1e6],
+ ['Ouvre un restaurant avec Bankrupt',()=>S.pj.i>1?1:S.pj.i<1?0:Math.max(0,S.pj.s)/PJ[1].st.length,'pj'],
+ ['(ancien objectif, gardé pour ne pas décaler les parties)',()=>0],
+ ['Tourne avec 6 créateurs différents',()=>Object.keys(S.rel).length/6],
+ ['Emménage dans le loft-studio',()=>S.home/3],
+ ['Plaque de diamant : 10 millions d’abonnés',()=>S.peak/1e7],
+ ['Lance ta marque avec Bankrupt',()=>S.pj.i>2?1:S.pj.i<2?0:Math.max(0,S.pj.s)/PJ[2].st.length,'pj'],
+ ['Dépasse Frérot Tranquille',()=>fans()/CR[10].f],
+ ['Plaque de rubis : 100 millions d’abonnés',()=>S.peak/1e8],
+ ['Monte ton équipe d’e-sport avec Bankrupt',()=>S.pj.i>3?1:S.pj.i<3?0:Math.max(0,S.pj.s)/PJ[3].st.length,'pj'],
+ ['Dépasse Presse-Agrume',()=>fans()/CR[11].f],
+ ['Installe-toi dans ta tour',()=>S.home/5],
+ ['Détrône Un œuf et deviens n° 1 mondial',()=>fans()/CR[12].f]];
 /* objectifs sautés sans être montrés : ceux d'Enzo dès qu'il n'est plus là, et l'ancien objectif des sous-chaînes */
 const GSAUT=[[1,()=>enzPas()],[3,()=>enzPas()],[25,()=>1]];
-function goalSuit(){while(S.gok[S.goal]||GSAUT.some(([i,f])=>i===S.goal&&f())){delete S.gok[S.goal];S.goal++}}
-/* un objectif réussi en avance compte tout de suite, et tous ceux qui sont réussis s'encaissent ensemble : un objectif oublié ne bloque plus rien */
-const goalOk=()=>{const l=[];for(let i=S.goal;i<Math.min(GOALS.length,S.goal+10);i++)if(!S.gok[i]&&!GSAUT.some(([j,f])=>j===i&&f())&&GOALS[i][1]()>=1)l.push(i);return l};
-/* ce qu'on affiche : [texte, avancée, récompense, où aller, réussi, les objectifs à encaisser] */
-function goalVu(){if(gdDeb())return null;
- const l=goalOk();if(l.length)return[l.length>1?l.length+' objectifs réussis':GOALS[l[0]][0],1,l.reduce((a,i)=>a+GOALS[i][2],0),'',true,l];
- const g=GOALS[S.goal];return g?[g[0],g[1](),g[2],GT[S.goal]||'gf',false]:null}
+/* un objectif déjà réussi est passé en silence, sauf celui qu'on a sous les yeux : la capsule du haut le fête d'abord */
+function goalSuit(){while(S.goal<GOALS.length&&R.hk!=='g'+S.goal&&(S.gok[S.goal]||GSAUT.some(([i,f])=>i===S.goal&&f())||GOALS[S.goal][1]()>=1)){delete S.gok[S.goal];S.goal++}}
