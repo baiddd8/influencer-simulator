@@ -36,9 +36,6 @@ ST('gdP','Maman','#c2477f',['Mon chéri, la voisine t’a vu danser sur Internet
 const GSKIP=4000;
 ST('gdK','Enzo','#2fa7c4',['Samedi, c’est l’anniv de Mamie !|Je lui ouvre une chaîne SkipAd. Des VRAIES vidéos. Longues et tout.'],[['Être jaloux',0,0,0,''],['Demander la tienne',0,0,0,''],['Penser à Mamie',0,0,0,'']],
  [['Et pourquoi moi j’en ai pas ?','T’es trop PETIT. Reviens à 4 000 abonnés.'],['J’en veux une aussi','À 4 000 abonnés. Mamie, elle, elle a de l’expérience.'],['Elle sait allumer un téléphone ?','Non. Mais elle a plus de fans que toi. Reviens à 4 000.']],'cousin');
-/* la barre vers SkipAd, sur Goldfish et sur l'accueil */
-const gSkip=()=>S.gd===8&&S.seen.gmam&&!on('sa')?`<div class="mon"><div><b>Ta chaîne SkipAd</b><span data-t="skp"></span></div><i class="mbar"><i data-w="skp"></i></i></div>`:'';
-T.skp=()=>fmt(Math.min(fans(),GSKIP))+' / '+fmt(GSKIP)+' abonnés';W.skp=()=>Math.min(100,fans()/GSKIP*100);
 /* ---------- l'ancien message de Maman : gardé pour les parties commencées avant ---------- */
 ST('gdM','Maman','#c2477f',['Mon chéri, la voisine t’a vu danser sur Internet. Tout va bien ?|Dis, Enzo s’ennuie. Tu peux l’occuper ? Je te donne 15 €.'],
  [['Dire oui',0,0,0,'Maman t’a donné 15 €. Pour Enzo.'],['Vérifier le prix',0,0,0,'Maman t’a donné 15 €. Pour Enzo.'],['Hésiter',0,0,0,'Maman t’a donné 15 €. Pour Enzo.']],

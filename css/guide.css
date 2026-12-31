@@ -51,13 +51,11 @@
 /* la première conversation : pas encore de karma ni de légende */
 .phone:is([data-gd="1"],[data-gd="2"],[data-gd="3"]) :is(.tray .q,.legp){display:none}
 /* au bout de la barre d'objectif, toujours lui */
-.phone[data-gd] .goal:not(.bad) .track{margin-right:24px}.phone[data-gd] .goal:not(.bad){position:relative}.phone[data-gd] .goal:not(.bad)::after{content:"";position:absolute;right:15px;bottom:9px;width:15px;height:19px;border-radius:50% 50% 48% 48%/62% 62% 40% 40%;background:#f3e3cd;border:2px solid #1c1d21}
 .phone[data-gd]:not([data-gd="10"]) .tabs:has([data-a^="gtab"],[data-a^="vtab"]){display:none}
 /* les widgets de l'accueil */
 .wids{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wids[hidden]{display:block!important;visibility:hidden;height:104px}
 .wid{display:grid;gap:1px;text-align:left;border-radius:24px;padding:13px 15px 12px;min-width:0;background:#fffffff2;color:#17181b}.wid small{font-size:14px;font-weight:700;color:#5a5e68}.wid b{font:900 clamp(25px,8.200vw,33px)/1.12 Rubik,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}.wid span{font-size:14px;font-weight:600;white-space:nowrap}
 .wf span{color:#0f6b45}.wb{background:#123c2c;color:#fff}.wb small{color:#b9d9ca}.wb span{color:#9fe8c3}
-.wids:not(:has(.wb)) .wid{grid-column:1/-1}
 @media(max-height:690px){.wid{padding:9px 13px}.wid b{font-size:26px}}
 /* les tout premiers abonnés, en grand */
 .gf .pas{transition:background .25s,color .25s}.gf .pas.up{background:#16a34a;color:#fff}
@@ -82,5 +80,5 @@
 .fvb{display:grid;grid-template-columns:42px 1fr;gap:11px;margin-top:9px;align-items:start}.fva{width:42px;height:42px;border-radius:50%;overflow:hidden;background:#eef0f3}.fva :is(svg,img){width:100%;height:100%;display:block}.fv b{display:block;font-size:16px;line-height:1.25}.fv .enc{display:block}
 .sac{position:absolute;left:50%;bottom:calc(var(--bas) + 12px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:56px;padding:0 24px 0 18px;border-radius:99px;background:#e6002d;color:#fff;font-weight:800;font-size:18px;white-space:nowrap;box-shadow:0 8px 22px #0005;z-index:5}.sac i{font:700 30px/1 Rubik,sans-serif}.sac:active{transform:translateX(-50%) scale(.96)}
 .in-sa:not(.cree)>.scr{padding-bottom:calc(var(--bas) + 90px)}.sab{min-width:44px;min-height:44px;font-size:28px}.sab+h2{font-size:21px}
-.home>.mon{margin:12px 0 0}.in-va .huge+.mon,.huge+.mon{margin:4px 0 14px}
+
 .phone:is([data-gd="2"],[data-gd="3"]) #lnw~*{display:none}

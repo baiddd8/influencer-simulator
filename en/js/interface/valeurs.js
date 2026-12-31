@@ -2,7 +2,7 @@
 const T={
  cash:()=>eur(S.cash),boost:()=>{if(S.crisis)return'DRAMA';const b=S.buffs.find(b=>b.e>now()&&b.m>1);return b?'×'+b.m:''},
  fans:()=>fmt(fans()),far:()=>fmt(rateAll(),1),f:p=>fmt(S.f[p]),r:p=>fmt(rate(p),1),inc:()=>eur(cashR()),
- fmin:()=>'+'+fmt(rateAll()*60,1)+" per minute",cmin:()=>'+'+eur(cashR()*60)+" per minute",
+ fmin:()=>'+'+fmt(rateAll()*60,1),cmin:()=>'+'+eur(cashR()*60),
  pf:p=>fmt(S.f[p])+" followers",pr:p=>'+'+fmt(rate(p),1)+'/s'+(buff(p)!==1?' (×'+fmt(buff(p),1)+')':''),
  tap:()=>'+'+fmt(tapV()*(R.vir>now()?5:R.buzz>now()?2:1),1),
  gz:()=>S.defi?"Challenge: don’t tap! "+dur(Math.max(0,(S.defi.e-now())/1e3)):tbOn()?tbTxt():R.vir>now()?"VIRAL! Tap like crazy, ×5 · "+Math.ceil((R.vir-now())/1000)+' s':R.hold==='tap'&&R.buzz<=now()&&R.rest<=now()?`Max pace: 2 videos per second`:R.buzz>now()?"THE FISHBOWL’S GOING NUTS ×2 · "+Math.ceil((R.buzz-now())/1000)+' s':R.rest>now()?"The algorithm is digesting… "+Math.ceil((R.rest-now())/1000)+' s':"Tap fast, or hold down to keep going",
@@ -31,11 +31,10 @@ W.un=p=>S.peak/P[p].u*100;
 T.back=()=>eur(Math.max(60,cashR()*150)*1.4);
 T.tail=()=>{const x=tailR();return '+'+fmt(x.f*60)+" followers and +"+eur(x.c*60)+" per minute."};T.cotn=()=>Math.round(S.cote)+' / 100';W.cote=()=>S.cote;
 T.tailc=()=>'+'+eur(tailR().c);
-T.gp=()=>goalVu()?.[4]?"Nice":gdDeb()?"To do":"Goal · "+Math.floor(W.goal())+'%';
 const chip=x=>picT(x)||`<i class="chip ${/^−|slowed|mad|pay for it|to pay|high|frowned|overdose|vanish/.test(x)?'neg':/^\+|clout rises|may pay off/.test(x)?'pos':''}">${x}</i>`,chips=l=>`<span class="chips">${l.map(chip).join('')}</span>`;
-/* les deux widgets de l'accueil : tes abonnés, et ta banque. La banque arrive avec tes premiers euros */
-const widgets=()=>{const w=(k,go,n,v,m,x)=>`<button class="wid w${k}" data-a="wid:${go}"><small>${n}</small><b data-t="${v}"></b><span ${x?`data-t="${m}"`:''}>${x?'':"Tap on Goldfish"}</span></button>`;
- return`<div class="wids">${w('f','n',"Followers",'fans','fmin',!S.gd||S.gd>7||S.staff.cousin)}${!S.gd||S.gd>3?w('b','a',"Bank",'cash','cmin',1):''}</div>`};
+/* les deux widgets de l'accueil : ce que ça monte par minute. Les totaux sont dans la barre du haut */
+const widgets=()=>{const w=(k,go,n,m)=>`<button class="wid w${k}" data-a="wid:${go}"><b data-t="${m}"></b><small>${n}</small></button>`,f=!S.gd||S.gd>7||S.staff.cousin,b=!S.gd||S.gd>3;
+ return f||b?`<div class="wids">${f?w('f','n',"followers per minute",'fmin'):''}${b?w('b','a',"per minute",'cmin'):''}</div>`:''};
 /* tâches en cours, affichées sur l'accueil */
 function busy(){const l=[];if(criEn())l.push(['pj',criNom(),'rsb','rsw']);if(biOk()&&!S.seen.bi)l.push(['bi',"Your recap",'bilb','']);if(S.q&&qs())l.push([qApp()==='home'?'va':qApp(),QST[S.q.k].n,'qb',qs().j?'qn':'']);if(on('pj')&&pjc()&&(S.pj.s>=0||pjOpen()))l.push([pjA(),pjc().n,'pjb',pjs()?.j?'pjn':pjs()?.w?'pjw':'']);if(S.defi)l.push(['ho',"Don’t touch Goldfish",'defi','']);if(S.shoot)l.push(['sa',S.shoot.k==='pa'?"At Juicer’s place":"Special video",'shoot','']);else if(S.spec)l.push(['sa',"Promised video",'spec','']);if(open_('sa')){const n=S.mt.length+(S.collab?1:0);if(!n){if(!S.shoot)l.push(['sa',"SkipAd is waiting",'bidle',''])}else l.push(['sa',n>1?n+" edits":"Video edit",'bprod','nxt'])}if(S.trn)l.push(['hu',"Training: "+who(S.trn.k),'trl','trn']);if(open_('ba')&&S.liveCd>now())l.push(['ba',"Vocal rest",'bcd','bcd']);return l.slice(0,4)}
 T.nxf=()=>{const f=FEAT.find(f=>!on(f[0]));return f?"At "+fmt(f[1])+" followers":''};W.nxf=()=>{const f=FEAT.find(f=>!on(f[0]));return f?S.peak/f[1]*100:0};
@@ -45,7 +44,7 @@ const GT=['gf','hu','gh','hu','ho','gf','sa','sa','hu','en','ev','hu','ghc','hu'
 /* une astuce par appli, à la première visite seulement */
 const TIP={ra:"Drama about you. Calm, clash or joke: read the room.",sa:"SkipAd is the long game: every video keeps earning long after it’s out.",en:"Great photos raise your clout. The higher it is, the more brands pay in Ghosted.",ba:"Basement is the money: tap the emotes before they vanish.",ho:"The phone boosts your clicks. Everything else boosts just one app.",hu:"Each employee does one thing for you. If you don’t touch anything for 3 minutes, they slow down.",gh:"The labels give you a hint. Almost every choice has a price.",va:"Your reputation speeds up or slows down all your growth.",ev:"A bigger place means more room for your team."};
 const head=(k,n,r='')=>`<header class="head">${icon(k)}<h2>${n}</h2><span>${r}</span></header>`;
-const monC=p=>mon(p)||gdDeb()&&!monOk(p)&&(p!=='gf'||S.gd!==3&&R.app!=='va')?'':monOk(p)?`<div class="mon ok"><div><b>Monetization available</b><p>${MONT[p]}</p></div><button class="btn" data-a="monet:${p}">Turn on</button></div>`:`<div class="mon"><div><b>Not monetized yet</b><span data-t="mon:${p}"></span></div><i class="mbar"><i data-w="mon:${p}"></i></i></div>`;
+const monC=p=>mon(p)||gdDeb()&&!monOk(p)?'':monOk(p)?`<div class="mon ok"><div><b>Monetization available</b><p>${MONT[p]}</p></div><button class="btn" data-a="monet:${p}">Turn on</button></div>`:`<div class="mon"><div><b>Not monetized yet</b><span data-t="mon:${p}"></span></div><i class="mbar"><i data-w="mon:${p}"></i></i></div>`;
 const MONT={gf:"Your videos will finally earn money. Not much, but finally.",sa:"Time for ads. Everyone will skip them.",en:"Brands can pay you. Smile.",ba:"Your audience can give you money. Were they waiting for this?"};
 const MOND={gf:"Every video earns a little money.",sa:"Your videos earn money, for a long time.",en:"Your clout raises your Ghosted contracts.",ba:"Catch donations during your lives."};
 T.drh=()=>{const e=$('thi');if(e&&S.crisis)e.style.height=S.crisis.h+'%';return S.crisis?Math.round(S.crisis.h)+'°':''};W.drh=()=>S.crisis?S.crisis.h:0;T.kar=()=>String(Math.round(S.karma));T.drw=()=>S.crisis?"The internet is reading your reply… "+Math.max(1,Math.ceil((S.crisis.rd-now())/1e3))+' s':'';T.drn=()=>S.crisis?S.crisis.z?'':"At 100°, you’re canceled.":'';
@@ -61,8 +60,6 @@ T.vie=()=>S.sj?mss(Math.max(0,(S.sj.e-now())/1e3)):'';
 T.hyp=()=>{const l=R.live;return!l?'':hyOn()?"HYPE TIME level "+l.hn+' · '+Math.ceil((l.hy-now())/1e3)+' s':l.hn?"Next Hype Time: level "+(l.hn+1):"Tap emotes: Hype Time!"};W.hyp=()=>{const l=R.live;return!l?0:hyOn()?(l.hy-now())/HYS*100:l.hg||0};
 T.shoot=()=>S.shoot?dur(Math.max(0,(S.shoot.e-now())/1e3)):'';T.spec=()=>S.spec?dur(Math.max(0,(S.spec.e-now())/1e3)):'';T.defi=()=>S.defi?"Left: "+dur(Math.max(0,(S.defi.e-now())/1e3)):'';T.codc=()=>'+'+eur(cashB()*codeV());T.deal=k=>'+'+eur(cashB()*S.deal[k]);
 T.mon=p=>fmt(S.f[p])+' / '+fmt(monS(p))+" followers";W.mon=p=>S.f[p]/monS(p)*100;
-/* à droite du nom de l'appli : l'argent disponible */
-const sous=()=>`<em class="pas">${t('cash')}</em>`;
 const phd=p=>head(p,P[p].n,`<em class="pas">${t('pf',p)}</em>`);
 /* la file de montage de SkipAd */
 const mtI=id=>S.mt.find(p=>p.id===+id);

@@ -36,9 +36,6 @@ ST('gdP',"Mom",'#c2477f',["Sweetie, the neighbor saw you dancing on the Internet
 const GSKIP=4000;
 ST('gdK','Enzo','#2fa7c4',["Saturday is Grandma’s birthday!|I’m opening a SkipAd channel for her. REAL videos. Long ones and all."],[["Be jealous",0,0,0,''],["Ask for yours",0,0,0,''],["Think of Grandma",0,0,0,'']],
  [["And why don’t I have one?","You’re too SMALL. Come back at 4,000 followers."],["I want one too","At 4,000 followers. Grandma has experience."],["Can she turn on a phone?","No. But she has more fans than you. Come back at 4,000."]],'cousin');
-/* la barre vers SkipAd, sur Goldfish et sur l'accueil */
-const gSkip=()=>S.gd===8&&S.seen.gmam&&!on('sa')?`<div class="mon"><div><b>Your SkipAd channel</b><span data-t="skp"></span></div><i class="mbar"><i data-w="skp"></i></i></div>`:'';
-T.skp=()=>fmt(Math.min(fans(),GSKIP))+' / '+fmt(GSKIP)+" followers";W.skp=()=>Math.min(100,fans()/GSKIP*100);
 /* ---------- l'ancien message de Maman : gardé pour les parties commencées avant ---------- */
 ST('gdM',"Mom",'#c2477f',["Sweetie, the neighbor saw you dancing on the internet. Is everything okay?|Listen, Enzo is bored. Can you keep him busy? I’ll give you €15."],
  [["Say yes",0,0,0,"Mom gave you €15. For Enzo."],["Check the price",0,0,0,"Mom gave you €15. For Enzo."],["Hesitate",0,0,0,"Mom gave you €15. For Enzo."]],

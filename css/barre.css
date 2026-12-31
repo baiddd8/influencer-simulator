@@ -1,0 +1,15 @@
+/* la barre du haut, sur tous les écrans. --haut descend tout le reste d'autant */
+.phone.hud{--haut:calc(var(--sur) + 76px);--sur:calc(6px + env(safe-area-inset-top))}
+@media(min-width:601px){.phone.hud{--sur:16px}}
+#hud{position:absolute;inset:0 0 auto;z-index:71;display:grid;gap:5px;padding:var(--sur) 10px 7px;background:#17181b;color:#fff}#hud[hidden]{display:none}
+#hud>div{display:grid;grid-template-columns:1fr 1fr .72fr;gap:6px}
+#hud button{min-width:0;display:flex;align-items:center;color:#fff}
+#hud>div button{gap:6px;height:32px;justify-content:center}#hud svg{flex:none;width:19px;height:19px}#hud>div b{font:800 18px/1 Rubik,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hud .hab svg{color:#7fc4ff}#hud .har svg{color:#5fe39a}#hud .hka svg{color:#ffd23e}
+#hud .huo{position:relative;height:28px;border-radius:14px;overflow:hidden;background:#3a3d45;padding:0 12px;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}
+#hud .huo i{position:absolute;inset:0 auto 0 0;background:#14703f;transition:width .3s}#hud .huo :is(span,b){position:relative;white-space:nowrap}#hud .huo span{overflow:hidden;text-overflow:ellipsis}
+#hud.ok .huo{color:#17181b}#hud.ok .huo i{background:#ffd23e}#hud.ok .huo{animation:hudok 1.2s ease-in-out infinite}@keyframes hudok{50%{box-shadow:0 0 0 3px #ffd23e80}}
+.phone.hud .sheet{max-height:calc(100% - var(--haut))}
+.wids:not(:has(.wid+.wid)) .wid{grid-column:1/-1}
+@media(prefers-reduced-motion:reduce){#hud.ok .huo{animation:none}}
+.phone.hud .home{padding-top:calc(var(--haut) + 6px)}

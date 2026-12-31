@@ -8,7 +8,7 @@ function glisse(old,y,sens){const l=view.querySelector('.screen>.list,.screen>.s
  old.querySelectorAll('[id],[data-t],[data-w],[data-a]').forEach(e=>{e.removeAttribute('id');for(const k of['t','w','a'])delete e.dataset[k]});
  old.style.cssText=`position:absolute;left:0;right:0;top:${l.offsetTop}px;height:${l.offsetHeight}px;margin:0;pointer-events:none`;old.setAttribute('aria-hidden','true');old.className=(old.classList.contains('scr')?'scr':'list')+' sort '+(sens>0?'vg':'vd');
  l.after(old);old.scrollTop=y;l.classList.add(sens>0?'ed':'eg');setTimeout(()=>{old.remove();l.classList.remove('ed','eg')},300)}
-function show(a,anim){const tab0=anim&&R.app===a?ongl():-1,old=tab0>=0?view.querySelector('.screen>.list:not(.sort),.screen>.scr:not(.sort)'):null,oy=old?.scrollTop||0;R.app=a;if(a==='gh'&&$('notifs').firstChild?.dataset?.a?.startsWith('fil:'))hideN();document.documentElement.dataset.ecran=a;const v=V[a];phone.style.cssText=`--bar:${v.bar};${v.s||''}`;const y=anim?0:view.querySelector('.scr,.list')?.scrollTop||0;view.innerHTML=v.h();const tab1=tab0>=0?ongl():-1;if(tab1>=0){if(tab1!==tab0)glisse(old,oy,tab1-tab0)}else if(anim)view.querySelector('.screen')?.classList.add('in');else{const l=view.querySelector('.scr,.list');if(l)l.scrollTop=y}
+function show(a,anim){const tab0=anim&&R.app===a?ongl():-1,old=tab0>=0?view.querySelector('.screen>.list:not(.sort),.screen>.scr:not(.sort)'):null,oy=old?.scrollTop||0;R.app=a;hudMaj();if(a==='gh'&&$('notifs').firstChild?.dataset?.a?.startsWith('fil:'))hideN();document.documentElement.dataset.ecran=a;const v=V[a];phone.style.cssText=`--bar:${v.bar};${v.s||''}`;const y=anim?0:view.querySelector('.scr,.list')?.scrollTop||0;view.innerHTML=v.h();const tab1=tab0>=0?ongl():-1;if(tab1>=0){if(tab1!==tab0)glisse(old,oy,tab1-tab0)}else if(anim)view.querySelector('.screen')?.classList.add('in');else{const l=view.querySelector('.scr,.list');if(l)l.scrollTop=y}
  $('homebar').hidden=a==='lock'||a==='setup'||a==='perso'||a==='oeuf';$('crack').hidden=S.gear.phone>0;calques();if(a==='gf')tetesPrep();if(a==='en')sfRolls();{const c=view.querySelector('.conv');if(c)c.scrollTop=c.scrollHeight}
  {if(TIP[a]&&!S.gd&&!S.seen['t'+a]&&!(a==='gh'&&R.thread)){const h=view.querySelector('.head'),w=h.parentElement.classList.contains('screen')?h:h.parentElement;w.insertAdjacentHTML('afterend',`<button class="tip" data-a="tip:${a}"><span>${TIP[a]}</span><b>OK</b></button>`)}}
  fondBas();paint()}
@@ -16,13 +16,12 @@ function show(a,anim){const tab0=anim&&R.app===a?ongl():-1,old=tab0>=0?view.quer
 const larg=(e,v)=>{if(e._l!==v){e._l=v;e.style.width=v+'%'}},attr=(e,k,v)=>{if(e.getAttribute(k)!==v)e.setAttribute(k,v)};
 const mk=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 function txt(e,s){if(e.textContent!==s)e.textContent=s}
-function paint(){vaLive();
+function paint(){vaLive();hudMaj();
  if(R.app==='hu'){const c=$('cons'),x=conseil(),K=consK(x);if(c&&c.dataset.k!==K){c.dataset.k=K;c.innerHTML=consH(x)}}
  for(const e of phone.querySelectorAll('[data-t]')){const[k,...a]=e.dataset.t.split(':');txt(e,T[k](...a))}
  for(const e of phone.querySelectorAll('[data-w]'))larg(e,Math.max(0,Math.min(100,(([k,...a])=>W[k](...a))(e.dataset.w.split(':')))));
  for(const e of phone.querySelectorAll('[data-can]')){const[k,a]=e.dataset.can.split(':');attr(e,'aria-disabled',String(!CAN[k](a)))}
  sfRolls();if(R.app==='ho')pvAnneaux();
- if(R.app==='home'){const g=goalVu(),e=$('goal');if(g&&e&&!e.classList.contains('bad')){e.classList.toggle('ok',g[4]);txt(e.querySelector('b'),g[0]);txt(e.querySelector('em'),g[4]?'Encaisser':g[2]?'+'+eur(g[2]):'Voir')}}
  if(R.app==='home'){const n={gh:ghN(),ra:S.crisis?1:0,ho:Object.keys(GEAR).filter(k=>S.gear[k]<5&&(!GEAR[k].p||open_(GEAR[k].p))&&(k!=='kit'||on('col'))&&gVend(k)&&CAN.gear(k)).length,hu:STAFF.some(s=>S.peak>=s[6]&&(!gdDeb()||s[0]==='cousin')&&staffN()<HOME[S.home][3]&&S.cash>=price(s[0])&&!(UNI[s[0]]&&S.staff[s[0]])&&!pasLa(s[0])&&!(s[0]==='casting'&&S.staff.casting>=3)||on('form')&&CAN.train(s[0]))?1:0,ev:S.home<5&&CAN.home(S.home+1)?1:0,pj:criEn()||pjA()==='pj'&&pjAct()?1:0,en:open_('en')&&S.film>=FILM()?1:0,ba:open_('ba')&&S.liveCd<=now()&&!R.live||pjEsp()&&pjAct()?1:0,sa:open_('sa')&&!S.mt.length?1:0};
   {for(const k in MON)if(monOk(k))n[k]=1;const o=[S.q&&qs()?qApp():'',...Object.keys(MON).filter(monOk),'pj',vieOk()?'sa':'','ho','ev','hu','sa','ba','en'].filter((k,i,l)=>k&&n[k]&&k!=='gh'&&k!=='ra'&&l.indexOf(k)===i);for(const k of o.slice(3))n[k]=0}
   for(const e of view.querySelectorAll('[data-b]')){const k=e.dataset.b,red=k==='gh'||k==='ra';txt(e,red&&n[k]?(k==='ra'?'!':String(n[k])):'');e.classList.toggle('dotb',!red&&!!n[k])}

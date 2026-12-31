@@ -78,7 +78,7 @@ test('le premier chapitre avance étape par étape, avec un seul endroit pour to
   const installer = async (e, k) => { await lien(e); await page.waitForFunction(`gOn('${k}')&&!!document.querySelector('[data-a="glien:g_${e}"]')`, null, { timeout: 9000 }); await clic(`[data-a="glien:g_${e}"]`); assert.equal(await page.evaluate('R.app'), k); };
   await page.evaluate("R.fast=1;S.msgs[0].a=0;S.name='lea';S.av={...AV0};S.taps=20;S.f.gf=S.peak=600;S.play=60;S.gdT=1;show('gf');0");
   await page.waitForFunction('S.gd===2'); await installer(7, 'va');
-  assert.equal(await page.locator('.mon .mbar').count(), 1, 'la barre vers les 2 000 abonnés');
+  assert.match(await page.innerText('#hud'), /Être payé/, 'l’objectif des 2 000 abonnés est dans la barre du haut');
   await clic('#homebar'); await page.waitForFunction('S.gd===3');
   assert.equal(await page.evaluate("monOk('gf')"), false);
   await page.evaluate("S.f.gf=S.peak=2100;show('gf');0");
@@ -98,7 +98,7 @@ test('le premier chapitre avance étape par étape, avec un seul endroit pour to
   await page.waitForFunction("S.msgs.some(m=>m.k==='gdK')"); await page.evaluate("A.fil('Enzo');0");
   await page.waitForSelector('[data-a="answer:0"]', { timeout: 12000 }); await clic('[data-a="answer:0"]');
   await page.waitForFunction('!!S.seen.gmam', null, { timeout: 12000 });
-  await page.evaluate("show('gf');0"); assert.equal(await page.locator('[data-t=skp]').count(), 1, 'l’objectif SkipAd est sur Goldfish');
+  await page.evaluate("show('gf');0"); assert.match(await page.innerText('#hud'), /Ta chaîne SkipAd/, 'l’objectif SkipAd est dans la barre du haut');
   assert.equal(await page.evaluate("S.msgs.some(m=>m.k==='g_8')"), false);
   await page.evaluate('S.f.gf=S.peak=4100;S.play+=30;0');
   await installer(8, 'sa'); await clic('[data-a=sacre]'); await clic('[data-a^="film:"]');
@@ -157,6 +157,19 @@ test('la partie est toujours là après avoir fermé et rouvert', async () => {
   assert.deepEqual(erreurs, []);
 });
 
+test('la barre du haut reste sur tous les écrans, sans cacher les titres, et encaisse les objectifs', async () => {
+  const { page, erreurs, clic } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';S.crisis=null;storyTick=()=>{};0");
+  for (const app of ['home', 'gf', 'sa', 'en', 'ba', 'hu', 'ho', 'gh', 'ra', 'va', 'ev', 'pj', 'se', 'lock']) {
+    const r = await page.evaluate(a => { document.getElementById('modal').innerHTML = ''; show(a); const h = document.getElementById('hud').getBoundingClientRect(), t = document.querySelector('#view .head'); return { haut: h.height, dessus: !!document.elementFromPoint(h.width / 2, h.bottom - 12).closest('#hud'), titre: t ? t.getBoundingClientRect().top - h.bottom : 0 }; }, app);
+    assert.ok(r.haut > 50 && r.dessus, app + ' : barre absente'); assert.ok(r.titre >= 0, app + ' : titre caché');
+  }
+  await page.evaluate("show('ho');S.goal=9;S.pics=0;S.gok={};paint();0");
+  const avant = await page.evaluate('S.cash'); assert.match(await page.innerText('#hud'), /Encaisser/);
+  await clic('#hud .huo'); assert.ok(await page.evaluate('S.cash') > avant); assert.equal(await page.evaluate('R.app'), 'ho');
+  assert.deepEqual(erreurs, []);
+});
+
 test('dans Goldfish, une notification ne cache pas « Activer la monétisation »', async () => {
   const { page } = await ouvrir(partieAvancee());
   await page.evaluate("document.getElementById('modal').innerHTML='';show('gf');notify('gh','Maman','Tu dors ?')");
@@ -193,7 +206,7 @@ test('sur un iPhone à encoche, le haut coloré descend jusque sous le titre', a
   const { page } = await ouvrir(partieAvancee());
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, bottom: 34 } });
-  for (const [app, fond] of [['gh', 72], ['ho', 72], ['hu', 112]]) {
+  for (const [app, fond] of [['gh', 144], ['ho', 144], ['hu', 184]]) {
     await page.evaluate(a => show(a), app);
     const [bas, image] = await page.evaluate(() => [document.querySelector('.head').getBoundingClientRect().bottom, getComputedStyle(document.querySelector('.screen')).backgroundImage]);
     assert.match(image, new RegExp(`${fond + 59}px`), app);

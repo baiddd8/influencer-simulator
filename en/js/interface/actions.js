@@ -29,7 +29,6 @@ const A={
  unlock(){beep(520,.08);show(S.name&&S.av||S.gd&&!S.name?'home':'perso',1)},
  open(k){if(!V[k])return;if(k==='gf'&&!gOn('gf'))return;if(k==='gf'&&!S.name){S.seen.ogf=1;return show('oeuf',1)}if(!on(k)){beep(150,.12,'square',.03);if(S.gd)return;return notify(k,FK[k][3]+(k===dlNow()?" is downloading":" is on hold"),"Ready at "+fmt(FK[k][1])+" followers, still missing "+fmt(Math.max(1,FK[k][1]-S.peak))+'.','home')}S.seen['o'+k]=1;if(k==='sa')R.sav=0;if(k==='gh'){R.thread=null;if(S.msgs.some(m=>m.a==null))R.gtab='m'}if(k==='en')R.sf=null;beep(600,.04);show(k,1)},
  locked(k){no(`${P[k].n} unlocks at ${fmt(P[k].u)} followers.`)},
- goal(){const g=goalVu();if(!g)return;if(!g[4]){beep(500,.05);return A.to(g[3])}pay();show('home')},
  wid(t){if(!on('va'))return beep(500,.05);R.vtab=t;A.open('va')},
  claim(){const g=pay();if(!g)return hideN();$('notifs').replaceChildren();R.showing=0;const x=goalVu();notify('va','+'+eur(g),x?"Next: "+x[0]:"You’ve done it all.",'home');paint()},
  to(k){if(k==='nx'){const f=FEAT.find(f=>!on(f[0]));return f&&notify(f[2],"Coming soon: "+f[3],"At "+fmt(f[1])+" followers. "+f[4],'home')}if(!on(k==='ghc'?'col':k))k='gf';if(k==='ghc')return A.creators();if(P[k]&&!open_(k))k='gf';A.open(k)},
