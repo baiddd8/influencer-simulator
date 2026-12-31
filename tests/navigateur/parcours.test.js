@@ -101,10 +101,10 @@ test('le premier chapitre avance étape par étape, avec un seul endroit pour to
   await page.evaluate('closeS();S.cash=60;0'); await page.waitForFunction("H.k==='d7.6'"); await page.waitForTimeout(700);
   await clic('#hud .ob'); assert.match(await page.innerText('[data-a="staff:stage"]'), /45/); await clic('[data-a="staff:stage"]');
   await page.waitForFunction('S.gd===8'); await page.evaluate('closeS();0'); await clic('#homebar'); await page.evaluate('S.play+=60;0');
-  await page.waitForFunction("S.msgs.some(m=>m.k==='gdK')"); await page.evaluate("A.fil('Enzo');0");
+  assert.equal(await page.evaluate('hudG().k'), 'd8a'); await page.evaluate('S.play+=10;S.f.gf=S.peak=gPal();0'); await page.waitForFunction("S.msgs.some(m=>m.k==='gdK')"); await page.evaluate("A.fil('Enzo');0");
   await page.waitForSelector('[data-a="answer:0"]', { timeout: 12000 }); await clic('[data-a="answer:0"]');
   await page.waitForFunction('!!S.seen.gmam', null, { timeout: 12000 });
-  await page.evaluate("show('gf');0"); assert.match(await page.innerText('#hud'), /SkipAd|stagiaire/, 'l’objectif SkipAd est dans la capsule du haut');
+  await page.evaluate("show('gf');0"); await page.waitForFunction("/SkipAd/.test(document.getElementById('hud').innerText)", null, { timeout: 9000 }); /* la quête d'avant est fêtée, puis l'objectif SkipAd arrive */
   assert.equal(await page.evaluate("S.msgs.some(m=>m.k==='g_8')"), false);
   await page.evaluate('S.f.gf=S.peak=20100;S.play+=30;0');
   await installer(8, 'sa'); await clic('[data-a=sacre]'); await clic('[data-a^="film:"]');

@@ -52,7 +52,7 @@ test('la monétisation attend qu’on ait compris Goldfish', () => {
 
 test('une appli n’arrive que quand la précédente est comprise, et Enzo relance sans se vexer', () => {
   const jeu = chargerJeu();
-  jeu("S=DEF();S.name='t';S.av={...AV0};S.gd=10;S.staff.cousin=1;S.tr.cousin=1;S.peak=S.f.gf=9000;S.seen.fform=S.seen.fgh=S.seen.fra=S.seen.fsa=S.seen.fho=S.seen.fva=1;S.gear.cam=1;R.app='home';show=sheet=notify=()=>{};gLibre=()=>1");
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.gd=10;S.staff.cousin=1;S.tr.cousin=1;S.qd.mam=1;S.peak=S.f.gf=9000;S.seen.fform=S.seen.fgh=S.seen.fra=S.seen.fsa=S.seen.fho=S.seen.fva=1;S.gear.cam=1;R.app='home';show=sheet=notify=()=>{};gLibre=()=>1");
   const tours = n => { for (let i = 0; i < n; i++) jeu('S.play=S.gdN+1;gSuite(now())'); };
   tours(4);
   assert.equal(jeu("!!on('ev')||S.msgs.some(m=>m.k==='g_ev')"), false, 'Oxybed attend le premier drama');
@@ -85,4 +85,29 @@ test('une partie bloquée sur la formation d’Enzo repart, et le début garde s
   b("A.train('cousin')"); assert.equal(b('S.trn&&S.trn.k'), 'cousin');
   a('S.seen.gv=1;S.gd=7.6;S.gsk=15000;save()'); const c = chargerJeu(a('JSON.parse(localStorage.getItem("influsim2"))'));
   assert.equal(c('S.gd'), 7.6); assert.equal(c('S.gsk'), 15000);
+});
+
+test('au début, une seule quête à la fois : Mamie attend le palier de Goldfish, puis la caméra, et Enzo attend la fin de la mission', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.seen.gv=1;S.staff.cousin=1;S.tr.cousin=1;S.gear.phone=1;S.mon.gf=1;S.gd=7.6;S.gdT=S.play=100;S.f.gf=S.peak=3000;S.staff.stage=1;R.app='home';show=sheet=notify=()=>{};gLibre=()=>1;gChap1(now());S.play+=300;gChap1(now())");
+  assert.equal(jeu('hudG().k'), 'd8a');
+  assert.equal(jeu("S.msgs.some(m=>m.k==='gdK')"), false, 'le palier n’est pas atteint : Enzo ne parle pas de Mamie');
+  jeu('S.f.gf=S.peak=gPal();gChap1(now())');
+  assert.equal(jeu('hudG().k'), 'd8b');
+  jeu("S.msgs.find(m=>m.k==='gdK').a=0;gChap1(now())");
+  assert.equal(jeu('hudG().k'), 'd8'); assert.ok(jeu('gSkp()>fans()'), 'le but suivant est plus haut');
+  jeu("for(const k of ['gh','sa','ho','va','form'])S.seen['f'+k]=1;S.vids=1;S.gear.cam=1;S.f.gf=S.peak=2e4;S.gd=8;S.gdT=0");
+  assert.equal(jeu("ripe('mmA')"), false, 'pas de mission pendant le premier chapitre');
+  const tours = n => { for (let i = 0; i < n; i++) jeu('S.play=S.gdN+1;gSuite(now())'); };
+  jeu('S.gd=10'); tours(3);
+  assert.equal(jeu("S.msgs.filter(m=>m.k==='mmA').length"), 1);
+  assert.equal(jeu('hudS().k'), 'smam');
+  assert.equal(jeu("S.msgs.some(m=>m.k==='g_ra')"), false, 'Ratio attend la fin de la mission');
+  jeu("S.msgs.find(m=>m.k==='mmA').a=0;qStart('mam')"); tours(3);
+  assert.equal(jeu("S.msgs.some(m=>m.k==='g_ra')"), false);
+  jeu("S.q=null;S.qd.mam=1;S.qw=0"); tours(2);
+  assert.ok(jeu("S.msgs.some(m=>m.k==='g_ra')"));
+  assert.equal(jeu("qNew('cha')"), false, 'le chat attend que l’œuf soit défendu');
+  jeu('S.seen.fra=S.seen.ora=1;S.staff.stage=1;S.peak=S.f.gf=1000;S.home=1');
+  assert.equal(jeu("!!hudS()||qNew('cha')"), true);
 });

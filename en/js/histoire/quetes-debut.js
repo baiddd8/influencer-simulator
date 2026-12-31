@@ -25,7 +25,8 @@ GQ('mmB',...gFam,mFam,G("E:GRANDMA","E:GRANDMA YOU’RE TRENDING","E:GRANDMA YOU
  ["Tell her to enjoy it","You keep them, Grandma. They’re yours.",G("m:I AM PUTTING THEM IN THE DRAWER","M:I’m crying into the casserole",'React:❤️'),0,4,0,"She printed 60 hearts. The drawer won’t close anymore."],
  ["Suggest she start a channel","Grandma, you should start a channel!",G("m:I PREFER YOURS. IT NEEDS HELP.","E:OOOOOH",'React:😂'),0,1,22,"The internet wants Grandma in all your videos."],
  ["Be a little jealous","400,000? With one candle?",G("m:{age} CANDLES.","E:she got you","M:Sweetie, you’re very good too 💛"),0,-1,12,"Grandma sent you a heart. From the drawer."]],()=>{if(S.q?.k==='mam')qNext()});
-une('mmA',()=>S.peak>=200&&S.taps>=20&&qNew('mam'));
+/* pendant le guide d'Enzo, c'est lui qui choisit le moment (gSuite, dans guide.js) */
+une('mmA',()=>!gdDeb()&&!gMami()&&S.peak>=200&&S.taps>=20&&qNew('mam'));
 /* 2. le chat de l'immeuble */
 const gImm=['g-imm',"Building B, URGENT"],mImm=["The lady downstairs","Mr. Prigent","The janitor"];
 GQ('chA',...gImm,mImm,G("G:Hello. The lobby cat is missing.","p:What cat?","G:The one everybody feeds while saying “it wasn’t me.”","p:Oh. That one.","v:I saw nothing. I NEVER look out the window. Except at 2, 4 and 7 PM.","G:The young man upstairs makes videos, right?"),[

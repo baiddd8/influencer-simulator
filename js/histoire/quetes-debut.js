@@ -25,7 +25,8 @@ GQ('mmB',...gFam,mFam,G('E:MAMIE','E:MAMIE T’ES EN TENDANCE','E:MAMIE T’AS 4
  ['Lui dire d’en profiter','Tu les gardes, Mamie. Ils sont à toi.',G('m:JE LES METS DANS LE TIROIR','M:Je pleure dans le gratin','React:❤️'),0,4,0,'Elle a imprimé 60 cœurs. Le tiroir ne ferme plus.'],
  ['Lui proposer une chaîne','Mamie, tu devrais ouvrir une chaîne !',G('m:JE PRÉFÈRE LA TIENNE. ELLE A BESOIN D’AIDE.','E:OUUUUH','React:😂'),0,1,22,'Internet demande Mamie dans toutes tes vidéos.'],
  ['Être un peu jaloux','400 000 ? Avec une bougie ?',G('m:{age} BOUGIES.','E:elle t’a eu','M:Mon chéri, tu es très bien aussi 💛'),0,-1,12,'Mamie t’a envoyé un cœur. Du tiroir.']],()=>{if(S.q?.k==='mam')qNext()});
-une('mmA',()=>S.peak>=200&&S.taps>=20&&qNew('mam'));
+/* pendant le guide d'Enzo, c'est lui qui choisit le moment (gSuite, dans guide.js) */
+une('mmA',()=>!gdDeb()&&!gMami()&&S.peak>=200&&S.taps>=20&&qNew('mam'));
 /* 2. le chat de l'immeuble */
 const gImm=['g-imm','Immeuble B, URGENT'],mImm=['La dame du dessous','M. Prigent','Le gardien'];
 GQ('chA',...gImm,mImm,G('G:Bonjour. Le chat du hall a disparu.','p:Quel chat ?','G:Celui que tout le monde nourrit en disant « ce n’est pas moi ».','p:Ah. Celui-là.','v:Je n’ai rien vu. Je ne regarde JAMAIS par la fenêtre. Sauf à 14 h, 16 h et 19 h.','G:Le jeune du dessus fait des vidéos, non ?'),[

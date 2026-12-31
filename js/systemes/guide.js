@@ -2,6 +2,7 @@
    Tout passe par un seul endroit : Ghosted. Enzo t'écrit, et le lien pour installer l'appli est dans sa conversation.
    S.gd : 0 = pas de guide (anciennes parties, et à partir de la partie 2 : les applis arrivent selon les abonnés)
           1 taper · 2 Vanity · 3 être payé, à 2 000 abonnés · 4 la batterie · 5 Maman · 6 le téléphone · 7 embaucher Enzo · 7,3 le former · 7,6 un stagiaire : Goldfish tourne tout seul · 8 SkipAd · 9 la caméra · 10 = la suite, Enzo présente chaque nouveauté quand elle arrive
+   Une seule quête à la fois : la suivante n'arrive que quand celle d'avant est finie
    S.gdT : moment où l'étape a commencé · S.gdN : prochaine nouveauté possible (les deux en secondes de jeu, comme S.play)
    R.dl : l'appli qui se télécharge · R.pan : la batterie est vide */
 const GDL=3500,GDP=120,GDA=75;                    /* durée d'un téléchargement (ms) · calme après une appli, après un conseil (secondes) */
@@ -34,7 +35,7 @@ ST('gdP','Maman','#c2477f',['Mon chéri, la voisine t’a vu danser sur Internet
  [['Merci maman','De rien. Et mets un pull dans tes vidéos.'],['C’est un métier, maman','Comme la voisine. Elle dit qu’elle est espionne.'],['Manger, ou le projet ?','Les deux. Commence par la soupe.']],'maman');
 /* ---------- Mamie a une chaîne SkipAd avant toi : ça donne envie, et un objectif ---------- */
 /* l'objectif pour avoir SkipAd : toujours plus haut que là où on en est quand Enzo en parle */
-const gSkp=()=>S.gsk||1e4;
+const gBut=x=>Math.max(1e4,Math.ceil(fans()*x/5e3)*5e3),gSkp=()=>S.gsk||1e4,gPal=()=>S.gsm||5e3;   /* gPal : le palier de Goldfish à atteindre avant qu'Enzo parle de Mamie */
 ST('gdK','Enzo','#2fa7c4',['Samedi, c’est l’anniv de Mamie !|Je lui ouvre une chaîne SkipAd. Des VRAIES vidéos. Longues et tout.'],[['Être jaloux',0,0,0,''],['Demander la tienne',0,0,0,''],['Penser à Mamie',0,0,0,'']],
  [['Et pourquoi moi j’en ai pas ?','T’es trop PETIT. Fais encore grimper ton Goldfish.'],['J’en veux une aussi','Quand t’auras plus d’abonnés. Mamie, elle, elle a de l’expérience.'],['Elle sait allumer un téléphone ?','Non. Mais elle a plus de fans que toi. Bosse ton Goldfish.']],'cousin');
 /* ---------- l'ancien message de Maman : gardé pour les parties commencées avant ---------- */
@@ -164,9 +165,9 @@ function gChap1(n){const s=S.gd,g=GPAS[s];
  if(s===7){if(S.staff.cousin){gPas(7.3);return gDit('emb')}S.cash=Math.max(S.cash,15)}
  /* Goldfish d'abord : on forme Enzo, puis un stagiaire. SkipAd n'arrive qu'une fois que Goldfish tourne tout seul */
  if(s===7.3){if(S.trn||S.tr.cousin)return gPas(7.6);S.cash=Math.max(S.cash,trCost('cousin'))}
- if(s===7.6&&S.staff.stage){gPas(8);return gDit('auto')}
- /* l'anniversaire de Mamie : Enzo en parle, on répond, et la barre apparaît */
- if(s===8&&!S.seen.gmam&&!on('sa')){const m=S.msgs.find(m=>m.k==='gdK');if(!m){if(gdDep()>40&&gLibre()&&!gLit()){S.gsk=Math.max(1e4,Math.ceil(fans()*1.5/5e3)*5e3);push({k:'gdK',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev('Enzo','enzo',MK.gdK.x[0].replace('|',' '))}}else if(m.a!=null&&!R.anim){S.seen.gmam=1;save()}else if(m.a==null&&gdDep()>125&&R.app!=='gh'){S.gdT=S.play-26;notify('@enzo','Enzo','Eh. Pour Mamie, t’as pas répondu.','fil:Enzo')}return}
+ if(s===7.6&&S.staff.stage){S.gsk=gBut(1.5);S.gsm=Math.min(S.gsk-2e3,Math.max(5e3,Math.ceil(fans()*1.25/1e3)*1e3));gPas(8);return gDit('auto')}
+ /* le palier de Goldfish est atteint : Enzo parle de Mamie, on répond, et le but suivant apparaît */
+ if(s===8&&!S.seen.gmam&&!on('sa')){const m=S.msgs.find(m=>m.k==='gdK');if(!m){if(fans()>=gPal()&&gdDep()>6&&gLibre()&&!gLit()){S.gsk=Math.max(S.gsk,gBut(1.2));push({k:'gdK',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev('Enzo','enzo',MK.gdK.x[0].replace('|',' '))}}else if(m.a!=null&&!R.anim){S.seen.gmam=1;save()}else if(m.a==null&&gdDep()>125&&R.app!=='gh'){S.gdT=S.play-26;notify('@enzo','Enzo','Eh. Pour Mamie, t’as pas répondu.','fil:Enzo')}return}
  if(s===8&&S.vids){S.cash+=GVID;return gPas(9)}
  if(s===9&&(S.gear.cam||gdDep()>GFLOU)){S.gdN=S.play+GDA;gPas(GDF);return gDit('fin')}
  /* pas encore fait : il réécrit de temps en temps, avec une autre phrase */
@@ -176,7 +177,13 @@ const GRE=100,GMAM='Mon chéri, la voisine t’a vu danser sur Internet…';
 /* la bonne nouveauté au bon moment : jamais deux à la suite, et pas avant d'avoir ouvert la dernière appli */
 /* la prochaine appli qu'Enzo doit nous faire comprendre. La capsule du haut lit la même chose : elle ne demande jamais autre chose que lui */
 const gCur=()=>{const i=GSUI.findIndex((x,i)=>!on(x[0])||!gFait(x[0],i));return GSUI[i]&&S.peak>=FK[GSUI[i][0]][1]?GSUI[i][0]:''};
+/* une quête à la fois. Une mission (un groupe qui propose quelque chose) attend que la quête d'Enzo soit finie, et Enzo attend la fin de la mission.
+   La toute première mission, l'anniversaire de Mamie, a sa place : juste après la caméra */
+const GMIS=['mmA','chA','clA','maA','pxA','zeA','tuA','fuA','trA','raP'],gInv=k=>S.msgs.find(m=>m.a==null&&(k?m.k===k:GMIS.includes(m.k))),
+ gPris=()=>S.gd===GDF&&enzLa()&&!!hudS(),gMami=()=>S.gd===GDF&&enzLa()&&!S.qd.mam&&!S.lt.mmA&&!S.q;
 function gSuite(n){if(R.dl||S.play<S.gdN||S.crisis||!gLibre()||gLit())return;
+ if(S.q)return;{const m=gInv();if(m&&(m.k==='mmA'||n-m.at<3e5)){S.gdN=S.play+GRE;return m.k==='mmA'&&n-m.at>6e4?notify('@maman',MK.mmA.n,'Mon chéri, tu as une idée ?','filG:1'):0}}
+ if(gMami()){if(gPris())return;S.gdN=S.play+GDA;S.stL=n;return storyGo('mmA')}
  const i=GSUI.findIndex((x,i)=>!on(x[0])||!gFait(x[0],i)),f=GSUI[i],k=f?.[0],la=enzLa(),pret=f&&S.peak>=FK[k][1],c=la&&GCON.find(x=>!S.seen['g'+x[0]]&&x[1]());
  if(c&&(!pret||!R.gc)){R.gc=1;S.seen['g'+c[0]]=1;S.gdN=S.play+GDA;return gDit('c'+c[0])}
  if(!pret)return;R.gc=0;const t=f[2],app=DL.includes(k);
@@ -211,6 +218,7 @@ const oeDrama=()=>drStart('oeuf',{a:'kev.du.73',h:30,mx:30,rp:[['Josiane','Il a 
 const gAdieu=w=>gDit(['aide','vire'].includes(w)?w:'part');
 Object.assign(A,{
  /* une notification ouvre directement la bonne conversation */
+ filG(){hideN();const m=S.msgs.find(m=>m.k==='mmA');A.open('gh');if(m)A.thread(m.id)},
  fil(nom){hideN();const m=headOf(nom);A.open('gh');if(m)A.thread(m.id)},
  glien(k){const l=GLIEN[k];if(!l)return;hideN();beep(620,.06);if(l.ins&&!gOn(l.ins))return gCharge(l.ins);R.gx=S.play+GRE;l.go?.()},
  /* le fil, avant d'avoir un compte : on peut aimer, et commenter */

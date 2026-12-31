@@ -11,7 +11,7 @@ const QST={
  rac:{n:"The Race to #1",st:[{j:'sa',n:3,f:taskSa,lim:540,t:"Help your side: put out 3 videos on SkipAd before time runs out."},{fin:1}]}};
 const SHOP={};
 const shopP=o=>Math.max(30,Math.round(cashR()*o[1]));
-const qs=()=>S.q&&QST[S.q.k]?.st[S.q.s],qFree=()=>!S.q&&now()>(S.qw||0),qNew=k=>qFree()&&!S.qd[k];
+const qs=()=>S.q&&QST[S.q.k]?.st[S.q.s],qFree=()=>!S.q&&now()>(S.qw||0)&&!gPris()&&(!gInv()||!S.gd),qNew=k=>qFree()&&!S.qd[k];
 const qApp=()=>{const x=qs();return!x?'':x.j||(x.vid||x.prom?'sa':x.shop?'ho':x.live||x.team?'ba':x.msg?'gh':'home')};
 const qN=()=>{const x=qs();return Math.max(0,Math.min(x.n,Math.floor(x.f()-S.q.n0)))};
 function qInit(){const x=qs(),q=S.q;if(!x)return;if(x.j){q.n0=x.f();q.e=x.lim?now()+x.lim*1e3:0}if(x.w)q.e=now()+x.w*1e3;if(x.prom)q.e=now()+15e5;if(x.if&&!x.if(q)){qNext();return}if(x.msg){push({k:x.msg,x:MK[x.msg].rx?Math.random()*MK[x.msg].x.length|0:0,o:shuffle([[0,0],[1,0],[2,0]])})}if(x.fin)setTimeout(qFin,R.fast?0:900)}
