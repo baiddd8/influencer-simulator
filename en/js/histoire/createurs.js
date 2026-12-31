@@ -61,7 +61,7 @@ PS('czA',14,["Captain Zero here. My live ends in 2 minutes and I have 40,000 peo
  (m,g)=>{if(!g){const v=Math.max(60,fans()*.015);gain('ba',v);S.liveCd=0;S.liveLog=[]}});
 /* Monsieur Sympa : trop beau pour être vrai */
 PS('msA',3,["Hi {n}! I’m making a big video for the orphans. You in? It pays really well. The orphans, I mean.","Hello you! New fundraiser, new smile. Your face next to mine would do the world some good.","I’m throwing a gala. Free entry, free champagne, a check for you. All thanks to donations!"],
- [["Shoot with him",90,0,30,"He smiled for 6 hours. Without blinking."],["Ask where the money goes",0,4,-.3,"“Into some lovely hot water, with bubbles.” Then he changed the subject."],["Kindly decline",0,1,0,"He sent you a heart. Then an invoice for the heart.",undefined,'P']],
+ [["Shoot with him",90,0,30,"He smiled for 6 hours. Without blinking."],["Ask where the money goes",0,4,-.3,"“Into some lovely hot water, with bubbles.” Then he changed the subject."],["Kindly refuse",0,1,0,"He sent you a heart. Then an invoice for the heart.",undefined,'P']],
  [["Gladly, it’s for a good cause","You’re an angel. Sign here. And here. Don’t read there."],["Where does the money go, exactly?","Haha! You’re funny. So funny! Kisses."],["That’s kind, but not this time","No worries! I’m writing down your name. No reason."]],
  (m,g)=>{if(!g)S.pr.ms=(S.pr.ms||0)+1});
 /* Léo Résume : il parle de ce que TU viens de faire */

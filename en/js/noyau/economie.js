@@ -32,7 +32,7 @@ const GEAR={
  kit:{n:"Duo kit",p:'sa',e:"Style clashes in collabs: −8%",c:[250,3000,40000,600000,8e6],t:["None","Two stools","“Safe topics” cue cards","Anti-awkward shield","Comedy-to-serious interpreter","Soundproof mediation room"]}};
 /* nom, description, prix, places dans l'équipe, heures hors ligne */
 const HOME=[
- ["Bedroom at Mom’s","Rent: clearing the table.",0,8,1],
+ ["Bedroom at Mom’s","Rent: clearing the table.",0,4,1],
  ["100 sq ft studio","“Cozy, quirky, no skylight.”",1900,20,1.5],
  ["Brick apartment","The bricks are wallpaper.",32000,38,2],
  ["Studio loft","It’s all open space. Even the toilets.",420000,60,3],
@@ -105,8 +105,8 @@ const teamC=()=>baB()*raw('ba')*gearM('ba');
 /* abonnés à avoir SUR l'appli pour pouvoir activer sa monétisation */
 const MON={gf:500,sa:1000,en:2000,ba:200};
 /* Envy n'a rien à activer : ce sont les marques qui paient, dès que l'appli est installée */
-const mon=p=>p==='en'?open_('en'):!!S.mon[p],monS=p=>p==='gf'&&S.gd?400:MON[p],/* au tout début, il faut avoir embauché Enzo : c'est lui qui en parle */
-monOk=p=>open_(p)&&!mon(p)&&!(S.gd>0&&S.gd<4&&p==='gf')&&S.f[p]>=monS(p);
+const mon=p=>p==='en'?open_('en'):!!S.mon[p],monS=p=>p==='gf'&&S.gd?2000:MON[p],/* au tout début, il faut d'abord comprendre Goldfish : c'est Enzo qui en parle */
+monOk=p=>open_(p)&&!mon(p)&&!(S.gd>0&&S.gd<3&&p==='gf')&&S.f[p]>=monS(p);
 const baseCash=p=>(p==='ba'?open_('ba')?fans():0:S.f[p])**.66*P[p].c*1.7*1.06**S.home*(1+.1*S.com)*(1+.03*S.plq);
 const cashP=p=>mon(p)?baseCash(p)+(p==='ba'?teamC():0):0;
 /* contrats longs et code créateur : une part en plus de tout ce que rapportent les applis */
@@ -115,7 +115,7 @@ const dealV0=()=>Object.values(S.deal).reduce((a,x)=>a+x,0);
 const dealV=()=>dealV0()+bizV();
 const cashB=()=>PK.reduce((a,p)=>a+cashP(p),0);
 const cashR=()=>cashB()*(1+dealV()+codeV());
-const tapV=()=>(1+.05*(S.enz.kept||0))*(.5*1.4**S.gear.phone*glob()*buff('gf')+rateAll()*.12);
+const tapV=()=>(1+.05*(S.enz.kept||0))*(.5*gEl()*1.4**S.gear.phone*glob()*buff('gf')+rateAll()*.12);
 const tapC=()=>!mon('gf')?0:.012+cashR()*.003;
 const price=(k,n=1)=>UNI[k]?SK[k][4]:k==='casting'?900*5**(S.staff.casting||0):Math.ceil(SK[k][4]*1.2**(S.staff[k]||0)*(1.2**n-1)/.2);
 /* format, durée s, abonnés mini, € mini */

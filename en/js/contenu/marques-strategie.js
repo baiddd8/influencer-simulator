@@ -40,7 +40,7 @@ DEEP.caB={4:{r:"Your skin? We need a pose, a dance and a good reason.",o:[
  (m,g)=>{if(!g)codeUp(-1);else if(g===1)codeUp(1)}));
 /* Volte-Face : la banque qui paie au lance-pierre… au premier message */
 BD('voA',"U-Turn Phones",'#101418',"Online bank",["Hello! U-Turn, the bank that changes its mind. Our offer is ridiculous, but it exists. You in?","Hello! A metal card, a neon app, and this teeny tiny check. Shall we sign?"],
- [["Accept right away",10,-1,-.3,"They celebrated. For a long time. You should have negotiated."],["Negotiate",0,0,0,''],["Kindly decline",0,4,0,"Your money sleeps under your mattress. It has nightmares, but it sleeps."]],
+ [["Accept right away",10,-1,-.3,"They celebrated. For a long time. You should have negotiated."],["Negotiate",0,0,0,''],["Kindly refuse",0,4,0,"Your money sleeps under your mattress. It has nightmares, but it sleeps."]],
  [["Works for me","Really? …Really. Great! (runs off to tell the boss)"],['',''],["No thanks, I already have a bank","Does yours change its mind too?"]]);
 NEG.voA=2;VOX.voA=["Negotiate? Hold on… we can actually do way better.","We had some wiggle room. We ALWAYS have wiggle room.","See, all you had to do was ask.","Okay, this is the real ceiling. The concrete one.","Too much is too much. The metal card bent.","Signed! Between us, we were giggling at the first price."];
 /* Le Salon du Pixel : trois consoles, une seule soirée */

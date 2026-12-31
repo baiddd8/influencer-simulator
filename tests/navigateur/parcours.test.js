@@ -35,10 +35,15 @@ function partieAvancee() {
   return JSON.parse(jeu.memoire.get('influsim2'));
 }
 
-// le tout début : Ghosted, la langue, le lien de Maman, Goldfish
+// le tout début : Enzo parle de l'œuf, puis envoie le lien de Goldfish
 async function goldfish(page, clic) {
   await clic('.app[data-a="open:gh"]');
-  await clic('[data-a="langue:fr"]');
+  if (await page.locator('[data-a^="thread:"]').count()) await clic('[data-a^="thread:"]');
+  for (const k of ['gdE', 'gdF']) {
+    await page.waitForFunction(`!R.anim&&S.msgs.find(m=>m.id===R.thread)?.k==='${k}'&&!!document.querySelector('[data-a="answer:0"]')`, null, { timeout: 15000 });
+    await clic('[data-a="answer:0"]');
+  }
+  await page.waitForSelector('[data-a="glien:g_gf"]', { timeout: 15000 });
   await clic('[data-a="glien:g_gf"]');
   await page.waitForFunction("gOn('gf')", null, { timeout: 9000 });
   await clic('[data-a="glien:g_gf"]');
@@ -71,25 +76,50 @@ test('le premier chapitre avance étape par étape, avec un seul endroit pour to
   const { page, erreurs, clic } = await ouvrir();
   const lien = async k => { await page.waitForFunction(`S.msgs.some(m=>m.k==='g_${k}')`, null, { timeout: 9000 }); await page.evaluate("A.fil('Enzo');0"); await page.waitForSelector(`[data-a="glien:g_${k}"]`); await clic(`[data-a="glien:g_${k}"]`); };
   const installer = async (e, k) => { await lien(e); await page.waitForFunction(`gOn('${k}')&&!!document.querySelector('[data-a="glien:g_${e}"]')`, null, { timeout: 9000 }); await clic(`[data-a="glien:g_${e}"]`); assert.equal(await page.evaluate('R.app'), k); };
-  await page.evaluate("R.fast=1;S.name='lea';S.av={...AV0};S.taps=20;S.f.gf=S.peak=600;S.play=60;S.gdT=1;show('gf');0");
-  await clic('.ntf[data-a="fil:Maman"]').catch(() => page.waitForSelector('.ntf[data-a="fil:Maman"]').then(() => clic('.ntf[data-a="fil:Maman"]')));
-  await page.waitForSelector('[data-a="answer:0"]'); await clic('[data-a="answer:0"]');
-  await page.waitForFunction('S.gd===3', null, { timeout: 12000 }); await page.evaluate('S.play+=10;0');
-  await installer(3, 'hu'); await clic('[data-a="staff:cousin"]');
-  await page.waitForFunction('S.gd===4'); await page.evaluate("show('gf');S.play+=60;0");
+  await page.evaluate("R.fast=1;S.msgs[0].a=0;S.name='lea';S.av={...AV0};S.taps=20;S.f.gf=S.peak=600;S.play=60;S.gdT=1;show('gf');0");
+  await page.waitForFunction('S.gd===2'); await installer(7, 'va');
+  assert.equal(await page.locator('.mon .mbar').count(), 1, 'la barre vers les 2 000 abonnés');
+  await clic('#homebar'); await page.waitForFunction('S.gd===3');
+  assert.equal(await page.evaluate("monOk('gf')"), false);
+  await page.evaluate("S.f.gf=S.peak=2100;show('gf');0");
   await lien(4); await clic('[data-a="monet:gf"]');
-  await page.evaluate('closeS();0'); await page.waitForFunction('S.gd===5');
+  await page.evaluate('closeS();0'); await page.waitForFunction('S.gd===4');
   await page.evaluate('S.play+=60;0');
   await page.waitForSelector('[data-pan]');
   const z = await page.locator('[data-pan]').boundingBox();
   for (let i = 0; i < 17; i++) await page.touchscreen.tap(z.x + z.width / 2, z.y + z.height / 2);
-  await page.waitForFunction('S.gd===6&&!R.pan'); await installer(6, 'ho');
-  await page.evaluate('S.cash=500;paint();0'); await clic('[data-a="gear:phone"]');
+  await page.waitForSelector('.ntf[data-a="fil:Maman"]', { timeout: 9000 }); await clic('.ntf[data-a="fil:Maman"]');
+  await page.waitForSelector('[data-a="answer:0"]', { timeout: 12000 }); await clic('[data-a="answer:0"]');
+  await page.waitForFunction('S.gd===6&&S.cash>=100', null, { timeout: 12000 });
+  await installer(6, 'ho'); assert.equal(await page.locator('.pd.gpr [data-a="gear:phone"]').count(), 1); await clic('[data-a="gear:phone"]');
   await page.waitForFunction('S.gd===7'); await clic('#homebar'); await page.evaluate('S.play+=30;0');
-  await installer(7, 'va'); await clic('#homebar'); await page.waitForFunction('S.gd===8'); await page.evaluate('S.play+=30;0');
-  await installer(8, 'sa'); await clic('[data-a^="film:"]');
+  await installer(3, 'hu'); await clic('[data-a="staff:cousin"]');
+  await page.waitForFunction('S.gd===8'); await clic('#homebar'); await page.evaluate('S.play+=30;0');
+  await page.waitForFunction("S.msgs.some(m=>m.k==='gdK')"); await page.evaluate("A.fil('Enzo');0");
+  await page.waitForSelector('[data-a="answer:0"]', { timeout: 12000 }); await clic('[data-a="answer:0"]');
+  await page.waitForFunction('!!S.seen.gmam', null, { timeout: 12000 });
+  await page.evaluate("show('gf');0"); assert.equal(await page.locator('[data-t=skp]').count(), 1, 'l’objectif SkipAd est sur Goldfish');
+  assert.equal(await page.evaluate("S.msgs.some(m=>m.k==='g_8')"), false);
+  await page.evaluate('S.f.gf=S.peak=4100;S.play+=30;0');
+  await installer(8, 'sa'); await clic('[data-a=sacre]'); await clic('[data-a^="film:"]');
+  assert.equal(await page.locator('.player').count(), 1, 'après le choix, on revient au fil avec le montage');
   await page.evaluate('finish(S.mt[0]);0'); await page.waitForFunction('S.gd===9');
   await clic('#homebar'); await page.evaluate('S.play+=300;0'); await page.waitForFunction('S.gd===10');
+  assert.deepEqual(erreurs, []);
+});
+
+test('le premier drama est celui de l’œuf, et les tiens arrivent par un message d’Enzo', async () => {
+  const { page, erreurs, clic } = await ouvrir();
+  await page.evaluate("storyTick=()=>{};S.name='lea';S.av={...AV0};S.gd=10;S.seen.gv=1;S.staff.cousin=1;S.f.gf=S.peak=4200;for(const k of ['gh','sa','ho','va','form','ra'])S.seen['f'+k]=1;S.gdN=S.play+999;S.plq=9;A.open('ra');0");
+  await page.waitForFunction("S.crisis?.k==='oeuf'");
+  assert.match(await page.locator('.dra').innerText(), /ŒUF/);
+  await page.evaluate('Math.random=()=>.5;0'); await clic('[data-a="dre:V"]');
+  await page.waitForFunction('!S.crisis', null, { timeout: 12000 });
+  await page.evaluate("closeS();show('home');drStart('buzz',{b:0});0");
+  assert.equal(await page.locator('.goal.bad').count(), 0, 'plus de carte de drama sur l’accueil');
+  assert.equal(await page.evaluate("S.msgs[0].k"), 'g_dr');
+  await page.evaluate("A.fil('Enzo');0"); await clic('[data-a="glien:g_dr"]');
+  assert.equal(await page.evaluate('R.app'), 'ra');
   assert.deepEqual(erreurs, []);
 });
 
@@ -100,7 +130,7 @@ test('tout effacer relance le début guidé', async () => {
   await page.reload();
   assert.deepEqual(await page.evaluate('[S.gd,S.name]'), [1, '']);
   await clic('[data-a=unlock]'); await clic('.app[data-a="open:gh"]');
-  assert.equal(await page.evaluate('R.app'), 'langue');
+  assert.equal(await page.evaluate("S.msgs[0].k"), 'gdE');
   assert.deepEqual(erreurs, []);
 });
 
@@ -174,6 +204,7 @@ test('sur un iPhone à encoche, le haut coloré descend jusque sous le titre', a
 test('sur SkipAd, on tourne une vidéo et on voit le temps restant comme sur un lecteur', async () => {
   const { page, erreurs, clic } = await ouvrir(partieAvancee());
   await page.evaluate("document.getElementById('modal').innerHTML='';show('sa')");
+  await clic('[data-a=sacre]');
   await clic('.idee[data-a^="film:"]');
   await page.waitForTimeout(500);
   assert.match(await page.locator('.player .tps').innerText(), /^\d+:\d\d$/);
@@ -290,9 +321,10 @@ test('l’équipe travaille toute seule dans chaque appli, et on peut monter plu
   await page.waitForTimeout(700);
   assert.ok(await page.evaluate('S.mt.some(p=>p.au)'), 'le monteur ne lance rien');
   assert.ok(await page.evaluate('S.pics') > 0, 'Camille ne prend pas de photo');
-  for (let i = 0; i < 8 && await page.locator('.idee[data-a^="film:"]').count(); i++) { await clic('.idee[data-a^="film:"]'); await page.waitForTimeout(120); }
+  await page.evaluate('A.sacre();0');
+  for (let i = 0; i < 8 && await page.locator('.idee[data-a^="film:"]').count(); i++) { await clic('.idee[data-a^="film:"]'); await page.waitForTimeout(120); await page.evaluate('A.sacre();0'); }
   assert.equal(await page.evaluate('mtMoi().length'), 3);
-  assert.equal(await page.locator('.idee[data-a^="film:"]').count(), 0);
+  await page.evaluate('A.saf();0'); await clic('[data-a^="mtsel:"]');
   await clic('[data-a^="mtsel:"]');
   for (const app of ['gf', 'en', 'ba', 'hu', 'gh', 'sa', 'home']) { await page.evaluate(a => { document.getElementById('modal').innerHTML = ''; show(a); }, app); await page.waitForTimeout(900); }
   await page.evaluate("document.getElementById('modal').innerHTML='';show('ba');S.liveCd=0;S.crisis=null;A.golive();R.au.modo=.1");
@@ -483,10 +515,10 @@ test('e-sport : la manche se joue dans Basement', async () => {
 
 test('choisir l’anglais ouvre le jeu anglais, puis on revient au français avec la même partie', async () => {
   const { page, erreurs, clic } = await ouvrir();
-  await clic('[data-a=unlock]'); await clic('.app[data-a="open:gh"]');
+  await clic('[data-a=unlock]'); await clic('.app[data-a="open:se"]');
   await Promise.all([page.waitForURL('**/en/**'), clic('[data-a="langue:en"]')]);
-  await page.waitForFunction("R.app==='gh'&&!!R.thread");
-  assert.match(await page.innerText('.conv'), /neighbor/);
+  await page.waitForFunction("R.app==='se'"); await page.evaluate("A.fil('Enzo');0");
+  assert.match(await page.innerText('.conv'), /DUDE/);
   await page.evaluate("S.name='lea';S.av={...AV0};S.f.gf=S.peak=321;save();show('se');0");
   await Promise.all([page.waitForURL(u => !/\/en\//.test(u.href)), clic('[data-a="langue:fr"]')]);
   await page.waitForFunction("R.app==='se'");
@@ -499,8 +531,8 @@ test('la version en un seul fichier contient les deux langues', async () => {
   const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, locale: 'fr-FR' });
   const page = await ctx.newPage(), erreurs = []; page.on('pageerror', e => erreurs.push(e.message));
   await page.goto(adresse + 'dist/influencer-simulator.html');
-  await page.evaluate("document.querySelector('[data-a=unlock]').click();document.querySelector('.app[data-a=\"open:gh\"]').click();0");
+  await page.evaluate("document.querySelector('[data-a=unlock]').click();document.querySelector('.app[data-a=\"open:se\"]').click();0");
   await page.evaluate("document.querySelector('[data-a=\"langue:en\"]').click();0");
-  await page.waitForFunction("typeof ICI!=='undefined'&&ICI==='en'&&R.app==='gh'", null, { timeout: 9000 });
+  await page.waitForFunction("typeof ICI!=='undefined'&&ICI==='en'&&R.app==='se'", null, { timeout: 9000 });
   assert.deepEqual(erreurs, []);
 });

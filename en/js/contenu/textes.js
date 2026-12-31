@@ -110,7 +110,7 @@ const MSG=[
 {k:'tele',n:'Prime Time TV',c:'#7b1fa2',t:[3,5],x:["Our show: 12 celebrities, 1 island, 0 toothpaste. You in?","We need a judge who can say “I got chills” 40 times a night.","Would you dance with a former minister? He’s very motivated."],o:[
  [["Where do I sign",70,0,50,"Your great-aunt finally knows what you do."],["Yes, if I can be myself",50,3,40,"You said “meh” on live TV. A moment of national grace."]],
  [["I’m negotiating the toothpaste",60,1,30,"You came back with 11 friends and teeth."],["Send a look-alike",40,-4,35,"They dance better than you. People keep asking how they’re doing."]],
- [["TV is dead",0,-2,-.2,"Said to 6 million viewers. On live TV."],["Kindly decline",0,2,0,"They got Captain Keyboard."]]]},
+ [["TV is dead",0,-2,-.2,"Said to 6 million viewers. On live TV."],["Kindly refuse",0,2,0,"They got Captain Keyboard."]]]},
 {k:'tatt',n:"No. 1 Fan (certified)",c:'#ff4f6d',t:[3,5],x:["I got your face tattooed. The tattoo artist was new. Wanna see?","I named my son after your username. Even the dot.","I slept outside your building. It wasn’t yours. I also slept outside yours."],o:[
  [["Thanks, but take care of yourself",0,6,15,"He’s doing better. He took up pottery."],["Invite him to tour the studio",0,4,25,"He corrected three mistakes in your bio."]],
  [["Show me!",0,1,30,"It looks like an eggplant. A happy eggplant."],["Send a signed photo",-5,2,5,"He asked for a bigger one. For the ceiling."]],

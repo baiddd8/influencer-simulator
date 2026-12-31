@@ -156,7 +156,7 @@ const DRT={
 const LEC={V:'c’était vrai, il fallait calmer',F:'c’était faux, il fallait clasher',R:'c’était ridicule, il fallait vanner',C:'c’était grave, il fallait calmer'};
 const BEST={V:'C',F:'K',R:'V',C:'C'},VB={C:'calmé',K:'clashé',V:'vanné'};
 const BZN='RRRRRRRRRRVRRRRRVVVVVVFFFFFFF',LKN='RRVRVRRVRRFFF';
-const nat=c=>c.k==='moi'?'V':c.k==='col'?'C':c.k==='buzz'?BZN[c.b]||'R':LKN[LEAK.indexOf(c.w)]||'R';
+const nat=c=>c.k==='moi'?'V':c.k==='col'?'C':c.k==='oeuf'?'R':c.k==='buzz'?BZN[c.b]||'R':LKN[LEAK.indexOf(c.w)]||'R';
 const drP=t=>S.crisis?.log.length?1:Math.max(.08,Math.min(.98,DRB[nat(S.crisis)][t]+(S.karma-50)*.005));
 const drCost=()=>Math.min(S.cash,Math.max(5,cashR()*45)),drSell=()=>Math.max(25,cashR()*110);
 const tri=(f)=>`<div class="tri">${B3.map(([k,n])=>`<button class="t${k}" data-a="${f(k)}">${n}</button>`).join('')}</div>`;
@@ -184,9 +184,9 @@ function feud(){const ok=PLOTS.map((q,i)=>i).filter(i=>PLOTS[i].t.every(x=>raOk(
 function reacs(n,but=[],good=S.karma/100){return shuffle(bigs().filter(i=>!but.includes(i))).slice(0,n).map(i=>[i,vx(i,Math.random()<good?0:1)])}
 
 /* ---------- un drama commence ---------- */
-function drStart(k,o={}){if(S.crisis)return;S.news=k==='moi'?1:k==='ex'?3:S.news;S.seen.crisis1=1;const h=Math.max(24,Math.min(86,46+(50-S.karma)*.35+S.dirt.length*(k==='moi'?4:1)-cara()*2+rnd(-5,8)+(k==='buzz'?-6:0)));
- S.crisis={k,w:'',h,mx:h,t:now(),r:0,rd:0,c:{C:0,K:0,V:0},s:{f:0,k:0,e:0},g:freshI('tg',TEND),log:[],...o};{const c=S.crisis,l=bigs();c.a=k==='ex'?'x':k==='col'?'S':Math.random()<.35?1:Math.random()<.2?'S':pick(l.length?l:[1]);if(S.riv!=null&&(k==='moi'||k==='buzz')){if(raAlive().includes(S.riv)&&VOIX[S.riv]){c.a=S.riv;c.rv=1}S.riv=null}c.rp=reacs(c.rv?2:3,[c.a,c.i]);if(c.rv)c.rp.unshift([c.a,vx(c.a,3)])};beep(180,.4,'square',.04);notify('ra',plain(crWho())+' parle de toi',plain(crTitle()));if(['home','ra'].includes(R.app))show(R.app)}
-const crTitle=()=>{const c=S.crisis;return(c.k==='moi'?(c.a===1?'J’AI UN DOSSIER. @{n} a ':'Petit rappel : @{n} a ')+c.w:c.k==='buzz'?BUZZ[c.b]:c.k==='col'?CR[c.i].n+' '+c.w+'. Et @{n} a tourné avec lui':'J’ai travaillé pour @{n}. Je raconte tout : '+c.w).replaceAll('{n}',esc(S.name))};
+function drStart(k,o={}){if(S.crisis)return;S.news=k==='moi'?1:k==='ex'?3:S.news;if(k!=='oeuf')S.seen.crisis1=1;const h=Math.max(24,Math.min(86,46+(50-S.karma)*.35+S.dirt.length*(k==='moi'?4:1)-cara()*2+rnd(-5,8)+(k==='buzz'?-6:0)));
+ S.crisis={k,w:'',h,mx:h,t:now(),r:0,rd:0,c:{C:0,K:0,V:0},s:{f:0,k:0,e:0},g:freshI('tg',TEND),log:[],...o};if(k!=='oeuf'){const c=S.crisis,l=bigs();c.a=k==='ex'?'x':k==='col'?'S':Math.random()<.35?1:Math.random()<.2?'S':pick(l.length?l:[1]);if(S.riv!=null&&(k==='moi'||k==='buzz')){if(raAlive().includes(S.riv)&&VOIX[S.riv]){c.a=S.riv;c.rv=1}S.riv=null}c.rp=reacs(c.rv?2:3,[c.a,c.i]);if(c.rv)c.rp.unshift([c.a,vx(c.a,3)])};beep(180,.4,'square',.04);if(k!=='oeuf'){if(enzLa()&&on('gh')&&!R.live&&!R.gl)gDit('dr',Math.random()*3|0);else notify('ra',plain(crWho())+' parle de toi',plain(crTitle()))}if(['home','ra'].includes(R.app))show(R.app)}
+const crTitle=()=>{const c=S.crisis;return(c.k==='moi'?(c.a===1?'J’AI UN DOSSIER. @{n} a ':'Petit rappel : @{n} a ')+c.w:c.k==='oeuf'?'Un ŒUF, n° 1 mondial ? Il ne sait même pas lire !':c.k==='buzz'?BUZZ[c.b]:c.k==='col'?CR[c.i].n+' '+c.w+'. Et @{n} a tourné avec lui':'J’ai travaillé pour @{n}. Je raconte tout : '+c.w).replaceAll('{n}',esc(S.name))};
 const crWho=()=>S.crisis.a==='x'?S.crisis.n:raN(S.crisis.a);
 const crStart=()=>{const d=pick(S.dirt);if(d)drStart('moi',{w:d.w})};
 function silence(q){const c=S.crisis;if(!c)return;drClose();const l=lose(4*lossM());karma(-3,'Parti en plein drama');feed('S','@{n} a disparu en plein drama. On a demandé à 14 personnes de finir ses phrases',{rp:reacs(2,[],.3),e:'−'+fmt(l)+' abonnés · −3 karma'});R.crCd=now()+48e4;if(!q&&['home','ra'].includes(R.app))show(R.app)}
@@ -228,7 +228,7 @@ const raP=p=>{const live=p.i!=null&&!p.c&&now()-p.at<9e5&&CR[p.i],m=p.m&&S.msgs.
  ${p.v?`<div class="drr ${p.v}" role="status"><b>${p.vt}</b>${raC(p.b)}</div>`:''}${op?`<div class="rrs">${raR(l)}</div>`:p.v?`<div class="rrs">${raR(l.slice(Math.max(0,l.map(q=>q[0]).lastIndexOf('me'))))}</div>`:''}${p.v?'':raC(p.b)}${live&&R.ry===p.at?tri(k=>'ract:'+k+'-'+p.at):''}
  <div class="ra">${l.length?`<button data-a="rex:${p.at}" aria-expanded="${op}">${op?'Masquer les réponses':'Lire '+(l.length>1?'les '+l.length+' réponses':'la réponse')}</button>`:''}${m?`<button class="k" data-a="rarep:${p.m}">Répondre</button>`:live&&R.ry!==p.at?`<button class="k" data-a="rry:${p.at}">Répondre</button>`:''}<span aria-hidden="true">♥ ${cnt(p,13)}</span></div></div></article>`};
 function drCard(){const c=S.crisis;if(!c)return'';const w=c.rd>now();
- return `<section class="dra"><small>Tendance n° 1 · ${TEND[c.g].replace('{n}',esc(tagN()))}</small><div class="drt"><div class="thm" role="img" aria-label="Température du drama"><div class="tub"><i id="thi" style="height:${c.h}%"></i></div><div class="bul"><b data-t="drh"></b></div></div><div><div class="rr big">${raAv(c.a==='x'?c.n:c.a)}<p><b>${crWho()}</b> ${crTitle()}</p></div></div></div>
+ return `<section class="dra"><small>Tendance n° 1 · ${c.k==='oeuf'?'#UnŒufSérieux':TEND[c.g].replace('{n}',esc(tagN()))}</small><div class="drt"><div class="thm" role="img" aria-label="Température du drama"><div class="tub"><i id="thi" style="height:${c.h}%"></i></div><div class="bul"><b data-t="drh"></b></div></div><div><div class="rr big">${raAv(c.a==='x'?c.n:c.a)}<p><b>${crWho()}</b> ${crTitle()}</p></div></div></div>
  ${c.log.slice(-1).map(l=>`<div class="drr ${l.d<0?'g':'b'}" role="status"><b>${l.d<0?'Ça passe !':'Raté, ça chauffe'}</b><em>${l.d<0?'Drama éteint':'+'+Math.round(l.d)+'°'}</em>${l.fx?raC(l.fx):''}</div><div class="rrs">${raR([['me',l.me],[l.a,l.re]])}</div>`).join('')}
  <button class="rmo" data-a="rex:1" aria-expanded="${R.rx===1}">${R.rx===1?'Masquer les réponses':'Lire les '+(c.rp.length+c.log.length*2)+' réponses'}</button>
  ${R.rx===1?`<div class="rrs">${raR(c.rp)}${raR(c.log.slice(0,-1).flatMap(l=>[['me',l.me],[l.a,l.re]]))}</div>`:''}

@@ -1,21 +1,45 @@
 /* ========== LE DÉBUT DU JEU, ET ENZO QUI TE GUIDE ==========
    Tout passe par un seul endroit : Ghosted. Enzo t'écrit, et le lien pour installer l'appli est dans sa conversation.
    S.gd : 0 = pas de guide (anciennes parties, et à partir de la partie 2 : les applis arrivent selon les abonnés)
-          1 à 9 = le chapitre 1, une étape à la fois · 10 = la suite, Enzo présente chaque nouveauté quand elle arrive
+          1 taper · 2 Vanity · 3 être payé, à 2 000 abonnés · 4 la batterie · 5 Maman · 6 le téléphone · 7 embaucher Enzo · 8 SkipAd · 9 la caméra · 10 = la suite, Enzo présente chaque nouveauté quand elle arrive
    S.gdT : moment où l'étape a commencé · S.gdN : prochaine nouveauté possible (les deux en secondes de jeu, comme S.play)
    R.dl : l'appli qui se télécharge · R.pan : la batterie est vide */
 const GDL=3500,GDP=120,GDA=75;                    /* durée d'un téléchargement (ms) · calme après une appli, après un conseil (secondes) */
 const gdDeb=()=>S.gd>0&&S.gd<GDF;
-/* une partie toute neuve : il n'y a que Ghosted et Réglages. Maman a envoyé un lien vers Goldfish */
-const gNeuf=()=>{S.gd=1;S.seen.fgh=1;if(!S.msgs.some(m=>m.k==='g_gf'))push({k:'g_gf',x:0,o:[[0,0],[1,0],[2,0]]},1)};
+/* une partie toute neuve : il n'y a que Ghosted et Réglages. Enzo t'écrit, surexcité : il a vu un œuf */
+const gNeuf=()=>{S.gd=1;S.seen.fgh=S.seen.gv=1;if(!S.msgs.some(m=>m.k==='gdE')){S.msgs=S.msgs.filter(m=>m.k!=='g_gf');push({k:'gdE',x:0,o:[[0,0],[1,0],[2,0]]},1)}};
+/* une partie commencée avec l'ancien début reprend à la première étape pas encore faite */
+const gReprise=()=>{if(!gdDeb()||S.seen.gv)return;S.seen.gv=1;S.gd=fans()<GFANS&&!mon('gf')?1:!on('va')?2:!mon('gf')?3:!S.gear.phone?6:!S.staff.cousin?7:!S.vids?8:9};
+/* plus on a d'abonnés, plus une vidéo en rapporte : on sent la boule de neige jusqu'à 2 000. Ensuite l'équipe prend le relais */
+const gEl=()=>S.gd?1+4*Math.min(S.peak/2000,2000/Math.max(1,S.peak)):1;
 const gdDep=()=>S.play-S.gdT;
 /* Humbled n'a pas de palier d'abonnés : elle arrive avec Enzo */
-const gOn=k=>k==='gf'?!S.gd||!!S.name||!!S.seen.fgf:k==='hu'?!S.gd||S.gd>3||!!S.seen.fhu:on(k);
+const gOn=k=>k==='gf'?!S.gd||!!S.name||!!S.seen.fgf:k==='hu'?!S.gd||S.gd>7||!!S.seen.fhu||!!S.staff.cousin:on(k);
 const enzLa=()=>!!S.staff.cousin||gdDeb();
 /* Enzo ne quitte pas l'équipe avant d'avoir fini de tout montrer */
 const partOk=()=>!S.gd||on('ba')&&S.lives>0||S.peak>=3e5;
 
-/* ---------- le message de Maman qui lance tout ---------- */
+/* ---------- la toute première conversation : Enzo te parle de l'œuf, puis t'envoie Goldfish ---------- */
+const GVER=['MEC.','T’as vu ça ???','RÉPONDS. C’est GRAVE.'];
+ST('gdE','Enzo','#2fa7c4',[GVER.join('|')],[['Vu quoi ?',0,0,0,''],['L’envoyer dormir',0,0,0,''],['T’inquiéter',0,0,0,'']],
+ [['Vu quoi ?','UN ŒUF. Un vrai. Sans bras.'],['Enzo. Va dormir.','IMPOSSIBLE. Y a un ŒUF, mec.'],['Il est arrivé un truc à ta mère ?','Pire. Un ŒUF.']],'cousin');
+ST('gdF','Enzo','#2fa7c4',['Il est n° 1 MONDIAL sur Goldfish !|Il fait RIEN. Il cligne même pas.'],[['Ne rien comprendre',0,0,0,''],['Hausser les épaules',0,0,0,''],['Demander la cuisson',0,0,0,'']],
+ [['Mais qu’est-ce que tu me racontes ?','La VÉRITÉ. C’est le roi d’Internet. Un ŒUF.'],['Et alors ?','Et alors si un œuf peut, TU peux. Enfin je crois.'],['Il est dur ou à la coque ?','Personne ose lui demander.']],'cousin');
+/* tant qu'il n'y a pas de compte : la conversation avance dès qu'on répond */
+function gAvant(){if(R.anim||gOn('gf')||R.dl)return;const f=k=>S.msgs.find(m=>m.k===k),dit=k=>{push({k,x:0,o:[[0,0],[1,0],[2,0]]},1);gPrev('Enzo','enzo',MK[k].x[0])};
+ if(f('gdE')?.a!=null&&!f('gdF'))dit('gdF');else if(f('gdF')?.a!=null&&!f('g_gf'))dit('g_gf')}
+/* ---------- Maman paie le premier téléphone ---------- */
+ST('gdP','Maman','#c2477f',['Mon chéri, la voisine t’a vu danser sur Internet.|C’est pas un métier, ça. Et t’es toujours éteint !|Tiens, 100 €, pour démarrer ton projet. Et mange.'],
+ [['Dire merci',0,0,0,'Maman t’a donné 100 €. Pour ton projet.'],['Défendre ton métier',0,0,0,'Maman t’a donné 100 €. Pour ton projet.'],['Parler du repas',0,0,0,'Maman t’a donné 100 €. Pour ton projet.']],
+ [['Merci maman','De rien. Et mets un pull dans tes vidéos.'],['C’est un métier, maman','Comme la voisine. Elle dit qu’elle est espionne.'],['Manger, ou le projet ?','Les deux. Commence par la soupe.']],'maman');
+/* ---------- Mamie a une chaîne SkipAd avant toi : ça donne envie, et un objectif ---------- */
+const GSKIP=4000;
+ST('gdK','Enzo','#2fa7c4',['Samedi, c’est l’anniv de Mamie !|Je lui ouvre une chaîne SkipAd. Des VRAIES vidéos. Longues et tout.'],[['Être jaloux',0,0,0,''],['Demander la tienne',0,0,0,''],['Penser à Mamie',0,0,0,'']],
+ [['Et pourquoi moi j’en ai pas ?','T’es trop PETIT. Reviens à 4 000 abonnés.'],['J’en veux une aussi','À 4 000 abonnés. Mamie, elle, elle a de l’expérience.'],['Elle sait allumer un téléphone ?','Non. Mais elle a plus de fans que toi. Reviens à 4 000.']],'cousin');
+/* la barre vers SkipAd, sur Goldfish et sur l'accueil */
+const gSkip=()=>S.gd===8&&S.seen.gmam&&!on('sa')?`<div class="mon"><div><b>Ta chaîne SkipAd</b><span data-t="skp"></span></div><i class="mbar"><i data-w="skp"></i></i></div>`:'';
+T.skp=()=>fmt(Math.min(fans(),GSKIP))+' / '+fmt(GSKIP)+' abonnés';W.skp=()=>Math.min(100,fans()/GSKIP*100);
+/* ---------- l'ancien message de Maman : gardé pour les parties commencées avant ---------- */
 ST('gdM','Maman','#c2477f',['Mon chéri, la voisine t’a vu danser sur Internet. Tout va bien ?|Dis, Enzo s’ennuie. Tu peux l’occuper ? Je te donne 15 €.'],
  [['Dire oui',0,0,0,'Maman t’a donné 15 €. Pour Enzo.'],['Vérifier le prix',0,0,0,'Maman t’a donné 15 €. Pour Enzo.'],['Hésiter',0,0,0,'Maman t’a donné 15 €. Pour Enzo.']],
  [['Oui maman, qu’il vienne','Il est déjà en bas. Il a son oreiller.'],['15 € pour TOUJOURS ?','Il mange peu. Enfin, il mange.'],['Il sait faire quoi, Enzo ?','Du bruit. Mais il est motivé.']],'maman');
@@ -23,43 +47,49 @@ ST('gdM','Maman','#c2477f',['Mon chéri, la voisine t’a vu danser sur Internet
 /* ---------- le chapitre 1 ----------
    ins : l'appli à installer · ap : l'appli où ça se passe (Enzo se tait quand on y est) · t : ses phrases, la suivante à chaque relance */
 const gVoir=k=>()=>{A.open(k)};
+/* un lien d'achat : il ouvre Hoarder sur le bon produit */
+const gAch=k=>()=>{R.gpr=k;A.open('ho');view.querySelector('.pd.gpr')?.scrollIntoView({block:'center'})};
+/* m : le numéro du message (il ne change jamais, les anciennes parties s'en servent) · pr : le produit montré dans la conversation */
 const GPAS={
- 3:{ins:'hu',ap:'hu',si:()=>gdDep()>8,t:['YO. Ta mère dit que tu m’embauches. 15 €, tarif famille.','Allô ? J’ai mis une chemise.'],b:'Embaucher Enzo',go:gVoir('hu')},
- 4:{si:()=>monOk('gf')&&gdDep()>40,t:['Attends. Tu fais ça GRATUITEMENT ?','Même Mamie est payée pour garder le chat.','L’œuf, lui, il est payé. C’est un ŒUF.'],b:'Être payé',go(){show('gf',1)}},
- 6:{ins:'ho',ap:'ho',t:['Mec. Ton téléphone, il date de Mamie. Et Mamie, elle en a un mieux.','Je t’ai appelé 14 fois. T’étais éteint.','Change de téléphone. Je le dis pour toi. Et pour moi.'],b:'En trouver un autre',go:gVoir('ho')},
- 7:{ins:'va',ap:'va',si:()=>gdDep()>15,t:['J’ai trouvé le classement mondial. Le premier, il a pas de bras.','Viens voir ta place dans le classement. T’es pas dernier. Presque.'],b:'Voir le classement',go(){R.vtab='c';A.open('va')}},
- 8:{ins:'sa',ap:'sa',si:()=>gdDep()>20,t:['L’œuf, il fait de VRAIES vidéos. Longues. Il bouge même pas.','Fais une vraie vidéo. Au pire, on dira que c’est de l’art.'],b:'Tourner une vidéo',go:gVoir('sa')},
- 9:{ap:'ho',si:()=>gdDep()>6,t:['50 € pour une vidéo toute FLOUE ! Imagine avec une caméra.','Mec, une caméra. Ma tante a cru que t’étais un fantôme.'],b:'Voir les caméras',go:gVoir('ho')}};
+ 2:{m:7,ins:'va',ap:'va',t:['YO, ça MONTE ! À 2 000 abonnés, on te PAYE. Regarde tes stats ici, c’est trop pratique.','T’as vu tes stats ? Moi je les regarde pour toi. En maths.'],b:'Voir mes stats',go(){R.vtab='n';A.open('va')}},
+ 3:{m:4,si:()=>monOk('gf'),t:['2 000 ! Clique. CLIQUE. On va te PAYER.','Même Mamie est payée pour garder le chat. Clique.','L’œuf, lui, il est payé. C’est un ŒUF.'],b:'Être payé',go(){show('gf',1)}},
+ 6:{m:6,ins:'ho',ap:'ho',pr:'phone',t:['Mec. Ton téléphone, il date de Mamie. Tiens, j’en ai trouvé un pas cher.','Je t’ai appelé 14 fois. T’étais éteint. Prends celui-là.'],b:'Voir',go:gAch('phone')},
+ 7:{m:3,ins:'hu',ap:'hu',si:()=>gdDep()>25,t:['Mec, je veux du VRAI argent. Pas de l’argent de poche. 15 €, et je poste à ta place.','Allô ? J’ai mis une chemise. Je suis prêt à bosser.'],b:'Embaucher Enzo',go:gVoir('hu')},
+ 8:{m:8,ins:'sa',ap:'sa',si:()=>!!S.seen.gmam&&fans()>=GSKIP,t:['MEC. T’es PRÊT. Ta chaîne SkipAd est là. Choisis une idée, tape dessus pour la monter, et elle part toute seule.','Mamie a déjà sorti trois vidéos. Dans une, elle dort. Faut y aller, mec.'],b:'Tourner une vidéo',go:gVoir('sa')},
+ 9:{m:9,ap:'ho',pr:'cam',si:()=>gdDep()>6,t:['50 € pour une vidéo toute FLOUE ! Imagine avec une caméra.','Mec, une caméra. Ma tante a cru que t’étais un fantôme.'],b:'Voir',go:gAch('cam')}};
 /* SkipAd reste tout simple jusqu'à ta deuxième vidéo : trois titres, et c'est tout */
 const gSim=()=>S.gd>0&&S.vids<2&&!S.staff.monteur;
-/* Enzo explique Goldfish dans tes commentaires, en direct : tape, plus tu tapes plus ça monte, puis la jauge */
-T.gec=()=>{const n=S.taps;return n<1?'Tape sur le gros bouton. Ça poste une vidéo.':n<7?'T’as vu ? Une vidéo, et hop, des abonnés.':n<25?'Plus tu tapes, plus ça monte. ENCORE.':R.buzz>now()?'×2 ! TAPE TAPE TAPE TAPE':!S.seen.bz?'Tape VITE. Quand la barre en haut est pleine, ça compte double.':'Voilà, t’as tout compris. Au fait, c’est Enzo. Ton cousin.'};
-const gCom=()=>S.gd!==1?'':`<div class="gec">${visage('enzo',1)}<p><small>Enzo</small><span data-t="gec"></span></p></div>`;
-/* et il dit à quoi sert chaque appli, une seule fois, quand on l'ouvre */
-const GEX={hu:'Ici, c’est l’équipe. Chacun poste à ta place, même quand tu dors.',ho:'Ici, tu achètes. Meilleur matos, plus d’abonnés à chaque vidéo.',va:'Dépasse les gens un par un. Tout en haut, y a l’œuf.',sa:'Choisis une idée. Le montage avance tout seul, et plus vite si tu tapes dessus.',ra:'Calme si c’est vrai. Clashe si c’est faux. Vanne si c’est débile.',ev:'Plus c’est grand, plus l’équipe est grande. Et y a peut-être un balcon.',en:'Touche au bon moment pour une belle photo. Belle photo, plus d’abonnés.',pj:'Réponds bien aux questions. À la fin, ça rapporte pour toujours.',ba:'Attrape tout ce qui passe à l’écran. Chaque truc, c’est un don.'};
-const gExp=k=>S.gd&&enzLa()?GEX[k]&&`${visage('enzo',1)}<span>${GEX[k]}</span>`:'';
-const GFANS=150,GCALM=25,GFLOU=240,GPAIE=75,GVID=50;             /* GPAIE : la première paie de Goldfish, pour que le nouveau téléphone arrive vite */
+/* Goldfish s'apprend sans un mot : un doigt montre où taper, puis tape plus vite que toi. Autour du bouton, un anneau se remplit
+   quand on va vite et redescend quand on ralentit. Tout s'arrête au premier ×2 */
+const gApp=()=>S.gd===1&&!S.seen.bz;
+const DOIGT='<em class="doi" aria-hidden="true"><svg viewBox="0 0 64 76"><path d="M22 6c5 0 8 3 8 8v20l20 5c6 2 9 6 8 12l-3 14c-1 5-5 8-10 8H27c-4 0-7-2-9-5L5 48c-2-4-1-7 2-9s6-1 9 2l-2-27c0-5 3-8 8-8z" fill="#fff" stroke="#17181b" stroke-width="5" stroke-linejoin="round"/></svg></em>';
+function gVite(){const e=view.querySelector('.gf .rec');if(!e)return;const ap=gApp(),n=now(),v=R.taps.filter(x=>n-x<1000).length,l=R.taps.at(-1)||0;e.classList.toggle('appr',ap&&!(R.buzz>n));if(!ap)return;
+ e.style.setProperty('--h',(R.heat/100).toFixed(3));const d=R.buzz>n?0:S.taps<3||n-l>2500?1:v<4&&S.taps>7?2:0;if(e.dataset.d!==String(d))e.dataset.d=d}
+const GFANS=100,GCALM=25,GFLOU=240,GPAIE=20,GVID=50;             /* GPAIE : la première paie de Goldfish. De quoi embaucher Enzo */
 
 /* ---------- la suite : une nouveauté à la fois ----------
    [clé dans FEAT, appli, phrase d'Enzo, bouton, action] */
 const GSUI=[
- ['form','hu','Je sais faire qu’une seule tête. Paye-moi une formation.','Former Enzo',()=>{A.open('hu');if(S.staff.cousin)empSheet('cousin')}],
- ['ra','ra','Tiens, j’ai croisé ça. Quelqu’un dit du mal de toi. Avec des fautes.','Voir'],
- ['ev','ev','Ta mère veut récupérer ta chambre. Pour son vélo. Faut un appart.','Visiter'],
+ ['form','hu',['Je sais faire qu’une seule tête. Paye-moi une formation.','Ma formation ! Je veux apprendre une DEUXIÈME tête.'],'Former Enzo',()=>{A.open('hu');if(S.staff.cousin)empSheet('cousin')}],
+ ['ra','ra',['Mec, j’ai vu ça sur Ratio. Quelqu’un dit du MAL de l’ŒUF. Viens voir.','Ils continuent. Pauvre œuf. Il peut même pas répondre, il a pas de doigts.'],'Voir'],
+ ['ev','ev',['Tiens mon chéri, la voisine a trouvé le sien là-dessus.','Mon chéri, tu as regardé les logements ? Hier j’ai dormi à la piscine. Dans la piscine.'],'Visiter',0,1],
  ['va'],
- ['en','en','L’œuf, il a posté UNE photo. Une seule. Fais-en deux.','Prendre une photo'],
- ['col','gh','Des créateurs veulent tourner avec toi. Des vrais. Enfin, des petits.','Les voir',()=>A.creators()],
+ ['en','en',['On est TROP en retard. Tout le monde est sur Envy. L’œuf a posté UNE photo, les gens pleurent.','T’as toujours pas posté de photo. L’œuf, lui, il est déjà en vacances.'],'Prendre une photo'],
+ ['col','gh',['Si tu tournes avec un autre créateur, vous gagnez des abonnés TOUS LES DEUX. C’est gagnant-gagnant. Même en maths.','Y a des créateurs qui attendent. Vous gagnez tous les deux, je te dis.'],'Les voir',()=>A.creators()],
  ['fire'],
- ['pj','pj','T’es connu. Écris un livre. J’ai déjà le titre : « ENZO ».','Écrire un livre'],
- ['ba','ba','J’ai trouvé une cave. On y capte super bien. Fais un live.','Descendre'],
- ['brand','sa','Ta chaîne a zéro logo. J’en ai dessiné un. C’est mon pied.','Voir'],
- ['sc','va','Fais gaffe avec qui tu tournes. Y en a un, il a trois jacuzzis.','D’accord',()=>{}],
+ ['pj','pj',['Un monsieur dans le bus a dit : « Il faut des PROJETS. » Je sais pas ce que c’est. Mais on en veut.','Et notre PROJET ? Le monsieur du bus, il en a trois.'],'Lancer un projet'],
+ ['ba','ba',['J’ai trouvé une cave. On y capte super bien. Fais un live.','La cave est toujours libre. Y a juste un rat. Il est sympa.'],'Descendre'],
+ ['brand','sa',['Ta chaîne a zéro logo. J’en ai dessiné un. C’est mon pied.'],'Voir'],
+ ['sc','va',['Fais gaffe avec qui tu tournes. Y en a un, il a trois jacuzzis.'],'D’accord',()=>{}],
  ['com']];
+/* une appli est « comprise » quand on a vraiment fait la chose. Tant que ce n'est pas le cas, rien d'autre n'arrive : Enzo relance, sans se vexer */
+const GFAIT={form:()=>S.trn||S.tr.cousin>0,col:()=>S.colls>0||!!S.collab,ra:()=>!!S.seen.ora&&!S.crisis,ev:()=>!!S.seen.oev,en:()=>S.pics>0&&S.gear.light>0,pj:()=>!!S.seen.opj,ba:()=>S.lives>0&&S.gear.mic>0};
+const gFait=(k,i)=>!GFAIT[k]||!enzLa()||GFAIT[k]()||GSUI.slice(i+1).some(x=>x[0]!=='va'&&on(x[0]));
 /* les conseils : [clé, quand, phrase, bouton, action] */
 const gRec=()=>{R.htab='r';A.open('hu')};
 const GCON=[
- ['lum',()=>S.pics>0&&!S.gear.light,'C’est toi, ou c’est la nuit ? On voit que tes dents.','Trouver une lampe',gVoir('ho')],
- ['mic',()=>S.lives>=2&&!S.gear.mic,'Mec, je sais pas si t’as vu, mais ILS T’ENTENDENT PAS.','Trouver un micro',gVoir('ho')],
+ ['lum',()=>S.pics>0&&!S.gear.light,'C’est toi, ou c’est la nuit ? On voit que tes dents.','Voir',gAch('light'),'light'],
+ ['mic',()=>S.lives>0&&!S.gear.mic,'Mec, je sais pas si t’as vu, mais ILS T’ENTENDENT PAS.','Voir',gAch('mic'),'mic'],
  ['sta',()=>S.peak>=300&&S.cash>=price('stage')&&!S.staff.stage,'J’ai mal au pouce. Prends un stagiaire. C’est moi le chef, hein.','Recruter',gRec],
  ['pub',()=>S.msgs.some(m=>m.ag==='M'&&m.a==null),'Une marque t’a écrit. Ta mère peut gérer, si t’as pas le temps. Au marché, elle fait peur.','Lire l’offre',()=>{const m=S.msgs.find(m=>m.ag==='M'&&m.a==null);A.open('gh');if(m)A.thread(m.id)}],
  ['mon',()=>S.vids>=2&&S.cash>=price('monteur')&&S.peak>=1000&&!S.staff.monteur,'Je connais un mec qui dort jamais. Il fait du montage. Ça tombe bien.','Le rencontrer',gRec],
@@ -73,11 +103,18 @@ const GMUET=['ON T’ENTEND PAS','le son ???','on entend le frigo, mais pas toi'
 const GAPP={gf:'Vidéos courtes',hu:'Équipe',ho:'Achats',sa:'Vidéos longues',ra:'Embrouilles',ev:'Logements',va:'Classement',en:'Photos',pj:'Affaires',ba:'Lives'};
 const P2=k=>FK[k]?.[3]||{gf:'Goldfish',hu:'Humbled'}[k];
 const GLIEN={};
-const gMsg=(k,t,ins,b,go,ma)=>{const V=['·',0,0,0,''];QM('g_'+k,ma?'Maman':'Enzo',ma?'#c2477f':'#2fa7c4',t,[V,V,V],[['',''],['',''],['','']],undefined,{w:1,av:ma?'maman':'cousin'});GLIEN['g_'+k]={ins,b,go}};
-for(const k in GPAS){const g=GPAS[k];gMsg(k,g.t,g.ins,g.b,g.go)}
-for(const[k,ap,t,b,go]of GSUI)if(t)gMsg(k,[t],DL.includes(k)?k:'',b,go||gVoir(ap));
-for(const[k,,t,b,go]of GCON)gMsg('c'+k,[t],'',b,go);
-gMsg('gf',['Mon chéri, la voisine ne dort plus. Elle regarde ÇA toute la nuit.|C’est quoi, ça ? Regarde et dis-moi.'],'gf','Ouvrir',()=>A.open('gf'),1);
+const gMsg=(k,t,ins,b,go,ma,pr)=>{const V=['·',0,0,0,''];QM('g_'+k,ma?'Maman':'Enzo',ma?'#c2477f':'#2fa7c4',t,[V,V,V],[['',''],['',''],['','']],undefined,{w:1,av:ma?'maman':'cousin'});GLIEN['g_'+k]={ins,b,go,ma,pr}};
+for(const k in GPAS){const g=GPAS[k];gMsg(g.m,g.t,g.ins,g.b,g.go,0,g.pr)}
+for(const[k,ap,t,b,go,ma]of GSUI)if(t)gMsg(k,t,DL.includes(k)?k:'',b,go||gVoir(ap),ma);
+for(const[k,,t,b,go,pr]of GCON)gMsg('c'+k,[t],'',b,go,0,pr);
+gMsg('plein',['On est pas assez. Plus on est, plus ça poste. Prends encore quelqu’un, il reste de la place par terre.'],'','Recruter',gRec);
+/* la chambre est pleine : Maman n'en peut plus. On prend son aide, ou pas */
+ST('gdL','Maman','#c2477f',['Mon chéri, je te soutiens. Mais vous êtes quatre dans ta chambre, et ça CRIE.|Moi, à 8 h, j’ai aquagym. Il faut que je DORME.|Trouve un logement. Je peux t’aider avec 500 €.'],
+ [['Prendre les 500 €',0,0,0,'Maman t’a donné 500 €. Elle les gardait pour un maillot.'],['Refuser gentiment',0,6,0,'Maman raconte à tout l’immeuble que tu es un ange.'],['Promettre le silence',0,-2,0,'Ça a tenu quatre minutes.']],
+ [['Merci maman, je te rembourserai','Oui, oui. Et moi je suis championne d’aquagym.'],['Garde tes sous, maman','Oh. Tu as bien grandi. Enfin, un peu.'],['Promis, on chuchote','Je vous ENTENDS chuchoter.']],'maman');
+/* un drama : Enzo envoie le lien, il n'y a rien sur l'accueil */
+gMsg('dr',['Mec. J’ai vu ça sur Ratio. On t’a CLASHÉ.','Ton nom est partout sur Ratio. Et c’est pas pour ton anniversaire.','Quelqu’un parle mal de toi sur Ratio. J’ai répondu « non ». Fais mieux.'],'','Voir',()=>A.crisis());
+gMsg('gf',['Franchement ? On peut devenir les rois GRAVE facilement.|Installe. Vite. Avant qu’il poste encore.'],'gf','Ouvrir',()=>A.open('gf'));
 gMsg('emb',['Je poste à ta place, tranquille. Surtout pendant les maths.']);
 gMsg('fin',['Un vrai téléphone, une vraie équipe. Il reste juste l’œuf.']);
 /* Enzo s'en va monter Banane Studio : il dit au revoir, et le guide s'arrête avec lui */
@@ -86,12 +123,13 @@ gMsg('aide',['Banane Studio, c’est PARTI ! Merci chef. T’as plus besoin de m
 gMsg('vire',['Pas grave, j’ai mieux : Banane Studio, avec Lolo. Débrouille-toi sans guide.']);
 /* envoie un message, avec une seule notification. Si on lit déjà ce fil, il arrive sous les yeux */
 function gDit(k,x=0){k='g_'+k;const T=MK[k].x[x]||MK[k].x[0];if(!on('gh'))return notify('@enzo','Enzo',T,'home');
- push({k,x:MK[k].x[x]?x:0,o:[[0,0],[1,0],[2,0]]},1);gPrev('Enzo','enzo',T)}
+ push({k,x:MK[k].x[x]?x:0,o:[[0,0],[1,0],[2,0]]},1);GLIEN[k]?.ma?gPrev('Maman','maman',T):gPrev('Enzo','enzo',T)}
 function gPrev(nom,tete,T){const m=S.msgs[0],cu=S.msgs.find(z=>z.id===R.thread);if(R.app==='gh'&&!R.anim&&(!cu||who1(cu)===nom)){if(cu){R.thread=m.id;m.u=0}beep(760,.06);return show('gh')}notify('@'+tete,nom,T,'fil:'+nom)}
 /* le lien sous le message */
-function gCarte(m){const l=GLIEN[m.k];if(!l||!l.b)return'';if(!l.ins)return S.msgs.find(z=>GLIEN[z.k])===m?`<button class="gub" data-a="glien:${m.k}">${l.b}</button>`:'';
+function gCarte(m){const l=GLIEN[m.k];if(!l||!l.b)return'';if(l.pr&&(!l.ins||gOn(l.ins))){const G=GEAR[l.pr],eu=S.gear[l.pr]>0;return`<div class="gua gup"><span>${px3(PROD[l.pr][0])}</span><div><b>${G.t[1]}</b><small>${eu?'Livré':eur(G.c[0])}</small></div>${eu?'':`<button class="gub" data-a="glien:${m.k}">Voir</button>`}</div>`}
+ if(!l.ins)return S.msgs.find(z=>GLIEN[z.k])===m?`<button class="gub" data-a="glien:${m.k}">${l.b}</button>`:'';
  const et=gOn(l.ins)?2:R.dl?.k===l.ins?1:0;return`<div class="gua">${icon(l.ins)}<div><b>${P2(l.ins)}</b><small>${GAPP[l.ins]}</small></div>${et===1?`<span class="gur" role="progressbar" aria-label="Téléchargement" style="--p:${dlP(l.ins)}%"></span>`:`<button class="gub" data-a="glien:${m.k}">${et?'Ouvrir':'Installer'}</button>`}</div>`}
-const gLibre=()=>!['lock','bi','perso','setup','oeuf','langue'].includes(R.app)&&!R.live&&!R.gl&&!R.pan&&!R.tf&&!R.pv&&!R.sf?.run&&!canOn()&&!$('modal').innerHTML&&!$('glx');
+function gLibre(){return !['lock','bi','perso','setup','oeuf'].includes(R.app)&&!R.live&&!R.gl&&!R.pan&&!R.tf&&!R.pv&&!R.sf?.run&&!canOn()&&!$('modal').innerHTML&&!$('glx')}
 const gLit=()=>{const m=R.app==='gh'&&R.thread&&S.msgs.find(x=>x.id===R.thread);return!!R.anim||!!m&&m.a==null};
 
 /* ---------- les téléchargements ---------- */
@@ -104,43 +142,68 @@ function gCharge2(n){const d=R.dl;if(!d)return;if(n-d.t<GDL){view.querySelector(
 function panBas(){if(R.pan)return;R.pan={s:'bas',v:9};const e=document.createElement('div');e.id='bat';e.innerHTML=batS(9)+'<b>9 %</b>';phone.append(e);beep(300,.2);
  const h=setInterval(()=>{const p=R.pan;if(!p||p.s!=='bas'){clearInterval(h);return}p.v=Math.max(0,p.v-(p.v>4?2:1));if(p.v>0){beep(240,.12);e.innerHTML=batS(p.v)+`<b>${p.v} %</b>`;return}clearInterval(h);e.remove();panNoir()},R.fast?5:900)}
 const batS=v=>`<svg viewBox="0 0 60 30" aria-hidden="true"><rect x="2" y="2" width="50" height="26" rx="7" fill="none" stroke="currentColor" stroke-width="4"/><path d="M56 10v10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="7" y="7" width="${40*v/100}" height="16" rx="3" fill="${v<20?'#ff5a4d':'#59d08a'}"/></svg>`;
-function panNoir(){release();closeS();hideN();R.pan={s:'noir',v:0};let e=$('pan');if(e?.isConnected)e.remove();e=document.createElement('div');e.id='pan';e.innerHTML=`<div class="pab">${batS(0)}</div><b>Plus de batterie</b><button data-pan><span>Recharger</span><small>Tape, tape, tape !</small></button>`;phone.append(e);beep(120,.4)}
+function panNoir(){release();closeS();hideN();R.pan={s:'noir',v:0};let e=$('pan');if(e?.isConnected)e.remove();e=document.createElement('div');e.id='pan';e.innerHTML=`<div class="pab">${batS(0)}</div><b>Plus de batterie</b><button data-pan><span>Recharger</span>${DOIGT}</button>`;phone.append(e);beep(120,.4)}
 function panTape(){const p=R.pan;if(p?.s!=='noir')return;p.v=Math.min(100,p.v+6);const e=$('pan');e.querySelector('.pab').innerHTML=batS(p.v);txt(e.querySelector('b'),p.v+' %');beep(300+p.v*5,.05);vibre?.(1);
- if(p.v>=100){p.s='boot';chime();e.innerHTML=`<div class="pam"><b>${GEAR.phone.t[0]}</b><small>Un téléphone. À peu près.</small><i><u></u></i></div>`;setTimeout(()=>{e.remove();R.pan=null;S.gdT=S.play;if(S.gd===5)gPas(6);else{R.gn6=(R.gn6||0)+1;gDit(6,R.gn6%GPAS[6].t.length)}},R.fast?5:1900)}}
+ if(p.v>=100){p.s='boot';chime();e.innerHTML=`<div class="pam"><b>${GEAR.phone.t[0]}</b><small>Un téléphone. À peu près.</small><i><u></u></i></div>`;setTimeout(()=>{e.remove();R.pan=null;S.gdT=S.play;if(S.gd===4)gPas(5);else{R.gn6=(R.gn6||0)+1;gDit(6,R.gn6%GPAS[6].t.length)}},R.fast?5:1900)}}
 
 /* ---------- le moteur ---------- */
 function gPas(s){S.gd=s;S.gdT=S.play;R.gx=0;R.gz=0;phone.dataset.gd=s;save();if(['home','gf','sa'].includes(R.app))show(R.app)}
 function gTick(n){if(!S.gd){if(phone.dataset.gd){delete phone.dataset.gd;phone.classList.remove('flou','sombre')}return}if(phone.dataset.gd!==String(S.gd))phone.dataset.gd=S.gd;gCharge2(n);
  phone.classList.toggle('flou',!S.gear.cam);phone.classList.toggle('sombre',!S.gear.light);
- if(gdDeb())gChap1(n);else gSuite(n)}
+ if(R.app==='ra'&&on('ra')&&!S.seen.gdr&&!S.crisis){S.seen.gdr=1;if(S.peak<DRA.min)oeDrama()}gDoigt(n);if(gdDeb())gChap1(n);else gSuite(n)}
 function gChap1(n){const s=S.gd,g=GPAS[s];
  /* d'abord, comprendre Goldfish : on tape, les abonnés montent. Personne n'écrit avant */
  if(s===1){if(!S.gdT)S.gdT=S.play||.1;if(R.buzz>n)S.seen.bz=1;if(fans()>=GFANS&&gdDep()>GCALM&&!(R.buzz>n)&&(S.seen.bz||gdDep()>75))gPas(2);return}
- if(s===2){const m=S.msgs.find(m=>m.k==='gdM');if(!m){push({k:'gdM',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev('Maman','maman',GMAM)}else if(m.a!=null&&!R.anim){S.cash+=15;gPas(3)}else if(m.a==null&&gdDep()>30&&R.app!=='gh'){S.gdT=S.play;notify('@maman','Maman',GMAM,'fil:Maman')}return}
- if(s===3){if(S.staff.cousin){gPas(4);return gDit('emb')}S.cash=Math.max(S.cash,15)}
- if(s===4&&mon('gf'))return gPas(5);
- /* la batterie lâche quand on a presque de quoi acheter le téléphone */
- if(s===5){if(!R.pan&&gdDep()>25&&(S.cash>=GEAR.phone.c[0]*.7||gdDep()>100)&&gLibre()&&['gf','home'].includes(R.app))panBas();return}
+ if(s===2&&S.seen.ova)return R.app==='va'?0:gPas(3);
+ if(s===3&&mon('gf'))return gPas(4);
+ /* la batterie lâche, une fois qu'on a compris que ça paie */
+ if(s===4){if(S.gear.phone)return gPas(7);if(!R.pan&&gdDep()>25&&gLibre()&&['gf','home'].includes(R.app))panBas();return}
+ /* Maman donne de quoi acheter le téléphone, et embaucher Enzo avec le reste */
+ if(s===5){if(S.gear.phone)return gPas(7);const m=S.msgs.find(m=>m.k==='gdP');if(!m){if(gLibre()&&!gLit()){push({k:'gdP',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev('Maman','maman',GMAM)}}else if(m.a!=null&&!R.anim){S.cash+=100;gPas(6)}else if(m.a==null&&gdDep()>30&&R.app!=='gh'){S.gdT=S.play;notify('@maman','Maman',GMAM,'fil:Maman')}return}
  if(s===6){if(S.gear.phone)return gPas(7);if(!R.pan&&gdDep()>150&&gLibre()&&['gf','home'].includes(R.app))return panBas()}
- if(s===7&&S.seen.ova)return R.app==='va'?0:gPas(8);
+ /* on a assez tapé tout seul : Enzo propose de poster à ta place */
+ if(s===7){if(S.staff.cousin){gPas(8);return gDit('emb')}S.cash=Math.max(S.cash,15)}
+ /* l'anniversaire de Mamie : Enzo en parle, on répond, et la barre apparaît */
+ if(s===8&&!S.seen.gmam&&!on('sa')){const m=S.msgs.find(m=>m.k==='gdK');if(!m){if(gdDep()>25&&gLibre()&&!gLit()){push({k:'gdK',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev('Enzo','enzo',MK.gdK.x[0].replace('|',' '))}}else if(m.a!=null&&!R.anim){S.seen.gmam=1;save()}else if(m.a==null&&gdDep()>125&&R.app!=='gh'){S.gdT=S.play-26;notify('@enzo','Enzo','Eh. Pour Mamie, t’as pas répondu.','fil:Enzo')}return}
  if(s===8&&S.vids){S.cash+=GVID;return gPas(9)}
  if(s===9&&(S.gear.cam||gdDep()>GFLOU)){S.gdN=S.play+GDA;gPas(GDF);return gDit('fin')}
  /* pas encore fait : il réécrit de temps en temps, avec une autre phrase */
  if(!g||g.si&&!g.si()||R.pan||R.dl||S.play<(R.gx||0)||g.ap&&g.ap===R.app||gLit()||!gLibre())return;
- R.gx=S.play+GRE;const i=R.gz||0;R.gz=i+1;gDit(s,i%g.t.length)}
+ R.gx=S.play+GRE;const i=R.gz||0;R.gz=i+1;gDit(g.m,i%g.t.length)}
 const GRE=100,GMAM='Mon chéri, la voisine t’a vu danser sur Internet…';
 /* la bonne nouveauté au bon moment : jamais deux à la suite, et pas avant d'avoir ouvert la dernière appli */
 function gSuite(n){if(R.dl||S.play<S.gdN||S.crisis||!gLibre()||gLit())return;
- if(S.play<S.gdN+180&&DL.some(k=>S.seen['f'+k]&&!S.seen['o'+k]))return;
- const f=GSUI.find(x=>!on(x[0])),pret=f&&S.peak>=FK[f[0]][1],c=GCON.find(x=>!S.seen['g'+x[0]]&&enzLa()&&x[1]());
+ const i=GSUI.findIndex((x,i)=>!on(x[0])||!gFait(x[0],i)),f=GSUI[i],k=f?.[0],la=enzLa(),pret=f&&S.peak>=FK[k][1],c=la&&GCON.find(x=>!S.seen['g'+x[0]]&&x[1]());
  if(c&&(!pret||!R.gc)){R.gc=1;S.seen['g'+c[0]]=1;S.gdN=S.play+GDA;return gDit('c'+c[0])}
- if(!pret)return;R.gc=0;const[k,,t]=f,app=DL.includes(k);S.gdN=S.play+(app?GDP:GDA);
- if(!t||!enzLa()){S.seen['f'+k]=1;chime();if(R.app==='home')show('home');return notify(FK[k][2],app?FK[k][3]+' est installé':'Nouveau : '+FK[k][3],FK[k][4],FK[k][2])}
+ if(!pret)return;R.gc=0;const t=f[2],app=DL.includes(k);
+ if(!t||!la){S.gdN=S.play+(app?GDP:GDA);S.seen['f'+k]=1;chime();if(R.app==='home')show('home');return notify(FK[k][2],app?FK[k][3]+' est installé':'Nouveau : '+FK[k][3],FK[k][4],FK[k][2])}
  if(!app)S.seen['f'+k]=1;
- /* deux messages sans réponse : l'appli s'installe quand même, pour ne jamais bloquer la suite */
- else if(S.seen['v'+k])gCharge(k);else if(S.seen['w'+k+'_'])S.seen['v'+k]=1;else S.seen['w'+k+'_']=1;
- if(k==='ra'&&!S.feed.length)feed('kev.du.73','@{n} il fait des vidéo nul. Je les ai toute regardé.',{rp:[['pas.connu','toutes ?'],['kev.du.73','oui.']]});
- gDit(k)}
+ /* Oxybed : il faut d'abord que la chambre soit pleine. Alors Maman craque, propose son aide, puis envoie le lien */
+ if(k==='ev'&&!on('ev')&&!S.home){const m=S.msgs.find(m=>m.k==='gdL');
+  if(!m){if(staffN()<HOME[0][3]){S.gdN=S.play+GRE;return S.cash>=price('stage')?gDit('plein'):0}S.gdN=S.play+6;push({k:'gdL',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);return gPrev('Maman','maman',MK.gdL.x[0])}
+  if(m.a==null){S.gdN=S.play+GRE;return notify('@maman','Maman','Il faut que je DORME.','fil:Maman')}
+  if(!S.seen.gdL){S.seen.gdL=1;if(m.o[m.a][0]===0)S.cash+=500;S.gdN=S.play+4;return}}
+ S.gdN=S.play+GRE;if(R.app===k)return;
+ if(k==='en'&&S.pics>0){S.seen.glum=1;return gDit('clum')}
+ if(k==='ba'&&S.lives>0){S.seen.gmic=1;return gDit('cmic')}
+ const j=R.gn=(R.gn||0)+(R.gk===k?1:0);R.gk=k;gDit(k,j%t.length)}
+/* ---------- le doigt : il montre le seul geste utile, la première fois, si on hésite. Jamais de texte ---------- */
+const GDOI={sa:[()=>S.mt.length?'.player':R.sav?'.idee':'.sac',()=>!S.vids],hu:[()=>'[data-a="staff:cousin"]',()=>!S.staff.cousin],ho:[()=>'.pd.gpr [data-a^="gear:"]',()=>!!R.gpr],en:[()=>'.obt',()=>!S.pics&&!R.sf],ba:[()=>'[data-a=golive]',()=>!S.lives&&!R.live]};
+function gDoigt(n){let e=$('dgt');const d=GDOI[R.app],t=S.gd&&d&&d[1]()&&!$('modal').innerHTML&&!R.pan&&n-(R.pdT||0)>1600&&view.querySelector(d[0]());if(!t){e?.remove();return}
+ const r=t.getBoundingClientRect(),p=phone.getBoundingClientRect(),y=r.top+r.height*(r.height>120?.55:.7)-p.top;if(y>p.height-40||y<60){e?.remove();return}
+ if(!e){e=document.createElement('div');e.id='dgt';e.innerHTML=DOIGT;phone.append(e)}e.classList.toggle('vite',R.app==='sa'&&!!S.mt.length);e.style.left=r.left-p.left+r.width*(r.width>200?.72:.6)+'px';e.style.top=y+'px'}
+phone.addEventListener('pointerdown',()=>{R.pdT=now();$('dgt')?.remove()});
+/* Envy, les premières photos : celle de l'œuf, puis les commentaires sur la tienne tant qu'elle est sombre */
+const enFil=()=>!S.gd||S.pics>3&&S.gear.light||S.pics>12?'':S.pics&&S.gear.light?'':`<div class="enf"><div class="enp">${S.pics?moi('duck'):visage('oeuf')}</div><div><b>${S.pics?'@'+esc(S.name):'@un.oeuf'} <small>♥ ${S.pics?fmt(3+S.pics):'41 M'}</small></b>${(S.pics?['C’est une photo de nuit ?','On voit que tes dents.','Quelqu’un a volé la lampe ?']:['Je pleure.','Cette lumière. Ce regard.','On dirait mon père.']).map(x=>`<p>${x}</p>`).join('')}</div></div>`;
+/* ---------- SkipAd : le fil ---------- une vidéo à toi, une vidéo des autres, comme sur un vrai site */
+const fvC=(im,av,t,n,x='',c='')=>`<article class="fv ${c}"><div class="th">${im}</div><div class="fvb"><span class="fva">${av}</span><div><b>${t}</b><span class="note">${n}</span>${x}</div></div></article>`;
+const SAF=[['oeuf','JE NE BOUGE PAS (1 HEURE)','41 M','1:00:00','#ffc21f'],['mamie','JE SOUFFLE MES BOUGIES. TOUTES.','14','12:04','#c9b6f2'],[17,'JE DONNE 1 000 € À CE PIGEON','8,2 M','18:40','#4fb3e8'],[0,'JE LIS LA NOTICE. EN ENTIER.','312','42:07','#4b6a8c'],[7,'JE FAIS LA SIESTE EN PLANCHE','90 k','10:00','#ffb02e'],['oeuf','ON M’A POSÉ AILLEURS','38 M','2:00:00','#7fd3ef']];
+const saAu=i=>{const[k,t,v,d,c]=SAF[i],im=CR[k]?face(k):visage(k);return fvC(`<span class="fvf" style="background:${c}">${im}</span><span class="tps">${d}</span>`,im,t,`${CR[k]?CR[k].n:k==='mamie'?'Mamie':'Un œuf'} · ${v} vues`)};
+const saFil=l=>{const o=[...l],a=SAF.map((_,i)=>i),r=[];while(o.length){r.push(o.shift());r.push(saAu(a.shift()))}while(r.length<4&&a.length)r.push(saAu(a.shift()));return r.join('')};
+Object.assign(A,{sacre(){R.sav=1;beep(620,.06);show('sa',1)},saf(){R.sav=0;show('sa',1)}});
+/* le premier drama n'est pas le tien : on s'en prend à l'œuf, tu t'entraînes */
+const OEDR={C:[['Laissez-le tranquille. Il est fragile.','C’est vrai. Il a une coquille.','Depuis quand tu parles aux œufs ?']],K:[['Et toi, t’es n° 1 de quoi ?','Aïe. Il a supprimé son compte.','De mon immeuble. Au moins.']],V:[['Il ne sait pas lire, mais il ne dit jamais de bêtises.','OK, l’œuf a gagné. Encore.','J’ai pas compris. L’œuf non plus.']]};
+const oeDrama=()=>drStart('oeuf',{a:'kev.du.73',h:30,mx:30,rp:[['Josiane','Il a l’air fatigué, quand même.'],['roi.du.wifi','premier'],['pas.connu','C’est qui, l’œuf ?']]});
 const gAdieu=w=>gDit(['aide','vire'].includes(w)?w:'part');
 Object.assign(A,{
  /* une notification ouvre directement la bonne conversation */
@@ -154,14 +217,14 @@ Object.assign(A,{
  oefilme(){R.oe=0;chime();show('gf',1)}});
 phone.addEventListener('pointerdown',e=>{if(e.target.closest('[data-pan]'))panTape()});
 /* ---------- la langue ----------
+   Au départ, c'est celle du téléphone (index.html). Elle se change dans Réglages.
    Le jeu en français est ici, l'anglais est dans en/ (fabriqué par outils/traduire.js). La partie est la même dans les deux.
    JEU_SEUL : dans la version en un seul fichier, les deux langues sont dedans */
 const ICI='fr',LANGUES=[['fr','Français'],['en','English']];
-V.langue={bar:'#17181b',s:'--b:#117a46;--i:#fff',h:()=>`<section class="screen lng">${icon('gh')}${LANGUES.map(([k,n])=>`<button class="btn big" data-a="langue:${k}" lang="${k}">${n}</button>`).join('')}</section>`};
 function langueVa(l,ou){try{localStorage.setItem('influsim-langue',l)}catch{}save();const h='#'+l+'-'+ou;if(window.JEU_SEUL){location.hash=h;location.reload()}else location.href=(l==='en'?'en/':'../')+h}
-Object.assign(A,{langue(l){beep(620,.08);if(l===ICI){try{localStorage.setItem('influsim-langue',l)}catch{}if(R.app!=='langue')return 0;S.seen.lng=1;save();return A.fil('Maman')}if(R.app==='langue')S.seen.lng=1;langueVa(l,R.app==='langue'?'gh':'se')}});
+Object.assign(A,{langue(l){beep(620,.08);if(l!==ICI)return langueVa(l,'se');try{localStorage.setItem('influsim-langue',l)}catch{}}});
 /* on arrive de l'autre langue : on reprend au même endroit */
-function langueArrive(){const m=/^#(fr|en)-(gh|se)$/.exec(location.hash||'');if(!m)return 0;try{history.replaceState(null,'',location.pathname)}catch{}if(m[2]==='gh'){S.seen.lng=1;A.fil('Maman')}else show('se');return 1}
+function langueArrive(){const m=/^#(fr|en)-se$/.exec(location.hash||'');if(!m)return 0;try{history.replaceState(null,'',location.pathname)}catch{}show('se');return 1}
 /* une vidéo du fil, comme les autres : sauf que c'est un œuf.
    R.oe : 0 la vidéo · 1 les commentaires · 2 « il faut un compte » · 3 le compte est créé, ton commentaire est posté */
 const OEC=[['Josiane','14 h qu’il n’a pas cligné. Quel pro.'],['kev.du.73','premier'],['roi.du.wifi','je suis en larmes'],['Son attaché de presse','Merci pour votre soutien. Il est touché. Je crois.']],OEM='Je peux faire mieux';

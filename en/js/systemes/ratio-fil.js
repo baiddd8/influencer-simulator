@@ -156,7 +156,7 @@ const DRT={
 const LEC={V:"it was true, you had to calm things",F:"it was false, you had to clash",R:"it was ridiculous, you had to joke",C:"it was serious, you had to calm things"};
 const BEST={V:'C',F:'K',R:'V',C:'C'},VB={C:"calmed",K:"clashed",V:"joked"};
 const BZN='RRRRRRRRRRVRRRRRVVVVVVFFFFFFF',LKN='RRVRVRRVRRFFF';
-const nat=c=>c.k==='moi'?'V':c.k==='col'?'C':c.k==='buzz'?BZN[c.b]||'R':LKN[LEAK.indexOf(c.w)]||'R';
+const nat=c=>c.k==='moi'?'V':c.k==='col'?'C':c.k==='oeuf'?'R':c.k==='buzz'?BZN[c.b]||'R':LKN[LEAK.indexOf(c.w)]||'R';
 const drP=t=>S.crisis?.log.length?1:Math.max(.08,Math.min(.98,DRB[nat(S.crisis)][t]+(S.karma-50)*.005));
 const drCost=()=>Math.min(S.cash,Math.max(5,cashR()*45)),drSell=()=>Math.max(25,cashR()*110);
 const tri=(f)=>`<div class="tri">${B3.map(([k,n])=>`<button class="t${k}" data-a="${f(k)}">${n}</button>`).join('')}</div>`;
@@ -184,9 +184,9 @@ function feud(){const ok=PLOTS.map((q,i)=>i).filter(i=>PLOTS[i].t.every(x=>raOk(
 function reacs(n,but=[],good=S.karma/100){return shuffle(bigs().filter(i=>!but.includes(i))).slice(0,n).map(i=>[i,vx(i,Math.random()<good?0:1)])}
 
 /* ---------- un drama commence ---------- */
-function drStart(k,o={}){if(S.crisis)return;S.news=k==='moi'?1:k==='ex'?3:S.news;S.seen.crisis1=1;const h=Math.max(24,Math.min(86,46+(50-S.karma)*.35+S.dirt.length*(k==='moi'?4:1)-cara()*2+rnd(-5,8)+(k==='buzz'?-6:0)));
- S.crisis={k,w:'',h,mx:h,t:now(),r:0,rd:0,c:{C:0,K:0,V:0},s:{f:0,k:0,e:0},g:freshI('tg',TEND),log:[],...o};{const c=S.crisis,l=bigs();c.a=k==='ex'?'x':k==='col'?'S':Math.random()<.35?1:Math.random()<.2?'S':pick(l.length?l:[1]);if(S.riv!=null&&(k==='moi'||k==='buzz')){if(raAlive().includes(S.riv)&&VOIX[S.riv]){c.a=S.riv;c.rv=1}S.riv=null}c.rp=reacs(c.rv?2:3,[c.a,c.i]);if(c.rv)c.rp.unshift([c.a,vx(c.a,3)])};beep(180,.4,'square',.04);notify('ra',plain(crWho())+" is talking about you",plain(crTitle()));if(['home','ra'].includes(R.app))show(R.app)}
-const crTitle=()=>{const c=S.crisis;return(c.k==='moi'?(c.a===1?"I HAVE A FILE. @{n} ":"Friendly reminder: @{n} ")+c.w:c.k==='buzz'?BUZZ[c.b]:c.k==='col'?CR[c.i].n+' '+c.w+". And @{n} filmed with him":"I worked for @{n}. I’m telling all: "+c.w).replaceAll('{n}',esc(S.name))};
+function drStart(k,o={}){if(S.crisis)return;S.news=k==='moi'?1:k==='ex'?3:S.news;if(k!=='oeuf')S.seen.crisis1=1;const h=Math.max(24,Math.min(86,46+(50-S.karma)*.35+S.dirt.length*(k==='moi'?4:1)-cara()*2+rnd(-5,8)+(k==='buzz'?-6:0)));
+ S.crisis={k,w:'',h,mx:h,t:now(),r:0,rd:0,c:{C:0,K:0,V:0},s:{f:0,k:0,e:0},g:freshI('tg',TEND),log:[],...o};if(k!=='oeuf'){const c=S.crisis,l=bigs();c.a=k==='ex'?'x':k==='col'?'S':Math.random()<.35?1:Math.random()<.2?'S':pick(l.length?l:[1]);if(S.riv!=null&&(k==='moi'||k==='buzz')){if(raAlive().includes(S.riv)&&VOIX[S.riv]){c.a=S.riv;c.rv=1}S.riv=null}c.rp=reacs(c.rv?2:3,[c.a,c.i]);if(c.rv)c.rp.unshift([c.a,vx(c.a,3)])};beep(180,.4,'square',.04);if(k!=='oeuf'){if(enzLa()&&on('gh')&&!R.live&&!R.gl)gDit('dr',Math.random()*3|0);else notify('ra',plain(crWho())+" is talking about you",plain(crTitle()))}if(['home','ra'].includes(R.app))show(R.app)}
+const crTitle=()=>{const c=S.crisis;return(c.k==='moi'?(c.a===1?"I HAVE A FILE. @{n} ":"Friendly reminder: @{n} ")+c.w:c.k==='oeuf'?"An EGG, number 1 in the world? He can’t even read!":c.k==='buzz'?BUZZ[c.b]:c.k==='col'?CR[c.i].n+' '+c.w+". And @{n} filmed with him":"I worked for @{n}. I’m telling all: "+c.w).replaceAll('{n}',esc(S.name))};
 const crWho=()=>S.crisis.a==='x'?S.crisis.n:raN(S.crisis.a);
 const crStart=()=>{const d=pick(S.dirt);if(d)drStart('moi',{w:d.w})};
 function silence(q){const c=S.crisis;if(!c)return;drClose();const l=lose(4*lossM());karma(-3,"Vanished mid-drama");feed('S',"@{n} vanished in the middle of a drama. We asked 14 people to finish their sentences",{rp:reacs(2,[],.3),e:'−'+fmt(l)+" followers · −3 karma"});R.crCd=now()+48e4;if(!q&&['home','ra'].includes(R.app))show(R.app)}
@@ -228,7 +228,7 @@ const raP=p=>{const live=p.i!=null&&!p.c&&now()-p.at<9e5&&CR[p.i],m=p.m&&S.msgs.
  ${p.v?`<div class="drr ${p.v}" role="status"><b>${p.vt}</b>${raC(p.b)}</div>`:''}${op?`<div class="rrs">${raR(l)}</div>`:p.v?`<div class="rrs">${raR(l.slice(Math.max(0,l.map(q=>q[0]).lastIndexOf('me'))))}</div>`:''}${p.v?'':raC(p.b)}${live&&R.ry===p.at?tri(k=>'ract:'+k+'-'+p.at):''}
  <div class="ra">${l.length?`<button data-a="rex:${p.at}" aria-expanded="${op}">${op?"Hide replies":"Read "+(l.length>1?"the "+l.length+" replies":"the reply")}</button>`:''}${m?`<button class="k" data-a="rarep:${p.m}">Reply</button>`:live&&R.ry!==p.at?`<button class="k" data-a="rry:${p.at}">Reply</button>`:''}<span aria-hidden="true">♥ ${cnt(p,13)}</span></div></div></article>`};
 function drCard(){const c=S.crisis;if(!c)return'';const w=c.rd>now();
- return `<section class="dra"><small>Trending no. 1 · ${TEND[c.g].replace('{n}',esc(tagN()))}</small><div class="drt"><div class="thm" role="img" aria-label="Drama temperature"><div class="tub"><i id="thi" style="height:${c.h}%"></i></div><div class="bul"><b data-t="drh"></b></div></div><div><div class="rr big">${raAv(c.a==='x'?c.n:c.a)}<p><b>${crWho()}</b> ${crTitle()}</p></div></div></div>
+ return `<section class="dra"><small>Trending no. 1 · ${c.k==='oeuf'?"#AnEggSeriously":TEND[c.g].replace('{n}',esc(tagN()))}</small><div class="drt"><div class="thm" role="img" aria-label="Drama temperature"><div class="tub"><i id="thi" style="height:${c.h}%"></i></div><div class="bul"><b data-t="drh"></b></div></div><div><div class="rr big">${raAv(c.a==='x'?c.n:c.a)}<p><b>${crWho()}</b> ${crTitle()}</p></div></div></div>
  ${c.log.slice(-1).map(l=>`<div class="drr ${l.d<0?'g':'b'}" role="status"><b>${l.d<0?"It worked!":"Nope, it’s heating up"}</b><em>${l.d<0?"Drama extinguished":'+'+Math.round(l.d)+'°'}</em>${l.fx?raC(l.fx):''}</div><div class="rrs">${raR([['me',l.me],[l.a,l.re]])}</div>`).join('')}
  <button class="rmo" data-a="rex:1" aria-expanded="${R.rx===1}">${R.rx===1?"Hide replies":"Read "+(c.rp.length+c.log.length*2)+" replies"}</button>
  ${R.rx===1?`<div class="rrs">${raR(c.rp)}${raR(c.log.slice(0,-1).flatMap(l=>[['me',l.me],[l.a,l.re]]))}</div>`:''}

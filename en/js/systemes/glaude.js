@@ -99,7 +99,7 @@ const GLF={
  async sa(){if(!open_('sa')||!await glVa('sa',"Applying the template "+pick(["Editor 9000","Scissors Pro Max","Cut-It-All 4",'Zoom Zoom Zoom'])+'.'))return;const g=R.gl;
   const f0=fans(),c0=S.cash,fin=[];let nul=0;
   /* rien en montage : il lance des documentaires, avec les idées qui collent le mieux à ta chaîne */
-  if(!S.mt.length&&!S.collab){const fm=R.fmt;await glDoigt('[data-a="fmt:2"]');R.fmt=2;show('sa',1);glDit("Nothing to edit? I’ll shoot documentaries.");for(let i=0;i<TBQ&&R.gl===g;i++){const c=cur();if(!c.id.length)ideas(c);const x=[...c.id].sort((a,b)=>vidGain(2,c,b.s).f-vidGain(2,c,a.s).f)[0];await glDoigt(`[data-a="film:${c.id.indexOf(x)}"]`);if(R.gl!==g)break;mtAdd({t:x.t.toUpperCase(),s:x.s,i:2,q:S.chA});ideas(c);show('sa',1)}R.fmt=fm;if(R.gl!==g)return}
+  if(!S.mt.length&&!S.collab){const fm=R.fmt;R.sav=1;show('sa',1);await glDoigt('[data-a="fmt:2"]');R.fmt=2;show('sa',1);glDit("Nothing to edit? I’ll shoot documentaries.");for(let i=0;i<TBQ&&R.gl===g;i++){const c=cur();if(!c.id.length)ideas(c);const x=[...c.id].sort((a,b)=>vidGain(2,c,b.s).f-vidGain(2,c,a.s).f)[0];await glDoigt(`[data-a="film:${c.id.indexOf(x)}"]`);if(R.gl!==g)break;mtAdd({t:x.t.toUpperCase(),s:x.s,i:2,q:S.chA});ideas(c);R.sav=1;show('sa',1)}R.sav=0;show('sa',1);R.fmt=fm;if(R.gl!==g)return}
   /* il choisit une vidéo, appuie une fois : elle est finie. Puis la suivante */
   while(R.gl===g&&S.mt.length&&fin.length<TBQ){const p=mtSel();R.mv=p.id;show('sa',1);if(!await glDoigt('.player'))return;if(!nul&&glRate()){nul=1;p.de=(p.de||1)*.4}if(!await mtCoup(p))break;fin.push(S.vlist[0]);show('sa',1);await attend(60)}
   if(S.collab&&R.gl===g&&fin.length<TBQ){colEnd(1);fin.push(S.vlist[0])}
