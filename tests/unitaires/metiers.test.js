@@ -112,7 +112,7 @@ test('jamais plus de cinq monteurs, et les parties qui en avaient plus sont remb
 
 test('le lien collé dans le groupe ouvre le produit demandé', () => {
   const jeu = chargerJeu();
-  jeu("S=DEF();S.name='t';S.peak=5e5;S.staff={stage:3,monteur:1,photo:1};S.wish={k:'caf',at:0,g:0};stu([...WISH.caf[0],lienS('caf')])");
+  jeu("S=DEF();S.pj.i=2;S.name='t';S.peak=5e5;S.staff={stage:3,monteur:1,photo:1};S.wish={k:'caf',at:0,g:0};stu([...WISH.caf[0],lienS('caf')])");
   assert.match(jeu('gHtml(S.msgs[0].tx)'), /data-a="voir:caf"/);
   assert.match(jeu('demC()'), /id="o-caf"/);
   assert.doesNotMatch(jeu('gTxt(S.msgs[0].tx)'), /caf:/);

@@ -18,3 +18,10 @@ test('recruter prend du temps, et plusieurs personnes peuvent se former en même
   assert.equal(jeu('S.staff.stage'), 1);
   assert.equal(jeu('Object.keys(S.trs).length'), 2);
 });
+
+test('le groupe secret du studio attend l’ouverture du restaurant', () => {
+  const jeu = chargerJeu();
+  jeu("S.peak=9e5;S.staff={cousin:1,stage:3};S.pj.i=1");
+  assert.equal(jeu('stuOn()'), false);
+  jeu('S.pj.i=2'); assert.equal(jeu('stuOn()'), true);
+});

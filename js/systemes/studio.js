@@ -8,7 +8,8 @@ const OFF={
  caf:{n:'Café',f:.6,t:['Du café froid','Une cafetière','Machine à dosettes','Machine à grains','Un barista','Un barista qui retient les prénoms']}};
 const OK_=Object.keys(OFF),OFP=[1500,18e3,22e4,3e6,4e7],OFS=[40,70,100,140,200];
 const offP=k=>Math.ceil(Math.max(OFP[S.off[k]]*OFF[k].f,cashR()*OFS[S.off[k]]*OFF[k].f));
-const stuOn=()=>S.peak>=2e4&&stuW().length>=2;
+/* le groupe secret de l'équipe n'arrive qu'une fois le restaurant ouvert (ou déjà passé) */
+const stuPret=()=>S.pj.i>=2||rsOuvre(),stuOn=()=>stuPret()&&stuW().length>=2;
 /* noms affichés dans le groupe, et leur tête */
 const STN={cousin:'Enzo',stage:'Le stagiaire',monteur:'Le monteur',photo:'Camille',casting:'Le casting',mini:'La miniaturiste',modo:'Le modo',cm:'Le community manager',agent:'Agent Genhar',ferme:'Le gars des 400 téléphones',algo:'Numéro 7'};
 const stuW=()=>Object.keys(STN).filter(k=>S.staff[k]>0);
