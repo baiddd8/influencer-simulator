@@ -53,3 +53,8 @@ XS.mmA=()=>mamieChaine()?1:0;
 /* une quête déjà vécue : le groupe s'en souvient aussi */
 const BIS=['S:Encore ? Encore.','S:Édition {ed}. Tout le monde a signé une décharge.','S:Comme l’an dernier, mais avec un extincteur.'];
 const bisT=(k,x)=>{const n=toursAvant().filter(t=>t.c?.[k]!=null).length;return n&&GRP[k]&&k!=='mmA'?G(BIS[(n+k.length)%BIS.length].replace('{ed}',n+1))+'<br>'+x:x};
+/* ---------- Maman s'occupe de tes mails : son message ouvre les sponsors, une fois que tu as déménagé ---------- */
+SU('msI','Maman','#c2477f',['Coucou mon chéri. Ta chambre est bien calme. J’y mets le linge, et je parle un peu à ton lit.|Dis, je sais que tu ne lis jamais tes mails. Ce n’est pas grave, tu as tellement de travail.|Mais maintenant, des gens appellent À LA MAISON pour te parler. Je crois qu’ils veulent vendre des trucs.|Si tu veux, je lis tout pour toi. Je t’envoie juste l’important, et tu me dis oui ou non.'],
+ [['Dire oui',0,3,0,'Maman a acheté un cahier. Elle a écrit « Travail » dessus, avec un cœur.'],['Jurer que tu lis tes mails',0,0,0,'Tu avais 4 812 mails non lus. Maman a commencé par les plus tristes.'],['Lui dire de se reposer',0,5,0,'Elle s’est reposée onze minutes.']],
+ [['Oh oui maman, tu me sauves','Tu vois ! Je mets mes lunettes et je m’en occupe. Et mange quelque chose de vert.'],['Mais si, je lis mes mails !','Mon cœur. Je t’ai écrit en mars. Tu m’as répondu « stop pub ». Allez, je m’en occupe.'],['Repose-toi, je vais me débrouiller','Ça me fait plaisir, tu sais. Comme ça, je t’appelle pour quelque chose. Je m’en occupe.']],
+ ()=>S.peak>=CELEB&&S.home>=1&&!S.staff.agent,()=>{S.seen.msI=1;R.maP=now()+25e3});

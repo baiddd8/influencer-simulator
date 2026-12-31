@@ -31,7 +31,7 @@ S.buffs=S.buffs.filter(b=>b.e>n);
  S.ads=S.ads.filter(x=>n-x<6e5);
  goalSuit();
  while(!gdDeb()&&S.plq<PLQ.length&&S.peak>=PLQ[S.plq][0]){const p=PLQ[S.plq++];chime();if(S.plq>2)S.news=2;if(!R.live)sheet(`<div class="conf">${mk(28,i=>`<i style="left:${i*3.6}%;background:${pick(['#ffd23e','#e8553d','#2fa7c4','#ff4f6d'])};animation-delay:${rnd(0,.9).toFixed(2)}s"></i>`)}</div><h2>${fmt(p[0])} followers!</h2><svg class="big-p" viewBox="-1 -1 28 42" aria-hidden="true">${plaque(S.plq-1)}</svg><p><b>${p[1]}</b> is yours. You earn 3% more, forever.</p><button class="btn big" data-a="shut">I deserve it</button>`);else notify('ev',p[1],"New award: +3% income, forever.")}
- {const x=S.later.findIndex(q=>q.at<=n);if(x>=0&&!S.crisis){const q=S.later.splice(x,1)[0],w=MK[q.k].n;if(q.t==='R'){if(Math.random()<.75){const v=Math.max(20,cashR()*110);earn(v);chime();notify('gh',w+" remembers","They’re back with a real contract: +"+eur(v))}else notify('gh',w,"In the end, they never followed up.")}else{const v=Math.min(S.cash,Math.max(30,cashR()*170));S.cash-=v;notify('gh',w,"The deadline has passed, with interest: −"+eur(v))}}}
+ {const x=S.later.findIndex(q=>q.at<=n);if(x>=0&&!S.crisis){const q=S.later.splice(x,1)[0],w=MK[q.k].n,av=mv({k:q.k,x:0,o:[]}).av;if(q.t==='R'){if(Math.random()<.75){const v=Math.max(20,cashR()*110);earn(v);chime();notify(av,w+" remembers","They’re back with a real contract: +"+eur(v),'gh')}else notify(av,w,"In the end, they never followed up.",'gh')}else{const v=Math.min(S.cash,Math.max(30,cashR()*170));S.cash-=v;notify(av,w,"The deadline has passed, with interest: −"+eur(v),'gh')}}}
  if(S.name&&!gdDeb()&&serTick())notify('va',...serT());
  if(S.name&&!gdDeb()&&!R.pan&&R.app!=='bi'&&!R.tf&&!R.sf?.run&&!R.gl&&!R.pv&&!$('glx')){   /* rien n'interrompt le bilan ni un mini-jeu */
   biTick();exTick();habTick();glTick();storyTick(n);versTick(dt,n);pjTick(n);rsTick(dt);criTick(dt);qTick(n);apTick(n);stuTick(n);echTick(n);vqTick(n);ctTick(n);vieTick(n)}if(dt<=90&&!gdDeb()){conTick(n,dt);ignTick(dt)}if(S.name&&n-(R.born||n)>4e3)enzTick(n);if(S.enz.st===2&&CR[B].f>fans()*1.02){S.enz.st=3;enzMsg('enO')}
@@ -83,7 +83,7 @@ const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(ty
  /* Chouquette a pris la place d'un tout petit créateur : son ancien nombre d'abonnés ne compte plus */
  if(b.cf[2]<1e6)delete b.cf[2];
  const em=x=>SK[x.k]?{n:String(x.n||'').slice(0,20).replace(/[<>&]/g,''),k:x.k,f:num(x.f,0),at:num(x.at,0),q:num(x.q,1)}:null;b.quit=(d.quit||[]).map(em).filter(Boolean).slice(0,20);b.leaks=(d.leaks||[]).map(em).filter(Boolean).slice(0,20);
- for(const x of STAFF){const k=x[0],n=b.staff[k]||0;const vx=d.nv!==7,L0=Math.floor(num(d.tr?.[k],0));b.tr[k]=n?Math.min(TMAX(k),vx?UNI[k]?L0&&Math.max(1,Math.round(L0/2)):0:L0):0;b.ts[k]=n?num(d.ts?.[k],0):0;
+ for(const x of STAFF){const k=x[0],n=b.staff[k]||0;const vx=!(d.nv>=7),L0=Math.floor(num(d.tr?.[k],0));b.tr[k]=n?Math.min(TMAX(k),vx?UNI[k]?L0&&Math.max(1,Math.round(L0/2)):0:L0):0;b.ts[k]=n?num(d.ts?.[k],0):0;
   /* anciennes parties : les doublons d'une personne unique deviennent des niveaux de formation */
   if(UNI[k]&&n>1){if(!d.tr)b.tr[k]=Math.min(5,Math.round((n-1)*.35));b.staff[k]=1}
   /* anciennes parties : une grande équipe devient un groupe de 5 au moins aussi fort, formé si elle était très grande */
@@ -91,7 +91,7 @@ const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(ty
    const f=n*1.35**[10,25,50,75].filter(x=>n>=x).length*(1+.16*L0),m=FOR.findIndex(x=>x>=f*.8);b.staff[k]=Math.max(k==='monteur'||k==='casting'?Math.min(GRP5,n):1,m<0?GRP5:m);b.tr[k]=b.staff[k]===GRP5&&(f>FOR[GRP5]*1.5||L0>=5)?1:0}}
  if(R.remb)b.cash+=R.remb;for(const k in d.der||{})if(CR[k])b.der[k]=num(d.der[k],0);for(const k in d.bil?.t||{})if(/^[a-z]{2}$/.test(k))b.bil.t[k]=num(d.bil.t[k],0);for(const k of'CKV')b.bil[k]=[0,1].map(i=>num(d.bil?.[k]?.[i],0));for(const k of'PF')b.bil[k]=num(d.bil?.[k],0);b.jr={d:num(d.jr?.d,0),n:Math.min(SMAX,Math.floor(num(d.jr?.n,0))),r:num(d.jr?.r,0)};
  /* avant, une seule formation à la fois : d.trn */
- b.nv=7;b.trs={};for(const[k,x]of Object.entries({...(d.trn?.k?{[d.trn.k]:d.trn}:{}),...d.trs}))if(SK[k]&&x&&(b.staff[k]||x.h))b.trs[k]={r:num(x.r,1),t:num(x.t,60)||60,...(x.h?{h:1}:{})};
+ b.nv=8;/* déjà des sponsors dans cette partie : Maman a déjà proposé son aide */if(!(d.nv>=8)&&num(d.peak,0)>=CELEB)b.seen.msI=1;b.trs={};for(const[k,x]of Object.entries({...(d.trn?.k?{[d.trn.k]:d.trn}:{}),...d.trs}))if(SK[k]&&x&&(b.staff[k]||x.h))b.trs[k]={r:num(x.r,1),t:num(x.t,60)||60,...(x.h?{h:1}:{})};
  for(const k in b.mood)b.mood[k]=num(d.mood?.[k],0);b.later=(d.later||[]).filter(x=>MK[x.k]&&/^[RN]$/.test(x.t)).map(x=>({k:x.k,t:x.t,at:num(x.at,0)})).slice(0,20);
  for(const k in b.enz)b.enz[k]=k==='way'?(ENZ.voies[d.enz?.way]?d.enz.way:''):num(d.enz?.[k],0);b.enz.st=Math.min(6,b.enz.st|0);
  /* embauché pour 15 € après une pause, avant que ce soit corrigé : il part vivre son aventure, et les 15 € reviennent */

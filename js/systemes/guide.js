@@ -63,7 +63,7 @@ const GPAS={
 '7.3':{m:'form',ap:'hu',si:()=>S.gev>=GEV,t:['T’as vu ? Ça monte même quand tu fais RIEN. Mais je sais faire qu’une tête. Paye-moi une formation, et je ramène plus de monde.','Ma formation ! Je veux apprendre une DEUXIÈME tête.'],b:'Former Enzo',go(){A.open('hu')}},
  '7.6':{m:'stg',ap:'hu',si:()=>gdDep()>12,t:['On est débordés. Mon pote cherche un stage. 45 €, prix d’ami. Et Goldfish tourne tout seul.','Mon pote attend devant la porte. Depuis hier. Embauche-le.'],b:'Le recruter',go:()=>gRec()},
  8:{m:8,ins:'sa',ap:'sa',si:()=>!!S.seen.gmam&&fans()>=gSkp(),t:['MEC. T’es PRÊT. Ta chaîne SkipAd est là. Choisis une idée, tape dessus pour la monter, et elle part toute seule.','Mamie a déjà sorti trois vidéos. Dans une, elle dort. Faut y aller, mec.'],b:'Tourner une vidéo',go:gVoir('sa')},
- 9:{m:9,ap:'ho',pr:'cam',si:()=>gdDep()>6,t:['50 € pour une vidéo toute FLOUE ! Imagine avec une caméra.','Mec, une caméra. Ma tante a cru que t’étais un fantôme.'],b:'Voir',go:gAch('cam')}};
+ 9:{m:9,ap:'ho',pr:'cam',si:()=>gdDep()>6,t:['Mec, ta vidéo est toute FLOUE. J’ai cru que c’était mes yeux. Achète une caméra.','Mec, une caméra. Ma tante a cru que t’étais un fantôme.'],b:'Voir',go:gAch('cam')}};
 /* SkipAd reste tout simple jusqu'à ta deuxième vidéo : trois titres, et c'est tout */
 const gSim=()=>S.gd>0&&S.vids<2&&!S.staff.monteur;
 /* Goldfish s'apprend sans un mot : un doigt montre où taper, puis tape plus vite que toi. Tout s'arrête au premier ×2 */

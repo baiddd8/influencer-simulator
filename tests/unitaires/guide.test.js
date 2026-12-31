@@ -146,6 +146,9 @@ test('avant 150 000 abonnés, ni marque ni photo volée de Baby Piscine ; après
   jeu("S=DEF();S.name='t';S.av={...AV0};S.karma=50;S.staff.cousin=1;S.home=2;S.lt.bpS=1;S.mon.gf=S.mon.sa=S.mon.en=1;show=sheet=notify=()=>{}");
   const essai = n => { jeu(`S.peak=S.f.gf=${n};S.msgs=[];S.used={}`); return jeu("(()=>{const v=new Set;for(let i=0;i<400;i++){S.msgs=[];msg();for(const m of S.msgs)v.add(m.k)}for(const k in STORY){S.msgs=[];if(ripe(k))v.add(k)}return [...v].filter(k=>MK[k].ad||/^bp[A-Z]/.test(k)).length})()"); };
   for (const n of [500, 6000, 50000, 149000]) assert.equal(essai(n), 0, n + ' abonnés');
+  assert.equal(jeu("S.peak=16e4;S.msgs=[];S.home=0;ripe('msI')"), false, 'Maman attend le déménagement'); assert.equal(jeu("S.home=1;ripe('msI')"), true);
+  assert.equal(jeu("[...vKeys].some(k=>!inconnu(k))"), false, 'pas de sponsor avant la proposition de Maman');
+  jeu("push({k:'msI',x:0,o:[[0,0],[1,0],[2,0]]},1);HK.msI();S.home=2");
   assert.ok(essai(160000) > 5);
   jeu("S.peak=S.f.gf=9000;S.msgs=[];push({k:MSG.find(m=>m.ad).k,x:0,o:[[0,0],[1,0],[2,0]]},1);save()");
   assert.equal(chargerJeu(jeu('JSON.parse(localStorage.getItem("influsim2"))'))('S.msgs.length'), 0, 'une offre trop tôt disparaît au chargement');

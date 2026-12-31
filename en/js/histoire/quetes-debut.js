@@ -1,6 +1,6 @@
 /* ========== LES QUÊTES DU DÉBUT ========== */
 Object.assign(QST,{
- mam:{n:"Grandma’s birthday",st:[{j:'gf',n:40,f:()=>S.taps,t:"Film the party on Goldfish: 40 videos."},{msg:'mmB'},{fin:1}]},
+ mam:{n:"Grandma’s birthday",st:[{j:'gf',n:100,f:()=>S.taps,t:"Film the party on Goldfish: 100 videos."},{msg:'mmB'},{fin:1}]},
  cha:{n:"The building’s cat",st:[{vid:"WANTED: FOUR LEGS AND NO REMORSE"},{msg:'chB'},{msg:'chC',if:q=>q.v},{fin:1}]},
  clb:{n:"The little guys’ club",st:[{j:'sa',n:2,th:'clb',f:()=>S.mi.clbsa||0,t:"Promote your buddies: 2 videos on SkipAd."},{msg:'clB'},{fin:1}]},
  mai:{n:"The creator house",st:[{j:'en',n:2,th:'mai',f:()=>S.mi.maien||0,t:"Show off the house: take 2 photos on Envy."},{msg:'maB'},{j:'sa',n:2,th:'mai',f:()=>S.mi.maisa||0,t:"Shoot nonstop: 2 videos on SkipAd."},{msg:'maC'},{fin:1}]}});

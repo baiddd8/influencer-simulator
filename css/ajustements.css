@@ -202,3 +202,9 @@ html:not([data-ecran=lock]) [aria-label="Mesure d'audience"]{display:none!import
 .emp.gris{background:#f4f6f9;box-shadow:none}.emp.gris .ava{filter:grayscale(1);opacity:.55}.emp.gris .ein :is(b,p,small,em){color:#646b77}.emp.gris .lvl{filter:grayscale(1);opacity:.5}.hb.gr{--a:#dfe3ea;--ai:#565d69}.cad{width:20px;height:20px}
 /* SkipAd : ma chaîne */
 .in-sa .tabs{padding:2px 16px 8px;--d:#f1f1f3;--di:#3c414c}.mch{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;padding:4px 0 12px}.mch .fva{width:56px;height:56px}.mch b{font-size:19px}
+/* une vidéo demandée par une quête, rangée avec les autres */
+.idee.que{background:#e4eefc;padding:10px;margin-bottom:4px}.idee.que b{-webkit-line-clamp:3}.idee.que .pot{color:#1553b0}.idee .sty[hidden]{display:none}#tour{scroll-margin-top:12px}
+/* une place libre au montage */
+.mtg .libre{aspect-ratio:1;display:grid;place-items:center;border:2.500px dashed #9aa1ad;border-radius:50%;color:#565d69}.mtg .libre svg{width:44%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+/* notification d'un message : la tête de la personne, ou celles du groupe */
+#hud .ntf .av{width:42px;height:42px}#hud .ntf .gavs{width:42px;height:42px}#hud .ntf .gavs .gav{width:28px;height:28px}#hud .ntf .gavs .gav+.gav{left:14px;top:14px}

@@ -63,7 +63,7 @@ const GPAS={
 '7.3':{m:'form',ap:'hu',si:()=>S.gev>=GEV,t:["See that? It goes up even when you do NOTHING. But I only know one face. Pay for my training, and I’ll bring in more people.","My training! I want to learn a SECOND face."],b:"Train Enzo",go(){A.open('hu')}},
  '7.6':{m:'stg',ap:'hu',si:()=>gdDep()>12,t:["We’re swamped. My buddy wants an internship. €45, friend price. Then Goldfish runs by itself.","My buddy is waiting at the door. Since yesterday. Hire him."],b:"Hire him",go:()=>gRec()},
  8:{m:8,ins:'sa',ap:'sa',si:()=>!!S.seen.gmam&&fans()>=gSkp(),t:["DUDE. You’re READY. Your SkipAd channel is here. Pick an idea, tap it to edit, and it goes out by itself.","Grandma already put out three videos. She’s asleep in one. Let’s go, dude."],b:"Shoot a video",go:gVoir('sa')},
- 9:{m:9,ap:'ho',pr:'cam',si:()=>gdDep()>6,t:["€50 for a totally BLURRY video! Imagine with a camera.","Dude, a camera. My aunt thought you were a ghost."],b:"View",go:gAch('cam')}};
+ 9:{m:9,ap:'ho',pr:'cam',si:()=>gdDep()>6,t:["Dude, your video is all BLURRY. I thought it was my eyes. Buy a camera.","Dude, a camera. My aunt thought you were a ghost."],b:"View",go:gAch('cam')}};
 /* SkipAd reste tout simple jusqu'à ta deuxième vidéo : trois titres, et c'est tout */
 const gSim=()=>S.gd>0&&S.vids<2&&!S.staff.monteur;
 /* Goldfish s'apprend sans un mot : un doigt montre où taper, puis tape plus vite que toi. Tout s'arrête au premier ×2 */

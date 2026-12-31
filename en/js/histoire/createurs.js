@@ -25,8 +25,8 @@ const CP={
  10:{p:.65,x:1.4,l:["Bro, I can’t be bothered. Nothing personal. It’s a general thing.","Tomorrow. Not tomorrow tomorrow. A tomorrow.","I was just about to lie down."]},
  7:{x:1.5},2:{ouvert:1,x:1.2}};
 /* sorties de vidéo : ce que chacun laisse derrière lui */
-const AFT={15:()=>{S.mood.L=now()+18e4;notify('gh',"Fork wore you out","Huge video, but you can’t feel your legs: growth slowed for 3 min.")},
- 7:()=>{S.mood.L=now()+18e4;const v=fee(45);earn(v);notify('gh',"The whole team is sore","The protein brand pays +"+eur(v)+". Growth slowed for 3 min.")},
+const AFT={15:()=>{S.mood.L=now()+18e4;notify('@fourchette',"Fork wore you out","Huge video, but you can’t feel your legs: growth slowed for 3 min.",'gh')},
+ 7:()=>{S.mood.L=now()+18e4;const v=fee(45);earn(v);notify('@biceps',"The whole team is sore","The protein brand pays +"+eur(v)+". Growth slowed for 3 min.",'gh')},
  5:()=>{if(open_('en'))cote(12);karma(2,"Video with Lola Positive")}};
 /* nouveaux effets affichés sur les choix */
 Object.assign(EXT,{Z:['pos',"Followers ++++"],B:['neg',"SkipAd locked for 4 min"],J:['pos',"nonstop money"],X:['neg',"shuts the door on their rival"],C:['pos',"Envy clout +"],W:['pos',"clears your skeletons"],V:['pos',"Shack will pay more"],Y:['neg',"Shack will pay less"],a:['pos',"video that pays a ton"],b:['pos',"video packed with followers"],c:['pos',"a bit of both"],g:['neg',"shoot within 15 min"],h:['neg',"Goldfish banned for 3 min"],H:['neg',"Goldfish banned for 6 min"],q:['pos',"fuller lives"],t:['pos',"your videos earn for longer"]});

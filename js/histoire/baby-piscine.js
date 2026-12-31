@@ -60,4 +60,4 @@ BP('bpZ',['Bébé, c’est la CATASTROPHE. Quelqu’un M’A spotté. {ph6}Dans 
 const bp1=(k,c)=>()=>!S.lt[k]&&!hot(1)&&c();
 Object.assign(STORY,{bpS:[1,bp1('bpS',()=>S.peak>=6e3)],bpT:[1,bp1('bpT',()=>S.peak>=2e4&&S.lt.bpS)],bpG:[1,bp1('bpG',()=>S.peak>=5e4&&S.lt.bpS),1],bpE:[1,bp1('bpE',()=>esp()&&S.peak>=3e4&&S.lt.bpS)],bpM:[1,bp1('bpM',()=>S.peak>=15e4)],bpF:[1,bp1('bpF',()=>S.peak>=4e5&&S.lt.bpG)],bpD:[1,bp1('bpD',()=>S.home>=2&&S.lt.bpS)],bpR:[1,bp1('bpR',()=>rF()),1],bpZ:[1,bp1('bpZ',()=>S.peak>=4e6&&S.lt.bpF)]});
 /* tourner avec lui a un prix : il raconte tout */
-AFT[1]=()=>{const f=fans()*.012;spread(f);karma(-2,'Coulisses racontées par Baby Piscine');notify('gh','Baby Piscine a tout raconté','PLOUF. +'+fmt(f)+' curieux, −2 karma, et une photo de tes chaussettes.')};
+AFT[1]=()=>{const f=fans()*.012;spread(f);karma(-2,'Coulisses racontées par Baby Piscine');notify('@piscine','Baby Piscine a tout raconté','PLOUF. +'+fmt(f)+' curieux, −2 karma, et une photo de tes chaussettes.','gh')};

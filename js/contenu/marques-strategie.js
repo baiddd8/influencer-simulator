@@ -62,12 +62,14 @@ const STORY={
  msA:[14,()=>S.peak>=1e4&&!S.pr.fall],pmA:[18,()=>S.tail.filter(x=>x.e>now()).length>=2],amA:[20,()=>S.peak>=8e3&&!S.deal.am&&!S.deal.cb],voA:[17,()=>S.peak>=15e3],pr0:[60,()=>S.peak>=2e4],pr1:[60,()=>S.peak>=6e4],pr2:[60,()=>S.peak>=2e5],pr3:[60,()=>S.peak>=6e5],
  lpA:[15,()=>open_('en')],ccA:[15,()=>S.peak>=3e4],mcA:[16,()=>S.peak>=4e4],ftA:[20,()=>S.peak>=5e4&&mon('sa')&&!S.pr.ft],czA:[15,()=>open_('ba')&&S.peak>=6e4],saA:[32,()=>S.staff.agent&&S.peak>=15e4&&!S.spec&&!S.shoot],paA:[18,()=>S.peak>=2e5&&!S.shoot],mbA:[20,()=>S.peak>=3e5&&!S.defi],caB:[14,()=>S.code],rvA:[24,()=>S.code],rvB:[24,()=>S.code],rvC:[24,()=>S.code],dwA:[25,()=>S.peak>=2e6]};
 /* avant 150 000 abonnés, personne ne te connaît : aucune marque n'écrit, et Baby Piscine ne te prend pas en photo */
-const CELEB=15e4,inconnu=k=>S.peak<CELEB&&(!!MK[k]?.ad||/^bp[A-Z]/.test(k));
+const CELEB=15e4,maOk=()=>!!S.staff.agent||!!S.seen.msI||S.home>=1&&dejaVu('msI'),
+ /* les sponsors passent par Maman : elle le propose elle-même, une fois que tu as quitté sa maison */
+ inconnu=k=>S.peak<CELEB&&(!!MK[k]?.ad||/^bp[A-Z]/.test(k))||(!!MK[k]?.ad||vKeys.has(k))&&!maOk();
 const ripe=k=>!inconnu(k)&&STORY[k][1]()&&now()-(S.lt[k]||0)>STORY[k][0]*6e4&&!S.msgs.some(m=>m.k===k&&m.a==null);
 function storyGo(k){S.lt[k]=now();if(MK[k].w)retient(k,0);push({k,x:k==='lrA'?S.news-1:XS[k]?.()??(k==='paA'?Math.random()*3|0:freshI(k+'x',MK[k].x)),o:shuffle([[0,0],[1,0],[2,0]])});if(k==='raP')push({k:'raB',x:0,o:shuffle([[0,0],[1,0],[2,0]])})}
 function codeUp(d){const c=S.code;if(!c)return;c.l=Math.max(0,Math.min(5,c.l+d));if(d<0)c.p=now()+3e5}
 /* un tournage qui occupe SkipAd se termine */
-function shootEnd(){const h=S.shoot,F=fans();S.shoot=null;gain('sa',h.f);if(typeof h.k==='number')evt('co'+h.k);S.ch[0].f+=h.f;if(h.c)earn(h.c,'sa');S.lastPost=now();chime();const qv=h.k==='q',pa=h.k==='pa',t=qv?h.t:pa?'QUI EST LE FAUX ? (avec {n})'.replace('{n}',S.name):SPN[h.k][1];
+function shootEnd(){const h=S.shoot,F=fans();S.shoot=null;gain('sa',h.f);if(typeof h.k==='number')evt('co'+h.k);S.ch[0].f+=h.f;/* une vidéo de quête ne paie que si SkipAd est monétisé ; une marque paie toujours */if(h.k==='q'&&!mon('sa'))h.c=0;if(h.c)earn(h.c,'sa');S.lastPost=now();chime();const qv=h.k==='q',pa=h.k==='pa',t=qv?h.t:pa?'QUI EST LE FAUX ? (avec {n})'.replace('{n}',S.name):SPN[h.k][1];
  S.vlist.unshift({t,f:h.f,c:h.c||0,h:S.home,m:'shock',d:pa?11:undefined,st:h.st,q:0});S.vlist.length=Math.min(60,S.vlist.length);if(pa){S.pr.pa=(S.pr.pa||0)+1;S.rel[11]=(S.rel[11]||0)+1;apres(11,t)}
  notify('sa',qv?'« '+h.t+' » : +'+fmt(h.f):pa?'Vidéo chez Presse-Agrume : +'+fmt(h.f):'Soirée '+SPN[h.k][0]+' : +'+fmt(h.f),pa?'Zéro euro, mais tout Internet connaît ta tête.':h.c?'Et +'+eur(h.c)+' de la marque.':'La vidéo tourne partout.');if(qv&&qs()?.prom&&S.q.pr?.[S.q.cur]===1)S.q.pr[S.q.cur]=2;if(qv&&qs()?.vid)qNext();if(R.app==='sa'&&!$('modal').innerHTML)show('sa')}
 /* la chute de Monsieur Sympa */
@@ -78,10 +80,11 @@ function sympaFall(){feed('S','La cagnotte de Monsieur Sympa payait un jacuzzi. 
 function storyTick(n){
  if(S.shoot&&n>=S.shoot.e)shootEnd();
  if(S.spec&&n>S.spec.e){const w='accepté la soirée de '+SPN[S.spec.t][0]+' sans jamais sortir la vidéo';S.spec=null;karma(-5,'Vidéo promise, jamais sortie');if(!S.dirt.some(d=>d.w===w)){S.dirt.unshift({w,t:n});S.dirt.length=Math.min(6,S.dirt.length)}notify('sa','Vidéo promise, jamais sortie','−5 karma, et une casserole de plus.');if(R.app==='sa')show('sa')}
- if(S.defi&&n>=S.defi.e){const v=Math.max(150,cashR()*S.defi.v);S.defi=null;earn(v,'pj');chime();notify('gh','Défi réussi : +'+eur(v),'Mister Billet pleure de joie. Goldfish est de nouveau autorisé.')}
+ if(S.defi&&n>=S.defi.e){const v=Math.max(150,cashR()*S.defi.v);S.defi=null;earn(v,'pj');chime();notify('@billet','Défi réussi : +'+eur(v),'Mister Billet pleure de joie. Goldfish est de nouveau autorisé.','gh')}
  const x=S.retard.findIndex(r=>r.at<=n);if(x>=0&&!S.crisis){const r=S.retard.splice(x,1)[0],k=S.collab;S.collab={...r,ok:1,r:0,dl:1};colEnd();S.collab=k}
  if(!S.pr.fall&&S.peak>=1e6&&!S.crisis&&!R.live)sympaFall();
  /* Le Retraité publie : une minute de silence pour tout le monde */
  if(S.peak>=3e5){if(!R.rtT)R.rtT=n+rnd(12,25)*6e4;if(n>R.rtT){R.rtT=n+rnd(25,40)*6e4;S.buffs.push({k:'rt',p:'*',m:.5,e:n+6e4});notify('va','Le Retraité a publié une vidéo','La première depuis trois ans. Personne ne regarde rien d’autre pendant 1 min.')}}
- if(!R.stT)R.stT=n+4e4;if(n<R.stT||S.peak<60||S.crisis||R.live)return;R.stT=n+15e3;if(S.msgs.filter(m=>m.a==null).length>=4||n-(S.stL||0)<15e4)return;
- const l=Object.keys(STORY).filter(ripe);if(!l.length)return;const p=l.filter(k=>STORY[k][2]);S.stL=n;storyGo(oldest(p.length?p:l))}
+ if(!R.stT)R.stT=n+4e4;if(n<R.stT||S.peak<60||S.crisis||R.live)return;R.stT=n+15e3;if(S.msgs.filter(m=>m.a==null).length>=4||!R.maP&&n-(S.stL||0)<15e4)return;
+ if(R.maP&&n>R.maP){R.maP=0;const q=MSG.filter(m=>m.ad&&!LOUCHE.has(m.k)&&!inconnu(m.k)&&tier()>=m.t[0]&&tier()<=m.t[1]);if(q.length)return msg(pick(q).k)}
+ const l=Object.keys(STORY).filter(ripe);if(!l.length)return;const p=l.filter(k=>STORY[k][2]);S.stL=n;storyGo(l.includes('msI')?'msI':oldest(p.length?p:l))}

@@ -25,8 +25,8 @@ const CP={
  10:{p:.65,x:1.4,l:['Frère, j’ai la flemme. Rien de personnel. Une flemme générale.','Demain. Pas demain demain. Un demain.','J’étais en train de m’allonger.']},
  7:{x:1.5},2:{ouvert:1,x:1.2}};
 /* sorties de vidéo : ce que chacun laisse derrière lui */
-const AFT={15:()=>{S.mood.L=now()+18e4;notify('gh','Fourchette t’a épuisé','Vidéo énorme, mais tu ne sens plus tes jambes : croissance ralentie 3 min.')},
- 7:()=>{S.mood.L=now()+18e4;const v=fee(45);earn(v);notify('gh','Toute l’équipe a des courbatures','La marque de protéines paie +'+eur(v)+'. Croissance ralentie 3 min.')},
+const AFT={15:()=>{S.mood.L=now()+18e4;notify('@fourchette','Fourchette t’a épuisé','Vidéo énorme, mais tu ne sens plus tes jambes : croissance ralentie 3 min.','gh')},
+ 7:()=>{S.mood.L=now()+18e4;const v=fee(45);earn(v);notify('@biceps','Toute l’équipe a des courbatures','La marque de protéines paie +'+eur(v)+'. Croissance ralentie 3 min.','gh')},
  5:()=>{if(open_('en'))cote(12);karma(2,'Vidéo avec Lola Positive')}};
 /* nouveaux effets affichés sur les choix */
 Object.assign(EXT,{Z:['pos','Abonnés ++++'],B:['neg','SkipAd bloqué 4 min'],J:['pos','argent en continu'],X:['neg','ferme la porte au rival'],C:['pos','cote Envy +'],W:['pos','efface tes casseroles'],V:['pos','Cabane paiera plus'],Y:['neg','Cabane paiera moins'],a:['pos','vidéo qui paie énormément'],b:['pos','vidéo pleine d’abonnés'],c:['pos','un peu des deux'],g:['neg','à tourner avant 15 min'],h:['neg','Goldfish interdit 3 min'],H:['neg','Goldfish interdit 6 min'],q:['pos','lives plus remplis'],t:['pos','tes vidéos rapportent plus longtemps']});

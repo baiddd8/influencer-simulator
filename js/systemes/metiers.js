@@ -65,7 +65,7 @@ const lu=m=>R.app==='gh'&&R.thread===m.id;
 const optL=m=>m.o.map(([g,z],i)=>({i,o:MK[m.k].o[g][z]}));
 function auRep(m,x,o,ctx){m.s=x.i;m.a=x.i;const t=talk(m);m.a=null;m.log=[{me:t.me,rep:t.rep}];finishTalk(m,o,ctx)}
 function auAg(m){const c0=S.earned;if(CTR.has(m.k)){m.n=negNew(m);m.n.v*=auA();ctrStep(m,0)}else{const x=optL(m).filter(x=>x.o[1]>0&&x.o[2]>=-3&&!(x.o[3]<0)&&!x.o[5]).sort((a,b)=>b.o[1]-a.o[1])[0];if(!x)return m.cm0=1;const o=[...x.o];o[1]*=auA();auRep(m,x,o,'')}
- m.ctx='Signé par Agent Genhar. Il a gardé sa part.';notify('gh',MK[m.k].n+' : Genhar a signé','+'+eur(Math.max(0,S.earned-c0))+'. En négociant toi-même, tu aurais eu plus.')}
+ m.ctx='Signé par Agent Genhar. Il a gardé sa part.';notify('@agent',MK[m.k].n+' : Genhar a signé','+'+eur(Math.max(0,S.earned-c0))+'. En négociant toi-même, tu aurais eu plus.','gh')}
 const bonAd=m=>MK[m.k]?.ad&&m.a==null&&!m.n&&!m.nd&&!m.cm0&&!LOUCHE.has(m.k)&&!DLV[m.k]&&!/^(rv|vo|sa[A-Z]|ca[A-Z]|cb[A-Z])/.test(m.k);
 
 /* ---------- la boucle des gestes ---------- */

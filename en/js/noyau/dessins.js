@@ -66,7 +66,7 @@ const fPay=(k,q)=>Math.max(20,Math.ceil(SK[k][4]*(UNI[k]?1:GPX[Math.min(GRP5,S.s
 const fLk=(k,f)=>Math.min(.75,lkP(f)+ef(k)*(UNI[k]?.025:.04));
 const kSt=k=>SK[k][1];
 function leakStart(x){drStart('ex',{n:x.n,f:x.f,w:fresh('lk',LEAK)})}
-const mug=k=>k==='mini'&&iaMini()?iaTete():visage(k==='cousin'?'enzo':k);
+const mug=(k,e)=>k==='mini'&&iaMini()?iaTete():visage(k==='cousin'?'enzo':k,e);
 const who=k=>UNI[k]||SK[k][1];
 /* les 6 étapes : recrutements puis formations. Le contour doré marque un bonus */
 const lvBar=k=>{const u=UNI[k]?1:GRP5,x=(S.staff[k]||0)+tl(k);return`<span class="lvl" role="img" aria-label="Step ${x} of 6">${mk(6,i=>`<i class="${i<x?'on ':''}${PERK[k].some(p=>p[0]===i+1-u)?'st':''}"></i>`)}</span>`};
@@ -93,7 +93,7 @@ function empSheet(k,keep){const s=SK[k],n=S.staff[k]||0,L=tl(k),mx=TMAX(k),busyT
  ${PAUSE.has(k)?`<button class="btn big" style="--a:#e8effa;--ai:#1463c4" data-a="nomo:${k}" aria-pressed="${!!S.nomo[k]}">${S.nomo[k]?"Back to work":"Put on break"}</button>`:''}<button class="btn big" style="--a:#e3e5e9;--ai:#17181b" data-a="shut">Close</button>${on('fire')?`<button class="lirg" style="color:#96141d" data-a="fire:${k}">Let go${UNI[k]?' '+deN(who(k)):n>1?" of someone":''}</button>`:''}`,keep);paint()}
 const FIRE=q=>q===1?2:Math.ceil(q*1.6);
 const crea=(i,e)=>petit(figure(CRK[i],e));
-const face=i=>visage(CRK[i]);
+const face=(i,e)=>visage(CRK[i],e);
 /* plaque n° i, dessinée dans une case de 26 × 40 */
 function plaque(i,off){const[,,a,b]=PLQ[i],f=off?'#b9bdc6':a,k=off?'#8b909b':b;
  return i===0?`<path d="M13 40V20" stroke="${k}" stroke-width="3"/><circle cx="13" cy="13" r="11" fill="${f}" stroke="${k}" stroke-width="2.500"/><path d="m9 7 10 6-10 6z" fill="${k}"/>`

@@ -46,5 +46,12 @@ function vieTick(n){if(!open_('sa')||S.crisis)return;if(S.sj&&S.sj.e<=n){S.sj=nu
 const upI='<svg class="upv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 10h-5.500v8h-7v-8H3z" fill="currentColor"/></svg>';
 /* une idée de vidéo : miniature avec sa durée, titre, puis ce qu'elle rapporte. Toute la ligne se touche */
 const MOOD={humour:'smile','défi':'shock',drama:'shock','sérieux':'duck'};
-const ideeV=(a,x,g,plus,vir)=>`<button class="idee${vir?' vir':''}" data-a="${a}"><div class="th">${mini(S.home,{mood:MOOD[x.s],graine:x.t,bare:1,vb:MINI,cat:0})}<span class="tps">${mss(FORM[R.fmt][1]*vT())}</span></div><div>${vir?`<span class="pot">${upI}Viral? Often ×3</span>`:''}<b>${x.t}</b><span class="gain">${vir?"up to ":''}+${fmt(g.f)} followers${g.c?' · +'+eur(g.c):''}</span><span class="sty" style="--c:${SCOL[x.s]}">${STY[x.s]}${x.s==='drama'?'<em class="ko">−1 karma</em>':''}${plus}</span></div></button>`;
-function vieRow(c){const v=vieOk();if(!v)return'';const g=vidGain(R.fmt,c,v.s);return ideeV('filmV',v,{f:g.f*VMX,c:g.c*VMX},"<em class=\"ok\">idea good for <span class=\"cpt\" data-t=\"vie\"></span></em>",1)}
+/* x.set, x.prop, x.duo : le décor de la vidéo, quand ce n'est pas chez toi · x.q : une vidéo demandée par une quête */
+const ideeV=(a,x,g,plus,vir)=>`<button class="idee${vir?' vir':x.q?' que':''}" data-a="${a}"><div class="th">${mini(S.home,{mood:MOOD[x.s],graine:x.t,bare:1,vb:MINI,cat:0,set:x.set,prop:x.prop,duo:x.duo})}<span class="tps">${mss(x.sec||FORM[R.fmt][1]*vT())}</span></div><div>${vir?`<span class="pot">${upI}Viral? Often ×3</span>`:x.q?`<span class="pot">${quI}Quest to do${x.n?' · '+x.n:''}</span>`:''}<b>${x.t}</b><span class="gain">${vir?"up to ":''}+${fmt(g.f)} followers${g.c?' · +'+eur(g.c):''}</span><span class="sty" ${x.s?`style="--c:${SCOL[x.s]}"`:'hidden'}>${STY[x.s]||''}${x.s==='drama'?'<em class="ko">−1 karma</em>':''}${plus}</span></div></button>`;
+function vieRow(c){const v=vieOk();if(!v)return'';const g=vidGain(R.fmt,c,v.s);return ideeV('filmV',{...v,set:v.ev},{f:g.f*VMX,c:g.c*VMX},"<em class=\"ok\">idea good for <span class=\"cpt\" data-t=\"vie\"></span></em>",1)}
+/* les vidéos demandées par une quête sont dans la même liste que les autres, en premier. Pendant le montage, elles sont en haut de la page */
+const quI='<svg class="upv" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3h12l-2 4.500 2 4.500H8v10z" fill="currentColor"/></svg>';
+function queRow(c){let h='';const x=qs();
+ if(x?.vid&&qApp()==='sa'&&!S.shoot){const g=shootG();h+=ideeV('qvid',{t:x.vid,q:1,sec:60,set:SETS[S.q.k]?S.q.k:undefined},{f:g.f,c:mon('sa')?g.c:0},'')}
+ if(!mtPlein())for(const{x,q,n}of misAll('sa')){const v=misV(x);if(!S.mt.some(p=>p.th===v.th))h+=ideeV('filmM:'+q,{t:v.t,s:v.s,q:1,n:n+' / '+x.n,prop:v.th,duo:v.d},vidGain(R.fmt,c,v.s),'')}
+ return h}

@@ -1,6 +1,6 @@
 /* ========== LES QUÊTES DU DÉBUT ========== */
 Object.assign(QST,{
- mam:{n:'L’anniversaire de Mamie',st:[{j:'gf',n:40,f:()=>S.taps,t:'Filme la fête sur Goldfish : 40 vidéos.'},{msg:'mmB'},{fin:1}]},
+ mam:{n:'L’anniversaire de Mamie',st:[{j:'gf',n:100,f:()=>S.taps,t:'Filme la fête sur Goldfish : 100 vidéos.'},{msg:'mmB'},{fin:1}]},
  cha:{n:'Le chat de l’immeuble',st:[{vid:'AVIS DE RECHERCHE : IL A QUATRE PATTES ET AUCUN REMORDS'},{msg:'chB'},{msg:'chC',if:q=>q.v},{fin:1}]},
  clb:{n:'Le club des petits',st:[{j:'sa',n:2,th:'clb',f:()=>S.mi.clbsa||0,t:'Fais la promo des copains : 2 vidéos sur SkipAd.'},{msg:'clB'},{fin:1}]},
  mai:{n:'La maison des créateurs',st:[{j:'en',n:2,th:'mai',f:()=>S.mi.maien||0,t:'Montre la maison : prends 2 photos sur Envy.'},{msg:'maB'},{j:'sa',n:2,th:'mai',f:()=>S.mi.maisa||0,t:'Tournez à la chaîne : 2 vidéos sur SkipAd.'},{msg:'maC'},{fin:1}]}});
