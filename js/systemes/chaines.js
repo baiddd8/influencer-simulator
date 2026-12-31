@@ -1,7 +1,7 @@
 /* ---------- vie des autres créateurs ---------- */
 /* une collab colle si le style du créateur est aussi celui de la chaîne qui l'accueille */
 const colF=(i,st,c)=>colGain(i,colM(st,CR[i].s))*(c&&fit(c,st)>1?1.25:1)*(c?brand(c):1)*(st==='drama'?1.3:1);
-const rkOf=(i,st)=>CR[i].rk?Math.min(.6,CR[i].rk+(st==='drama'?DRAMA_RK:0)+(st?FARK[far(st,CR[i].s)]*(1-mit()):0))*(has('casting',5)?.75:1):0;
+const rkOf=(i,st)=>CR[i].rk?Math.min(.6,CR[i].rk+(st==='drama'?DRAMA_RK:0)+(st?FARK[far(st,CR[i].s)]*(1-mit()):0))*(has('casting',1)?.75:1):0;
 const rkI=p=>p<.08?0:p<.2?1:2,rkT=p=>p?['faible','moyen','élevé'][rkI(p)]+' ('+Math.max(1,Math.round(p*100))+' %)':'nul';
 const hot=i=>S.hot[i]>now();
 function drift(k=1){for(let q=0;q<k;q++)CR.forEach((c,i)=>{if(i===13)return;const g=i===12?c.b:c.b*(1+Math.min(.3,S.play/36e3*.2)),w=i===12||i===16?.0006:.004;S.cf[i]=c.f*(1+rnd(-w,w)+(1-c.f/g)*(hot(i)?0:.006))})}

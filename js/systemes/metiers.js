@@ -6,21 +6,21 @@
 /* [secondes entre deux gestes au début, minimum possible] */
 const AU={cousin:[3.2,.8],stage:[5,.7],ferme:[6,2],cm:[20,5],agent:[40,10],algo:[10,4],modo:[4,.8],monteur:[40,5],photo:[30,8],casting:[480,150]};
 const AUL={stage:.92,ferme:.92,cm:.92};                    /* à chaque niveau : geste un peu plus rapide, et jamais moins rentable */
-const auT=(k,L=tl(k),n=S.staff[k]||1)=>{const[b,m]=AU[k];return Math.max(m,b*(AUL[k]||.88)**L/(1+.12*(n-1)))};
+const auT=(k,L=tl(k),n=S.staff[k]||1)=>{const[b,m]=AU[k];return Math.max(m,b*(AUL[k]||.88)**ef(k,L)/(1+.12*(n-1)))};
 const POT=1800;                                            /* au-delà de 30 min sans geste, le surplus est perdu */
 /* réglages qui dépendent du niveau */
-const auV=(L=tl('monteur'))=>.5+.06*L,                     /* part rapportée par une vidéo lancée par le monteur */
- auI=(L=tl('mini'))=>.5+.1*L,                              /* chance que le miniaturiste choisisse la meilleure idée */
- auP=(L=tl('photo'))=>.1+.05*L,                            /* chance d'une photo parfaite de Camille */
- auR=(L=tl('photo'))=>Math.max(.05,.5-.045*L),             /* chance qu'elle la rate : une sur deux au début, une sur vingt à la fin */
+const auV=(L=tl('monteur'))=>.5+.06*ef('monteur',L),                     /* part rapportée par une vidéo lancée par le monteur */
+ auI=(L=tl('mini'))=>.5+.1*ef('mini',L),                              /* chance que le miniaturiste choisisse la meilleure idée */
+ auP=(L=tl('photo'))=>.1+.05*ef('photo',L),                            /* chance d'une photo parfaite de Camille */
+ auR=(L=tl('photo'))=>Math.max(.05,.5-.045*ef('photo',L)),             /* chance qu'elle la rate : une sur deux au début, une sur vingt à la fin */
  AUPV=.75,                                                 /* ses photos rapportent moins que les tiennes, même parfaites */
- auA=(L=tl('agent'))=>.6+.03*L,auAt=(L=tl('agent'))=>Math.max(60,300*.85**L), /* part du prix, secondes avant de signer */
- auB=(L=tl('mini'))=>L>=5?1.2:L>=3?1.1:1;                    /* ce que ses idées rapportent en plus */
+ auA=(L=tl('agent'))=>.6+.03*ef('agent',L),auAt=(L=tl('agent'))=>Math.max(60,300*.85**ef('agent',L)), /* part du prix, secondes avant de signer */
+ auB=(L=tl('mini'))=>L>=1?1.2:1;                    /* ce que ses idées rapportent en plus */
 
 /* Numéro 7 travaille pour l'appli en tendance ; les autres pour la leur */
 const netK=k=>k==='algo'&&S.trend.e>now()&&S.trend.p!=='ba'&&open_(S.trend.p)?S.trend.p:SK[k][3];
 /* production d'un métier, par seconde : des abonnés, ou des euros pour Basement */
-const prodA=k=>{const s=SK[k],n=S.staff[k]||0,p=netK(k),v=n*s[5]*(UNI[k]?1:mile(n))*trM(k)*(1+(S.offb||0))*gearM(p);return p==='ba'?mon('ba')||k==='agent'?v*baB()*(1+dealV()+codeV()):0:v*glob()*buff(p)};
+const prodA=k=>{const s=SK[k],n=S.staff[k]||0,p=netK(k),v=force(k)*s[5]*trM(k)*(1+(S.offb||0))*gearM(p);return p==='ba'?mon('ba')||k==='agent'?v*baB()*(1+dealV()+codeV()):0:v*glob()*buff(p)};
 /* la part des revenus qui attend un geste de l'équipe de Basement */
 const teamA=()=>mon('ba')?teamC()*(1+dealV()+codeV()):0;
 /* l'équipe a besoin d'un patron : si tu ne touches à rien pendant 3 minutes, elle travaille moitié moins */
@@ -54,7 +54,7 @@ function cmPhoto(v,n){if(!v||!open_('en'))return;const s=selfieN(),p={t:n,s,q:1.
 function auMontre(p,t,q='photo'){const i=$('sfi'),v=$('vf');if(!i||!v)return;const x=i.innerHTML,c=$('res').textContent;i.innerHTML=sfPho(p);v.classList.remove('flash');void v.offsetWidth;v.classList.add('flash');$('res').textContent=t;const m=document.createElement('span');m.className='aut';m.innerHTML=visage(q);v.append(m);beep(900,.05);
  setTimeout(()=>{m.remove();if($('sfi')!==i||R.sf)return;i.innerHTML=x;$('res').textContent=c},2200)}
 /* ---------- Basement ---------- */
-function auDon(){const l=R.live,e=view.querySelector('#stage .don'),h=mon('ba');let v;if(h){v=l.pool*.02*(.5+.08*tl('modo'));l.pool-=v;earn(v,'ba');v+=rel('modo',.12);l.c+=v}else{v=Math.max(1,liveRate());gain('ba',v);l.f+=v}
+function auDon(){const l=R.live,e=view.querySelector('#stage .don'),h=mon('ba');let v;if(h){v=l.pool*.02*(.5+.08*ef('modo'));l.pool-=v;earn(v,'ba');v+=rel('modo',.12);l.c+=v}else{v=Math.max(1,liveRate());gain('ba',v);l.f+=v}
  if(R.app==='ba'&&e){float(parseFloat(e.style.left)/100*$('stage').clientWidth,parseFloat(e.style.top)/100*$('stage').clientHeight,'+'+(h?eur(v):fmt(v)),'#bfe3ff');e.remove()}}
 /* ---------- collabs ---------- */
 function auCol(){const l=CR.map((_,i)=>i).filter(i=>libre(i)&&!CP[i]?.no&&!CP[i]?.p&&i!==13&&!(i===3&&S.pr.fall)&&!(S.ccd[i]>now())&&!hot(i)&&CR[i].rk<=.06),v=i=>colF(i,CR[i].s,S.ch[bestCh(CR[i].s)]);if(!l.length)return;
@@ -86,7 +86,7 @@ const sec=s=>s<10?fmt(s,1)+' s':dur(s).replace(' min 00',' min'),pct=x=>Math.rou
 /* un métier = un geste = un gain. Ce que rapporte chaque geste : [son nom, les secondes entre deux] */
 const GESN={cousin:'par vidéo',stage:'par vidéo',ferme:'par clic',monteur:'par vidéo',mini:'par vidéo',photo:'par photo',modo:'par don',cm:'par photo',agent:'par appel',algo:'par coup'};
 const gesT=(k,L)=>k==='photo'?Math.max(FILMT(),auT(k,L)):k==='monteur'||k==='mini'?FORM[1][1]*vT()/Math.max(1,Math.min(MTEQ,mtNb())):auT(k,L);
-const gesG=(k,L=tl(k),n=S.staff[k]||1)=>{const s=SK[k],v=n*s[5]*(UNI[k]?1:mile(n))*trM(k,L)*gearM(s[3])*(s[3]==='ba'?1:glob())*gesT(k,L);return k==='modo'?Math.max(v,livePool()*.02*(.5+.08*L)):v};
+const gesG=(k,L=tl(k),n=S.staff[k]||1)=>{const s=SK[k],v=force(k,n)*s[5]*trM(k,L)*gearM(s[3])*(s[3]==='ba'?1:glob())*gesT(k,L);return k==='modo'?Math.max(v,livePool()*.02*(.5+.08*ef(k,L))):v};
 const gesV=(k,L,n)=>'+'+(SK[k][3]==='ba'?eur(gesG(k,L,n)):(v=>fmt(v,v<20?1:0))(gesG(k,L,n)));
 /* l'explication complète, sur sa fiche et au recrutement */
 const GESL={

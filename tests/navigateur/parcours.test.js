@@ -96,7 +96,7 @@ test('le premier chapitre avance étape par étape, avec un seul endroit pour to
   await page.waitForFunction('S.gd===7'); await clic('#homebar'); await page.evaluate('S.play+=30;0');
   await installer(3, 'hu'); await clic('[data-a="staff:cousin"]');
   // on regarde d'abord Enzo poster tout seul, puis on le forme. Le stagiaire et SkipAd ne sont pas encore là
-  await page.waitForFunction('S.gd===7.3'); assert.equal(await page.locator('[data-a="staff:stage"]').count(), 0);
+  await page.waitForFunction('S.gd===7.3'); assert.equal(await page.evaluate("huPeut('stage')"), false);
   await page.evaluate("closeS();show('gf');0"); await page.waitForFunction("H.k==='d7b'", null, { timeout: 9000 });
   const vus = await page.evaluate('S.gev'); await page.waitForFunction(v => S.gev > v, vus, { timeout: 9000 });
   await page.evaluate('S.gev=GEV;0'); await page.waitForFunction("H.k==='d7.3'", null, { timeout: 9000 }); await page.waitForTimeout(700);
@@ -111,7 +111,7 @@ test('le premier chapitre avance étape par étape, avec un seul endroit pour to
   await page.evaluate("show('gf');0"); await page.waitForFunction("/SkipAd/.test(document.getElementById('hud').innerText)", null, { timeout: 9000 }); /* la quête d'avant est fêtée, puis l'objectif SkipAd arrive */
   assert.equal(await page.evaluate("S.msgs.some(m=>m.k==='g_8')"), false);
   await page.evaluate('S.f.gf=S.peak=gSkp()+100;S.play+=30;0');
-  await installer(8, 'sa'); await clic('[data-a=sacre]'); await clic('[data-a^="film:"]');
+  await installer(8, 'sa'); await clic('[data-a^="film:"]');
   assert.equal(await page.locator('.player').count(), 1, 'après le choix, on revient au fil avec le montage');
   await page.evaluate('finish(S.mt[0]);0'); await page.waitForFunction('S.gd===9');
   await clic('#homebar'); await page.evaluate('S.play+=300;0'); await page.waitForFunction('S.gd===10');
@@ -227,7 +227,7 @@ test('sur un iPhone à encoche, le haut coloré descend jusque sous le titre', a
   const { page } = await ouvrir(partieAvancee());
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, bottom: 34 } });
-  for (const [app, fond] of [['gh', 127], ['ho', 127], ['hu', 167]]) {
+  for (const [app, fond] of [['gh', 127], ['ho', 127], ['hu', 169]]) {
     await page.evaluate(a => show(a), app);
     const [bas, image] = await page.evaluate(() => [document.querySelector('.head').getBoundingClientRect().bottom, getComputedStyle(document.querySelector('.screen')).backgroundImage]);
     assert.match(image, new RegExp(`${fond + 59}px`), app);
@@ -238,7 +238,6 @@ test('sur un iPhone à encoche, le haut coloré descend jusque sous le titre', a
 test('sur SkipAd, on tourne une vidéo et on voit le temps restant comme sur un lecteur', async () => {
   const { page, erreurs, clic } = await ouvrir(partieAvancee());
   await page.evaluate("document.getElementById('modal').innerHTML='';show('sa')");
-  await clic('[data-a=sacre]');
   await clic('.idee[data-a^="film:"]');
   await page.waitForTimeout(500);
   assert.match(await page.locator('.player .tps').innerText(), /^\d+:\d\d$/);
@@ -355,10 +354,9 @@ test('l’équipe travaille toute seule dans chaque appli, et on peut monter plu
   await page.waitForTimeout(700);
   assert.ok(await page.evaluate('S.mt.some(p=>p.au)'), 'le monteur ne lance rien');
   assert.ok(await page.evaluate('S.pics') > 0, 'Camille ne prend pas de photo');
-  await page.evaluate('A.sacre();0');
-  for (let i = 0; i < 8 && await page.locator('.idee[data-a^="film:"]').count(); i++) { await clic('.idee[data-a^="film:"]'); await page.waitForTimeout(120); await page.evaluate('A.sacre();0'); }
+  for (let i = 0; i < 8 && await page.locator('.idee[data-a^="film:"]').count(); i++) { await clic('.idee[data-a^="film:"]'); await page.waitForTimeout(120); }
   assert.equal(await page.evaluate('mtMoi().length'), 3);
-  await page.evaluate('A.saf();0'); await clic('[data-a^="mtsel:"]');
+  await clic('[data-a^="mtsel:"]');
   await clic('[data-a^="mtsel:"]');
   for (const app of ['gf', 'en', 'ba', 'hu', 'gh', 'sa', 'home']) { await page.evaluate(a => { document.getElementById('modal').innerHTML = ''; show(a); }, app); await page.waitForTimeout(900); }
   await page.evaluate("document.getElementById('modal').innerHTML='';show('ba');S.liveCd=0;S.crisis=null;A.golive();R.au.modo=.1");
@@ -431,10 +429,10 @@ test('les calques gardent tout le décor, et le visage change quand on tape', as
 
 test('Humbled : des lignes courtes, et le détail quand on touche', async () => {
   const { page, erreurs, clic } = await ouvrir(partieAvancee());
-  await page.evaluate("document.getElementById('modal').innerHTML='';storyTick=()=>{};S.crisis=null;for(const s of STAFF)S.staff[s[0]]=1;R.htab='e';show('hu')");
-  for (const l of await page.locator('.emp').all()) assert.ok((await l.boundingBox()).height < 105, 'une ligne trop haute');
-  await clic('[data-a="htab:r"]');
-  await clic('[data-a^="fiche:"]');
+  await page.evaluate("document.getElementById('modal').innerHTML='';storyTick=()=>{};S.crisis=null;for(const s of STAFF)S.staff[s[0]]=1;show('hu')");
+  for (const l of await page.locator('.emp').all()) assert.ok((await l.boundingBox()).height < 118, 'une ligne trop haute');
+  assert.equal(await page.locator('.emp').count(), 11, 'tout le monde est affiché');
+  await page.evaluate("S.staff.stage=0;show('hu')"); await clic('[data-a^="fiche:"]');
   assert.ok(await page.locator('#modal .job').count());
   assert.deepEqual(erreurs, []);
 });

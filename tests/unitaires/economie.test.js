@@ -8,11 +8,11 @@ test('une nouvelle partie commence à zéro, avec un karma de 50', () => {
   assert.equal(jeu('S.karma'), 50);
 });
 
-test('chaque employé du même poste coûte 20 % de plus', () => {
+test('chaque recrue du même poste coûte 50 % de plus', () => {
   const jeu = chargerJeu();
   assert.equal(jeu("price('stage')"), 90);
   jeu("S.staff.stage=1");
-  assert.equal(jeu("price('stage')"), 108);
+  assert.equal(jeu("price('stage')"), 135);
 });
 
 test('les applis et les logements arrivent dans un ordre croissant', () => {

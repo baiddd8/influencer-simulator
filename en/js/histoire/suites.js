@@ -10,7 +10,7 @@ SU('km2','Camille',KC,["Work question. Can I keep a photo of the two of us? It�
  [["Give her the photo",0,6,0,"She filed it in a box marked “taxes”. Nobody ever opens taxes."],["Ask what thing",0,1,14,"She talked about light for an hour. You understood “light”."],["Sell her the photo",30,-5,0,"She paid in 5-cent coins. One by one."]],
  [["Keep it. You did a better job on this story than I did.","Stop, you’re going to close your eyes."],["What’s this thing of yours?","A show. Maybe. One day. Shut up."],["Twenty euros and it’s yours","You REALLY haven’t changed."]],()=>S.staff.photo&&S.peak>=1.2e5&&vuQ('km1'),undefined,KM);
 /* elle s'en va, et la mémoire le garde pour toutes les parties */
-function camPart(w){if(!S.staff.photo)return;S.staff.photo=0;S.tr.photo=0;S.ts.photo=0;if(S.trn?.k==='photo')S.trn=null;retient('renvoi_photo',w);notify('hu',"Camille is gone","She’s not coming back. She put it in writing. In bold.")}
+function camPart(w){if(!S.staff.photo)return;S.staff.photo=0;S.tr.photo=0;S.ts.photo=0;delete S.trs.photo;retient('renvoi_photo',w);notify('hu',"Camille is gone","She’s not coming back. She put it in writing. In bold.")}
 /* ---------- partie 2 ---------- */
 SU('km3','Camille',KC,["Hey again. I’m showing our old photos in a bar. Title: “Waiting for the Like”. Wanna come? Also, I’m looking for work. Real work."],
  [["Go to the opening",0,6,12,"You shook 40 hands in front of a photo of your own back. Camille is waiting in Humbled."],["Offer her a job",0,3,0,"She’s waiting in Humbled. She already picked her chair."],["Ask for a cut",35,-4,0,"You get 4% on your own face. Camille is still waiting in Humbled."]],

@@ -1,10 +1,10 @@
 /* ---------- la capsule du haut ---------- l'objectif en cours : qui le donne, quoi faire, et à droite l'avancée. Ce n'est qu'un indicateur : on n'appuie jamais dessus.
-   Le bout droit change de forme. f : p anneau en % · x anneau avec un compte · e anneau en étapes · t temps restant · j jauge d'argent · c case
+   Le bout droit change de forme. f : p anneau en % · x anneau avec un compte · e anneau en morceaux, un par chose à faire (jusqu'à 10) · t temps restant · j jauge d'argent · c case
    Une quête : k (étape), g (la quête entière), w (les têtes), t et s (les deux lignes), v sur n, a (l'appli où ça se passe), lg (place dans la frise)
    Quand une notification arrive, la même capsule s'étire pour la montrer, puis reprend sa forme : là, on peut toucher */
 const H={k:'',o:null,blue:0};
 const hab=(t,v,n,a='gf')=>({f:'p',t,s:fmt(Math.min(v,n))+' sur '+fmt(n)+' abonnés',v,n,a}),
- hnb=(t,v,n,s,a)=>({f:n===1?'c':n>6?'x':'e',t,s,v:Math.min(n,Math.floor(v)),n,a}),
+ hnb=(t,v,n,s,a)=>({f:n===1?'c':n>10?'x':'e',t,s,v:Math.min(n,Math.floor(v)),n,a}),
  hun=(t,s,a)=>({f:'c',t,s,a,v:0,n:1}),
  hou={ho:'Hoarder',light:'Hoarder',mic:'Hoarder',cam:'Hoarder',hu:'Humbled',stage:'Humbled',form:'Humbled',ev:'Oxybed',pj:'Bankrupt'},
  hach=(t,p,a)=>({f:'j',t,s:S.cash>=p?'Tu as assez ! Sur '+hou[a]:'Prix : '+eur(p),v:Math.max(0,S.cash),n:p,a}),
@@ -34,29 +34,33 @@ function hudQ(){const q=S.q,x=qs();if(!x||!HQ[q.k])return null;if(x.fin)return H
  if(x.prom)return{...hnb('',(q.pr||[]).filter(z=>z===2).length,(q.pr||[1]).length,'',''),...b};
  if(x.vid&&S.shoot?.k==='q')return{...b,s:'Tournage en cours',f:'c',v:0,n:1};
  return{...hun('','',''),...b}}
-const hform=()=>S.trn?.k==='cousin'?{f:'t',t:'Forme Enzo',s:'En formation',v:S.trn.t-S.trn.r,n:S.trn.t,a:'form'}:hach('Forme Enzo',trCost('cousin'),'form');
+/* combien de vidéos du même genre comptent déjà, sur 3 : on regarde combien il en manque */
+const styN=()=>{const c=S.ch[0],x={...c.x},k=lean(c).k;for(let m=0;m<3;m++){if(cat({x}))return 3-m;for(const s in x)x[s]*=.85;x[k]++}return 0};
+/* une recrue est en route : l'anneau suit son arrivée */
+const hRec=(k,t)=>enRec(k)?{f:'t',t,s:'En route',v:S.trs[k].t-S.trs[k].r,n:S.trs[k].t}:null;
+const hform=()=>S.trs.cousin&&!enRec('cousin')?{f:'t',t:'Forme Enzo',s:'En formation',v:S.trs.cousin.t-S.trs.cousin.r,n:S.trs.cousin.t,a:'form'}:hach('Forme Enzo',trCost('cousin'),'form');
 /* une appli qui arrive par un message : on lit le message, on l'installe, on fait la chose. Trois arcs, un par geste */
 const hdit=k=>S.msgs.some(m=>m.k===k),hlu=k=>S.msgs.some(m=>m.k===k&&!m.u);
 const hlien=(g,app,msg,fin,qui='Enzo')=>({g,...(gOn(app)?{k:g+'.2',v:2,n:3,f:'e',...fin}:hdit(msg)&&hlu(msg)?{k:g+'.1',v:1,n:3,f:'e',t:'Installe '+P2(app),s:R.dl?.k===app?'Ça télécharge…':'Le lien est sous son message'}:{k:g+'.0',v:0,n:3,f:'e',t:qui+' t’a écrit',s:'Va voir sur Ghosted'})});
 /* pendant le début guidé, l'objectif suit ce qui est vraiment fait, pas l'étape du guide : dès que c'est fait, on passe à la suite */
-const hForme=()=>S.trn?.k==='cousin'||S.tr.cousin>0;
+const hForme=()=>!!S.trs.cousin&&!enRec('cousin')||S.tr.cousin>0;
 function hudG(){const s=S.gd,f=fans(),o=(g,x)=>({k:'d'+g,g:'d'+g,w:['enzo'],...x}),l=(g,...x)=>({w:['enzo'],...hlien('d'+g,...x)});
  if(!mon('gf'))return s===1&&f<GFANS?o(1,hab('Tes 100 premiers',f,GFANS)):o(3,hpay('gf'));
  if(!S.gear.phone){if(s<5)return o(4,{f:'p',t:'Poste encore',s:'Maintenant, ça paie',v:s===4?Math.min(25,gdDep()):0,n:25,a:'gf'});
   return s===5&&S.msgs.find(m=>m.k==='gdP')?.a==null?{...o(5,hun('Maman t’a écrit','Réponds-lui sur Ghosted')),w:['maman']}:l(6,'ho','g_6',{t:'Achète le téléphone',s:'Sur Hoarder, '+eur(GEAR.phone.c[0])})}
- if(!S.staff.cousin)return gOn('hu')||hdit('g_3')?l(7,'hu','g_3',{t:'Embauche Enzo',s:'Sur Humbled, 15 €'}):o('7a',{f:'p',t:'Poste encore',s:'Avec ton nouveau téléphone',v:s===7?Math.min(25,gdDep()):0,n:25});
- if(!hForme())return S.gev<GEV?o('7b',{...hnb('Enzo poste pour toi',S.gev,GEV,R.app==='gf'?'Regarde, sans rien taper':'Va voir sur Goldfish'),f:'x'}):o(7.3,hun('Forme Enzo','Sur Humbled, '+eur(trCost('cousin'))));
+ if(!S.staff.cousin)return gOn('hu')||hdit('g_3')?l(7,'hu','g_3',hRec('cousin','Embauche Enzo')||{t:'Embauche Enzo',s:'Sur Humbled, 15 €'}):o('7a',{f:'p',t:'Poste encore',s:'Avec ton nouveau téléphone',v:s===7?Math.min(25,gdDep()):0,n:25});
+ if(!hForme())return S.gev<GEV?o('7b',{...hnb('Enzo poste pour toi',S.gev,GEV,R.app==='gf'?'Regarde, sans rien taper':'Va voir sur Goldfish')}):o(7.3,hun('Forme Enzo','Sur Humbled, '+eur(trCost('cousin'))));
  if(!S.vids&&s<9){if(on('sa')||S.seen.gmam&&f>=gSkp())return l(9,'sa','g_8',S.mt.length?{f:'p',t:'Ta première vidéo',s:'En montage',v:FORM[S.mt[0].i][1]-S.mt[0].r,n:FORM[S.mt[0].i][1]}:{t:'Ta première vidéo',s:'Sur SkipAd'});
   return S.seen.gmam?o(8,hab('Ta chaîne SkipAd',f,gSkp())):hdit('gdK')?o('8b',hun('Enzo t’a écrit','Réponds-lui sur Ghosted')):S.seen.ova?o('8r',hab('Dépasse '+gRiv().n,f,Math.ceil(gRiv().f))):f<gPal()?o('8a',hab('Fais grimper Goldfish',f,gPal())):l('8v','va','g_va',{t:'Regarde ton rang',s:'Sur Vanity'})}
  return o(10,hach('Une caméra',GEAR.cam.c[0],'cam'))}
 /* les objectifs de la partie, dans le même ordre que GOALS */
 const HG=[()=>hnb('Poste 15 vidéos',S.taps,15,'Sur Goldfish','gf'),()=>hach('Embauche Enzo',price('cousin',1),'hu'),()=>hun('Réponds à quelqu’un','Sur Ghosted','gh'),()=>hform(),()=>hach('Un vrai téléphone',GEAR.phone.c[0],'ho'),
- ()=>hpay('gf'),()=>hab('Ta chaîne SkipAd',S.peak,1000),()=>hun('Sors une vidéo','Sur SkipAd','sa'),()=>({f:'p',t:'Trouve ton style',s:'3 vidéos du même genre',v:GOALS[8][1](),n:1,a:'sa'}),()=>hab('Installe Envy',S.peak,5e3),()=>hnb('Prends 8 photos',S.pics,8,'Sur Envy','en'),()=>hlog(1,'Quitte la chambre'),
+ ()=>hpay('gf'),()=>hab('Ta chaîne SkipAd',S.peak,1000),()=>hun('Sors une vidéo','Sur SkipAd','sa'),()=>hnb('Trouve ton style',styN(),3,'3 vidéos du même genre','sa'),()=>hab('Installe Envy',S.peak,5e3),()=>hnb('Prends 8 photos',S.pics,8,'Sur Envy','en'),()=>hlog(1,'Quitte la chambre'),
  ()=>hab('10 000 abonnés',S.peak,1e4),()=>S.collab?{f:'t',t:'Tournez à deux',s:'Tournage en cours',v:COLT-mtR(S.collab.r),n:COLT,a:'ghc'}:hun('Tourne à deux','Avec un créateur','ghc'),()=>hab('Installe Basement',S.peak,3e4),()=>hun('Fais un live','Sur Basement','ba'),()=>hpj(),()=>hpay('ba'),
- ()=>S.peak>=5e4?hun('L’image de ta chaîne','Sur SkipAd','sa'):hab('L’image de ta chaîne',S.peak,5e4),()=>hab('La plaque d’argent',S.peak,1e5),()=>hnb('Une équipe de 20',staffN(),20,'Sur Humbled','hu'),()=>hnb('75 de karma',S.karma,75,'Deviens irréprochable','ra'),()=>hlog(2,'L’appart en briques'),()=>hab('La plaque d’or',S.peak,1e6),()=>hpj(),()=>null,
+ ()=>S.peak>=5e4?hun('L’image de ta chaîne','Sur SkipAd','sa'):hab('L’image de ta chaîne',S.peak,5e4),()=>hab('La plaque d’argent',S.peak,1e5),()=>hnb('Une équipe de 12',staffN(),12,'Sur Humbled','hu'),()=>hnb('75 de karma',S.karma,75,'Deviens irréprochable','ra'),()=>hlog(2,'L’appart en briques'),()=>hab('La plaque d’or',S.peak,1e6),()=>hpj(),()=>null,
  ()=>hnb('Tourne avec 6 stars',Object.keys(S.rel).length,6,'6 créateurs différents','ghc'),()=>hlog(3,'Le loft-studio'),()=>hab('La plaque de diamant',S.peak,1e7),()=>hpj(),()=>hab('Dépasse '+CR[10].n,fans(),CR[10].f),()=>hab('La plaque de rubis',S.peak,1e8),()=>hpj(),()=>hab('Dépasse '+CR[11].n,fans(),CR[11].f),()=>hlog(5,'Ta tour'),()=>hab('Détrône l’œuf',fans(),CR[12].f)];
 /* après le premier chapitre, la capsule suit ce qu'Enzo est en train de présenter. Rien tant qu'il n'a pas écrit */
-function hudS(){if(S.gd!==GDF||!enzLa())return null;const k=gCur(),o=(g,x,w='enzo')=>({k:'s'+g,g:'s'+g,w:[w],...x}),dit=k=>S.msgs.some(m=>m.k===k);if(gInv('mmA'))return o('mam',hun('Réponds au groupe','L’anniversaire de Mamie','filG'),'maman');if(gSta())return o('sta',hach('Un stagiaire',price('stage'),'stage'));if(!k)return null;
+function hudS(){if(S.gd!==GDF||!enzLa())return null;const k=gCur(),o=(g,x,w='enzo')=>({k:'s'+g,g:'s'+g,w:[w],...x}),dit=k=>S.msgs.some(m=>m.k===k);if(gInv('mmA'))return o('mam',hun('Réponds au groupe','L’anniversaire de Mamie','filG'),'maman');if(gSta())return o('sta',hRec('stage','Un stagiaire')||hach('Un stagiaire',price('stage'),'stage'));if(!k)return null;
  if(k==='ev'){if(on('ev'))return o('ev',hun('Visite un logement','Sur Oxybed','ev'),'maman');if(dit('g_ev'))return{w:['maman'],...hlien('sev','ev','g_ev',{},'Maman')};const m=S.msgs.find(m=>m.k==='gdL');return m?m.a==null?o('gdL',hun('Maman t’a écrit','Réponds-lui sur Ghosted'),'maman'):null:o('pl',hnb('Agrandis l’équipe',staffN(),HOME[0][3],'Sur Humbled','rec'))}
  if(k==='col')return dit('g_col')?o(k,hun('Tourne à deux','Vous gagnez tous les deux','ghc')):null;if(!DL.includes(k)||!on(k)&&!dit('g_'+k))return null;
  if(!on(k))return{w:['enzo'],...hlien('s'+k,k,'g_'+k,{})};

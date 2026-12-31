@@ -56,7 +56,7 @@ const camAmie=()=>!camViree()&&(jamaisOuv('km1',v=>v===0)||jamaisOuv('km2',v=>v=
 /* ceux qu'on ne peut pas (ou plus) embaucher */
 const pasLa=k=>k==='cousin'?enzPas():k==='photo'?camViree()||partie()>=3:false;
 /* ta nouvelle équipe a-t-elle rattrapé celle d'avant ? Son matériel est resté au studio : avant ça, personne ne réclame rien */
-const eqRattrape=()=>staffN()>=(avant('equipe')||0);
+const eqRattrape=()=>staffN()>=Math.min(30,avant('equipe')||0);
 const jetons=x=>String(x??'').replaceAll('{age}',()=>mamieAge()).replaceAll('{mam}',()=>fmt(mamieF()));
 
 /* une sauvegarde : seulement des clés simples et des valeurs courtes */

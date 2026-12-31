@@ -17,7 +17,7 @@ const PROFILS = [
 const PREP = `S=DEF();S.name='t';S.av={...AV0};S.trend={p:'gf',e:0};S.lastPost=now();sheet=()=>{};notify=()=>{};show=()=>{};`;
 const ACHAT = `(()=>{const h=S.home<5&&S.peak>=2000?HOME[S.home+1][2]:0;if(h&&S.cash>=h){S.cash-=h;S.home++;return 1}
  const c=conseil();if(h&&staffN()>=HOME[S.home][3]*.8&&Math.random()<.7)return 0;
- if(c&&c.k&&c.c<=S.cash){S.cash-=c.c;if(c.h)S.staff[c.k]=(S.staff[c.k]||0)+1;else S.trn={k:c.k,r:trTime(c.k),t:1};return 1}
+ if(c&&c.k&&c.c<=S.cash){S.cash-=c.c;if(c.h)S.trs[c.k]={r:reTime(c.k),t:1,h:1};else S.trs[c.k]={r:trTime(c.k),t:1};return 1}
  const g=Object.keys(GEAR).filter(k=>S.gear[k]<5&&k!=='kit'&&(k==='phone'||open_(GEAR[k].p))).map(k=>[GEAR[k].c[S.gear[k]],k]).sort((a,b)=>a[0]-b[0])[0];
  if(g&&g[0]<=S.cash*.5){S.cash-=g[0];S.gear[g[1]]++;return 1}return 0})()`;
 
@@ -29,7 +29,7 @@ function partie(p, graine) {
     h.t = 1.8e12 + t * 1e3;
     const la = !p.loin || t % 600 < 180;
     j(`{R.toi=${la ? 'now()' : 0};${p.loin ? '' : 'S.lastPost=now();'}for(const p of PK)if(open_(p)&&!mon(p)&&S.f[p]>=MON[p])S.mon[p]=1;
-      step(${PAS});mtTick(${PAS});S.buffs=S.buffs.filter(b=>b.e>now());if(S.trn){S.trn.r-=${PAS};if(S.trn.r<=0){S.tr[S.trn.k]=(S.tr[S.trn.k]||0)+1;S.trn=null}}
+      step(${PAS});mtTick(${PAS});S.buffs=S.buffs.filter(b=>b.e>now());for(const k in S.trs)if((S.trs[k].r-=${PAS})<=0)trEnd(k,1);
       const c=${p.clics}||(S.peak<150||!S.staff.stage?3:0);if(c){gain('gf',tapV()*c);earn(tapC()*c)}
       if(open_('sa')&&S.mt.filter(p=>!p.au).length<(${p.videos}?Math.min(${p.videos},mtMain()):S.staff.monteur?0:1)){ideas(cur());const x=pick(cur().id);mtAdd({i:1,t:x.t,s:x.s})}
       if(${p.photos}&&${t % 40}===0&&open_('en')&&S.film){S.film--;gain('en',picGain(1.8))}
@@ -55,7 +55,7 @@ const res = PROFILS.map(p => {
   return { ...p, t: PALIERS.map((_, i) => { const x = l.map(q => q[i] ?? Infinity); return { med: med(x), min: Math.min(...x), max: Math.max(...x) }; }) };
 });
 // une nuit de 8 h, jeu fermé
-const nuits = [[1e3, 0, 'stage:2'], [15e3, 1, 'stage:5,monteur:1,photo:1'], [1e5, 2, 'stage:15,monteur:3,photo:1,mini:3,modo:1'], [1e6, 3, 'stage:20,monteur:5,mini:8,modo:4,photo:1']].map(([n, home, st]) => {
+const nuits = [[1e3, 0, 'stage:2'], [15e3, 1, 'stage:3,monteur:1,photo:1'], [1e5, 2, 'stage:4,monteur:3,photo:1,mini:2,modo:1'], [1e6, 3, 'stage:5,monteur:5,mini:4,modo:3,photo:1']].map(([n, home, st]) => {
   const j = chargerJeu(null, { t: 1.8e12, graine: 1 });
   return [n, ...j(`S=DEF();{const l=PK.filter(p=>${n}>=P[p].u);for(const p of l){S.f[p]=${n}/l.length;S.mon[p]=1}}S.peak=${n};S.home=${home};S.staff={${st}};var o=away(8*3600);[fmt(o.f),eur(o.c)]`)];
 });

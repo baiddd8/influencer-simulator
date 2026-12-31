@@ -60,7 +60,7 @@ const GPAS={
  3:{m:4,si:()=>monOk('gf')&&(R.app!=='gf'||now()-(R.moT||now())>15e3),t:['2 000 ! Clique. CLIQUE. On va te PAYER.','Même Mamie est payée pour garder le chat. Clique.','L’œuf, lui, il est payé. C’est un ŒUF.'],b:'Être payé',go(){show('gf',1)}},
  6:{m:6,ins:'ho',ap:'ho',pr:'phone',t:['Mec. Ton téléphone, il date de Mamie. Tiens, j’en ai trouvé un pas cher.','Je t’ai appelé 14 fois. T’étais éteint. Prends celui-là.'],b:'Voir',go:gAch('phone')},
  7:{m:3,ins:'hu',ap:'hu',si:()=>gdDep()>25,t:['Mec, je veux du VRAI argent. Pas de l’argent de poche. 15 €, et je poste à ta place.','Allô ? J’ai mis une chemise. Je suis prêt à bosser.'],b:'Embaucher Enzo',go:gVoir('hu')},
-'7.3':{m:'form',ap:'hu',si:()=>S.gev>=GEV,t:['T’as vu ? Ça monte même quand tu fais RIEN. Mais je sais faire qu’une tête. Paye-moi une formation, et je ramène plus de monde.','Ma formation ! Je veux apprendre une DEUXIÈME tête.'],b:'Former Enzo',go(){A.open('hu');if(S.staff.cousin)empSheet('cousin')}},
+'7.3':{m:'form',ap:'hu',si:()=>S.gev>=GEV,t:['T’as vu ? Ça monte même quand tu fais RIEN. Mais je sais faire qu’une tête. Paye-moi une formation, et je ramène plus de monde.','Ma formation ! Je veux apprendre une DEUXIÈME tête.'],b:'Former Enzo',go(){A.open('hu')}},
  '7.6':{m:'stg',ap:'hu',si:()=>gdDep()>12,t:['On est débordés. Mon pote cherche un stage. 45 €, prix d’ami. Et Goldfish tourne tout seul.','Mon pote attend devant la porte. Depuis hier. Embauche-le.'],b:'Le recruter',go:()=>gRec()},
  8:{m:8,ins:'sa',ap:'sa',si:()=>!!S.seen.gmam&&fans()>=gSkp(),t:['MEC. T’es PRÊT. Ta chaîne SkipAd est là. Choisis une idée, tape dessus pour la monter, et elle part toute seule.','Mamie a déjà sorti trois vidéos. Dans une, elle dort. Faut y aller, mec.'],b:'Tourner une vidéo',go:gVoir('sa')},
  9:{m:9,ap:'ho',pr:'cam',si:()=>gdDep()>6,t:['50 € pour une vidéo toute FLOUE ! Imagine avec une caméra.','Mec, une caméra. Ma tante a cru que t’étais un fantôme.'],b:'Voir',go:gAch('cam')}};
@@ -91,7 +91,7 @@ const GSUI=[
 const GFAIT={col:()=>S.colls>0||!!S.collab,ra:()=>!!S.seen.ora&&!S.crisis,ev:()=>!!S.seen.oev,en:()=>S.pics>0&&S.gear.light>0,pj:()=>!!S.seen.opj,ba:()=>S.lives>0&&S.gear.mic>0};
 const gFait=(k,i)=>!GFAIT[k]||!enzLa()||GFAIT[k]()||GSUI.slice(i+1).some(x=>x[0]!=='va'&&on(x[0]));
 /* les conseils : [clé, quand, phrase, bouton, action] */
-const gRec=()=>{R.htab='r';A.open('hu')};
+const gRec=()=>A.open('hu');
 const GCON=[
  ['lum',()=>S.pics>0&&!S.gear.light,'C’est toi, ou c’est la nuit ? On voit que tes dents.','Voir',gAch('light'),'light'],
  ['mic',()=>S.lives>0&&!S.gear.mic,'Mec, je sais pas si t’as vu, mais ILS T’ENTENDENT PAS.','Voir',gAch('mic'),'mic'],
@@ -169,9 +169,9 @@ function gChap1(n){const s=S.gd,g=GPAS[s];
  if(s===5){if(S.gear.phone)return gPas(7);const m=S.msgs.find(m=>m.k==='gdP');if(!m){if(gLibre()&&!gLit()){push({k:'gdP',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev('Maman','maman',GMAM)}}else if(m.a!=null&&!R.anim){S.cash+=100;gPas(6)}else if(m.a==null&&gdDep()>30&&R.app!=='gh'){S.gdT=S.play;notify('@maman','Maman',GMAM,'fil:Maman')}return}
  if(s===6){if(S.gear.phone)return gPas(7);if(!R.pan&&gdDep()>150&&gLibre()&&['gf','home'].includes(R.app))return panBas()}
  /* on a assez tapé tout seul : Enzo propose de poster à ta place */
- if(s===7){if(S.staff.cousin){gPas(7.3);return gDit('emb')}S.cash=Math.max(S.cash,15)}
+ if(s===7){if(S.staff.cousin){gPas(7.3);return gDit('emb')}if(!S.trs.cousin)S.cash=Math.max(S.cash,15)}
  /* Goldfish d'abord : on regarde Enzo poster à notre place, puis on le forme. Le stagiaire, c'est pour bien plus tard */
- if(s===7.3||s===7.6){if(S.trn||S.tr.cousin){gCible();return gPas(8)}if(S.gev>=GEV)S.cash=Math.max(S.cash,trCost('cousin'))}
+ if(s===7.3||s===7.6){if(S.trs.cousin&&!enRec('cousin')||S.tr.cousin){gCible();return gPas(8)}if(S.gev>=GEV)S.cash=Math.max(S.cash,trCost('cousin'))}
  /* on approche du premier rival : Vanity. Le rival est dépassé : Enzo parle de Mamie, on répond, et le but suivant apparaît */
  if(s===8&&!S.seen.gmam&&!on('sa')){const m=S.msgs.find(m=>m.k==='gdK');if(!m){if(fans()<gPal()&&!S.seen.ova)return;const ok=gdDep()>6&&gLibre()&&!gLit()&&!R.dl&&R.app!=='va';
   if(!S.seen.ova){if(ok&&S.play>=(R.gx||0)){R.gx=S.play+GRE;const i=R.gz||0;R.gz=i+1;gDit('va',fans()>gRiv().f?3:i?2+i%2:S.gri?1:0)}return}
@@ -193,7 +193,7 @@ const GMIS=['mmA','chA','clA','maA','pxA','zeA','tuA','fuA','trA','raP'],gInv=k=
  gPris=()=>S.gd===GDF&&enzLa()&&!!hudS(),gMami=()=>S.gd===GDF&&enzLa()&&!S.qd.mam&&!S.lt.mmA&&!S.q;
 function gSuite(n){if(R.dl||S.play<S.gdN||S.crisis||!gLibre()||gLit())return;
  if(S.q)return;{const m=gInv();if(m&&(m.k==='mmA'||n-m.at<3e5)){S.gdN=S.play+GRE;return m.k==='mmA'&&n-m.at>6e4?notify('@maman',MK.mmA.n,'Mon chéri, tu as une idée ?','filG:1'):0}}
- if(gSta()){S.gdN=S.play+GRE;return gDit('csta')}
+ if(gSta()){S.gdN=S.play+GRE;if(S.trs.stage)return;return gDit('csta')}
  if(gMami()){if(gPris())return;S.gdN=S.play+GDA;S.stL=n;return storyGo('mmA')}
  const i=GSUI.findIndex((x,i)=>!on(x[0])||!gFait(x[0],i)),f=GSUI[i],k=f?.[0],la=enzLa(),pret=f&&S.peak>=FK[k][1],c=la&&GCON.find(x=>!S.seen['g'+x[0]]&&x[1]());
  if(c&&(!pret||!R.gc)){R.gc=1;S.seen['g'+c[0]]=1;S.gdN=S.play+GDA;return gDit('c'+c[0])}
@@ -202,7 +202,7 @@ function gSuite(n){if(R.dl||S.play<S.gdN||S.crisis||!gLibre()||gLit())return;
  if(!app)S.seen['f'+k]=1;
  /* Oxybed : il faut d'abord que la chambre soit pleine. Alors Maman craque, propose son aide, puis envoie le lien */
  if(k==='ev'&&!on('ev')&&!S.home){const m=S.msgs.find(m=>m.k==='gdL');
-  if(!m){if(staffN()<HOME[0][3]){S.gdN=S.play+GRE;return S.cash>=price('stage')?gDit('plein'):0}S.gdN=S.play+6;push({k:'gdL',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);return gPrev('Maman','maman',MK.gdL.x[0])}
+  if(!m){if(staffP()<HOME[0][3]){S.gdN=S.play+GRE;return S.cash>=price('stage')?gDit('plein'):0}S.gdN=S.play+6;push({k:'gdL',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);return gPrev('Maman','maman',MK.gdL.x[0])}
   if(m.a==null){S.gdN=S.play+GRE;return notify('@maman','Maman','Il faut que je DORME.','fil:Maman')}
   if(!S.seen.gdL){S.seen.gdL=1;if(m.o[m.a][0]===0)S.cash+=500;S.gdN=S.play+4;return}}
  S.gdN=S.play+GRE;if(R.app===k)return;
@@ -210,19 +210,15 @@ function gSuite(n){if(R.dl||S.play<S.gdN||S.crisis||!gLibre()||gLit())return;
  if(k==='ba'&&S.lives>0){S.seen.gmic=1;return gDit('cmic')}
  const j=R.gn=(R.gn||0)+(R.gk===k?1:0);R.gk=k;gDit(k,j%t.length)}
 /* ---------- le doigt : il montre le seul geste utile, la première fois, si on hésite. Jamais de texte ---------- */
-const GDOI={sa:[()=>S.mt.length?'.player':R.sav?'.idee':'.sac',()=>!S.vids],hu:[()=>gSta()?'[data-a="staff:stage"]':S.gd===7.3?'[data-a="emp:cousin"]':'[data-a="staff:cousin"]',()=>!S.staff.cousin||S.gd===7.3&&S.gev>=GEV||gSta()],ho:[()=>'.pd.gpr [data-a^="gear:"]',()=>!!R.gpr],en:[()=>'.obt',()=>!S.pics&&!R.sf],ba:[()=>'[data-a=golive]',()=>!S.lives&&!R.live]};
+const GDOI={sa:[()=>S.mt.length?'.player':'.idee',()=>!S.vids],hu:[()=>gSta()?'[data-a="staff:stage"]':S.gd===7.3?'[data-a="train:cousin"]':'[data-a="staff:cousin"]',()=>!S.staff.cousin||S.gd===7.3&&S.gev>=GEV||gSta()],ho:[()=>'.pd.gpr [data-a^="gear:"]',()=>!!R.gpr],en:[()=>'.obt',()=>!S.pics&&!R.sf],ba:[()=>'[data-a=golive]',()=>!S.lives&&!R.live]};
 function gDoigt(n){let e=$('dgt');const d=GDOI[R.app],t=S.gd&&d&&d[1]()&&!$('modal').innerHTML&&!R.pan&&n-(R.pdT||0)>1600&&view.querySelector(d[0]());if(!t){e?.remove();return}
  const r=t.getBoundingClientRect(),p=phone.getBoundingClientRect(),y=r.top+r.height*(r.height>120?.55:.7)-p.top;if(y>p.height-40||y<60){e?.remove();return}
  if(!e){e=document.createElement('div');e.id='dgt';e.innerHTML=DOIGT;phone.append(e)}e.classList.toggle('vite',R.app==='sa'&&!!S.mt.length);e.style.left=r.left-p.left+r.width*(r.width>200?.72:.6)+'px';e.style.top=y+'px'}
 phone.addEventListener('pointerdown',()=>{R.pdT=now();$('dgt')?.remove()});
 /* Envy, les premières photos : celle de l'œuf, puis les commentaires sur la tienne tant qu'elle est sombre */
 const enFil=()=>!S.gd||S.pics>3&&S.gear.light||S.pics>12?'':S.pics&&S.gear.light?'':`<div class="enf"><div class="enp">${S.pics?moi('duck'):visage('oeuf')}</div><div><b>${S.pics?'@'+esc(S.name):'@un.oeuf'} <small>♥ ${S.pics?fmt(3+S.pics):'41 M'}</small></b>${(S.pics?['C’est une photo de nuit ?','On voit que tes dents.','Quelqu’un a volé la lampe ?']:['Je pleure.','Cette lumière. Ce regard.','On dirait mon père.']).map(x=>`<p>${x}</p>`).join('')}</div></div>`;
-/* ---------- SkipAd : le fil ---------- une vidéo à toi, une vidéo des autres, comme sur un vrai site */
-const fvC=(im,av,t,n,x='',c='')=>`<article class="fv ${c}"><div class="th">${im}</div><div class="fvb"><span class="fva">${av}</span><div><b>${t}</b><span class="note">${n}</span>${x}</div></div></article>`;
-const SAF=[['oeuf','JE NE BOUGE PAS (1 HEURE)','41 M','1:00:00','#ffc21f'],['mamie','JE SOUFFLE MES BOUGIES. TOUTES.','14','12:04','#c9b6f2'],[17,'JE DONNE 1 000 € À CE PIGEON','8,2 M','18:40','#4fb3e8'],[0,'JE LIS LA NOTICE. EN ENTIER.','312','42:07','#4b6a8c'],[7,'JE FAIS LA SIESTE EN PLANCHE','90 k','10:00','#ffb02e'],['oeuf','ON M’A POSÉ AILLEURS','38 M','2:00:00','#7fd3ef']];
-const saAu=i=>{const[k,t,v,d,c]=SAF[i],im=CR[k]?face(k):visage(k);return fvC(`<span class="fvf" style="background:${c}">${im}</span><span class="tps">${d}</span>`,im,t,`${CR[k]?CR[k].n:k==='mamie'?'Mamie':'Un œuf'} · ${v} vues`)};
-const saFil=l=>{const o=[...l],a=SAF.map((_,i)=>i),r=[];while(o.length){r.push(o.shift());r.push(saAu(a.shift()))}while(r.length<4&&a.length)r.push(saAu(a.shift()));return r.join('')};
-Object.assign(A,{sacre(){R.sav=1;beep(620,.06);show('sa',1)},saf(){R.sav=0;show('sa',1)}});
+/* ---------- SkipAd : les deux onglets ---------- */
+Object.assign(A,{stab(k){R.stab=k;R.svn=12;beep(620,.06);show('sa',1)},svn(){R.svn=(R.svn||12)+12;show('sa',1)}});
 /* le premier drama n'est pas le tien : on s'en prend à l'œuf, tu t'entraînes */
 const OEDR={C:[['Laissez-le tranquille. Il est fragile.','C’est vrai. Il a une coquille.','Depuis quand tu parles aux œufs ?']],K:[['Et toi, t’es n° 1 de quoi ?','Aïe. Il a supprimé son compte.','De mon immeuble. Au moins.']],V:[['Il ne sait pas lire, mais il ne dit jamais de bêtises.','OK, l’œuf a gagné. Encore.','J’ai pas compris. L’œuf non plus.']]};
 const oeDrama=()=>drStart('oeuf',{a:'kev.du.73',h:30,mx:30,rp:[['Josiane','Il a l’air fatigué, quand même.'],['roi.du.wifi','premier'],['pas.connu','C’est qui, l’œuf ?']]});

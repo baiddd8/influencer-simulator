@@ -82,7 +82,7 @@ test('une partie bloquée sur la formation d’Enzo repart, et le début garde s
   const a = chargerJeu(); a("S.name='t';S.av={...AV0};S.gd=10;S.staff.cousin=1;S.f.gf=S.peak=9000;S.cash=500;S.goal=3;save()");
   const b = chargerJeu(a('JSON.parse(localStorage.getItem("influsim2"))'));
   b('sheet=show=notify=()=>{};gTick(now())'); assert.ok(b("on('form')&&CAN.train('cousin')"));
-  b("A.train('cousin')"); assert.equal(b('S.trn&&S.trn.k'), 'cousin');
+  b("A.train('cousin')"); assert.ok(b('S.trs.cousin'));
   a('S.seen.gv=1;S.gd=7.3;S.gsk=15000;save()'); const c = chargerJeu(a('JSON.parse(localStorage.getItem("influsim2"))'));
   assert.equal(c('S.gd'), 7.3); assert.equal(c('S.gsk'), 15000);
 });
@@ -129,7 +129,7 @@ test('si Papy Manette est déjà dépassé, le premier rival est le suivant, et 
 
 test('après l’embauche, on regarde Enzo poster tout seul, puis on le forme ; le stagiaire vient après la fête de Mamie', () => {
   const jeu = chargerJeu();
-  jeu("S=DEF();S.name='t';S.av={...AV0};S.seen.gv=S.seen.fgh=S.seen.fhu=1;S.gear.phone=1;S.mon.gf=1;S.gd=7;S.gdT=S.play=100;S.f.gf=S.peak=2500;S.cash=40;show=sheet=notify=()=>{};gLibre=()=>1;R.app='gf';A.staff('cousin');gChap1(now())");
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.seen.gv=S.seen.fgh=S.seen.fhu=1;S.gear.phone=1;S.mon.gf=1;S.gd=7;S.gdT=S.play=100;S.f.gf=S.peak=2500;S.cash=40;show=sheet=notify=()=>{};gLibre=()=>1;R.app='gf';A.staff('cousin');if(S.staff.cousin)throw 1;reEnd('cousin');delete S.trs.cousin;gChap1(now())");
   assert.equal(jeu('S.staff.cousin'), 1); assert.equal(jeu('hudG().k'), 'd7b');
   jeu('S.play+=200;gChap1(now())'); assert.equal(jeu("S.msgs.some(m=>m.k==='g_form')"), false, 'pas de formation avant de l’avoir vu poster');
   jeu("for(let i=0;i<60;i++){S.pot.cousin=1;autoTick(1,now()+i)}"); assert.ok(jeu('S.gev>=GEV')); assert.equal(jeu('hudG().k'), 'd7.3');

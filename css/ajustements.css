@@ -196,3 +196,9 @@ html:not([data-ecran=lock]) [aria-label="Mesure d'audience"]{display:none!import
 .mte .note{margin-top:8px}
 .pkb{display:flex;gap:9px;align-items:center;border-top:1px solid #cfe6d7;padding:9px 0;font-size:15px;line-height:1.3;font-weight:700;color:#12703b}.pkb.no{font-weight:500;color:#4d5563}.apf .pkb i{flex:none;width:20px;height:9px;border-radius:3px;background:#dfe4ec;box-shadow:0 0 0 2px #ffb02e}
 .big-e .ava{position:relative;width:78px;height:78px}.big-e .ava .eap{width:30px;height:30px;border-radius:10px;right:-5px;bottom:-5px}.big-e .eap :is(svg,img){width:100%;height:100%;border-radius:0}.big-e p{font-size:15px;line-height:1.35;color:#3c414c;margin-top:3px}
+/* Humbled : un bouton par personne, toujours à la même place. En gris, ce que l'histoire n'a pas encore débloqué */
+.emp .lvl{max-width:150px}.hul{margin-top:26px}.hb{width:106px;min-width:106px;min-height:58px;padding:6px 4px;border-radius:15px;text-align:center}.hb span{font-size:14px}.hb b{display:block;font-size:17px;line-height:1.2}.hb small{line-height:1.15;white-space:normal}
+.hb.co{--a:#15202e;--ai:#fff}.hb.co>i{display:block;position:absolute;left:0;bottom:0;height:6px;background:#ffd23e}.hb.mx{--a:#e3f3e8;--ai:#0c5c34}
+.emp.gris{background:#f4f6f9;box-shadow:none}.emp.gris .ava{filter:grayscale(1);opacity:.55}.emp.gris .ein :is(b,p,small,em){color:#646b77}.emp.gris .lvl{filter:grayscale(1);opacity:.5}.hb.gr{--a:#dfe3ea;--ai:#565d69}.cad{width:20px;height:20px}
+/* SkipAd : ma chaîne */
+.in-sa .tabs{padding:2px 16px 8px;--d:#f1f1f3;--di:#3c414c}.mch{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;padding:4px 0 12px}.mch .fva{width:56px;height:56px}.mch b{font-size:19px}

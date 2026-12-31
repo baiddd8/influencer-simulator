@@ -61,34 +61,35 @@ const lkP=f=>Math.min(.6,.05+f/Math.max(1,fans())*3);
 const rs=p=>(p>=.3?"high risk of talking: ":"might talk: ")+Math.round(p*100)+'%';
 /* plus quelqu'un est formé, plus il est cher à faire partir et plus il en sait */
 /* Enzo et Camille font le même travail que les autres, mais ils comptent plus : les renvoyer coûte trois fois plus de karma */
-const COEUR=new Set(['cousin','photo']),fKar=(k,q)=>FIRE(q)*(COEUR.has(k)?3:1)+Math.ceil(tl(k)*(UNI[k]?.6:.8)*(q>1?1.5:1));
-const fPay=(k,q)=>Math.max(20,Math.ceil(price(k)*.5*q+(S.ts[k]||0)*.4*q/Math.max(1,S.staff[k]||1)));
-const fLk=(k,f)=>Math.min(.75,lkP(f)+tl(k)*(UNI[k]?.025:.04));
+const COEUR=new Set(['cousin','photo']),fKar=(k,q)=>FIRE(q)*(COEUR.has(k)?3:1)+Math.ceil(ef(k)*(UNI[k]?.6:.8)*(q>1?1.5:1));
+const fPay=(k,q)=>Math.max(20,Math.ceil(SK[k][4]*(UNI[k]?1:GPX[Math.min(GRP5,S.staff[k]||1)-1])*.5*q+(S.ts[k]||0)*.4*q/Math.max(1,S.staff[k]||1)));
+const fLk=(k,f)=>Math.min(.75,lkP(f)+ef(k)*(UNI[k]?.025:.04));
 const kSt=k=>SK[k][1];
 function leakStart(x){drStart('ex',{n:x.n,f:x.f,w:fresh('lk',LEAK)})}
 const mug=k=>k==='mini'&&iaMini()?iaTete():visage(k==='cousin'?'enzo':k);
 const who=k=>UNI[k]||SK[k][1];
-const lvBar=k=>`<span class="lvl" role="img" aria-label="Level ${tl(k)} of ${TMAX(k)}">${mk(TMAX(k),i=>`<i class="${i<tl(k)?'on ':''}${PERK[k].some(p=>p[0]===i+1)?'st':''}"></i>`)}</span>`;
+/* les 6 étapes : recrutements puis formations. Le contour doré marque un bonus */
+const lvBar=k=>{const u=UNI[k]?1:GRP5,x=(S.staff[k]||0)+tl(k);return`<span class="lvl" role="img" aria-label="Step ${x} of 6">${mk(6,i=>`<i class="${i<x?'on ':''}${PERK[k].some(p=>p[0]===i+1-u)?'st':''}"></i>`)}</span>`};
 /* le conseil : le meilleur achat pour l'équipe (les petits achats comptent moins quand on est riche), en favorisant l'appli la moins bien servie */
 const TEW={gf:3,sa:4,en:.4,ba:1.2};
-function conseil(){const pl=staffN()<HOME[S.home][3],L=[];
+function conseil(){const pl=staffP()<HOME[S.home][3],L=[];
  /* les montages s'entassent : un monteur d'abord */
- if(pl&&mtV()<1&&!plein('monteur')&&S.peak>=SK.monteur[6]&&S.cash>=price('monteur'))return{p:'sa',k:'monteur',h:1,c:price('monteur'),v:1};
+ if(pl&&mtV()<1&&!S.trs.monteur&&!plein('monteur')&&S.peak>=SK.monteur[6]&&S.cash>=price('monteur'))return{p:'sa',k:'monteur',h:1,c:price('monteur'),v:1};
  for(const s of STAFF){const k=s[0],n=S.staff[k]||0;if(S.peak<s[6]||!open_(s[3]))continue;
-  if(pl&&k!=='casting'&&!plein(k)&&!(UNI[k]&&n)&&!pasLa(k))L.push({p:s[3],k,h:1,c:price(k),g:1/(price(k)+S.cash*.1)});
-  if(n&&on('form')&&!S.trn&&tl(k)<TMAX(k))L.push({p:s[3],k,h:0,c:trCost(k),g:.25*n/(trCost(k)+S.cash*.1)})}
+  if(pl&&!S.trs[k]&&k!=='casting'&&!plein(k)&&!(UNI[k]&&n)&&!pasLa(k))L.push({p:s[3],k,h:1,c:price(k),g:(force(k,n+1)-force(k,n))/(price(k)+S.cash*.1)});
+  if(n&&on('form')&&!S.trs[k]&&plein(k)&&tl(k)<TMAX(k))L.push({p:s[3],k,h:0,c:trCost(k),g:(UNI[k]?.8:(FORF-1)*force(k))/(trCost(k)+S.cash*.1)})}
  const w=p=>STAFF.reduce((a,s)=>s[3]===p?a+teP(s[0]):a,0)/TEW[p],v=x=>x.g/(.5+w(x.p)),o=L.filter(x=>x.c<=S.cash).sort((a,b)=>v(b)-v(a))[0];
- return o||(!pl&&S.home<5&&(S.trn||!L.length)?{ev:1}:L.sort((a,b)=>a.c-b.c)[0]||(S.trn?{f:1}:null))}
+ return o||(!pl&&S.home<5&&!L.length?{ev:1}:L.sort((a,b)=>a.c-b.c)[0]||(Object.keys(S.trs).length?{f:1}:null))}
 const consK=x=>x?[x.k,x.h,x.ev,x.f,x.c<=S.cash].join():'';
 const consH=x=>!x?'':x.f?'':x.ev?`<span class="ava">${icon('ev')}</span><p><b>No room left</b>You need a bigger place.</p><button class="btn" data-a="to:ev">See</button>`
  :`<span class="ava">${mug(x.k)}</span><p><b>${x.h?"Hire":"Train"} : ${EMN[x.k]}</b>${x.v?"Your edits are piling up":emNom(x.k)+" needs it"}</p>${x.h?cost('staff',x.k,t('price',x.k)):`<button class="btn" data-a="emp:${x.k}">Train</button>`}`;
 /* ce que la prochaine formation va changer */
 const apresF=k=>{const L=tl(k),r=(t,x,y)=>`<div><span>${t}</span><b>${x} <i>→</i> <em>${y}</em></b></div>`;
- return`<div class="apf"><h3>After training</h3>${GESF[k]?r(GESF[k][0],GESF[k][1](L),GESF[k][1](L+1)):''}${GESN[k]?r("Earnings "+GESN[k],gesV(k,L),gesV(k,L+1)):''}${(b=>!b?'':`<p class="pkb ${b[0]===L+1?'':'no'}"><i></i><span>${b[0]===L+1?'':`Level ${b[0]}, `}${b[0]===L+1?b[1]:b[1][0].toLowerCase()+b[1].slice(1)}</span></p>`)(PERK[k].find(p=>p[0]>L))}</div>`};
+ return`<div class="apf"><h3>After training</h3>${GESF[k]?r(GESF[k][0],GESF[k][1](L),GESF[k][1](L+1)):''}${GESN[k]?r("Earnings "+GESN[k],gesV(k,L),gesV(k,L+1)):''}${(b=>!b?'':`<p class="pkb ${b[0]===L+1?'':'no'}"><i></i><span>${b[0]===L+1?'':`Training ${b[0]}: `}${b[0]===L+1?b[1]:b[1][0].toLowerCase()+b[1].slice(1)}</span></p>`)(PERK[k].find(p=>p[0]>L))}</div>`};
 /* fiche d'un employé ou d'une équipe */
-function empSheet(k,keep){const s=SK[k],n=S.staff[k]||0,L=tl(k),mx=TMAX(k),busyT=S.trn?.k===k;if(!n)return closeS();
+function empSheet(k,keep){const s=SK[k],n=S.staff[k]||0,L=tl(k),mx=TMAX(k),busyT=!!S.trs[k];if(!n)return closeS();
  sheet(`<div class="big-e"><span class="ava">${mug(k)}${emBadge(k)}</span><div><h2 style="font-size:24px">${who(k)}${n>1?' ×\u00a0'+n:''}</h2><p>${GESL[k]}</p></div></div>${on('form')?lvBar(k):''}
- ${!on('form')?"<p class=\"note\">Training opens at 100 followers, all apps combined.</p>":busyT?`<div class="trn" style="margin:0"><b>In training</b><br>Another <span data-t="trl"></span>, half-time.<i data-w="trn"></i></div>`:L>=mx?`<p><b>Maxed out.</b>${GESN[k]?` ${gesV(k)} ${GESN[k]}.`:''}</p>`:`${apresF(k)}<button class="btn big buy" style="--a:#1463c4" data-a="train:${k}" data-can="train:${k}"><i data-w="buy:train:${k}"></i><span>Train${n>1?" the team":''} · ${eur(trCost(k))}</span><small data-t="wait:train:${k}"></small></button><p class="note" style="text-align:center">${dur(trTime(k)).replace(' min 00',' min')} of training, half-time.</p>`}
+ ${!on('form')?"<p class=\"note\">Training opens at 100 followers, all apps combined.</p>":busyT?`<div class="trn" style="margin:0"><b>${enRec(k)?"New hire on the way":"In training"}</b><br><span data-t="trl:${k}"></span> left${enRec(k)?'':", part time"}.<i data-w="trn:${k}"></i></div>`:L>=mx?`<p><b>Maxed out.</b>${GESN[k]?` ${gesV(k)} ${GESN[k]}.`:''}</p>`:!plein(k)?`<p class="note">Training opens once there are ${GRP5} people in the group. One training, and everyone gets better.</p>`:`${apresF(k)}<button class="btn big buy" style="--a:#1463c4" data-a="train:${k}" data-can="train:${k}"><i data-w="buy:train:${k}"></i><span>Train${n>1?" the team":''} · ${eur(trCost(k))}</span><small data-t="wait:train:${k}"></small></button><p class="note" style="text-align:center">${dur(trTime(k)).replace(' min 00',' min')} of training, half-time.</p>`}
  ${PAUSE.has(k)?`<button class="btn big" style="--a:#e8effa;--ai:#1463c4" data-a="nomo:${k}" aria-pressed="${!!S.nomo[k]}">${S.nomo[k]?"Back to work":"Put on break"}</button>`:''}<button class="btn big" style="--a:#e3e5e9;--ai:#17181b" data-a="shut">Close</button>${on('fire')?`<button class="lirg" style="color:#96141d" data-a="fire:${k}">Let go${UNI[k]?' '+deN(who(k)):n>1?" of someone":''}</button>`:''}`,keep);paint()}
 const FIRE=q=>q===1?2:Math.ceil(q*1.6);
 const crea=(i,e)=>petit(figure(CRK[i],e));

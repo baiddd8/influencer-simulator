@@ -10,7 +10,7 @@ SU('km2','Camille',KC,['Question de boulot. Je peux garder une photo de nous deu
  [['Lui donner la photo',0,6,0,'Elle l’a rangée dans une boîte marquée « impôts ». Personne n’ouvre jamais les impôts.'],['Demander quel truc',0,1,14,'Elle a parlé de lumière pendant une heure. Tu as compris « lumière ».'],['Lui vendre la photo',30,-5,0,'Elle a payé en pièces de 5 centimes. Une par une.']],
  [['Garde-la. Tu l’as mieux réussie que moi, cette histoire.','Arrête, tu vas fermer les yeux.'],['C’est quoi, ton truc ?','Une expo. Peut-être. Un jour. Tais-toi.'],['Vingt euros et elle est à toi','Tu n’as VRAIMENT pas changé.']],()=>S.staff.photo&&S.peak>=1.2e5&&vuQ('km1'),undefined,KM);
 /* elle s'en va, et la mémoire le garde pour toutes les parties */
-function camPart(w){if(!S.staff.photo)return;S.staff.photo=0;S.tr.photo=0;S.ts.photo=0;if(S.trn?.k==='photo')S.trn=null;retient('renvoi_photo',w);notify('hu','Camille est partie','Elle ne reviendra pas. Elle l’a écrit. En gras.')}
+function camPart(w){if(!S.staff.photo)return;S.staff.photo=0;S.tr.photo=0;S.ts.photo=0;delete S.trs.photo;retient('renvoi_photo',w);notify('hu','Camille est partie','Elle ne reviendra pas. Elle l’a écrit. En gras.')}
 /* ---------- partie 2 ---------- */
 SU('km3','Camille',KC,['Re. J’expose nos vieilles photos dans un bar. Titre : « Il va liker ». Tu passes ? Et je cherche du boulot, au fait. Du vrai.'],
  [['Venir au vernissage',0,6,12,'Tu as serré 40 mains devant ta propre photo de dos. Camille t’attend dans Humbled.'],['Lui proposer du travail',0,3,0,'Elle t’attend dans Humbled. Elle a déjà choisi sa chaise.'],['Demander un pourcentage',35,-4,0,'Tu touches 4 % sur ta propre tête. Camille t’attend quand même dans Humbled.']],

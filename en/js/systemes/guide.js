@@ -60,7 +60,7 @@ const GPAS={
  3:{m:4,si:()=>monOk('gf')&&(R.app!=='gf'||now()-(R.moT||now())>15e3),t:["2,000! Click. CLICK. You’re getting PAID.","Even Grandma gets paid to watch the cat. Click.","The egg gets paid. It’s an EGG."],b:"Get paid",go(){show('gf',1)}},
  6:{m:6,ins:'ho',ap:'ho',pr:'phone',t:["Dude. Your phone is from Grandma’s time. Here, I found a cheap one.","I called you 14 times. You were off. Get this one."],b:"View",go:gAch('phone')},
  7:{m:3,ins:'hu',ap:'hu',si:()=>gdDep()>25,t:["Dude, I want REAL money. Not pocket money. €15, and I post for you.","Hello? I put on a shirt. I’m ready to work."],b:"Hire Enzo",go:gVoir('hu')},
-'7.3':{m:'form',ap:'hu',si:()=>S.gev>=GEV,t:["See that? It goes up even when you do NOTHING. But I only know one face. Pay for my training, and I’ll bring in more people.","My training! I want to learn a SECOND face."],b:"Train Enzo",go(){A.open('hu');if(S.staff.cousin)empSheet('cousin')}},
+'7.3':{m:'form',ap:'hu',si:()=>S.gev>=GEV,t:["See that? It goes up even when you do NOTHING. But I only know one face. Pay for my training, and I’ll bring in more people.","My training! I want to learn a SECOND face."],b:"Train Enzo",go(){A.open('hu')}},
  '7.6':{m:'stg',ap:'hu',si:()=>gdDep()>12,t:["We’re swamped. My buddy wants an internship. €45, friend price. Then Goldfish runs by itself.","My buddy is waiting at the door. Since yesterday. Hire him."],b:"Hire him",go:()=>gRec()},
  8:{m:8,ins:'sa',ap:'sa',si:()=>!!S.seen.gmam&&fans()>=gSkp(),t:["DUDE. You’re READY. Your SkipAd channel is here. Pick an idea, tap it to edit, and it goes out by itself.","Grandma already put out three videos. She’s asleep in one. Let’s go, dude."],b:"Shoot a video",go:gVoir('sa')},
  9:{m:9,ap:'ho',pr:'cam',si:()=>gdDep()>6,t:["€50 for a totally BLURRY video! Imagine with a camera.","Dude, a camera. My aunt thought you were a ghost."],b:"View",go:gAch('cam')}};
@@ -91,11 +91,11 @@ const GSUI=[
 const GFAIT={col:()=>S.colls>0||!!S.collab,ra:()=>!!S.seen.ora&&!S.crisis,ev:()=>!!S.seen.oev,en:()=>S.pics>0&&S.gear.light>0,pj:()=>!!S.seen.opj,ba:()=>S.lives>0&&S.gear.mic>0};
 const gFait=(k,i)=>!GFAIT[k]||!enzLa()||GFAIT[k]()||GSUI.slice(i+1).some(x=>x[0]!=='va'&&on(x[0]));
 /* les conseils : [clé, quand, phrase, bouton, action] */
-const gRec=()=>{R.htab='r';A.open('hu')};
+const gRec=()=>A.open('hu');
 const GCON=[
  ['lum',()=>S.pics>0&&!S.gear.light,"Is that you, or is it nighttime? All I see is teeth.","View",gAch('light'),'light'],
  ['mic',()=>S.lives>0&&!S.gear.mic,"Dude, not sure if you noticed, but THEY CAN’T HEAR YOU.","View",gAch('mic'),'mic'],
- ['sta',()=>S.peak>=300&&S.cash>=price('stage')&&!S.staff.stage,"My thumb hurts. My buddy’s looking for an internship. €45, friend price. I’m the boss though, okay.","Recruit",gRec],
+ ['sta',()=>S.peak>=300&&S.cash>=price('stage')&&!S.staff.stage,"My thumb hurts. My buddy’s looking for an internship. €45, friend price. I’m the boss though, okay.","Hire",gRec],
  ['pub',()=>S.msgs.some(m=>m.ag==='M'&&m.a==null),"A brand wrote to you. Your mom can handle it if you’re busy. She’s feared at yard sales.","Read the offer",()=>{const m=S.msgs.find(m=>m.ag==='M'&&m.a==null);A.open('gh');if(m)A.thread(m.id)}],
  ['mon',()=>S.vids>=2&&S.cash>=price('monteur')&&S.peak>=1000&&!S.staff.monteur,"I know a guy who never sleeps. He’s an editor. Works out great.","Meet him",gRec],
  ['cam',()=>S.pics>=3&&S.cash>=price('photo')*.6&&!S.staff.photo&&!pasLa('photo'),"Ran into your ex, Camille. She’s asking how you are. And if you’re hiring.","Recruit her",gRec]];
@@ -112,7 +112,7 @@ const gMsg=(k,t,ins,b,go,ma,pr)=>{const V=['·',0,0,0,''];QM('g_'+k,ma?"Mom":'En
 for(const k in GPAS){const g=GPAS[k];gMsg(g.m,g.t,g.ins,g.b,g.go,0,g.pr)}
 for(const[k,ap,t,b,go,ma]of GSUI)if(t)gMsg(k,t,DL.includes(k)?k:'',b,go||gVoir(ap),ma);
 for(const[k,,t,b,go,pr]of GCON)gMsg('c'+k,[t],'',b,go,0,pr);
-gMsg('plein',["There’s not enough of us. More people, more posts. Hire someone else, there’s still room on the floor."],'',"Recruit",gRec);
+gMsg('plein',["There’s not enough of us. More people, more posts. Hire someone else, there’s still room on the floor."],'',"Hire",gRec);
 /* la chambre est pleine : Maman n'en peut plus. On prend son aide, ou pas */
 ST('gdL',"Mom",'#c2477f',["Sweetie, I support you. But there are four of you in your room, and it’s LOUD.|I have water aerobics at 8 a.m. I need to SLEEP.|Find a place. I can help you with €500."],
  [["Take the €500",0,0,0,"Mom gave you €500. She was saving it for a swimsuit."],["Kindly refuse",0,6,0,"Mom is telling the whole building you’re an angel."],["Promise to be quiet",0,-2,0,"It lasted four minutes."]],
@@ -169,9 +169,9 @@ function gChap1(n){const s=S.gd,g=GPAS[s];
  if(s===5){if(S.gear.phone)return gPas(7);const m=S.msgs.find(m=>m.k==='gdP');if(!m){if(gLibre()&&!gLit()){push({k:'gdP',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev("Mom",'maman',GMAM)}}else if(m.a!=null&&!R.anim){S.cash+=100;gPas(6)}else if(m.a==null&&gdDep()>30&&R.app!=='gh'){S.gdT=S.play;notify('@maman',"Mom",GMAM,"fil:Mom")}return}
  if(s===6){if(S.gear.phone)return gPas(7);if(!R.pan&&gdDep()>150&&gLibre()&&['gf','home'].includes(R.app))return panBas()}
  /* on a assez tapé tout seul : Enzo propose de poster à ta place */
- if(s===7){if(S.staff.cousin){gPas(7.3);return gDit('emb')}S.cash=Math.max(S.cash,15)}
+ if(s===7){if(S.staff.cousin){gPas(7.3);return gDit('emb')}if(!S.trs.cousin)S.cash=Math.max(S.cash,15)}
  /* Goldfish d'abord : on regarde Enzo poster à notre place, puis on le forme. Le stagiaire, c'est pour bien plus tard */
- if(s===7.3||s===7.6){if(S.trn||S.tr.cousin){gCible();return gPas(8)}if(S.gev>=GEV)S.cash=Math.max(S.cash,trCost('cousin'))}
+ if(s===7.3||s===7.6){if(S.trs.cousin&&!enRec('cousin')||S.tr.cousin){gCible();return gPas(8)}if(S.gev>=GEV)S.cash=Math.max(S.cash,trCost('cousin'))}
  /* on approche du premier rival : Vanity. Le rival est dépassé : Enzo parle de Mamie, on répond, et le but suivant apparaît */
  if(s===8&&!S.seen.gmam&&!on('sa')){const m=S.msgs.find(m=>m.k==='gdK');if(!m){if(fans()<gPal()&&!S.seen.ova)return;const ok=gdDep()>6&&gLibre()&&!gLit()&&!R.dl&&R.app!=='va';
   if(!S.seen.ova){if(ok&&S.play>=(R.gx||0)){R.gx=S.play+GRE;const i=R.gz||0;R.gz=i+1;gDit('va',fans()>gRiv().f?3:i?2+i%2:S.gri?1:0)}return}
@@ -193,7 +193,7 @@ const GMIS=['mmA','chA','clA','maA','pxA','zeA','tuA','fuA','trA','raP'],gInv=k=
  gPris=()=>S.gd===GDF&&enzLa()&&!!hudS(),gMami=()=>S.gd===GDF&&enzLa()&&!S.qd.mam&&!S.lt.mmA&&!S.q;
 function gSuite(n){if(R.dl||S.play<S.gdN||S.crisis||!gLibre()||gLit())return;
  if(S.q)return;{const m=gInv();if(m&&(m.k==='mmA'||n-m.at<3e5)){S.gdN=S.play+GRE;return m.k==='mmA'&&n-m.at>6e4?notify('@maman',MK.mmA.n,"Sweetie, any ideas?",'filG:1'):0}}
- if(gSta()){S.gdN=S.play+GRE;return gDit('csta')}
+ if(gSta()){S.gdN=S.play+GRE;if(S.trs.stage)return;return gDit('csta')}
  if(gMami()){if(gPris())return;S.gdN=S.play+GDA;S.stL=n;return storyGo('mmA')}
  const i=GSUI.findIndex((x,i)=>!on(x[0])||!gFait(x[0],i)),f=GSUI[i],k=f?.[0],la=enzLa(),pret=f&&S.peak>=FK[k][1],c=la&&GCON.find(x=>!S.seen['g'+x[0]]&&x[1]());
  if(c&&(!pret||!R.gc)){R.gc=1;S.seen['g'+c[0]]=1;S.gdN=S.play+GDA;return gDit('c'+c[0])}
@@ -202,7 +202,7 @@ function gSuite(n){if(R.dl||S.play<S.gdN||S.crisis||!gLibre()||gLit())return;
  if(!app)S.seen['f'+k]=1;
  /* Oxybed : il faut d'abord que la chambre soit pleine. Alors Maman craque, propose son aide, puis envoie le lien */
  if(k==='ev'&&!on('ev')&&!S.home){const m=S.msgs.find(m=>m.k==='gdL');
-  if(!m){if(staffN()<HOME[0][3]){S.gdN=S.play+GRE;return S.cash>=price('stage')?gDit('plein'):0}S.gdN=S.play+6;push({k:'gdL',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);return gPrev("Mom",'maman',MK.gdL.x[0])}
+  if(!m){if(staffP()<HOME[0][3]){S.gdN=S.play+GRE;return S.cash>=price('stage')?gDit('plein'):0}S.gdN=S.play+6;push({k:'gdL',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);return gPrev("Mom",'maman',MK.gdL.x[0])}
   if(m.a==null){S.gdN=S.play+GRE;return notify('@maman',"Mom","I need to SLEEP.","fil:Mom")}
   if(!S.seen.gdL){S.seen.gdL=1;if(m.o[m.a][0]===0)S.cash+=500;S.gdN=S.play+4;return}}
  S.gdN=S.play+GRE;if(R.app===k)return;
@@ -210,19 +210,15 @@ function gSuite(n){if(R.dl||S.play<S.gdN||S.crisis||!gLibre()||gLit())return;
  if(k==='ba'&&S.lives>0){S.seen.gmic=1;return gDit('cmic')}
  const j=R.gn=(R.gn||0)+(R.gk===k?1:0);R.gk=k;gDit(k,j%t.length)}
 /* ---------- le doigt : il montre le seul geste utile, la première fois, si on hésite. Jamais de texte ---------- */
-const GDOI={sa:[()=>S.mt.length?'.player':R.sav?'.idee':'.sac',()=>!S.vids],hu:[()=>gSta()?'[data-a="staff:stage"]':S.gd===7.3?'[data-a="emp:cousin"]':'[data-a="staff:cousin"]',()=>!S.staff.cousin||S.gd===7.3&&S.gev>=GEV||gSta()],ho:[()=>'.pd.gpr [data-a^="gear:"]',()=>!!R.gpr],en:[()=>'.obt',()=>!S.pics&&!R.sf],ba:[()=>'[data-a=golive]',()=>!S.lives&&!R.live]};
+const GDOI={sa:[()=>S.mt.length?'.player':'.idee',()=>!S.vids],hu:[()=>gSta()?'[data-a="staff:stage"]':S.gd===7.3?'[data-a="train:cousin"]':'[data-a="staff:cousin"]',()=>!S.staff.cousin||S.gd===7.3&&S.gev>=GEV||gSta()],ho:[()=>'.pd.gpr [data-a^="gear:"]',()=>!!R.gpr],en:[()=>'.obt',()=>!S.pics&&!R.sf],ba:[()=>'[data-a=golive]',()=>!S.lives&&!R.live]};
 function gDoigt(n){let e=$('dgt');const d=GDOI[R.app],t=S.gd&&d&&d[1]()&&!$('modal').innerHTML&&!R.pan&&n-(R.pdT||0)>1600&&view.querySelector(d[0]());if(!t){e?.remove();return}
  const r=t.getBoundingClientRect(),p=phone.getBoundingClientRect(),y=r.top+r.height*(r.height>120?.55:.7)-p.top;if(y>p.height-40||y<60){e?.remove();return}
  if(!e){e=document.createElement('div');e.id='dgt';e.innerHTML=DOIGT;phone.append(e)}e.classList.toggle('vite',R.app==='sa'&&!!S.mt.length);e.style.left=r.left-p.left+r.width*(r.width>200?.72:.6)+'px';e.style.top=y+'px'}
 phone.addEventListener('pointerdown',()=>{R.pdT=now();$('dgt')?.remove()});
 /* Envy, les premières photos : celle de l'œuf, puis les commentaires sur la tienne tant qu'elle est sombre */
 const enFil=()=>!S.gd||S.pics>3&&S.gear.light||S.pics>12?'':S.pics&&S.gear.light?'':`<div class="enf"><div class="enp">${S.pics?moi('duck'):visage('oeuf')}</div><div><b>${S.pics?'@'+esc(S.name):'@un.oeuf'} <small>♥ ${S.pics?fmt(3+S.pics):"41M"}</small></b>${(S.pics?["Is this a night photo?","We can only see your teeth.","Did someone steal the lamp?"]:["I’m crying.","That light. Those eyes.","He looks like my dad."]).map(x=>`<p>${x}</p>`).join('')}</div></div>`;
-/* ---------- SkipAd : le fil ---------- une vidéo à toi, une vidéo des autres, comme sur un vrai site */
-const fvC=(im,av,t,n,x='',c='')=>`<article class="fv ${c}"><div class="th">${im}</div><div class="fvb"><span class="fva">${av}</span><div><b>${t}</b><span class="note">${n}</span>${x}</div></div></article>`;
-const SAF=[['oeuf',"I DON’T MOVE (1 HOUR)","41M",'1:00:00','#ffc21f'],['mamie',"I BLOW OUT MY CANDLES. ALL OF THEM.",'14','12:04','#c9b6f2'],[17,"I GIVE €1,000 TO THIS PIGEON","8.2M",'18:40','#4fb3e8'],[0,"I READ THE MANUAL. ALL OF IT.",'312','42:07','#4b6a8c'],[7,"I NAP IN A PLANK","90k",'10:00','#ffb02e'],['oeuf',"SOMEONE MOVED ME","38M",'2:00:00','#7fd3ef']];
-const saAu=i=>{const[k,t,v,d,c]=SAF[i],im=CR[k]?face(k):visage(k);return fvC(`<span class="fvf" style="background:${c}">${im}</span><span class="tps">${d}</span>`,im,t,`${CR[k]?CR[k].n:k==='mamie'?"Grandma":"An Egg"} · ${v} vues`)};
-const saFil=l=>{const o=[...l],a=SAF.map((_,i)=>i),r=[];while(o.length){r.push(o.shift());r.push(saAu(a.shift()))}while(r.length<4&&a.length)r.push(saAu(a.shift()));return r.join('')};
-Object.assign(A,{sacre(){R.sav=1;beep(620,.06);show('sa',1)},saf(){R.sav=0;show('sa',1)}});
+/* ---------- SkipAd : les deux onglets ---------- */
+Object.assign(A,{stab(k){R.stab=k;R.svn=12;beep(620,.06);show('sa',1)},svn(){R.svn=(R.svn||12)+12;show('sa',1)}});
 /* le premier drama n'est pas le tien : on s'en prend à l'œuf, tu t'entraînes */
 const OEDR={C:[["Leave him alone. He’s fragile.","True. He has a shell.","Since when do you talk to eggs?"]],K:[["And what are you number 1 at?","Ouch. He deleted his account.","In my building. At least."]],V:[["He can’t read, but he never says anything dumb.","OK, the egg won. Again.","I didn’t get it. Neither did the egg."]]};
 const oeDrama=()=>drStart('oeuf',{a:'kev.du.73',h:30,mx:30,rp:[['Josiane',"He does look tired, though."],['roi.du.wifi','premier'],['pas.connu',"Who’s the egg?"]]});
