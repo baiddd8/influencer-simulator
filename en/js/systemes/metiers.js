@@ -15,8 +15,7 @@ const auV=(L=tl('monteur'))=>.5+.06*L,                     /* part rapportée pa
  auR=(L=tl('photo'))=>Math.max(.05,.5-.045*L),             /* chance qu'elle la rate : une sur deux au début, une sur vingt à la fin */
  AUPV=.75,                                                 /* ses photos rapportent moins que les tiennes, même parfaites */
  auA=(L=tl('agent'))=>.6+.03*L,auAt=(L=tl('agent'))=>Math.max(60,300*.85**L), /* part du prix, secondes avant de signer */
- auB=(L=tl('mini'))=>L>=5?1.2:L>=3?1.1:1,                    /* ce que ses idées rapportent en plus */
- auF=(L=tl('ferme'),n=S.staff.ferme||1)=>Math.min(14,(2.5+.8*L)*(1+.1*(n-1))*(L>=5?1.3:L>=3?1.15:1));  /* jauge de Goldfish, en% par seconde */
+ auB=(L=tl('mini'))=>L>=5?1.2:L>=3?1.1:1;                    /* ce que ses idées rapportent en plus */
 
 /* Numéro 7 travaille pour l'appli en tendance ; les autres pour la leur */
 const netK=k=>k==='algo'&&S.trend.e>now()&&S.trend.p!=='ba'&&open_(S.trend.p)?S.trend.p:SK[k][3];
@@ -34,10 +33,11 @@ const auto=k=>S.staff[k]&&!S.nomo[k];
 const PAUSE=new Set(['photo','casting','cm','agent']);   /* ceux qu'on peut mettre en pause */
 const libreE=()=>!$('modal').innerHTML;
 
-/* ---------- Goldfish : le bouton s'enfonce tout seul ---------- */
-function vuGf(v){if(R.app!=='gf'||!v)return;const b=view.querySelector('.rec');if(b){b.classList.add('auto');setTimeout(()=>b.classList.remove('auto'),160)}float(phone.clientWidth/2+rnd(-95,95),phone.clientHeight-rnd(150,215),'+'+fmt(v,1),'#bfe3ff')}
-/* la ferme à clics remplit la jauge, et lance le bonus ×2 */
-function auHeat(dt,n){if(!auto('ferme')||tbOn()||R.buzz>n||R.vir>n||R.rest>n)return 0;R.heat=Math.min(100,R.heat+auF()*dt);if(R.heat>=100){R.heat=0;R.buzz=n+9e3;R.rest=n+3e4}return 1}
+/* ---------- Goldfish : ce que l'équipe rapporte, en bleu ---------- */
+function vuGf(v){if(R.app==='gf'&&v)flGf(v,'#bfe3ff')}
+/* la jauge du bocal ne dépend que des doigts du joueur : même difficulté du début à la fin, quelle que soit l'équipe.
+   HTAP : ce qu'un appui ajoute, en% · HBAS : ce qu'elle perd par seconde */
+const HTAP=2.5,HBAS=5;
 
 /* ---------- SkipAd ---------- */
 function auVid(){const c=cur();if(!c.id.length)ideas(c);let l=c.id.filter(x=>x.s!=='drama'||cat(c)==='drama');if(!l.length)l=c.id;
@@ -70,7 +70,7 @@ const bonAd=m=>MK[m.k]?.ad&&m.a==null&&!m.n&&!m.nd&&!m.cm0&&!LOUCHE.has(m.k)&&!D
 
 /* ---------- la boucle des gestes ---------- */
 function autoTick(dt,n=now()){const T=R.au=R.au||{},due=k=>{if(!auto(k)){T[k]=undefined;return 0}T[k]=(T[k]??auT(k))-dt;if(T[k]>0)return 0;T[k]=auT(k);return 1};
- const B=R.buzz>n?1.5:1;let v=0;for(const k of['cousin','stage','ferme'])if(due(k))v+=rel(k,1,B);vuGf(v);
+ /* quand le joueur a rempli la jauge, l'équipe en profite aussi */const B=R.buzz>n?1.5:1;let v=0;for(const k of['cousin','stage','ferme'])if(due(k))v+=rel(k,1,B);vuGf(v);
  if(due('cm'))cmPhoto(rel('cm'),n);if(due('algo'))rel('algo');if(due('agent'))rel('agent');
  if(R.live&&!R.live.sp&&due('modo'))auDon();
  /* les monteurs libres prennent tes vidéos d'abord. S'il en reste, la miniaturiste leur choisit une idée */
@@ -99,11 +99,11 @@ const GESL={
  modo:"Collects donations during your lives. No live? The donations wait for you.",
  cm:"Posts photos of you on Envy, even while you sleep.",
  agent:"Signs the good Ghosted sponsors if you don’t reply. Never the shady ones.",
- ferme:"Fills the Goldfish ×2 gauge all on its own.",
+ ferme:"400 phones clicking on your Goldfish videos.",
  algo:"Boosts whichever app is trending."};
 /* ce qu'une formation change dans le geste : [nom, valeur selon le niveau] */
 const GESF={
  cousin:["One video every",L=>sec(auT('cousin',L))],stage:["One video every",L=>sec(auT('stage',L))],
  monteur:["Your thumbnail artist’s ideas earn",L=>pct(auV(L))+(L===tl('monteur')?'':" of what yours do")],photo:["Good photos",L=>pct(1-auR(L))],casting:["One collab every",L=>sec(auT('casting',L))],
  mini:["Good idea",L=>pct(auI(L))],modo:["One donation every",L=>sec(auT('modo',L))],cm:["One photo every",L=>sec(auT('cm',L))],agent:["Share of the price",L=>pct(auA(L))],
- ferme:["Gauge filled in",L=>sec(100/auF(L))],algo:["One boost every",L=>sec(auT('algo',L))]};
+ ferme:["One click every",L=>sec(auT('ferme',L))],algo:["One boost every",L=>sec(auT('algo',L))]};

@@ -88,7 +88,7 @@ async function glTape(sel,n,fait,ms=72){const g=R.gl,b=view.querySelector(sel),d
  for(let i=0;i<n&&R.gl===g;i++){const f=fait(i);if(f===1)break;if(f>1)n=f;D[i%3].animate([{transform:'none'},{transform:'scale(.62)',background:'#fff'},{transform:'none'}],150);await attend(ms)}
  D.slice(1).forEach(e=>e.remove())}
 /* barre orange, bocal, viral, cinq fois, à une vitesse qu'aucun pouce n'atteint */
-function glRafale(){const g=R.gl;R.tb=tbNeuf(1);let ph=-1;return glTape('.rec',400,i=>{if(!tbOn())return 1;if(R.tb.ph!==ph){ph=R.tb.ph;glDit(["Orange bar.","The fishbowl is going wild. That’s me.","It’s going viral. Also me."][ph])}
+function glRafale(){const g=R.gl;R.tb=tbNeuf(1);let ph=-1;return glTape('#scene',400,i=>{if(!tbOn())return 1;if(R.tb.ph!==ph){ph=R.tb.ph;glDit(["Orange bar.","The fishbowl is going wild. That’s me.","It’s going viral. Also me."][ph])}
   const x=tbTap(11),v=tapV()*GLX*x,c=tapC()*GLX*x;gain('gf',v);earn(c,'gf');g.f+=v;g.c+=c;S.taps++;if(i%2===0)vuGf(v);paint();if(i%3===0){hop($('scene'));beep(440+x*70+i%9*25,.025)}},34)}
 /* sa barre a sa place au-dessus du bouton rond : les écrans remontent pendant la session */
 const glPlace=on_=>{phone.classList.toggle('gl',!!on_);dispatchEvent(new Event('resize'))};

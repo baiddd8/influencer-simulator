@@ -2,7 +2,7 @@
    L'essentiel d'un coup d'œil : qui, ce qu'elle fait en ce moment, ce qu'elle rapporte. Le reste est dans sa fiche. */
 const EMN={cousin:'Enzo',stage:'Stagiaire',ferme:'Gars aux 400 téléphones',monteur:'Monteur',photo:'Camille',casting:'Agent de casting',mini:'Miniaturiste',modo:'Modérateur',cm:'Community manager',agent:'Agent Genhar',algo:'Numéro 7'};
 /* son travail en quelques mots */
-const EMT={cousin:'Poste sur Goldfish',stage:'Poste sur Goldfish',ferme:'Remplit ta jauge ×2',monteur:'Monte les vidéos que tu choisis',photo:'Prend des photos',casting:'Organise des collabs',mini:'Trouve des idées',modo:'Ramasse les dons en live',cm:'Publie sur Envy',agent:'Signe les bons sponsos',algo:'Pousse l’appli en tendance'};
+const EMT={cousin:'Poste sur Goldfish',stage:'Poste sur Goldfish',ferme:'Clique sur Goldfish',monteur:'Monte les vidéos que tu choisis',photo:'Prend des photos',casting:'Organise des collabs',mini:'Trouve des idées',modo:'Ramasse les dons en live',cm:'Publie sur Envy',agent:'Signe les bons sponsos',algo:'Pousse l’appli en tendance'};
 /* ce qu'elle fait maintenant */
 function emEtat(k){if(S.trn?.k===k)return'En formation, '+dur(S.trn.r);if(S.nomo[k])return'En pause';const m=mtLeurs().length;
  if(k==='monteur')return m?(m>1?`Montent ${Math.min(m,mtNb())} vidéos`:'Monte 1 vidéo'):'Attend une vidéo';

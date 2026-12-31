@@ -17,7 +17,7 @@ let last=now(),saveT=0,donT=0,chatT=0;
 function tick(){vitesse();canBarre();const n=now();let dt=(n-last)/1000;last=n;musTick();if(S.gd&&!S.name){phone.dataset.gd=1;gCharge2(n);gAvant()}if(dt<=0||!S.name)return paint();gTick(n);
  if(dt>90){if(R.live)endLive();const o=away(dt);notify('va','Pendant ton absence',`+${fmt(o.f)} abonnés, +${eur(o.c)}`)}else step(dt)
  /* en restant appuyé, la jauge ne redescend plus et le bonus ×2 dure deux fois plus longtemps */
- if(R.hold==='tap'){if(R.buzz>n)R.buzz+=dt*500}else if(!auHeat(dt,n))R.heat=Math.max(0,R.heat-dt*(gApp()?14:9));S.play+=dt;if(R.app.length===2&&present())S.bil.t[R.app]=(S.bil.t[R.app]||0)+dt;   /* pour le bilan : temps passé sur chaque appli */
+ if(R.hold==='tap'){if(R.buzz>n)R.buzz+=dt*500}else R.heat=Math.max(0,R.heat-dt*HBAS);S.play+=dt;if(R.app.length===2&&present())S.bil.t[R.app]=(S.bil.t[R.app]||0)+dt;   /* pour le bilan : temps passé sur chaque appli */
 S.buffs=S.buffs.filter(b=>b.e>n);
  /* la canette est finie : on montre ce qu'elle a donné */
  if(R.canF!=null&&!canOn()&&!R.gl){const g=fans()-R.canF;R.canF=null;if(R.app==='en'&&!R.sf&&$('sfb'))sfUI();if(g>=1)notify('ho','Canette finie','+'+fmt(g)+' abonnés grâce à elle. Ton cœur te remercie. Doucement.')}

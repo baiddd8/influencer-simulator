@@ -25,7 +25,7 @@
 ["js/systemes/messages.js", "/ajouté Maman|Maman a renommé/", "/added Mom|Mom renamed/"],
 ["js/interface/valeurs.js", "/^−|ralentie|fâchées|à payer|compromettant|risque élevé|mal vu|overdose|élevé|disparaissent|^− /", "/^−|slowed|mad|pay for it|to pay|high|frowned|overdose|vanish/"],
 ["js/interface/valeurs.js", "/^\\+|cote monte|peut payer/", "/^\\+|clout rises|may pay off/"],
-["js/contenu/dialogues.js", "${m[2]}${m[3].trim()}${m[4]==='€'?' €':''}</i>`", "${m[2]}${m[4]==='€'?'€':''}${m[3].trim()}</i>`"],
+["js/contenu/dialogues.js", "${m[2]}${m[3].trim()}${m[4]==='€'?' €':''}${pic(", "${m[2]}${m[4]==='€'?'€':''}${m[3].trim()}${pic("],
 ["js/interface/bilan.js", "replace(/^Le /,'le ').replace(/^L’/,'l’')", "replace(/^The /,'the ')"],
 ["js/interface/bilan.js", " clash${S.bil.K[0]>1?'s':''}", " clash${S.bil.K[0]>1?'es':''}"],
 ["*", " %", "%"]

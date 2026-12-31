@@ -88,11 +88,6 @@ button.stat{width:100%;text-align:left;min-height:46px;align-items:center}
 .con .prog{display:flex;gap:6px;margin-top:9px}.con .prog i{flex:1;height:13px;border-radius:5px;background:#ffffff33}.con .prog i.on{background:#ffd23e}
 
 .gf .gauge{margin:0}.gf .low{text-align:left;padding-bottom:var(--bas)}.gf .low p{margin-bottom:10px}
-.rec{pointer-events:auto;display:grid;place-items:center;width:92px;height:92px;margin:0 auto;padding:0;border:6px solid #fff;border-radius:50%;background:#0003;position:relative}
-.rec i{position:absolute;inset:5px;border-radius:50%;background:#ff7a1a;transition:inset .18s,border-radius .18s}.rec:active i{inset:9px}
-.rec span{position:relative;font-weight:900;font-size:15px;letter-spacing:-.02em;color:#1c0d00;white-space:nowrap}
-.gf.buzz .rec i{background:#ffd23e}.gf.viral .rec i{background:#e6002d}.gf.viral .rec span{color:#fff}
-.holding .rec i{inset:10px;border-radius:16px}.holding .rec::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:6px solid transparent;border-top-color:#ff7a1a;border-right-color:#ff7a1a;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
 .phone:has(#gf) .notifs,#phone:has(#gf) .notifs{top:calc(58px + var(--haut))}
 /* une notification ne recouvre jamais le bouton « Activer la monétisation » */
 @keyframes fondu{from{opacity:0}}#phone:has(#gf .mon.ok) .ntf{animation:fondu .2s}#phone:has(#gf .mon.ok) .ntf.bye{transform:none}
@@ -193,7 +188,6 @@ html:not([data-ecran=lock]) [aria-label="Mesure d'audience"]{display:none!import
 .apf{background:#eaf6ee;border-radius:16px;padding:12px 16px 6px}.apf h3{margin:0;font-size:15px}.apf div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0}.apf div+div{border-top:1px solid #cfe6d7}.apf span{font-size:15px;color:#4d5563}.apf b{font-size:17px;text-align:right}.apf i{font-style:normal;color:#6d7686}.apf em{font-style:normal;color:#12703b}
 .cons .ava{border-radius:14px;overflow:hidden}
 /* les métiers : le bouton de Goldfish s'enfonce tout seul, les lignes de SkipAd, la fiche */
-.rec.auto i{inset:10px}
 .job{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#eef3fb;border-radius:16px;padding:12px 14px}.job p{font-size:15px;line-height:1.35}.job p b{display:block}.job .btn{flex:none;--a:#fff;--ai:#1463c4}
 .ges{color:#1450a0;font-weight:700}
 /* SkipAd : la file de montage */

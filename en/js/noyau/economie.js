@@ -79,10 +79,10 @@ const PERK={
  modo:[[3,"Live donations 15% bigger"],[5,"Their donations earn 25% more"]],
  cm:[[3,"Their photos earn 20% more"],[5,"Their photos earn 50% more"]],
  agent:[[3,"Ads pay 15% more"],[6,"Ads pay 30% more"],[10,"One extra ad without annoying anyone"]],
- ferme:[[3,"Gauge fills 15% faster"],[5,"Gauge fills 30% faster"]],
+ ferme:[[3,"Their clicks bring in 20% more"],[5,"Their clicks bring in 50% more"]],
  algo:[[3,"Trends ×1.7 instead of ×1.5"],[6,"The algorithm favors you more often"],[10,"No more surprise slowdowns"]]};
 /* les bonus qui augmentent ce que rapporte le geste : [niveau, multiplicateur] */
-const PERM={cousin:[[3,1.25],[6,1.5],[10,2]],stage:[[3,1.2],[5,1.5]],photo:[[6,1.3]],modo:[[5,1.25]],cm:[[3,1.2],[5,1.5]]};
+const PERM={cousin:[[3,1.25],[6,1.5],[10,2]],stage:[[3,1.2],[5,1.5]],ferme:[[3,1.2],[5,1.5]],photo:[[6,1.3]],modo:[[5,1.25]],cm:[[3,1.2],[5,1.5]]};
 const perM=(k,L)=>(PERM[k]||[]).reduce((a,[n,m])=>L>=n?m:a,1);
 const has=(k,L)=>tl(k)>=L;
 const lossM=()=>(S.pr.ft?.8:1)*LV[lvl()].loss*.9;

@@ -27,12 +27,18 @@ function paint(){vaLive();hudMaj();
   for(const e of view.querySelectorAll('[data-b]')){const k=e.dataset.b,red=k==='gh'||k==='ra';txt(e,red&&n[k]?(k==='ra'?'!':String(n[k])):'');e.classList.toggle('dotb',!red&&!!n[k])}
   for(const e of view.querySelectorAll('[data-dl]'))e.style.cssText=dlS(dlP(e.dataset.dl));
   const B=busy(),K=B.map(x=>x[0]+x[1]).join(),be=$('busy');if(be.dataset.k!==K){be.dataset.k=K;be.innerHTML=B.map(x=>`<button data-a="to:${x[0]}"><b>${x[1]}</b><span data-t="${x[2]}"></span>${x[3]?`<i data-w="${x[3]}"></i>`:''}</button>`).join('')}}
- if(R.app==='gf'){/* la pastille devient verte quand des abonnés arrivent */{const f=Math.floor(S.f.gf),e=view.querySelector('.gf .pas');if(e&&f>(R.fv??f)){R.fvt=now()+700}R.fv=f;e?.classList.toggle('up',(R.fvt||0)>now())}phone.classList.toggle('jg',!gApp()||R.buzz>now());gVite();const t=tbPh();$('gf').classList.toggle('buzz',t>=0?t>0:R.buzz>now()||R.vir>now());$('gf').classList.toggle('viral',t>=0?t===2:R.vir>now())}}
+ if(R.app==='gf'){/* la pastille devient verte quand des abonnés arrivent */{const f=Math.floor(S.f.gf),e=view.querySelector('.gf .abo');if(e&&f>(R.fv??f)){R.fvt=now()+700}R.fv=f;e?.classList.toggle('up',(R.fvt||0)>now())}phone.classList.toggle('jg',!gApp()||R.buzz>now());gVite();const t=tbPh();$('gf').classList.toggle('buzz',t>=0?t>0:R.buzz>now()||R.vir>now());$('gf').classList.toggle('viral',t>=0?t===2:R.vir>now())}}
 /* les chiffres qui s'envolent : les mêmes éléments resservent. Un chiffre déjà parti est invisible : on le range en même temps
    que le suivant arrive, pour ne pas réveiller l'écran deux fois par appui */
 const FLR=[];let flT=0;
 const flRange=(f,n)=>{for(const b of[...f.children])if(n-b._n>=850){b.remove();if(FLR.length<25)FLR.push(b)}};
 function float(x,y,s,c='#fff'){const f=$('fx');if(!f)return;const n=performance.now();flRange(f,n);if(f.childElementCount>24)return;const b=FLR.pop()||document.createElement('b');b.textContent=s;b.style.cssText=`left:${x}px;top:${y}px;color:${c}`;b._n=n;f.append(b);clearTimeout(flT);flT=setTimeout(()=>flRange(f,1/0),900)}
+/* Goldfish : les abonnés gagnés montent en une seule colonne, en petit, au-dessus de leur compteur : le + tombe pile sur son premier chiffre.
+   Deux gains à moins de 170 ms s'additionnent : les chiffres gardent leur écart et ne se touchent jamais */
+const FLG={t:0,v:0,m:0,b:null};
+function flGf(v,c='#fff'){const e=view.querySelector('.gf .abo [data-t]');if(!e)return;const n=performance.now(),F=FLG;
+ if(F.b?.isConnected&&n-F.t<170){F.v+=v;F.b.textContent='+'+fmt(F.v,1);if(v>F.m){F.m=v;F.b.style.color=c}return}
+ const r=phone.getBoundingClientRect(),q=e.getBoundingClientRect();F.t=n;F.v=F.m=v;float(q.left-r.left-phone.clientLeft,q.top-r.top-phone.clientTop-11,'+'+fmt(v,1),c);F.b=$('fx')?.lastElementChild}
 /* le petit rebond du perso, sans forcer le téléphone à tout remesurer */
 const calme=matchMedia('(prefers-reduced-motion:reduce)');
 function hop(s){const m=s?.querySelector('.cqm')||s?.querySelector('.me');if(!m||calme.matches)return;m._h?.cancel();m._h=m.animate([{transform:'none',easing:'ease'},{transform:'scale(1.05,.95)',easing:'ease'},{transform:'none'}],180)}

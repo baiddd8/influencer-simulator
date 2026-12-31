@@ -1,7 +1,7 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const { chargerJeu } = require('../charger');
 // Fait tourner le jeu `secondes` secondes, comme quand on le laisse ouvert sans rien toucher.
-const passer = (jeu, secondes, pas = 1) => jeu(`for(let i=0;i<${secondes / pas};i++){const n=R.toi=now();step(${pas});mtTick(${pas});auHeat(${pas},n)}`);
+const passer = (jeu, secondes, pas = 1) => jeu(`for(let i=0;i<${secondes / pas};i++){const n=R.toi=now();step(${pas});mtTick(${pas})}`);
 const partie = (abo, staff) => `S=DEF();S.name='t';S.av={...AV0};S.trend={p:'gf',e:0};notify=()=>{};gain('gf',${abo});gain('sa',${abo});gain('en',${abo});gain('ba',${abo});for(const p of PK)S.mon[p]=1;S.staff=${JSON.stringify(staff)};`;
 
 test('chaque métier a un geste, une explication et un effet de formation', () => {

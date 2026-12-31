@@ -79,10 +79,10 @@ const PERK={
  modo:[[3,'Dons des lives 15 % plus gros'],[5,'Ses dons rapportent 25 % de plus']],
  cm:[[3,'Ses photos rapportent 20 % de plus'],[5,'Ses photos rapportent 50 % de plus']],
  agent:[[3,'Pubs payées 15 % de plus'],[6,'Pubs payées 30 % de plus'],[10,'Une pub de plus sans agacer personne']],
- ferme:[[3,'Jauge remplie 15 % plus vite'],[5,'Jauge remplie 30 % plus vite']],
+ ferme:[[3,'Leurs clics rapportent 20 % de plus'],[5,'Leurs clics rapportent 50 % de plus']],
  algo:[[3,'Tendances ×1,7 au lieu de ×1,5'],[6,'L’algorithme te favorise plus souvent'],[10,'Plus aucun ralentissement surprise']]};
 /* les bonus qui augmentent ce que rapporte le geste : [niveau, multiplicateur] */
-const PERM={cousin:[[3,1.25],[6,1.5],[10,2]],stage:[[3,1.2],[5,1.5]],photo:[[6,1.3]],modo:[[5,1.25]],cm:[[3,1.2],[5,1.5]]};
+const PERM={cousin:[[3,1.25],[6,1.5],[10,2]],stage:[[3,1.2],[5,1.5]],ferme:[[3,1.2],[5,1.5]],photo:[[6,1.3]],modo:[[5,1.25]],cm:[[3,1.2],[5,1.5]]};
 const perM=(k,L)=>(PERM[k]||[]).reduce((a,[n,m])=>L>=n?m:a,1);
 const has=(k,L)=>tl(k)>=L;
 const lossM=()=>(S.pr.ft?.8:1)*LV[lvl()].loss*.9;

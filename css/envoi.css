@@ -1,0 +1,10 @@
+/* Goldfish : la file de mise en ligne, à gauche. Son bas est celui de .rail (204px), son éclat arrive à hauteur du cœur */
+.gf .rail{bottom:204px}.evb{position:absolute;left:-3px;bottom:202px;width:68px;height:245px;z-index:9;pointer-events:none}
+/* plus de gros bouton : on tape sur l'écran. Le doigt du début montre le milieu */
+.gf .low{padding-bottom:calc(var(--bas) + 26px)}
+.tdo{position:absolute;left:50%;top:56%;width:0;height:0;pointer-events:none;z-index:3}.tdo.appr:is([data-d="1"],[data-d="2"]) .doi{display:block;position:absolute;left:0;top:0;width:74px;filter:drop-shadow(0 4px 8px #0006);transform-origin:30% 10%;animation:doi 1.1s ease-in-out infinite}.tdo.appr[data-d="2"] .doi{animation-duration:.2s}
+.tdo.appr[data-d="1"]::before,.tdo.appr[data-d="2"]::before{content:"";position:absolute;left:-22px;top:-32px;width:70px;height:70px;border-radius:50%;border:4px solid #fff;animation:tdo 1.1s ease-out infinite}.tdo.appr[data-d="2"]::before{animation-duration:.4s}@keyframes tdo{0%,45%{transform:scale(.3);opacity:0}55%{opacity:.9}100%{transform:scale(1.25);opacity:0}}
+/* les abonnés gagnés : petits, au-dessus de leur compteur */
+.gf .fx{z-index:10}.gf .fx b{font:900 15px/1 Figtree,sans-serif;font-variant-numeric:tabular-nums;animation:upg .8s linear forwards}@keyframes upg{0%{transform:translate(0,-50%);opacity:0}10%,50%{opacity:1}to{transform:translate(0,calc(-50% - 92px));opacity:0}}
+/* les abonnés : la même pastille que le bilan d'une discussion sur Ghosted */
+.gf .abo{transition:background .25s,color .25s;font-variant-numeric:tabular-nums}.gf .abo.up{background:#16a34a;color:#fff}

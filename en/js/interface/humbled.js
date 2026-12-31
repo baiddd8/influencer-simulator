@@ -2,7 +2,7 @@
    L'essentiel d'un coup d'œil : qui, ce qu'elle fait en ce moment, ce qu'elle rapporte. Le reste est dans sa fiche. */
 const EMN={cousin:'Enzo',stage:"Intern",ferme:"Guy with 400 phones",monteur:"Editor",photo:'Camille',casting:"Casting agent",mini:"Thumbnail artist",modo:"Moderator",cm:'Community manager',agent:'Agent Genhar',algo:"Number 7"};
 /* son travail en quelques mots */
-const EMT={cousin:"Posts on Goldfish",stage:"Posts on Goldfish",ferme:"Fills your gauge ×2",monteur:"Edits the videos you pick",photo:"Takes photos",casting:"Sets up collabs",mini:"Comes up with ideas",modo:"Collects live donations",cm:"Posts on Envy",agent:"Signs the good sponsors",algo:"Gets the app trending"};
+const EMT={cousin:"Posts on Goldfish",stage:"Posts on Goldfish",ferme:"Clicks on Goldfish",monteur:"Edits the videos you pick",photo:"Takes photos",casting:"Sets up collabs",mini:"Comes up with ideas",modo:"Collects live donations",cm:"Posts on Envy",agent:"Signs the good sponsors",algo:"Gets the app trending"};
 /* ce qu'elle fait maintenant */
 function emEtat(k){if(S.trn?.k===k)return"In training, "+dur(S.trn.r);if(S.nomo[k])return"On break";const m=mtLeurs().length;
  if(k==='monteur')return m?(m>1?`Editing ${Math.min(m,mtNb())} videos`:"Editing 1 video"):"Waiting for a video";

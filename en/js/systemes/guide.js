@@ -59,12 +59,11 @@ const GPAS={
  9:{m:9,ap:'ho',pr:'cam',si:()=>gdDep()>6,t:["€50 for a totally BLURRY video! Imagine with a camera.","Dude, a camera. My aunt thought you were a ghost."],b:"View",go:gAch('cam')}};
 /* SkipAd reste tout simple jusqu'à ta deuxième vidéo : trois titres, et c'est tout */
 const gSim=()=>S.gd>0&&S.vids<2&&!S.staff.monteur;
-/* Goldfish s'apprend sans un mot : un doigt montre où taper, puis tape plus vite que toi. Autour du bouton, un anneau se remplit
-   quand on va vite et redescend quand on ralentit. Tout s'arrête au premier ×2 */
+/* Goldfish s'apprend sans un mot : un doigt montre où taper, puis tape plus vite que toi. Tout s'arrête au premier ×2 */
 const gApp=()=>S.gd===1&&!S.seen.bz;
 const DOIGT='<em class="doi" aria-hidden="true"><svg viewBox="0 0 64 76"><path d="M22 6c5 0 8 3 8 8v20l20 5c6 2 9 6 8 12l-3 14c-1 5-5 8-10 8H27c-4 0-7-2-9-5L5 48c-2-4-1-7 2-9s6-1 9 2l-2-27c0-5 3-8 8-8z" fill="#fff" stroke="#17181b" stroke-width="5" stroke-linejoin="round"/></svg></em>';
-function gVite(){const e=view.querySelector('.gf .rec');if(!e)return;const ap=gApp(),n=now(),v=R.taps.filter(x=>n-x<1000).length,l=R.taps.at(-1)||0;e.classList.toggle('appr',ap&&!(R.buzz>n));if(!ap)return;
- e.style.setProperty('--h',(R.heat/100).toFixed(3));const d=R.buzz>n?0:S.taps<3||n-l>2500?1:v<4&&S.taps>7?2:0;if(e.dataset.d!==String(d))e.dataset.d=d}
+function gVite(){const e=view.querySelector('.gf .tdo');if(!e)return;const ap=gApp(),n=now(),v=R.taps.filter(x=>n-x<1000).length,l=R.taps.at(-1)||0;e.classList.toggle('appr',ap&&!(R.buzz>n));if(!ap)return;
+ const d=R.buzz>n?0:S.taps<3||n-l>2500?1:v<4&&S.taps>7?2:0;if(e.dataset.d!==String(d))e.dataset.d=d}
 const GFANS=100,GCALM=25,GFLOU=240,GPAIE=20,GVID=50;             /* GPAIE : la première paie de Goldfish. De quoi embaucher Enzo */
 
 /* ---------- la suite : une nouveauté à la fois ----------

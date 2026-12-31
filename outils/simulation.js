@@ -29,7 +29,7 @@ function partie(p, graine) {
     h.t = 1.8e12 + t * 1e3;
     const la = !p.loin || t % 600 < 180;
     j(`{R.toi=${la ? 'now()' : 0};${p.loin ? '' : 'S.lastPost=now();'}for(const p of PK)if(open_(p)&&!mon(p)&&S.f[p]>=MON[p])S.mon[p]=1;
-      step(${PAS});mtTick(${PAS});auHeat(${PAS},now());S.buffs=S.buffs.filter(b=>b.e>now());if(S.trn){S.trn.r-=${PAS};if(S.trn.r<=0){S.tr[S.trn.k]=(S.tr[S.trn.k]||0)+1;S.trn=null}}
+      step(${PAS});mtTick(${PAS});S.buffs=S.buffs.filter(b=>b.e>now());if(S.trn){S.trn.r-=${PAS};if(S.trn.r<=0){S.tr[S.trn.k]=(S.tr[S.trn.k]||0)+1;S.trn=null}}
       const c=${p.clics}||(S.peak<150||!S.staff.stage?3:0);if(c){gain('gf',tapV()*c);earn(tapC()*c)}
       if(open_('sa')&&S.mt.filter(p=>!p.au).length<(${p.videos}?Math.min(${p.videos},mtMain()):S.staff.monteur?0:1)){ideas(cur());const x=pick(cur().id);mtAdd({i:1,t:x.t,s:x.s})}
       if(${p.photos}&&${t % 40}===0&&open_('en')&&S.film){S.film--;gain('en',picGain(1.8))}

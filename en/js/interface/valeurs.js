@@ -3,8 +3,7 @@ const T={
  cash:()=>eur(S.cash),boost:()=>{if(S.crisis)return'DRAMA';const b=S.buffs.find(b=>b.e>now()&&b.m>1);return b?'×'+b.m:''},
  fans:()=>fmt(fans()),far:()=>fmt(rateAll(),1),f:p=>fmt(S.f[p]),r:p=>fmt(rate(p),1),inc:()=>eur(cashR()),
  fmin:()=>'+'+fmt(rateAll()*60,1)+" per minute",cmin:()=>'+'+eur(cashR()*60)+" per minute",
- pf:p=>fmt(S.f[p])+" followers",pr:p=>'+'+fmt(rate(p),1)+'/s'+(buff(p)!==1?' (×'+fmt(buff(p),1)+')':''),
- tap:()=>'+'+fmt(tapV()*(R.vir>now()?5:R.buzz>now()?2:1),1),
+ pf:p=>fmt(S.f[p])+" followers",nf:p=>fmt(S.f[p]),pr:p=>'+'+fmt(rate(p),1)+'/s'+(buff(p)!==1?' (×'+fmt(buff(p),1)+')':''),
  gz:()=>S.defi?"Challenge: don’t tap! "+dur(Math.max(0,(S.defi.e-now())/1e3)):tbOn()?tbTxt():R.vir>now()?"VIRAL! Tap like crazy, ×5 · "+Math.ceil((R.vir-now())/1000)+' s':R.hold==='tap'&&R.buzz<=now()&&R.rest<=now()?`Max pace: 2 videos per second`:R.buzz>now()?"THE FISHBOWL’S GOING NUTS ×2 · "+Math.ceil((R.buzz-now())/1000)+' s':R.rest>now()?"The algorithm is digesting… "+Math.ceil((R.rest-now())/1000)+' s':"Tap fast, or hold down to keep going",
  views:()=>fmt(S.taps*37+S.f.gf*8),com:()=>fmt(S.f.gf*.4+S.taps*2),
  price:k=>eur(price(k,hq(k))),tcost:k=>eur(trCost(k)),trl:()=>S.trn?dur(S.trn.r):'',gprice:k=>eur(GEAR[k].c[S.gear[k]]),
@@ -60,7 +59,7 @@ T.shoot=()=>S.shoot?dur(Math.max(0,(S.shoot.e-now())/1e3)):'';T.spec=()=>S.spec?
 T.mon=p=>fmt(S.f[p])+' / '+fmt(monS(p))+" followers";W.mon=p=>S.f[p]/monS(p)*100;
 /* à droite du nom de l'appli, là où on dépense : l'argent disponible */
 const sous=()=>`<em class="pas">${t('cash')}</em>`;
-const phd=p=>head(p,P[p].n,`<em class="pas">${t('pf',p)}</em>`);
+const phd=p=>head(p,P[p].n,`<i class="po pos abo">${t('nf',p)}${pic('ab')}</i>`);
 /* la file de montage de SkipAd */
 const mtI=id=>S.mt.find(p=>p.id===+id);
 T.mtr=id=>{const p=mtI(id);return p?dur(Math.max(0,mtR(p.r))):''};W.mtw=id=>{const p=mtI(id);return p?100-p.r/FORM[p.i][1]*100:0};
