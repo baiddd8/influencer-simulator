@@ -224,3 +224,5 @@ html:not([data-ecran=lock]) [aria-label="Mesure d'audience"]{display:none!import
 @media(prefers-reduced-motion:reduce){.moins b{animation-name:moinsf}@keyframes moinsf{0%,70%{opacity:1}to{opacity:0}}}
 .verrou b .cad{display:inline-block;width:22px;height:22px;vertical-align:-4px;margin-right:6px}
 .tabs .cad{display:inline-block;width:17px;height:17px;vertical-align:-3px;opacity:.75}
+/* Oxybed : les logements encore verrouillés */
+.oxn{display:grid;gap:16px}.oxm.non .oxt{position:relative}.oxm.non .oxt svg{filter:saturate(.35) brightness(.72)}.oxm.non .oxt i{position:absolute;inset:0;display:grid;place-items:center;color:#fff}.oxm.non .oxt i .cad{width:32px;height:32px;filter:none}.oxm small{display:block;font-size:15px;font-weight:700;color:var(--s);margin-top:2px}.oxk{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:800}.oxk .cad{width:22px;height:22px;flex:none}

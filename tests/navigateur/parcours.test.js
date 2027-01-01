@@ -573,6 +573,8 @@ test('Oxybed : la photo zoome sur les détails, sans personnage, et le bouton fa
   const { page, erreurs } = await ouvrir(partieAvancee());
   await page.evaluate("storyTick=drTick=notify=()=>{};document.getElementById('modal').innerHTML='';S.home=1;S.cash=1e6;R.ox={};show('ev')");
   assert.equal(await page.locator('.oxg').count(), 1);
+  assert.equal(await page.locator('.oxm.non').count(), 3, 'les logements suivants sont là, avec un cadenas');
+  assert.equal(await page.locator('[data-a^="move:"]').count(), 1, 'on ne peut acheter que le prochain');
   await page.evaluate("view.querySelector('.oxg button').click()");
   assert.ok((await page.locator('.oxc').innerText()).length > 5);
   await page.evaluate("view.querySelector('[data-a=\"move:2\"]').click()");
