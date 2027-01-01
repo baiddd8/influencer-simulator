@@ -208,3 +208,18 @@ html:not([data-ecran=lock]) [aria-label="Mesure d'audience"]{display:none!import
 .mtg .libre{aspect-ratio:1;display:grid;place-items:center;border:2.500px dashed #9aa1ad;border-radius:50%;color:#565d69}.mtg .libre svg{width:44%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
 /* notification d'un message : la tête de la personne, ou celles du groupe */
 #hud .ntf .av{width:42px;height:42px}#hud .ntf .gavs{width:42px;height:42px}#hud .ntf .gavs .gav{width:28px;height:28px}#hud .ntf .gavs .gav+.gav{left:14px;top:14px}
+/* ---------- Oxybed ---------- l'annonce : la photo d'abord, puis le nom, les pastilles, et le prix à côté du bouton */
+.oxy{padding-top:6px}.oxy h3{margin:26px 0 8px}.oxa .oxl h3{margin:12px 0 2px;font-size:20px;line-height:1.2}
+.oxg{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#17223a;touch-action:pan-y}.oxg>button{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0}.oxg:has(:focus-visible){outline:3px solid var(--a);outline-offset:2px}
+.oxi{position:absolute;top:0;left:-5.555%;width:111.111%;height:100%;transform-origin:0 0;transition:transform .55s cubic-bezier(.4,0,.2,1)}.oxi svg{width:100%;height:100%;display:block}
+.oxc{position:absolute;left:10px;bottom:26px;max-width:calc(100% - 20px);background:#fff;color:#22191a;font-size:14px;font-weight:700;line-height:1.25;padding:6px 11px;border-radius:12px;pointer-events:none}.oxc:empty{display:none}
+.oxd{position:absolute;left:0;right:0;bottom:9px;display:flex;justify-content:center;gap:6px;pointer-events:none}.oxd i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.55;box-shadow:0 0 2px #0008}.oxd .on{opacity:1;transform:scale(1.25)}
+.oxp{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.oxy .po,.oxs .po{font-style:normal}.oxp u{flex-basis:100%;height:0}
+.oxb{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:14px}.oxb b{display:block;font-size:22px;line-height:1.15}.oxb small{display:block;font-size:14px;color:var(--s);min-height:18px}.oxb .btn{min-width:172px;min-height:52px;font-size:17px;border-radius:14px}
+.oxm{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;width:100%;text-align:left;border-radius:16px}.oxm b{font-size:16px;line-height:1.25}.oxm .oxp{margin-top:6px}.oxt{aspect-ratio:4/3;border-radius:14px;overflow:hidden;display:block}.oxt svg{width:100%;height:100%;display:block}
+.oxu{margin-top:12px;font-weight:800;color:#0c5c34}.oxr{margin-top:12px}h3+.oxr{margin:0 0 10px}.oxr .po{vertical-align:middle}.oxy .case{background:#f6f3f3}.oxy .case .non{color:#5f5557}.oxs h2{font-size:23px;margin-top:12px}.oxs{margin-bottom:16px}
+@media(prefers-reduced-motion:reduce){.oxi{transition:none}}
+/* SkipAd : le temps gagné à chaque coupe, et la fin des coupes */
+.player .moins{position:absolute;right:12px;bottom:46px;width:74px;height:0;pointer-events:none;z-index:2}.moins b{position:absolute;right:0;bottom:0;color:#fff;font:900 15px/1 Figtree,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000c;white-space:nowrap;animation:moins .78s linear forwards}@keyframes moins{0%{opacity:0;transform:none}12%,55%{opacity:1}to{opacity:0;transform:translateY(-130px)}}
+.player .stop{position:absolute;left:12px;bottom:14px;z-index:2;background:#fff;color:#17181b;font-size:15px;font-weight:800;line-height:1.2;padding:6px 11px;border-radius:9px}.stop:empty{display:none}
+@media(prefers-reduced-motion:reduce){.moins b{animation-name:moinsf}@keyframes moinsf{0%,70%{opacity:1}to{opacity:0}}}

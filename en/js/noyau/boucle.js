@@ -26,7 +26,7 @@ S.buffs=S.buffs.filter(b=>b.e>n);
  if(S.trend.e<=n){trend();if(S.peak>=1000&&!gdDeb()&&R.app==='home')notify('va',"New trend",P[S.trend.p].n+" ×1.5 for 2 min 30.",S.trend.p)}
  if(dt<=90){mtTick(dt);if(canOn()&&S.liveCd>n)S.liveCd-=dt*4e3}
  monVient();
- for(const p of PK)if(monOk(p)&&!gdDeb()&&!S.seen['m'+p]&&!R.live){S.seen['m'+p]=1;notify(p,P[p].n+": monetization available","Tap to turn it on.");if(R.app===p&&!$('modal').innerHTML)show(R.app)}
+ for(const p of PK)if(monOk(p)&&!gdDeb()&&!S.seen['m'+p]&&!R.live){const ez=S.gd&&enzLa()&&MK['g_p'+p];if(ez&&(!gLibre()||gLit()))continue;S.seen['m'+p]=1;ez?gDit('p'+p):notify(p,P[p].n+": monetization available","Tap to turn it on.");if(R.app===p&&!$('modal').innerHTML)show(R.app)}
  if(!S.gd)for(const f of FEAT)if(!S.seen['f'+f[0]]&&on(f[0])){S.seen['f'+f[0]]=1;chime();notify(f[2],DL.includes(f[0])?f[3]+" is installed":"New: "+f[3],f[4],f[2]);if(DL.includes(f[0]))R.inst=f[0];if(R.app==='home')show('home')}
  S.ads=S.ads.filter(x=>n-x<6e5);
  goalSuit();

@@ -20,7 +20,7 @@ const emGain=k=>GESN[k]?gesV(k,tl(k),UNI[k]?1:(S.staff[k]||0)+1)+' '+GESN[k]:'É
 /* ---------- pendant les débuts, on suit l'histoire ---------- tout est gris, sauf la personne dont la quête parle.
    Quand toutes les applis sont là, tout se débloque et on fait ce qu'on veut */
 const huDebut=()=>S.gd>0&&enzLa()&&!(S.gd===GDF&&DL.every(k=>k==='ra'||on(k)));
-const huPeut=(k,forme)=>{if(!huDebut())return true;const n=S.staff[k]||0;
+const huPeut=(k,forme)=>{if(k==='cousin'&&gdDeb()&&!mon('gf'))return false;if(!huDebut())return true;const n=S.staff[k]||0;
  if(S.gd<GDF)return k==='cousin'&&(forme?S.gd===7.3&&S.gev>=GEV:!n);
  if(forme)return k==='cousin'&&!tl(k);if(k==='stage')return gSta()||gCur()==='ev'&&!on('ev')&&!S.home&&staffN()<HOME[0][3];
  return!n&&(k==='monteur'&&hdit('g_cmon')||k==='photo'&&hdit('g_ccam'))};

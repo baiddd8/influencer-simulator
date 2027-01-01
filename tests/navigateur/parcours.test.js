@@ -568,3 +568,24 @@ test('la version en un seul fichier contient les deux langues', async () => {
   await page.waitForFunction("typeof ICI!=='undefined'&&ICI==='en'&&R.app==='se'", null, { timeout: 9000 });
   assert.deepEqual(erreurs, []);
 });
+
+test('Oxybed : la photo zoome sur les détails, sans personnage, et le bouton fait emménager', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  await page.evaluate("storyTick=drTick=notify=()=>{};document.getElementById('modal').innerHTML='';S.home=1;S.cash=1e6;R.ox={};show('ev')");
+  assert.equal(await page.locator('.oxg').count(), 1);
+  await page.evaluate("view.querySelector('.oxg button').click()");
+  assert.ok((await page.locator('.oxc').innerText()).length > 5);
+  await page.evaluate("view.querySelector('[data-a=\"move:2\"]').click()");
+  assert.equal(await page.evaluate('S.home'), 2);
+  await page.evaluate("S.home=HOME.length-1;closeS();show('ev')"); assert.equal(await page.locator('.oxa').count(), 1);
+  assert.deepEqual(erreurs, []);
+});
+
+test('SkipAd : le temps gagné s’affiche au-dessus du temps, et la fin des coupes est écrite', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  await page.evaluate("storyTick=drTick=notify=()=>{};document.getElementById('modal').innerHTML='';S.mt=[];S.collab=null;S.staff.monteur=0;S.deal.cb=0;{const p=mtAdd({t:'ESSAI',s:'humour',i:1});p.c=FORM[1][1]*.4-.2}show('sa')");
+  const r = await page.evaluate("(()=>{const c=mtSel().c;view.querySelector('.player').click();return [mtSel().c>c,canOn(),view.querySelectorAll('.moins b').length,R.app].join()})()");
+  assert.equal(r, 'true,false,1,sa');
+  await page.waitForFunction("view.querySelector('.player .stop').textContent==='Tu ne peux plus couper'", null, { timeout: 3000 });
+  assert.deepEqual(erreurs, []);
+});

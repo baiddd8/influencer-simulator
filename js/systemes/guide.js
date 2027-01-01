@@ -57,7 +57,7 @@ const gAch=k=>()=>{R.gpr=k;A.open('ho');view.querySelector('.pd.gpr')?.scrollInt
 const GPAS={
  /* 2 : plus envoyé, gardé pour les conversations déjà commencées */
  2:{m:7,ins:'va',ap:'va',t:['YO, ça MONTE ! À 2 000 abonnés, on te PAYE. Regarde tes stats ici, c’est trop pratique.','T’as vu tes stats ? Moi je les regarde pour toi. En maths.'],b:'Voir mes stats',go(){R.vtab='n';A.open('va')}},
- 3:{m:4,si:()=>monOk('gf')&&(R.app!=='gf'||now()-(R.moT||now())>15e3),t:['2 000 ! Clique. CLIQUE. On va te PAYER.','Même Mamie est payée pour garder le chat. Clique.','L’œuf, lui, il est payé. C’est un ŒUF.'],b:'Être payé',go(){show('gf',1)}},
+ 3:{m:4,si:()=>monOk('gf'),t:['MEC. T’as 2 000 ABONNÉS.|À partir de 2 000, Goldfish te PAYE. Du vrai argent. Pas des bonbons.|Le bouton est épinglé en haut de Goldfish. Clique dessus.','Même Mamie est payée pour garder le chat. Clique.','L’œuf, lui, il est payé. C’est un ŒUF.'],b:'Être payé',go(){show('gf',1)}},
  6:{m:6,ins:'ho',ap:'ho',pr:'phone',t:['Mec. Ton téléphone, il date de Mamie. Tiens, j’en ai trouvé un pas cher.','Je t’ai appelé 14 fois. T’étais éteint. Prends celui-là.'],b:'Voir',go:gAch('phone')},
  7:{m:3,ins:'hu',ap:'hu',si:()=>gdDep()>25,t:['Mec, je veux du VRAI argent. Pas de l’argent de poche. 15 €, et je poste à ta place.','Allô ? J’ai mis une chemise. Je suis prêt à bosser.'],b:'Embaucher Enzo',go:gVoir('hu')},
 '7.3':{m:'form',ap:'hu',si:()=>S.gev>=GEV,t:['T’as vu ? Ça monte même quand tu fais RIEN. Mais je sais faire qu’une tête. Paye-moi une formation, et je ramène plus de monde.','Ma formation ! Je veux apprendre une DEUXIÈME tête.'],b:'Former Enzo',go(){A.open('hu')}},
@@ -123,6 +123,9 @@ gMsg('gf',['Franchement ? On peut devenir les rois GRAVE facilement.|Installe. V
 gMsg('va',['Tu montes de OUF ! Tu vas bientôt dépasser Papy Manette !|C’est le dernier du classement. Mais QUAND MÊME.','Tu montes de OUF ! Tu vas bientôt dépasser Baby Piscine !|Fonce, tant que ça barbote.','Va voir le CLASSEMENT ! T’es juste derrière. Il sent ton souffle.','L’œuf est tout en haut du classement. Toi, t’es tout en bas. Mais tu MONTES.'],'va','Voir le classement',()=>A.open('va'));
 gMsg('emb',['Je poste à ta place, tranquille. Surtout pendant les maths.']);
 gMsg('auto',['T’as vu ? Ça monte même quand tu fais rien. On est une ENTREPRISE.']);
+/* les autres applis qui paient */
+gMsg('psa',['SkipAd veut te PAYER. Pour des vidéos LONGUES. J’en ai jamais fini une.|Le bouton est épinglé en haut de SkipAd. Clique avant qu’ils réfléchissent.'],'','Être payé',()=>A.open('sa'));
+gMsg('pba',['Des gens veulent te donner de l’argent. En DIRECT. Dans une CAVE.|Le bouton est épinglé en haut de Basement. Clique.'],'','Être payé',()=>A.open('ba'));
 gMsg('fin',['Un vrai téléphone, une vraie équipe. Il reste juste l’œuf.']);
 /* Enzo s'en va monter Banane Studio : il dit au revoir, et le guide s'arrête avec lui */
 gMsg('part',['Je monte Banane Studio, avec Lolo. Je t’ai tout montré. Le reste, c’est toi.']);
@@ -164,6 +167,8 @@ function gChap1(n){const s=S.gd,g=GPAS[s];
  if(s===1){if(!S.gdT)S.gdT=S.play||.1;if(R.buzz>n)S.seen.bz=1;if(fans()>=GFANS&&gdDep()>GCALM&&!(R.buzz>n)&&(S.seen.bz||gdDep()>75))gPas(3);return}
  if(s===2)return gPas(3);
  if(s===3&&mon('gf'))return gPas(4);
+ /* pas d'embauche avant d'être payé */
+ if(s>3&&!mon('gf'))return gPas(3);
  /* la batterie lâche, une fois qu'on a compris que ça paie */
  if(s===4){if(S.gear.phone)return gPas(7);if(!R.pan&&gdDep()>25&&gLibre()&&['gf','home'].includes(R.app))panBas();return}
  /* Maman donne de quoi acheter le téléphone, et embaucher Enzo avec le reste */
