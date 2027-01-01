@@ -48,7 +48,7 @@ const REPV=[['Ils répondent : ',' Voilà. Passionnant.'],['Je te lis leur conne
 const hsh=(m,q=0)=>{let h=q*7+(+m.x||0)*13+(m.o?.[0]?.[0]||0)*5;for(const c of m.k)h=(h*31+c.charCodeAt(0))%99991;return h};
 const relT_=m=>RELA[m.k]?.[maVi(m)?1:0]||MK[m.k].x[m.x];
 const relR=(m,t,j)=>{const l=maVi(m)?REPV:REPM,q=l[(hsh(m)+j)%l.length];return`${q[0]}«${'\u00a0'}${t}${'\u00a0'}»${q[1]}`};
-const mAv=()=>`<span class="av" style="overflow:hidden">${visage('maman',1)}</span>`;
+const mAv=()=>`<span class="av" style="overflow:hidden">${visage('maman')}</span>`;
 /* Genhar envoie balader les marques nulles sans demander */
 const VNO={
  rug:['le RugCoin a rappelé|j’ai dit « allez vous faire foutre »|ils ont dit « combien ? »|j’ai dit « loin »|voilà c’est réglé'],

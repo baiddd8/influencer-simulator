@@ -1,6 +1,6 @@
 /* ========== LES QUÊTES DU DÉBUT ========== */
 Object.assign(QST,{
- mam:{n:'L’anniversaire de Mamie',st:[{j:'gf',n:100,f:()=>S.taps,t:'Filme la fête sur Goldfish : 100 vidéos.'},{msg:'mmB'},{fin:1}]},
+ mam:{n:'L’anniversaire de Mamie',st:[{j:'gf',n:1000,f:()=>S.taps,t:'Filme la fête sur Goldfish : 1 000 vidéos.'},{msg:'mmB'},{fin:1}]},
  cha:{n:'Le chat de l’immeuble',st:[{vid:'AVIS DE RECHERCHE : IL A QUATRE PATTES ET AUCUN REMORDS'},{msg:'chB'},{msg:'chC',if:q=>q.v},{fin:1}]},
  clb:{n:'Le club des petits',st:[{j:'sa',n:2,th:'clb',f:()=>S.mi.clbsa||0,t:'Fais la promo des copains : 2 vidéos sur SkipAd.'},{msg:'clB'},{fin:1}]},
  mai:{n:'La maison des créateurs',st:[{j:'en',n:2,th:'mai',f:()=>S.mi.maien||0,t:'Montre la maison : prends 2 photos sur Envy.'},{msg:'maB'},{j:'sa',n:2,th:'mai',f:()=>S.mi.maisa||0,t:'Tournez à la chaîne : 2 vidéos sur SkipAd.'},{msg:'maC'},{fin:1}]}});
@@ -20,7 +20,8 @@ const gFam=['g-fam','Famille ❤️ (ne pas quitter)'],mFam=['Maman','Enzo','Mam
 GQ('mmA',...gFam,mFam,G('S:Maman t’a ajouté au groupe','M:Coucou mes amours ! Samedi, Mamie a {age} ans ! On lui offre quoi ? 🎂','m:JE SUIS DANS LE GROUPE','M:Oh. Bonjour Maman.','E:UN QUAD','E:mamie tu veux un quad','m:QU’EST CE QU’UN QUAD','M:Mon chéri, tu as une idée ?'),[
  ['Une fête, tous ensemble','On fait une fête. Et je filme un peu.',G('m:JE METS MA ROBE VERTE','M:C’est la meilleure idée du monde 🥰','E:ET LE QUAD ?'),0,2,0,'Rendez-vous sur Goldfish pour filmer la fête.','Q'],
  ['Un smartphone','Un téléphone ! Comme ça elle verra mes vidéos',G('m:J’EN AI UN. JE T’ÉCRIS AVEC.','E:mdr mamie','M:Alors une fête, et tu filmes ? 🎈'),0,0,8,'Rendez-vous sur Goldfish pour filmer la fête.','Q'],
- ['Le quad','Enzo a raison : un quad',G('E:JE LE SAVAIS','m:JE LE PRENDS EN VERT','M:Non. NON. On fait une fête.'),-3,1,14,'Mamie a gardé le catalogue. Rendez-vous sur Goldfish pour filmer la fête.','Q']],()=>qStart('mam'));
+ ['Le quad','Enzo a raison : un quad',G('E:JE LE SAVAIS','m:JE LE PRENDS EN VERT','M:Non. NON. Bon. Et on fait AUSSI une fête.'),0,1,14,'Il y a un quad vert dans le garage. Rendez-vous sur Goldfish pour filmer la fête.','Q']],()=>qStart('mam'));
+MK.mmA.o.flat().find(o=>o[0]==='Le quad').eu=500;
 GQ('mmB',...gFam,mFam,G('E:MAMIE','E:MAMIE T’ES EN TENDANCE','E:MAMIE T’AS 400 000 VUES','m:C’EST BEAUCOUP ?','M:C’est plus que lui en un mois 🙈','m:DES GENS M’ENVOIENT DES CŒURS. J’EN FAIS QUOI ?'),[
  ['Lui dire d’en profiter','Tu les gardes, Mamie. Ils sont à toi.',G('m:JE LES METS DANS LE TIROIR','M:Je pleure dans le gratin','React:❤️'),0,4,0,'Elle a imprimé 60 cœurs. Le tiroir ne ferme plus.'],
  ['Lui proposer une chaîne','Mamie, tu devrais ouvrir une chaîne !',G('m:JE PRÉFÈRE LA TIENNE. ELLE A BESOIN D’AIDE.','E:OUUUUH','React:😂'),0,1,22,'Internet demande Mamie dans toutes tes vidéos.'],

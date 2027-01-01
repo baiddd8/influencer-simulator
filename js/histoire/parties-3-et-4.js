@@ -8,7 +8,7 @@ RH('rtD','Enzo','#2fa7c4',['Salut. T’es revenu. Cool. Suis en réu.'],
  [['Tu te souviens, quand tu filmais ton pied ?',''],['200 employés ! Bravo, Enzo.','Merci. 214.'],['Et Lolo, il va bien ?','Vois avec son assistante.']],()=>partie()===3&&S.peak>=60,undefined,EZ);
 RH('rtG','Enzo','#2fa7c4',['Dispo jeudi. 14 min. Une vidéo ensemble. Ça t’aiderait. Tu veux ?'],
  [['Dire oui',0,2,0,'Son équipe a envoyé un contrat de 40 pages. Page 12, il y a un dessin de banane.'],['Dire que c’est toi le grand',0,1,20,'Il a répondu « ok boomer ». Tu l’as gardé dans tes bras quand il avait deux ans.'],['Lui demander s’il est heureux',0,6,0,'Vu à 23 h 41. Il est resté en ligne longtemps.']],
- [['Oui. Jeudi. 14 minutes.','13. J’ai un appel.'],['Attends. C’est MOI qui t’aide, normalement.','Ok boomer.'],['Et toi, Enzo, ça va ?','']],()=>partie()===3&&S.peak>=1e4&&open_('sa')&&S.lt.rtD&&!S.collab,m=>{if(m.o[m.s][0]===0&&!S.collab){startCol(B,'humour','ENZO M’ACCORDE 14 MINUTES');S.collab.pt=.12}},EZ);
+ [['Oui. Jeudi. 14 minutes.','13. J’ai un appel.'],['Attends. C’est MOI qui t’aide, normalement.','Ok boomer.'],['Et toi, Enzo, ça va ?','']],()=>partie()===3&&S.peak>=1e4&&open_('sa')&&S.lt.rtD&&!colBloc(B),m=>{if(m.o[m.s][0]===0&&!colBloc(B))colPret(B,'humour','ENZO M’ACCORDE 14 MINUTES',undefined,{pt:.12})},EZ);
 /* Baby Piscine a gardé un dossier sur ta pause : la partie commence par un petit drama */
 function vsDossier(){S.seen.v3d=1;feed(1,'SPOTTED 📸 J’ai passé trois mois devant sa fenêtre. Il faisait une pause, soi-disant. J’AI LE DOSSIER. 💦',{rp:[['S','On publie tout. Sauf les pyjamas.']]});drStart('moi',{w:'passé toute sa pause à noter ses propres vidéos. Cinq étoiles à chaque fois',h:30,mx:30,a:1})}
 

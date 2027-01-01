@@ -8,7 +8,7 @@ RH('rtD','Enzo','#2fa7c4',["Hey. You’re back. Cool. In a mtg."],
  [["Remember when you used to film your foot?",''],["200 employees! Congrats, Enzo.","Thanks. 214."],["And how’s Lolo?","Check with his assistant."]],()=>partie()===3&&S.peak>=60,undefined,EZ);
 RH('rtG','Enzo','#2fa7c4',["Free Thursday. 14 min. A video together. It’d help you out. Want to?"],
  [["Say yes",0,2,0,"His team sent a 40-page contract. There’s a drawing of a banana on page 12."],["Remind him you’re the older one",0,1,20,"He replied “ok boomer”. You held him in your arms when he was two."],["Ask him if he’s happy",0,6,0,"Read at 11:41 PM. He stayed online for a long time."]],
- [["Yes. Thursday. 14 minutes.","13. I have a call."],["Wait. I’m supposed to help YOU.",'Ok boomer.'],["And you, Enzo, are you okay?",'']],()=>partie()===3&&S.peak>=1e4&&open_('sa')&&S.lt.rtD&&!S.collab,m=>{if(m.o[m.s][0]===0&&!S.collab){startCol(B,'humour',"ENZO GRANTS ME 14 MINUTES");S.collab.pt=.12}},EZ);
+ [["Yes. Thursday. 14 minutes.","13. I have a call."],["Wait. I’m supposed to help YOU.",'Ok boomer.'],["And you, Enzo, are you okay?",'']],()=>partie()===3&&S.peak>=1e4&&open_('sa')&&S.lt.rtD&&!colBloc(B),m=>{if(m.o[m.s][0]===0&&!colBloc(B))colPret(B,'humour',"ENZO GRANTS ME 14 MINUTES",undefined,{pt:.12})},EZ);
 /* Baby Piscine a gardé un dossier sur ta pause : la partie commence par un petit drama */
 function vsDossier(){S.seen.v3d=1;feed(1,"SPOTTED 📸 I spent three months outside that window. “On a break”, supposedly. I HAVE THE FILE. 💦",{rp:[['S',"We’re publishing everything. Except the pajamas."]]});drStart('moi',{w:"spent the whole break rating the channel’s own videos. Five stars every time",h:30,mx:30,a:1})}
 

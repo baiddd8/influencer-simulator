@@ -247,11 +247,11 @@ test('sur SkipAd, on tourne une vidéo et on voit le temps restant comme sur un 
   assert.deepEqual(erreurs, []);
 });
 
-test('l’onglet Créateurs de Ghosted est visible avant 10 000 abonnés, puis s’ouvre', async () => {
+test('l’onglet Créateurs de Ghosted est verrouillé, sans chiffre, puis s’ouvre', async () => {
   const { page, erreurs, clic } = await ouvrir(partieAvancee());
   await page.evaluate("document.getElementById('modal').innerHTML='';S.peak=6000;S.f={gf:6000,sa:0,en:0,ba:0};show('gh')");
   await clic('[data-a="gtab:c"]');
-  assert.match(await page.locator('.verrou').innerText(), /Encore 4\s?k?/);
+  assert.doesNotMatch(await page.locator('.verrou').innerText(), /\d/);
   await page.evaluate("S.peak=10000;show('gh')");
   assert.equal(await page.locator('.verrou').count(), 0);
   assert.ok(await page.locator('[data-a^="invite:"]').count() > 0);
@@ -355,7 +355,7 @@ test('l’équipe travaille toute seule dans chaque appli, et on peut monter plu
   assert.ok(await page.evaluate('S.mt.some(p=>p.au)'), 'le monteur ne lance rien');
   assert.ok(await page.evaluate('S.pics') > 0, 'Camille ne prend pas de photo');
   for (let i = 0; i < 8 && await page.locator('.idee[data-a^="film:"]').count(); i++) { await clic('.idee[data-a^="film:"]'); await page.waitForTimeout(120); }
-  assert.equal(await page.evaluate('mtMoi().length'), 3);
+  assert.equal(await page.evaluate('mtMoi().length'), 1);
   await clic('[data-a^="mtsel:"]');
   await clic('[data-a^="mtsel:"]');
   for (const app of ['gf', 'en', 'ba', 'hu', 'gh', 'sa', 'home']) { await page.evaluate(a => { document.getElementById('modal').innerHTML = ''; show(a); }, app); await page.waitForTimeout(900); }
@@ -587,5 +587,19 @@ test('SkipAd : le temps gagné s’affiche au-dessus du temps, et la fin des cou
   const r = await page.evaluate("(()=>{const c=mtSel().c;view.querySelector('.player').click();return [mtSel().c>c,canOn(),view.querySelectorAll('.moins b').length,R.app].join()})()");
   assert.equal(r, 'true,false,1,sa');
   await page.waitForFunction("view.querySelector('.player .stop').textContent==='Tu ne peux plus couper'", null, { timeout: 3000 });
+  assert.deepEqual(erreurs, []);
+});
+
+test('SkipAd : on passe d’une vidéo à une vidéo de quête ou à une collab, sans que la page remonte', async () => {
+  const { page, erreurs } = await ouvrir(partieAvancee());
+  await page.evaluate("storyTick=drTick=notify=()=>{};document.getElementById('modal').innerHTML='';S.mt=[];S.collab=null;S.staff.monteur=3;R.au={};mtAdd({t:'UNE',s:'humour',i:2});startCol(5,'humour','DEUX');S.shoot={h:0,k:'q',t:'TROIS',e:now()+6e4,f:1,c:0};show('sa');view.querySelector('.scr').scrollTop=90");
+  const y = await page.evaluate("view.querySelector('.scr').scrollTop"); assert.ok(y > 0);
+  for (const [a, t] of [['shoot', 'TROIS'], ['col', 'DEUX']]) {
+    await page.evaluate(a => document.querySelector(`[data-a="mtsel:${a}"]`).click(), a);
+    assert.equal(await page.locator('.tit b').innerText(), t);
+    assert.equal(await page.evaluate("view.querySelector('.scr').scrollTop"), y);
+  }
+  await page.evaluate("document.querySelector('[data-a=\"mtsel:'+S.mt[0].id+'\"]').click()");
+  assert.equal(await page.locator('.tit b').innerText(), 'UNE');
   assert.deepEqual(erreurs, []);
 });

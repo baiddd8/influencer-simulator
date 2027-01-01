@@ -53,17 +53,16 @@ test('un monteur ne prend que tes vidéos, ou celles de la miniaturiste', () => 
   assert.equal(jeu('mtPlein()'), false);
 });
 
-test('plusieurs montages à la fois ralentissent, une collab compte comme une vidéo', () => {
+test('une vidéo à la fois sans monteur, une de plus par monteur, et rien ne ralentit', () => {
   const jeu = chargerJeu();
-  jeu(partie(1e5, {}) + "mtAdd({i:1,t:'a',s:'humour'});mtAdd({i:1,t:'b',s:'humour'})");
-  assert.equal(jeu('mtV()'), .5);
-  jeu("startCol(0,'humour','c')");
-  assert.ok(Math.abs(jeu('mtV()') - 1 / 3) < 1e-9);
-  jeu("S.staff.monteur=2;S.nomo.monteur=0");
-  assert.equal(jeu('mtV()'), 1);
+  jeu(partie(1e5, {}) + "mtAdd({i:1,t:'a',s:'humour'})");
+  assert.equal(jeu('mtPlein()'), true, 'sans monteur, une seule');
+  const r = jeu('S.mt[0].r'); jeu('mtTick(1)'); assert.ok(Math.abs(jeu('S.mt[0].r') - (r - 1)) < 1e-9);
+  jeu("S.staff.monteur=2;S.nomo.monteur=0;mtPrend()");
   assert.equal(jeu('mtPlein()'), false);
-  jeu("for(let i=0;i<3;i++)mtAdd({i:1,t:'d'+i,s:'humour'})");
-  assert.equal(jeu('mtPlein()'), true, '2 chez les monteurs, 3 chez toi');
+  jeu("mtAdd({i:1,t:'b',s:'humour'})"); assert.equal(jeu('mtPlein()'), false);
+  jeu("mtAdd({i:1,t:'c',s:'humour'})"); assert.equal(jeu('mtPlein()'), true, '2 chez les monteurs, 1 chez toi');
+  const q = jeu('S.mt[0].r'); jeu('mtTick(1)'); assert.ok(Math.abs(jeu('S.mt[0].r') - (q - 1)) < 1e-9, 'trois montages, même vitesse');
 });
 
 test('Genhar signe les bons sponsos, jamais les louches', () => {

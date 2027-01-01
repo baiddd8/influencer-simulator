@@ -114,4 +114,4 @@ const tchips=l=>`<span class="chips">${l.map(x=>picT(x[1])||`<i class="chip ${x[
 const apercu=c=>{const l=[...new Set(c.match(/<i class="po .*?<\/i>/g)||[])];if(/risqué|tout perdre|une chance sur deux/.test(c)&&!/peu risqué/.test(c))l.push('<i class="po" role="img" aria-label="risqué">?</i>');return l.length?`<span class="pt">${l.join('')}</span>`:''};
 /* le rappel des pictos et du karma : pour les trois premières réponses de la toute première partie, puis plus jamais */
 const aideM=()=>S.answered<3&&!S.rec;
-const LEGP=()=>`<p class="legp">${Object.keys(PIC).map(k=>`<span>${PIC[k][0][0].toUpperCase()+PIC[k][0].slice(1)}${pic(k)}</span>`).join('')}</p>`;
+const LEGP=()=>`<p class="legp">${Object.keys(PIC).filter(k=>k!=='eq'&&k!=='ho').map(k=>`<span>${PIC[k][0][0].toUpperCase()+PIC[k][0].slice(1)}${pic(k)}</span>`).join('')}</p>`;

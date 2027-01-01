@@ -89,7 +89,7 @@ const GSUI=[
  ['com']];
 /* une appli est « comprise » quand on a vraiment fait la chose. Tant que ce n'est pas le cas, rien d'autre n'arrive : Enzo relance, sans se vexer */
 const GFAIT={col:()=>S.colls>0||!!S.collab,ra:()=>!!S.seen.ora&&!!S.seen.gdr&&!S.crisis,ev:()=>!!S.seen.oev,en:()=>S.pics>0&&S.gear.light>0,pj:()=>!!S.seen.opj,ba:()=>S.lives>0&&S.gear.mic>0};
-const gFait=(k,i)=>!GFAIT[k]||!enzLa()||GFAIT[k]()||GSUI.slice(i+1).some(x=>x[0]!=='va'&&on(x[0]));
+const gFait=(k,i)=>!GFAIT[k]||!enzLa()||GFAIT[k]()||GSUI.slice(i+1).some(x=>x[0]!=='va'&&x[0]!=='col'&&on(x[0]));
 /* les conseils : [clé, quand, phrase, bouton, action] */
 const gRec=()=>A.open('hu');
 const GCON=[
@@ -160,6 +160,8 @@ function panTape(){const p=R.pan;if(p?.s!=='noir')return;p.v=Math.min(100,p.v+6)
 function gPas(s){S.gd=s;S.gdT=S.play;R.gx=0;R.gz=0;phone.dataset.gd=s;save();if(['home','gf','sa'].includes(R.app))show(R.app)}
 function gTick(n){if(S.gd&&S.staff.cousin)S.seen.fform=1;if(!S.gd){if(phone.dataset.gd){delete phone.dataset.gd;phone.classList.remove('flou','sombre')}return}if(phone.dataset.gd!==String(S.gd))phone.dataset.gd=S.gd;gCharge2(n);
  phone.classList.toggle('flou',!S.gear.cam);phone.classList.toggle('sombre',!S.gear.light);
+ /* le club des petits est fini (ou on a dit non) : les créateurs s'ouvrent tout seuls */
+ if(S.gd===GDF&&!on('col')&&clubFini()&&!$('modal').innerHTML){S.seen.fcol=1;chime();notify('gh','Les créateurs sont là','Invite quelqu’un à tourner avec toi.','ghc');if(R.app==='gh'&&!R.thread)show('gh')}
  /* à la première visite : l'affaire Monsieur Sympa, puis l'œuf se fait attaquer et on s'entraîne sur lui */
  if(R.app==='ra'&&on('ra')&&!S.seen.gdr&&!S.crisis&&!$('modal').innerHTML){if(S.pr.sy&&!S.pr.fall)sympaFall();else{S.seen.gdr=1;if(S.peak<DRA.min||S.pr.fall)oeDrama()}}gDoigt(n);if(gdDeb())gChap1(n);else gSuite(n)}
 function gChap1(n){const s=S.gd,g=GPAS[s];
@@ -188,6 +190,7 @@ function gChap1(n){const s=S.gd,g=GPAS[s];
  if(!g||g.si&&!g.si()||R.pan||R.dl||S.play<(R.gx||0)||g.ap&&g.ap===R.app||gLit()||!gLibre())return;
  R.gx=S.play+GRE;const i=R.gz||0;R.gz=i+1;gDit(g.m,i%g.t.length)}
 /* Enzo a proposé un stagiaire : on finit ça avant de passer à autre chose */
+const clubFini=()=>!!S.qd.clb||!!S.lt.clA&&S.q?.k!=='clb'&&!gInv('clA');
 const gSta=()=>S.gd===GDF&&enzLa()&&!S.staff.stage&&staffN()<HOME[S.home][3]&&S.msgs.some(m=>m.k==='g_csta');
 const GEV=10,GRE=100,GMAM='Mon chéri, la voisine t’a vu danser sur Internet…';
 /* la bonne nouveauté au bon moment : jamais deux à la suite, et pas avant d'avoir ouvert la dernière appli */
@@ -207,6 +210,8 @@ function gSuite(n){if(R.dl||S.play<S.gdN||S.crisis||!gLibre()||gLit())return;
  if(c&&!dit&&(!pret||!R.gc)){R.gc=1;S.seen['g'+c[0]]=1;S.gdN=S.play+GDA;return gDit('c'+c[0])}
  if(!pret)return;R.gc=0;const t=f[2],app=DL.includes(k);
  if(!t||!la){S.gdN=S.play+(app?GDP:GDA);S.seen['f'+k]=1;chime();if(R.app==='home')show('home');return notify(FK[k][2],app?FK[k][3]+' est installé':'Nouveau : '+FK[k][3],FK[k][4],FK[k][2])}
+ /* les collabs : le club des petits d'abord, et elles s'ouvrent à la fin (gTick) */
+ if(k==='col'&&!on('col')){if(!S.lt.clA&&!S.qd.clb){S.gdN=S.play+GDA;S.stL=n;return storyGo('clA')}return}
  if(!app)S.seen['f'+k]=1;
  /* Ratio : Monsieur Sympa nous a d'abord invités deux fois, et on a eu le temps de répondre */
  if(k==='ra'&&!on('ra')&&!S.pr.fall){const m=S.msgs.find(m=>m.k==='msA'&&m.a==null);if(m&&n-m.at<3e5){S.gdN=S.play+20;return}

@@ -5,7 +5,7 @@ MK.fan1.t=[0,5];
 const VICO='Agent Genhar',vKeys=new Set(Object.keys(MK).filter(k=>(MK[k].ad||MK[k].ct)&&!/^ca[AB]$/.test(k)).concat(['refu','mair','jour','tele','impo','mini','cire'].filter(k=>MK[k])));
 const vPre=m=>{const l=maVi(m)?OUVV:OUVM;return l[hsh(m)%l.length]};
 const fwd=(m,t,p)=>`<small class="fwd">${MK[m.k].n}${MK[m.k].ty?' · '+MK[m.k].ty:''}</small> ${t}`;
-const vAv=()=>`<span class="av" style="overflow:hidden">${mug('agent',1)}</span>`;
+const vAv=()=>`<span class="av" style="overflow:hidden">${mug('agent')}</span>`;
 /* visages des deux abonnées qui comptent */
 const LUNE=()=>visage('lune'),BRIG=()=>visage('brigitte');
 MK.fan1.img=LUNE;MK.hate.img=BRIG;

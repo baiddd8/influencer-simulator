@@ -49,7 +49,10 @@ let blobOk=typeof Blob!=='undefined'&&!!URL.createObjectURL;
 if(blobOk&&typeof Image==='function'){const e=new Image(),u=URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'],{type:'image/svg+xml'}));e.onload=()=>URL.revokeObjectURL(u);e.onerror=()=>{blobOk=false;if(R.app&&S?.name!==undefined&&!$('modal').innerHTML)show(R.app)};e.src=u}
 function gardeP(cle,f){if(!blobOk)return f();let u=PVS.get(cle);if(u)PVS.delete(cle);else u=URL.createObjectURL(new Blob([f().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')],{type:'image/svg+xml'}));
  PVS.set(cle,u);if(PVS.size>120){const[k,v]=PVS.entries().next().value;PVS.delete(k);URL.revokeObjectURL(v)}return`<img class="pv" src="${u}" alt="" decoding="sync" draggable="false">`}
-const visage=(k,e)=>gardeP(k+'|'+(e??''),()=>portrait(figure(k,e),ART.PERSOS[k].o.coul[0],CADRE[k]));
+/* sans tête demandée, chacun a la sienne (ART.SIGNE, ou e dans sa fiche). Enzo, lui, est toujours à fond */
+const teteDe=(k,e)=>e??(k==='enzo'?1:undefined);
+const visageD=(k,e)=>portrait(figure(k,teteDe(k,e)),ART.PERSOS[k].o.coul[0],CADRE[k]);
+const visage=(k,e)=>gardeP(k+'|'+(e??''),()=>visageD(k,e));
 const moi=(m='smile',b)=>{const x=expr(m,m);return gardeP('moi'+JSON.stringify([av(),x,b||clr()]),()=>portrait(joueur(x),b||ART.COUL[clr()][0]))};
 const arrow=i=>{const a=R.snap?.[i],f=CR[i].f;if(hot(i))return "<i class=\"dn\">scandal </i>";return !a||Math.abs(f/a-1)<2e-4?'':f>a?'<i class="up">▲ </i>':'<i class="dn">▼ </i>'};
 const thumb=(i,j)=>`<svg viewBox="66 112 228 128" aria-hidden="true"><rect x="0" y="0" width="400" height="430" fill="${['#ffd23e','#2fa7c4','#e8553d','#7b2fb5'][(i+j)%4]}"/><g transform="translate(${[0,-50,50,-20][j]} ${[0,14,14,0][j]})">${crea(i,[2,1,7,4][j])}</g></svg>`;
@@ -74,7 +77,7 @@ const lvBar=k=>{const u=UNI[k]?1:GRP5,x=(S.staff[k]||0)+tl(k);return`<span class
 const TEW={gf:3,sa:4,en:.4,ba:1.2};
 function conseil(){const pl=staffP()<HOME[S.home][3],L=[];
  /* les montages s'entassent : un monteur d'abord */
- if(pl&&mtV()<1&&!S.trs.monteur&&!plein('monteur')&&S.peak>=SK.monteur[6]&&S.cash>=price('monteur'))return{p:'sa',k:'monteur',h:1,c:price('monteur'),v:1};
+ if(pl&&mtPlein()&&!S.trs.monteur&&!plein('monteur')&&S.peak>=SK.monteur[6]&&S.cash>=price('monteur'))return{p:'sa',k:'monteur',h:1,c:price('monteur'),v:1};
  for(const s of STAFF){const k=s[0],n=S.staff[k]||0;if(S.peak<s[6]||!open_(s[3]))continue;
   if(pl&&!S.trs[k]&&k!=='casting'&&!plein(k)&&!(UNI[k]&&n)&&!pasLa(k))L.push({p:s[3],k,h:1,c:price(k),g:(force(k,n+1)-force(k,n))/(price(k)+S.cash*.1)});
   if(n&&on('form')&&!S.trs[k]&&plein(k)&&tl(k)<TMAX(k))L.push({p:s[3],k,h:0,c:trCost(k),g:(UNI[k]?.8:(FORF-1)*force(k))/(trCost(k)+S.cash*.1)})}

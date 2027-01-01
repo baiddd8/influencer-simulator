@@ -1,6 +1,6 @@
 /* ========== LES QUÊTES DU DÉBUT ========== */
 Object.assign(QST,{
- mam:{n:"Grandma’s birthday",st:[{j:'gf',n:100,f:()=>S.taps,t:"Film the party on Goldfish: 100 videos."},{msg:'mmB'},{fin:1}]},
+ mam:{n:"Grandma’s birthday",st:[{j:'gf',n:1000,f:()=>S.taps,t:"Film the party on Goldfish: 1,000 videos."},{msg:'mmB'},{fin:1}]},
  cha:{n:"The building’s cat",st:[{vid:"WANTED: FOUR LEGS AND NO REMORSE"},{msg:'chB'},{msg:'chC',if:q=>q.v},{fin:1}]},
  clb:{n:"The little guys’ club",st:[{j:'sa',n:2,th:'clb',f:()=>S.mi.clbsa||0,t:"Promote your buddies: 2 videos on SkipAd."},{msg:'clB'},{fin:1}]},
  mai:{n:"The creator house",st:[{j:'en',n:2,th:'mai',f:()=>S.mi.maien||0,t:"Show off the house: take 2 photos on Envy."},{msg:'maB'},{j:'sa',n:2,th:'mai',f:()=>S.mi.maisa||0,t:"Shoot nonstop: 2 videos on SkipAd."},{msg:'maC'},{fin:1}]}});
@@ -20,7 +20,8 @@ const gFam=['g-fam',"Family ❤️ (do not leave)"],mFam=["Mom",'Enzo',"Grandma"
 GQ('mmA',...gFam,mFam,G("S:Mom added you to the group","M:Hello my loves! Grandma turns {age} on Saturday! What are we getting her? 🎂","m:I AM IN THE GROUP","M:Oh. Hello Mother.","E:AN ATV","E:grandma do you want an atv","m:WHAT IS AN ATV","M:Sweetie, any ideas?"),[
  ["A party, all together","Let’s throw a party. And I’ll film a bit.",G("m:I AM WEARING MY GREEN DRESS","M:Best idea in the whole world 🥰","E:WHAT ABOUT THE ATV?"),0,2,0,"Head to Goldfish to film the party.",'Q'],
  ["A smartphone","A phone! So she can watch my videos",G("m:I HAVE ONE. I AM TEXTING YOU ON IT.","E:lol grandma","M:So a party, and you film it? 🎈"),0,0,8,"Head to Goldfish to film the party.",'Q'],
- ["The ATV","Enzo’s right: an ATV",G("E:I KNEW IT","m:I WILL TAKE IT IN GREEN","M:No. NO. We’re having a party."),-3,1,14,"Grandma kept the catalog. Head to Goldfish to film the party.",'Q']],()=>qStart('mam'));
+ ["The ATV","Enzo’s right: an ATV",G("E:I KNEW IT","m:I WILL TAKE IT IN GREEN","M:No. NO. Fine. And we’re ALSO having a party."),0,1,14,"There’s a green ATV in the garage. Head to Goldfish to film the party.",'Q']],()=>qStart('mam'));
+MK.mmA.o.flat().find(o=>o[0]==="The ATV").eu=500;
 GQ('mmB',...gFam,mFam,G("E:GRANDMA","E:GRANDMA YOU’RE TRENDING","E:GRANDMA YOU GOT 400,000 VIEWS","m:IS THAT A LOT?","M:It’s more than he gets in a month 🙈","m:PEOPLE ARE SENDING ME HEARTS. WHERE DO THEY GO?"),[
  ["Tell her to enjoy it","You keep them, Grandma. They’re yours.",G("m:I AM PUTTING THEM IN THE DRAWER","M:I’m crying into the casserole",'React:❤️'),0,4,0,"She printed 60 hearts. The drawer won’t close anymore."],
  ["Suggest she start a channel","Grandma, you should start a channel!",G("m:I PREFER YOURS. IT NEEDS HELP.","E:OOOOOH",'React:😂'),0,1,22,"The internet wants Grandma in all your videos."],
