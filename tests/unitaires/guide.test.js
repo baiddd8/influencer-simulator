@@ -27,7 +27,7 @@ test('la capsule du haut sait quoi montrer pour chaque objectif, mission et éta
 
 test('une ancienne partie garde ses applis, et n’a pas de guide', () => {
   const a = chargerJeu();
-  a("S.name='vieux';gain('gf',6000);save()");
+  a("S.name='vieux';gain('gf',6000);S.seen.fra=1;save()");
   const d = JSON.parse(a.memoire.get('influsim2')); delete d.gd; delete d.gok;
   const jeu = chargerJeu(d);
   assert.equal(jeu('S.gd'), 0);
@@ -52,20 +52,20 @@ test('la monétisation attend qu’on ait compris Goldfish', () => {
 
 test('une appli n’arrive que quand la précédente est comprise, et Enzo relance sans se vexer', () => {
   const jeu = chargerJeu();
-  jeu("S=DEF();S.name='t';S.av={...AV0};S.gd=10;S.staff.cousin=1;S.tr.cousin=1;S.qd.mam=1;S.peak=S.f.gf=9000;S.seen.fform=S.seen.fgh=S.seen.fra=S.seen.fsa=S.seen.fho=S.seen.fva=1;S.gear.cam=1;S.seen.ova=1;R.app='home';show=sheet=notify=()=>{};gLibre=()=>1");
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.gd=10;S.staff.cousin=1;S.tr.cousin=1;S.qd.mam=1;S.peak=S.f.gf=9000;S.seen.fform=S.seen.fgh=S.seen.fsa=S.seen.fho=S.seen.fva=1;S.gear.cam=1;S.seen.ova=1;S.staff.stage=1;R.app='home';show=sheet=notify=()=>{};gLibre=()=>1");
   const tours = n => { for (let i = 0; i < n; i++) jeu('S.play=S.gdN+1;gSuite(now())'); };
   tours(4);
-  assert.equal(jeu("!!on('ev')||S.msgs.some(m=>m.k==='g_ev')"), false, 'Oxybed attend le premier drama');
-  assert.ok(jeu("S.msgs.filter(m=>m.k==='g_ra').length") >= 2, 'Enzo relance');
+  assert.equal(jeu("!!on('ev')||S.msgs.some(m=>m.k==='g_ev')"), false, 'Oxybed attend Envy');
+  assert.ok(jeu("S.msgs.filter(m=>m.k==='g_en').length") >= 2, 'Enzo relance');
   assert.equal(jeu('S.enz.ig||0'), 0, 'sa loyauté ne bouge pas');
-  jeu('S.seen.ora=1'); tours(3);
+  jeu('S.seen.fen=1;S.pics=1;S.gear.light=1'); tours(3);
   assert.equal(jeu("S.msgs.some(m=>m.k==='gdL')"), false, 'Maman attend que la chambre soit pleine');
   jeu('S.staff.stage=3'); tours(3);
   assert.ok(jeu("S.msgs.some(m=>m.k==='gdL')"));
   const avant = jeu('S.cash'); jeu("{const m=S.msgs.find(m=>m.k==='gdL');m.a=m.o.findIndex(o=>o[0]===0)}"); tours(4);
   assert.equal(jeu('S.cash') - avant, 500, 'son aide n’est donnée qu’une fois');
   assert.ok(jeu("S.msgs.some(m=>m.k==='g_ev')"));
-  assert.equal(jeu("S.msgs.some(m=>m.k==='g_en')"), false, 'Envy attend Oxybed');
+  assert.equal(jeu("S.msgs.some(m=>m.k==='g_ra'||m.k==='g_ba')"), false, 'Basement et Ratio viennent bien après');
 });
 
 test('la capsule ne demande jamais une chose impossible : l’appli est installée et la fonction ouverte', () => {
@@ -104,17 +104,18 @@ test('au début, une seule quête à la fois : Mamie attend le palier de Goldfis
   assert.equal(jeu('hudG().k'), 'd8'); assert.ok(jeu('gSkp()>fans()'), 'le but suivant est plus haut');
   jeu("for(const k of ['gh','sa','ho','va','form'])S.seen['f'+k]=1;S.vids=1;S.gear.cam=1;S.f.gf=S.peak=2e4;S.gd=8;S.gdT=0");
   assert.equal(jeu("ripe('mmA')"), false, 'pas de mission pendant le premier chapitre');
+  assert.equal(jeu("ripe('clA')||ripe('chA')"), false, 'le club et le chat attendent Mamie');
   const tours = n => { for (let i = 0; i < n; i++) jeu('S.play=S.gdN+1;gSuite(now())'); };
   jeu('S.gd=10'); tours(3);
   assert.equal(jeu("S.msgs.filter(m=>m.k==='mmA').length"), 1);
   assert.equal(jeu('hudS().k'), 'smam');
-  assert.equal(jeu("S.msgs.some(m=>m.k==='g_ra')"), false, 'Ratio attend la fin de la mission');
+  assert.equal(jeu("S.msgs.some(m=>m.k==='g_en')"), false, 'Envy attend la fin de la mission');
   jeu("S.msgs.find(m=>m.k==='mmA').a=0;qStart('mam')"); tours(3);
-  assert.equal(jeu("S.msgs.some(m=>m.k==='g_ra')"), false);
+  assert.equal(jeu("S.msgs.some(m=>m.k==='g_en')"), false);
   jeu("S.q=null;S.qd.mam=1;S.qw=0;S.cash=20"); tours(1);
-  assert.ok(jeu("S.msgs.some(m=>m.k==='g_ra')"));
-  assert.equal(jeu("qNew('cha')"), false, 'le chat attend que l’œuf soit défendu');
-  jeu('S.seen.fra=S.seen.ora=1;S.staff.stage=1;S.peak=S.f.gf=1000;S.home=1');
+  assert.ok(jeu("S.msgs.some(m=>m.k==='g_en')"));
+  assert.equal(jeu("qNew('cha')"), false, 'le chat attend la première photo');
+  jeu('S.seen.fen=S.seen.fev=S.seen.oev=S.pics=S.gear.light=1;S.staff.stage=1;S.peak=S.f.gf=1000;S.home=1');
   assert.equal(jeu("!!hudS()||qNew('cha')"), true);
 });
 
@@ -137,8 +138,8 @@ test('après l’embauche, on regarde Enzo poster tout seul, puis on le forme ; 
   jeu("S.tr.cousin=1;gChap1(now())"); assert.equal(jeu('S.gd'), 8, 'on enchaîne sans demander de stagiaire');
   jeu("S.gd=10;S.vids=1;S.gear.cam=1;S.qd.mam=1;S.f.gf=S.peak=2e4;S.cash=300;for(const k of ['sa','ho','va','form'])S.seen['f'+k]=1;S.play=S.gdN+1;gSuite(now())");
   assert.ok(jeu("S.msgs.some(m=>m.k==='g_csta')")); assert.equal(jeu('hudS().k'), 'ssta'); assert.equal(jeu("price('stage')"), 45);
-  jeu('S.play=S.gdN+1;gSuite(now())'); assert.equal(jeu("S.msgs.some(m=>m.k==='g_ra')"), false, 'Ratio attend le stagiaire');
-  jeu('S.staff.stage=1;S.play=S.gdN+1;gSuite(now());S.play=S.gdN+1;gSuite(now())'); assert.ok(jeu("S.msgs.some(m=>m.k==='g_ra')"));
+  jeu('S.play=S.gdN+1;gSuite(now())'); assert.equal(jeu("S.msgs.some(m=>m.k==='g_en')"), false, 'Envy attend le stagiaire');
+  jeu('S.staff.stage=1;S.play=S.gdN+1;gSuite(now());S.play=S.gdN+1;gSuite(now())'); assert.ok(jeu("S.msgs.some(m=>m.k==='g_en')"));
 });
 
 test('avant 150 000 abonnés, ni marque ni photo volée de Baby Piscine ; après, elles arrivent', () => {
@@ -152,4 +153,26 @@ test('avant 150 000 abonnés, ni marque ni photo volée de Baby Piscine ; après
   assert.ok(essai(160000) > 5);
   jeu("S.peak=S.f.gf=9000;S.msgs=[];push({k:MSG.find(m=>m.ad).k,x:0,o:[[0,0],[1,0],[2,0]]},1);save()");
   assert.equal(chargerJeu(jeu('JSON.parse(localStorage.getItem("influsim2"))'))('S.msgs.length'), 0, 'une offre trop tôt disparaît au chargement');
+});
+
+test('Ratio arrive après Basement : Monsieur Sympa invite deux fois, puis son scandale éclate', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.gd=10;S.staff.cousin=S.staff.stage=S.tr.cousin=1;S.vids=S.pics=S.lives=S.colls=S.home=1;S.gear.cam=S.gear.light=S.gear.mic=S.gear.phone=1;S.qd.mam=1;S.peak=S.f.gf=45000;for(const k of ['form','gh','ho','sa','va','en','ev','col','fire','pj','ba'])S.seen['f'+k]=S.seen['o'+k]=1;for(const c of GCON)S.seen['g'+c[0]]=1;R.app='home';show=sheet=notify=()=>{};gLibre=()=>1");
+  const tour = () => jeu('S.play=S.gdN+1;gSuite(now())');
+  tour(); assert.equal(jeu("S.msgs[0].k"), 'msA');
+  tour(); assert.equal(jeu("S.msgs.some(m=>m.k==='g_ra')"), false, 'on répond d’abord');
+  jeu('S.msgs[0].a=2'); tour(); assert.equal(jeu("S.msgs[0].k+S.pr.sy"), 'msA2');
+  jeu('S.msgs[0].a=2'); tour(); assert.ok(jeu("S.msgs.some(m=>m.k==='g_ra')"));
+  assert.equal(jeu('enzBav()'), false, 'Enzo ne bavarde pas avant la dernière appli');
+  jeu("S.seen.fra=S.seen.ora=1;R.app='ra';gTick(now())"); assert.equal(jeu('S.pr.fall'), 1);
+  assert.equal(jeu('GFAIT.ra()'), false); jeu('gTick(now())'); assert.ok(jeu('!!S.crisis'), 'puis on défend l’œuf');
+  assert.equal(jeu('enzBav()'), true);
+});
+
+test('Enzo ne change pas de sujet tant que ce qu’il vient d’annoncer n’est pas fait', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.gd=10;S.staff.cousin=S.tr.cousin=1;S.vids=1;S.gear.cam=S.gear.phone=1;S.qd.mam=1;S.peak=S.f.gf=9000;S.cash=10;for(const k of ['form','gh','ho','sa','va'])S.seen['f'+k]=1;R.app='home';show=sheet=notify=()=>{};gLibre=()=>1");
+  const tour = () => jeu('S.play=S.gdN+1;gSuite(now())');
+  tour(); assert.equal(jeu('S.msgs[0].k'), 'g_en'); jeu('S.cash=900'); tour(); tour();
+  assert.equal(jeu("S.msgs.some(m=>m.k==='g_csta')"), false);
 });

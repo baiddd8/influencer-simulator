@@ -84,7 +84,9 @@ const SPO=(()=>{const o=[];let a=0,b=0;while(a<SP0||b<LOLO.length){if(a<SP0)o.pu
 /* ---------- messages laissés sans emoji ---------- */
 const IGN={t:120,max:5,min:5e3,fin:180};                   /* secondes de jeu pour répondre · messages ignorés avant la dispute · abonnés minimum · secondes avant qu'il parte seul */
 const esM=m=>m.k==='spa'&&!isV(m);
-function ignTick(dt){const z=S.enz;if(z.st||!S.staff.cousin||R.live||S.crisis)return;
+/* les messages d'Enzo auxquels il faut réagir attendent la dernière appli */
+const enzBav=()=>!S.gd||DL.every(on);
+function ignTick(dt){const z=S.enz;if(!enzBav()||z.st||!S.staff.cousin||R.live||S.crisis)return;
  if(z.res){const m=S.msgs.find(m=>m.k==='enR'&&m.a==null);if(!m)return;if(R.thread===m.id||R.anim)return;m.w=(m.w||0)+dt;if(m.w<IGN.fin)return;S.msgs=S.msgs.filter(x=>x!==m);spam('i9');return enzLeave('part')}
  for(const m of S.msgs)if(esM(m)&&m.r==null&&!m.ig){m.w=(m.w||0)+dt;if(m.w>=IGN.t){m.ig=1;z.ig=Math.min(S.peak>=IGN.min&&partOk()?IGN.max:IGN.max-1,z.ig+1)}}
  if(z.ig>=IGN.max&&!R.anim){z.res=1;z.ig=0;z.pr=enzP();S.msgs=S.msgs.filter(m=>!(/^enA/.test(m.k)&&m.a==null&&m.id!==R.thread));enzMsg('enR')}}
@@ -94,7 +96,7 @@ const REAC=[['👍',["THUMBS UP|THE BOSS GAVE A THUMBS UP|i’m printing it","TH
 const esp=()=>!!S.staff.cousin&&S.enz.st<1&&!S.enz.res;
 function spam(x){push({k:'spa',c:x,x:0,o:[[0,0],[1,0],[2,0]],a:0,s:0,log:[],ctx:'',fx:'',u:1,w:0},1);const l=spT(x).split('|'),n=l.length;R.spN=(S.msgs.filter(m=>m.k==='spa'&&m.u&&!isV(m)).reduce((a,m)=>a+spT(m.c).split('|').length,0))||n;const cu=S.msgs.find(m=>m.id===R.thread);if(R.app==='gh'&&R.thread&&cu&&cu.a!=null&&!R.anim&&who1(cu)==='Enzo'){R.thread=S.msgs[0].id;S.msgs[0].u=0;beep(760,.06);show('gh')}else{notify(mv(S.msgs[0]).av,'Enzo ('+R.spN+')',l.at(-1),'gh');if(R.app==='gh'&&!R.thread)show('gh')}}
 const spT=x=>typeof x==='string'?x[0]==='V'?VNO[x.slice(1)]?.[0]||'':SPX.find(s=>s[0]===x)?.[2]||'':SPAM[x]||'';
-function spamTick(n){if(!esp()||!on('gh')||S.crisis||R.live||R.anim)return;if(!R.spT){R.spT=n+(S.enz.sp?4e4:12e3);return}if(n<R.spT)return;const F=S.peak;R.spT=n+(S.gd&&F<2e4?2:1)*(F<2e3?rnd(45,80):F<2e4?rnd(80,140):F<2e5?rnd(160,260):rnd(280,420))*1e3;
+function spamTick(n){if(!enzBav()||!esp()||!on('gh')||S.crisis||R.live||R.anim)return;if(!R.spT){R.spT=n+(S.enz.sp?4e4:12e3);return}if(n<R.spT)return;const F=S.peak;R.spT=n+(S.gd&&F<2e4?2:1)*(F<2e3?rnd(45,80):F<2e4?rnd(80,140):F<2e5?rnd(160,260):rnd(280,420))*1e3;
  const c=SPX.find(s=>!S.seen['z'+s[0]]&&s[1]());if(c){S.seen['z'+c[0]]=1;return spam(c[0])}const i=S.enz.sp||0;S.enz.sp=i+1;spam(i<SPO.length?SPO[i]:SPO[8+(i*7)%(SPO.length-8)])}
 const unN=m=>S.msgs.filter(x=>x.u&&who1(x)===who1(m)).reduce((a,x)=>a+(x.k==='spa'?spT(x.c).split('|').length:1),0);
 /* une conversation compte tant qu'elle a un message non lu ou une réponse à donner : le même nombre que de lignes marquées dans la liste */

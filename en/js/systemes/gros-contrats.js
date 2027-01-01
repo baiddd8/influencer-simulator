@@ -45,7 +45,7 @@ const enzMsg=(k,x=0)=>{if(!S.msgs.some(m=>m.k===k&&m.a==null))push({k,x,o:shuffl
 /* Banane Studio grandit très vite, toujours un peu plus haut que toi, jusqu'aux retrouvailles */
 function enzGrow(){const z=S.enz;if(!dash())return;if(z.st>=6){S.cf[B]=(S.cf[B]||1)*(1+rnd(-.004,.004)+(1-(S.cf[B]||1)/Math.max(1,z.b))*.006);return}const e=(now()-z.t0)/6e4,q=.04+enzV().top*(1-Math.exp(-((e/ENZ.montee)**2)));S.cf[B]=Math.max(300,fans()*q*(1+rnd(-.006,.006)))}
 function enzTick(n){const z=S.enz;
- if(!z.st&&S.staff.cousin){if(!z.res&&on('fire')&&partOk()&&z.a<5){if(!z.next)z.next=n+rnd(1.5,3)*6e4;else if(n>z.next){z.next=later(...ENZ.agace);enzMsg('enA'+(++z.a))}}return}
+ if(!z.st&&S.staff.cousin){if(!z.res&&enzBav()&&on('fire')&&partOk()&&z.a<5){if(!z.next)z.next=n+rnd(1.5,3)*6e4;else if(n>z.next){z.next=later(...ENZ.agace);enzMsg('enA'+(++z.a))}}return}
  if(!(R.enzT>n)){R.enzT=n+5e3;enzGrow()}
  if(z.f&&!S.collab)enzShoot();
  if(!z.next&&z.st>=3&&z.st<6&&!z.f&&!S.collab?.z&&!R.anim&&!S.msgs.some(m=>/^en/.test(m.k)&&m.a==null))z.next=later(2); /* filet de sécurité : l'histoire ne reste jamais bloquée */

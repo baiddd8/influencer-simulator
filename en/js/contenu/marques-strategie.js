@@ -66,7 +66,7 @@ const CELEB=15e4,maOk=()=>!!S.staff.agent||!!S.seen.msI||S.home>=1&&dejaVu('msI'
  /* les sponsors passent par Maman : elle le propose elle-même, une fois que tu as quitté sa maison */
  inconnu=k=>S.peak<CELEB&&(!!MK[k]?.ad||/^bp[A-Z]/.test(k))||(!!MK[k]?.ad||vKeys.has(k))&&!maOk();
 const ripe=k=>!inconnu(k)&&STORY[k][1]()&&now()-(S.lt[k]||0)>STORY[k][0]*6e4&&!S.msgs.some(m=>m.k===k&&m.a==null);
-function storyGo(k){S.lt[k]=now();if(MK[k].w)retient(k,0);push({k,x:k==='lrA'?S.news-1:XS[k]?.()??(k==='paA'?Math.random()*3|0:freshI(k+'x',MK[k].x)),o:shuffle([[0,0],[1,0],[2,0]])});if(k==='raP')push({k:'raB',x:0,o:shuffle([[0,0],[1,0],[2,0]])})}
+function storyGo(k){S.lt[k]=now();if(k==='msA')S.pr.sy=(S.pr.sy||0)+1;if(MK[k].w)retient(k,0);push({k,x:k==='lrA'?S.news-1:XS[k]?.()??(k==='paA'?Math.random()*3|0:freshI(k+'x',MK[k].x)),o:shuffle([[0,0],[1,0],[2,0]])});if(k==='raP')push({k:'raB',x:0,o:shuffle([[0,0],[1,0],[2,0]])})}
 function codeUp(d){const c=S.code;if(!c)return;c.l=Math.max(0,Math.min(5,c.l+d));if(d<0)c.p=now()+3e5}
 /* un tournage qui occupe SkipAd se termine */
 function shootEnd(){const h=S.shoot,F=fans();S.shoot=null;gain('sa',h.f);if(typeof h.k==='number')evt('co'+h.k);S.ch[0].f+=h.f;/* une vidéo de quête ne paie que si SkipAd est monétisé ; une marque paie toujours */if(h.k==='q'&&!mon('sa'))h.c=0;if(h.c)earn(h.c,'sa');S.lastPost=now();chime();const qv=h.k==='q',pa=h.k==='pa',t=qv?h.t:pa?"WHO’S THE FAKE? (with {n})".replace('{n}',S.name):SPN[h.k][1];

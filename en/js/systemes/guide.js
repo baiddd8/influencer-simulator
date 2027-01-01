@@ -76,19 +76,19 @@ const GFANS=100,GCALM=25,GFLOU=240,GPAIE=20,GVID=50;             /* GPAIE : la p
 /* ---------- la suite : une nouveauté à la fois ----------
    [clé dans FEAT, appli, phrase d'Enzo, bouton, action] */
 const GSUI=[
- ['ra','ra',["Dude, I saw this on Ratio. Someone’s TRASHING the EGG. Come see.","They won’t stop. Poor egg. He can’t even reply, he has no fingers."],"View"],
+ ['en','en',["We’re SO late. Everyone’s on Envy. The egg posted ONE photo, people are crying.","You still haven’t posted a photo. The egg is already on vacation."],"Take a photo"],
  ['ev','ev',["Here, sweetie, the neighbor found hers on this.","Sweetie, did you look at the apartments? I fell asleep at the pool yesterday. In the pool."],"Take a look",0,1],
  ['va'],
- ['en','en',["We’re SO late. Everyone’s on Envy. The egg posted ONE photo, people are crying.","You still haven’t posted a photo. The egg is already on vacation."],"Take a photo"],
  ['col','gh',["If you film with another creator, you BOTH gain followers. It’s win-win. Even in math.","There are creators waiting. You both win, I’m telling you."],"See them",()=>A.creators()],
  ['fire'],
  ['pj','pj',["A man on the bus said, “You need PROJECTS.” I don’t know what that is. But we want some.","What about our PROJECT? The man on the bus has three."],"Start a project"],
  ['ba','ba',["I found a basement. Great signal down there. Do a live.","The basement is still free. There’s just one rat. He’s nice."],"Go down"],
+ ['ra','ra',["DUDE. Mister Nice. The kind one, with all his invitations.|The fund for the orphans? It was paying for a HOT TUB.|Everyone’s talking about it on Ratio. Come see.","There’s a hot tub for the DOG too. Come look at Ratio, quick."],"View"],
  ['brand','sa',["Your channel has zero logos. I drew one. It’s my foot."],"View"],
- ['sc','va',["Careful who you film with. One of them has three hot tubs."],"Got it",()=>{}],
+ ['sc','va',["Watch who you film with. The last one had three hot tubs."],"Got it",()=>{}],
  ['com']];
 /* une appli est « comprise » quand on a vraiment fait la chose. Tant que ce n'est pas le cas, rien d'autre n'arrive : Enzo relance, sans se vexer */
-const GFAIT={col:()=>S.colls>0||!!S.collab,ra:()=>!!S.seen.ora&&!S.crisis,ev:()=>!!S.seen.oev,en:()=>S.pics>0&&S.gear.light>0,pj:()=>!!S.seen.opj,ba:()=>S.lives>0&&S.gear.mic>0};
+const GFAIT={col:()=>S.colls>0||!!S.collab,ra:()=>!!S.seen.ora&&!!S.seen.gdr&&!S.crisis,ev:()=>!!S.seen.oev,en:()=>S.pics>0&&S.gear.light>0,pj:()=>!!S.seen.opj,ba:()=>S.lives>0&&S.gear.mic>0};
 const gFait=(k,i)=>!GFAIT[k]||!enzLa()||GFAIT[k]()||GSUI.slice(i+1).some(x=>x[0]!=='va'&&on(x[0]));
 /* les conseils : [clé, quand, phrase, bouton, action] */
 const gRec=()=>A.open('hu');
@@ -157,7 +157,8 @@ function panTape(){const p=R.pan;if(p?.s!=='noir')return;p.v=Math.min(100,p.v+6)
 function gPas(s){S.gd=s;S.gdT=S.play;R.gx=0;R.gz=0;phone.dataset.gd=s;save();if(['home','gf','sa'].includes(R.app))show(R.app)}
 function gTick(n){if(S.gd&&S.staff.cousin)S.seen.fform=1;if(!S.gd){if(phone.dataset.gd){delete phone.dataset.gd;phone.classList.remove('flou','sombre')}return}if(phone.dataset.gd!==String(S.gd))phone.dataset.gd=S.gd;gCharge2(n);
  phone.classList.toggle('flou',!S.gear.cam);phone.classList.toggle('sombre',!S.gear.light);
- if(R.app==='ra'&&on('ra')&&!S.seen.gdr&&!S.crisis){S.seen.gdr=1;if(S.peak<DRA.min)oeDrama()}gDoigt(n);if(gdDeb())gChap1(n);else gSuite(n)}
+ /* à la première visite : l'affaire Monsieur Sympa, puis l'œuf se fait attaquer et on s'entraîne sur lui */
+ if(R.app==='ra'&&on('ra')&&!S.seen.gdr&&!S.crisis&&!$('modal').innerHTML){if(S.pr.sy&&!S.pr.fall)sympaFall();else{S.seen.gdr=1;if(S.peak<DRA.min||S.pr.fall)oeDrama()}}gDoigt(n);if(gdDeb())gChap1(n);else gSuite(n)}
 function gChap1(n){const s=S.gd,g=GPAS[s];
  /* d'abord, comprendre Goldfish : on tape, les abonnés montent. Personne n'écrit avant */
  if(s===1){if(!S.gdT)S.gdT=S.play||.1;if(R.buzz>n)S.seen.bz=1;if(fans()>=GFANS&&gdDep()>GCALM&&!(R.buzz>n)&&(S.seen.bz||gdDep()>75))gPas(3);return}
@@ -196,10 +197,15 @@ function gSuite(n){if(R.dl||S.play<S.gdN||S.crisis||!gLibre()||gLit())return;
  if(gSta()){S.gdN=S.play+GRE;if(S.trs.stage)return;return gDit('csta')}
  if(gMami()){if(gPris())return;S.gdN=S.play+GDA;S.stL=n;return storyGo('mmA')}
  const i=GSUI.findIndex((x,i)=>!on(x[0])||!gFait(x[0],i)),f=GSUI[i],k=f?.[0],la=enzLa(),pret=f&&S.peak>=FK[k][1],c=la&&GCON.find(x=>!S.seen['g'+x[0]]&&x[1]());
- if(c&&(!pret||!R.gc)){R.gc=1;S.seen['g'+c[0]]=1;S.gdN=S.play+GDA;return gDit('c'+c[0])}
+ /* ce qu'Enzo vient d'annoncer doit être fini avant qu'il parle d'autre chose */
+ const dit=k&&S.msgs.some(m=>m.k==='g_'+k||k==='ev'&&(m.k==='gdL'||m.k==='g_plein'));
+ if(c&&!dit&&(!pret||!R.gc)){R.gc=1;S.seen['g'+c[0]]=1;S.gdN=S.play+GDA;return gDit('c'+c[0])}
  if(!pret)return;R.gc=0;const t=f[2],app=DL.includes(k);
  if(!t||!la){S.gdN=S.play+(app?GDP:GDA);S.seen['f'+k]=1;chime();if(R.app==='home')show('home');return notify(FK[k][2],app?FK[k][3]+" is installed":"New: "+FK[k][3],FK[k][4],FK[k][2])}
  if(!app)S.seen['f'+k]=1;
+ /* Ratio : Monsieur Sympa nous a d'abord invités deux fois, et on a eu le temps de répondre */
+ if(k==='ra'&&!on('ra')&&!S.pr.fall){const m=S.msgs.find(m=>m.k==='msA'&&m.a==null);if(m&&n-m.at<3e5){S.gdN=S.play+20;return}
+  if((S.pr.sy||0)<2){S.gdN=S.play+GDA;return storyGo('msA')}}
  /* Oxybed : il faut d'abord que la chambre soit pleine. Alors Maman craque, propose son aide, puis envoie le lien */
  if(k==='ev'&&!on('ev')&&!S.home){const m=S.msgs.find(m=>m.k==='gdL');
   if(!m){if(staffP()<HOME[0][3]){S.gdN=S.play+GRE;return S.cash>=price('stage')?gDit('plein'):0}S.gdN=S.play+6;push({k:'gdL',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);return gPrev("Mom",'maman',MK.gdL.x[0])}
@@ -221,7 +227,7 @@ const enFil=()=>!S.gd||S.pics>3&&S.gear.light||S.pics>12?'':S.pics&&S.gear.light
 Object.assign(A,{stab(k){R.stab=k;R.svn=12;beep(620,.06);show('sa',1)},svn(){R.svn=(R.svn||12)+12;show('sa',1)}});
 /* le premier drama n'est pas le tien : on s'en prend à l'œuf, tu t'entraînes */
 const OEDR={C:[["Leave him alone. He’s fragile.","True. He has a shell.","Since when do you talk to eggs?"]],K:[["And what are you number 1 at?","Ouch. He deleted his account.","In my building. At least."]],V:[["He can’t read, but he never says anything dumb.","OK, the egg won. Again.","I didn’t get it. Neither did the egg."]]};
-const oeDrama=()=>drStart('oeuf',{a:'kev.du.73',h:30,mx:30,rp:[['Josiane',"He does look tired, though."],['roi.du.wifi','premier'],['pas.connu',"Who’s the egg?"]]});
+const oeDrama=()=>drStart('oeuf',{a:'kev.du.73',h:30,mx:30,rp:[['Josiane',"It followed Mister Nice. So it KNEW."],['roi.du.wifi','premier'],['pas.connu',"Who’s the egg?"]]});
 const gAdieu=w=>gDit(['aide','vire'].includes(w)?w:'part');
 Object.assign(A,{
  /* une notification ouvre directement la bonne conversation */
