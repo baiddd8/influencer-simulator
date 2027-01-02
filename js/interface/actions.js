@@ -53,6 +53,7 @@ const A={
  filmV(){const v=vieOk();if(stuck()||!v||mtPlein())return;mtAdd({t:v.t,s:v.s,vr:1,st:v.ev});S.sj=null;S.sjT=now()+(S.vq.length?0:24e4);beep(620);A.haut()},
  film(i){const c=cur(),x=c.id[i];if(stuck()||!x||mtPlein())return;mtAdd({t:x.t,s:x.s});ideas(c);beep(500);A.haut()},
  haut(){show('sa');const l=view.querySelector('.scr,.list');if(l)l.scrollTop=0},
+ mtferm(){no('Chaque monteur ouvre une place.')},
  mtsel(id){R.mv=+id||id;release();beep(600,.04);show('sa')},aide(){A.open('hu')},
  fmt(i){R.fmt=+i;beep(600,.04);show('sa')},
  /* mettre un employé en pause */

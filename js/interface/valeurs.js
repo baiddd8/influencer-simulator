@@ -63,7 +63,7 @@ const sous=()=>`<em class="pas">${t('cash')}</em>`;
 const phd=p=>head(p,P[p].n,`<i class="po pos abo">${t('nf',p)}${pic('ab')}</i>`);
 /* la file de montage de SkipAd */
 const mtI=id=>S.mt.find(p=>p.id===+id);
-T.mtr=id=>{const p=mtI(id);return p?dur(Math.max(0,p.r)):''};W.mtw=id=>{const p=mtI(id);return p?100-p.r/FORM[p.i][1]*100:0};
+T.mtr=id=>{const p=mtI(id);return p?mss(Math.max(0,p.r)):''};W.mtw=id=>{const p=mtI(id);return p?100-p.r/FORM[p.i][1]*100:0};
 W.shoot=()=>S.shoot?Math.max(0,Math.min(100,100-(S.shoot.e-now())/600)):0;
 /* sur Goldfish, la carte de monétisation tombe toute seule dès que c'est possible, sans redessiner l'écran */
 function monVient(){if(R.app!=='gf'||!monOk('gf')||view.querySelector('.gf .mon.ok'))return;const t=view.querySelector('.gf .top');if(!t)return;R.moT=now();t.querySelector('.mon')?.remove();t.insertAdjacentHTML('beforeend',monC('gf'));t.lastElementChild.classList.add('tombe');chime()}

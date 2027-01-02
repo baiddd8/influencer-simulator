@@ -205,3 +205,12 @@ test('le quad de Mamie : le prix n’est pas annoncé', () => {
   assert.equal(jeu('optsOf(S.msgs[0]).filter(o=>!o.can).length'), 0);
   assert.equal(jeu('S.cash=100;optsOf(S.msgs[0]).filter(o=>!o.can).length'), 1);
 });
+
+test('SkipAd montre toutes les places de montage dès le début, avec un cadenas par monteur qui manque', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';S.av={...AV0}");
+  const n = (c) => jeu('mtHaut()').split(c).length - 1;
+  assert.equal(n('data-a="mtplus"'), 1); assert.equal(n('data-a="mtferm"'), 5);
+  jeu('S.staff.monteur=2'); assert.equal(n('data-a="mtplus"'), 3); assert.equal(n('data-a="mtferm"'), 3);
+  jeu('S.staff.monteur=5'); assert.equal(n('data-a="mtferm"'), 0);
+});
