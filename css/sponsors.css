@@ -1,0 +1,23 @@
+/* ========== Sponsors (Ghosted) et boost Envy ========== */
+.spa{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:900;font-size:22px;flex:none}
+.sph4{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 9px}.sph4 h3{margin:0}
+.sph4>span{font-size:13px;font-weight:600;color:#4b5650}.sph4>span b{font-size:15px;font-weight:800;color:#17261c;font-variant-numeric:tabular-nums;display:inline-block;min-width:44px;text-align:right}
+/* une offre : toujours la même hauteur, signée ou bloquée */
+.spo{height:212px;display:flex;flex-direction:column;margin-bottom:10px;background:#fff;border-radius:18px;padding:14px}.spo i{font-style:normal}
+.spo p{font-size:15px;line-height:1.32;margin:9px 0 0}
+.spl{display:flex;gap:12px;align-items:center}.spl>div{flex:1;min-width:0}.spl b{display:block;font-size:17px;line-height:1.2}.spl small{font-size:13px;font-weight:600;color:#4b5650}.spl i{font-style:normal}
+.lig{display:flex;align-items:center;justify-content:space-between;gap:8px;height:25px}.lig small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lig .po{flex:none}
+.spb{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;min-height:56px}.spb .oxp{flex:1;margin:0;align-content:flex-end}.spb .oxp u{margin-top:-6px}
+.spb .btn,.ok2{min-width:88px;height:46px;min-height:46px;padding:0 18px;flex:none;display:grid;place-items:center}.ok2{font-weight:900;font-size:17px;color:#0c5c34;white-space:nowrap}
+.po.env{background:#b3204e;color:#fff;padding:3px 10px}.po.blq{background:#ecebef;color:#3b404b}.po.rai{background:#3b404b;color:#fff;font-size:13px}.blq .cad,.rai .cad{width:14px;height:14px}
+.exc{box-shadow:0 0 0 2.500px #b3204e}.sig{background:#d9f2e1}.sig p{opacity:.75}.sig .po.pos{background:#fff;font-size:16px}
+.fer{background:#e6e9ee}.fer .spa{background:#cfd4dc;color:#565d69}.fer .spa svg{width:26px;height:26px}.fer b{color:#3b404b}.fer p{color:#3b404b}.fer .lig .po{opacity:.6}.fer .oxp .po:not(.rai){opacity:.55}.fer .btn{--a:#fff;--ai:#17181b}
+/* longue durée */
+.lgd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lgd>*{display:grid;justify-items:center;align-content:center;gap:6px;background:#fff;border-radius:16px;padding:11px 4px;height:134px;color:inherit}.lgd span:not(.spa){font-size:13px;font-weight:700;line-height:1.2;text-align:center}.lgd i{font-style:normal}
+.lgd .lbr{background:none;border:2.500px dashed #9aa1ad;color:#565d69}.lgd u{text-decoration:none;font-size:28px;font-weight:800}
+.lgv{display:flex;align-items:center;gap:12px;background:#e6e9ee;border-radius:18px;padding:13px 14px}.lgv>div{flex:1;min-width:0}.lgv b{display:block;font-size:16px;line-height:1.25}.lgv small{font-size:13px;font-weight:600;color:#4b5563}.lgv .btn{min-height:46px;padding:0 14px}
+/* boost, sur Envy */
+.spe2{display:block;width:calc(100% - 32px);margin:12px 16px 0;text-align:left;color:inherit}
+.spz{display:flex;align-items:center;gap:14px;background:#fde6ee;border-radius:18px;padding:12px 14px;color:#4a1029}.spz strong{font-size:30px;font-weight:900;color:#b3204e;min-width:62px}.spz>div{flex:1;min-width:0}.spz b{font-size:16px}.spz small{font-size:13px;font-weight:600}.spz .cbar{margin:6px 0 4px;height:8px;background:#f3c3d3;border-radius:9px;overflow:hidden}.spz .cbar i{display:block;height:100%;background:#b3204e;border-radius:9px}
+.spr{min-height:44px;font-weight:800;color:#3c414c}
+@media(max-width:385px){.spb{gap:6px}.spb .oxp{gap:4px}.spb .po{font-size:13px;padding:3px 6px 3px 7px;gap:3px}.spb .btn,.ok2{min-width:78px;padding:0 12px}}

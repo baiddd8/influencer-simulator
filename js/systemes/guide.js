@@ -79,7 +79,7 @@ const GSUI=[
  ['en','en',['On est TROP en retard. Tout le monde est sur Envy. L’œuf a posté UNE photo, les gens pleurent.','T’as toujours pas posté de photo. L’œuf, lui, il est déjà en vacances.'],'Prendre une photo'],
  ['ev','ev',['Tiens mon chéri, la voisine a trouvé le sien là-dessus.','Mon chéri, tu as regardé les logements ? Hier j’ai dormi à la piscine. Dans la piscine.'],'Visiter',0,1],
  ['va'],
- ['col','gh',['Si tu tournes avec un autre créateur, vous gagnez des abonnés TOUS LES DEUX. C’est gagnant-gagnant. Même en maths.','Y a des créateurs qui attendent. Vous gagnez tous les deux, je te dis.'],'Les voir',()=>A.creators()],
+ ['col','sa',['Si tu tournes avec un autre créateur, vous gagnez des abonnés TOUS LES DEUX. C’est gagnant-gagnant. Même en maths.','Y a des créateurs qui attendent. Vous gagnez tous les deux, je te dis.'],'Les voir',()=>A.creators()],
  ['fire'],
  ['pj','pj',['Un monsieur dans le bus a dit : « Il faut des PROJETS. » Je sais pas ce que c’est. Mais on en veut.','Et notre PROJET ? Le monsieur du bus, il en a trois.'],'Lancer un projet'],
  ['ba','ba',['J’ai trouvé une cave. On y capte super bien. Fais un live.','La cave est toujours libre. Y a juste un rat. Il est sympa.'],'Descendre'],

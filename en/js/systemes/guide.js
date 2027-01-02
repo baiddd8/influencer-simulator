@@ -79,7 +79,7 @@ const GSUI=[
  ['en','en',["We’re SO late. Everyone’s on Envy. The egg posted ONE photo, people are crying.","You still haven’t posted a photo. The egg is already on vacation."],"Take a photo"],
  ['ev','ev',["Here, sweetie, the neighbor found hers on this.","Sweetie, did you look at the apartments? I fell asleep at the pool yesterday. In the pool."],"Take a look",0,1],
  ['va'],
- ['col','gh',["If you film with another creator, you BOTH gain followers. It’s win-win. Even in math.","There are creators waiting. You both win, I’m telling you."],"See them",()=>A.creators()],
+ ['col','sa',["If you film with another creator, you BOTH gain followers. It’s win-win. Even in math.","There are creators waiting. You both win, I’m telling you."],"See them",()=>A.creators()],
  ['fire'],
  ['pj','pj',["A man on the bus said, “You need PROJECTS.” I don’t know what that is. But we want some.","What about our PROJECT? The man on the bus has three."],"Start a project"],
  ['ba','ba',["I found a basement. Great signal down there. Do a live.","The basement is still free. There’s just one rat. He’s nice."],"Go down"],

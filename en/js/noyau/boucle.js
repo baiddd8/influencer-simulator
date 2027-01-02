@@ -3,7 +3,7 @@ function trend(){const o=PK.filter(open_);S.trend={p:pick(o.length>1?o.filter(p=
 /* la recrue arrive */
 function reEnd(k,q){S.staff[k]=(S.staff[k]||0)+1;if(COEUR.has(k))karma(3,"Hired "+who(k));if(q)return;chime();gdDeb()||notify('hu',UNI[k]?who(k)+" joins the team":EMN[k]+' : '+S.staff[k]+" of "+GRP5,GESL[k]);if(R.app==='hu'&&!$('modal').innerHTML)show('hu')}
 function trEnd(k,q){const h=enRec(k);delete S.trs[k];if(h)return reEnd(k,q);if(!S.staff[k])return;S.tr[k]=(S.tr[k]||0)+1;const p=PERK[k].find(x=>x[0]===S.tr[k]);if(q)return;chime();notify('hu',UNI[k]?who(k)+": training "+S.tr[k]+" of "+TMAX(k):EMN[k]+": the whole team is trained",p?"Bonus unlocked: "+p[1]:"More efficient. Next training?");if(R.app==='hu'){show('hu');if($('modal').querySelector('.big-e'))empSheet(k,1)}}
-function away(sec){S.lastPic=now();S.conN=Math.max(S.conN||0,now()+9e4);
+function away(sec){S.lastPic=now();
  /* les vidéos en ligne ont continué de rapporter */
  for(const x of S.tail){const d=Math.max(0,(Math.min(now(),x.e)-(now()-sec*1e3))/1e3);S.tf=(S.tf||0)+x.f*d;S.tc=(S.tc||0)+x.c*d}
  const f0=fans(),c0=S.cash;let v=0;S.buffs=[];if(S.crisis)silence(1);drift(Math.min(300,sec/20|0));ranks(1);
@@ -28,14 +28,13 @@ S.buffs=S.buffs.filter(b=>b.e>n);
  monVient();
  for(const p of PK)if(monOk(p)&&!gdDeb()&&!S.seen['m'+p]&&!R.live){const ez=S.gd&&enzLa()&&MK['g_p'+p];if(ez&&(!gLibre()||gLit()))continue;S.seen['m'+p]=1;ez?gDit('p'+p):notify(p,P[p].n+": monetization available","Tap to turn it on.");if(R.app===p&&!$('modal').innerHTML)show(R.app)}
  if(!S.gd)for(const f of FEAT)if(!S.seen['f'+f[0]]&&on(f[0])){S.seen['f'+f[0]]=1;chime();notify(f[2],DL.includes(f[0])?f[3]+" is installed":"New: "+f[3],f[4],f[2]);if(DL.includes(f[0]))R.inst=f[0];if(R.app==='home')show('home')}
- S.ads=S.ads.filter(x=>n-x<6e5);
  goalSuit();
  while(!gdDeb()&&S.plq<PLQ.length&&S.peak>=PLQ[S.plq][0]){const p=PLQ[S.plq++];chime();if(S.plq>2)S.news=2;if(!R.live)sheet(`<div class="conf">${mk(28,i=>`<i style="left:${i*3.6}%;background:${pick(['#ffd23e','#e8553d','#2fa7c4','#ff4f6d'])};animation-delay:${rnd(0,.9).toFixed(2)}s"></i>`)}</div><h2>${fmt(p[0])} followers!</h2><svg class="big-p" viewBox="-1 -1 28 42" aria-hidden="true">${plaque(S.plq-1)}</svg><p><b>${p[1]}</b> is yours. You earn 3% more, forever.</p><button class="btn big" data-a="shut">I deserve it</button>`);else notify('ev',p[1],"New award: +3% income, forever.")}
  {const x=S.later.findIndex(q=>q.at<=n);if(x>=0&&!S.crisis){const q=S.later.splice(x,1)[0],w=MK[q.k].n,av=mv({k:q.k,x:0,o:[]}).av;if(q.t==='R'){if(Math.random()<.75){const v=Math.max(20,cashR()*110);earn(v);chime();notify(av,w+" remembers","They’re back with a real contract: +"+eur(v),'gh')}else notify(av,w,"In the end, they never followed up.",'gh')}else{const v=Math.min(S.cash,Math.max(30,cashR()*170));S.cash-=v;notify(av,w,"The deadline has passed, with interest: −"+eur(v),'gh')}}}
  if(S.name&&!gdDeb()&&serTick())notify('va',...serT());
  if(S.name&&gdDeb()&&S.q&&!R.pan&&R.app!=='bi')qTick(n);                /* l'anniversaire de Mamie se joue pendant le début guidé */
  if(S.name&&!gdDeb()&&!R.pan&&R.app!=='bi'&&!R.tf&&!R.sf?.run&&!R.gl&&!R.pv&&!$('glx')){   /* rien n'interrompt le bilan ni un mini-jeu */
-  biTick();exTick();habTick();glTick();storyTick(n);versTick(dt,n);pjTick(n);rsTick(dt);criTick(dt);qTick(n);apTick(n);stuTick(n);echTick(n);vqTick(n);ctTick(n);vieTick(n)}if(dt<=90&&!gdDeb()){conTick(n,dt);ignTick(dt)}if(S.name&&n-(R.born||n)>4e3)enzTick(n);if(S.enz.st===2&&CR[B].f>fans()*1.02){S.enz.st=3;enzMsg('enO')}
+  biTick();exTick();habTick();glTick();storyTick(n);versTick(dt,n);pjTick(n);rsTick(dt);criTick(dt);qTick(n);apTick(n);stuTick(n);echTick(n);vqTick(n);ctTick(n);vieTick(n);spTemps(n)}if(dt<=90&&!gdDeb()){conTick(n,dt);ignTick(dt)}if(S.name&&n-(R.born||n)>4e3)enzTick(n);if(S.enz.st===2&&CR[B].f>fans()*1.02){S.enz.st=3;enzMsg('enO')}
  if(dt<=90)for(const k in S.trs)if((S.trs[k].r-=dt*canX(5))<=0)trEnd(k)
  if(dt<=90){drTick(dt,n);hzTick(dt)}
  if(!(R.cfT>n)){if(R.cfT){drift();ranks()}else ranks(1);R.cfT=n+2e4}
@@ -48,8 +47,7 @@ S.buffs=S.buffs.filter(b=>b.e>n);
  if(!R.wT)R.wT=n+rnd(8,16)*6e4;if(n>R.wT&&on('sc')){R.wT=n+rnd(12,25)*6e4;const F=fans(),l=CR.map((_,i)=>i).filter(i=>CR[i].rk&&(i!==13||S.enz.st>=6)&&!hot(i)&&!(S.cg[i]>0)&&!enCol(i)&&CR[i].f<F*30&&CR[i].f>F/30);let p=Math.random()*l.reduce((a,i)=>a+CR[i].rk,0);const i=l.find(i=>(p-=CR[i].rk)<0);if(i!=null)fall(i,0)}
  if(!S.seen.mum0&&S.peak>60&&!S.gd){S.seen.mum0=1;S.comN?push({k:'mumR',x:selon({2:0,3:1,4:2}),o:shuffle([[0,0],[1,0],[2,0]])}):msg('mumA')}
  if(n>R.nextEv&&S.peak>150&&!gdDeb()){const ti=tier();R.nextEv=n+(S.gd&&S.peak<2e4?1.5:1)*rnd(.8,1.25)*(150-ti*15)*1e3;const wait=S.msgs.filter(m=>m.a==null).length,x=Math.random();
-  if(x<.13&&on('col')&&wait<3+ti)invMsg();
-  else if(x<.7&&wait<3)msg();
+  if(x<.7&&wait<3)msg();
   else if(!S.crisis){const p=pick(PK.filter(open_)),up=has('algo',5)||Math.random()<.35+S.karma/200+(has('algo',3)?.15:0);S.buffs.push({p,m:up?2:.6,e:n+(up?45e3:3e4)});notify(p,P[p].n+(up?" ×2 for 45 s":" slows down for 30 s"),fresh('n'+(up?1:0),up?NEWS_UP:NEWS_DN))}}
  hyTick(dt);if(R.live?.sp){if(R.app==='ba'&&n>chatT){chatT=n+rnd(500,1300);chatLine(pick(NM),pick(R.live.sp==='zev'?["FOR A GOOD CAUSE","i gave my pizza to the dog, i was too emotional","MILESTONE MILESTONE MILESTONE","great now i’m crying","who slept here?","grandma’s watching with me, hi grandma","CAPTAAAAAIN"]:R.live.sp==='race'?["GOOOOO","he used his turn signal","THE GOAT","lean!!","what is that basket","overtaken by a man in a suit","RING IT"]:R.live.sp==='pix'?["BOTTOM LEFT","they’re UNDER THE TAIL","i’m repainting from work","that’s not a tortilla is it???","HOLD THE LINE","misclicked sorry","my cat is defending too"]:["SHOOOOT","is that offside?","who’s the goalie","MY KNEE","LET’S GO","the ref is bought","the mascot scored"]))}spTick(R.live,dt,n)}else if(R.live){const l=R.live,g=liveRate()*dt;gain('ba',g);l.f+=g;l.v=Math.max(3,l.v*(1+rnd(-.03,.045)));
   if(R.app==='ba'){if(n>chatT){chatT=n+rnd(350,1000)*(hyOn()?.4:1);Math.random()<(hyOn()?.5:.22)?chatEm(emoP(),1+(Math.random()*3|0)):chatLine(pick(NM),gMuet()?pick(GMUET):pick(R.live?.gm&&Math.random()<.6?GCH[R.live.gm]:hyOn()?CHY:S.karma<35&&Math.random()<.4?CHBAD:CH))}
@@ -79,7 +77,7 @@ const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(ty
  const has=a=>MSG.some(m=>m.o.some(g=>g.some(o=>o[5]===a)));
  b.dirt=(d.dirt||[]).filter(x=>has(x.w)||GLB.some(g=>g[0]===x.w)).map(x=>({w:x.w,t:num(x.t,0)})).slice(0,6);
  b.klog=(d.klog||[]).map(x=>({w:String(x.w).slice(0,90),d:Math.round(+x.d*10)/10||0})).slice(0,8);
- b.ads=(d.ads||[]).map(x=>num(x,0)).slice(-12);b.liveLog=(d.liveLog||[]).map(x=>num(x,0)).slice(-12);
+ b.liveLog=(d.liveLog||[]).map(x=>num(x,0)).slice(-12);
  for(const q of['cf','cg','hot','ab'])for(const k in d[q]||{})if(CR[k])b[q][k]=num(d[q][k],0);
  /* Chouquette a pris la place d'un tout petit créateur : son ancien nombre d'abonnés ne compte plus */
  if(b.cf[2]<1e6)delete b.cf[2];
@@ -102,7 +100,8 @@ const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(ty
  for(const k in d.qd||{})if(/^[a-z0-9]{3}$/.test(k))b.qd[k]=d.qd[k]?1:0;b.qw=num(d.qw,0);if(Array.isArray(d.ft?.l)){const l=d.ft.l.filter(i=>FT[i]).slice(0,4);if(l.length===4)b.ft={n:clean(d.ft.n).slice(0,22),l}}
  for(const P of PJ)if(d.biz?.[P.k])b.biz[P.k]=Math.min(1,num(d.biz[P.k],0));if(d.pj){const p=d.pj,i=Math.max(0,Math.min(PJ.length,num(p.i,0)|0)),m=PJ[i]?.st.length||0;b.pj={i,s:Math.max(-1,Math.min(m-1,num(p.s,-1)|0)),a:(p.a||[]).map(x=>Math.min(2,Math.max(0,+x||0))).slice(0,6),q:num(p.q,0),r:Math.min(.5,num(p.r,0)),c:Math.min(4,num(p.c,1)),w:Math.min(5,num(p.w,1)),n0:num(p.n0,0),e:num(p.e,0),l:clean2(p.l)||'',lc:Array.isArray(p.lc)?p.lc.slice(0,2).map(x=>num(x,0)|0):null,win:num(p.win,0),los:num(p.los,0),rs:(Array.isArray(p.rs)?p.rs:[]).filter(x=>Array.isArray(x)&&x.length===3).map(x=>[num(x[0],0),num(x[1],1)||1,x[2]?1:0]).slice(-5),vu:p.vu&&p.rs?.length?1:0,fi:p.fi?1:0}}
  for(const k of['cans','vno','stL','news','glh','glT','glCd'])b[k]=num(d[k],0);b.glx=GLB.some(g=>g[0]===d.glx)?d.glx:'';for(const k in d.pr||{})if(/^[a-z]{2,4}$/.test(k))b.pr[k]=num(d.pr[k],0);for(const k in DEALN)if(d.deal?.[k])b.deal[k]=Math.min(.25,num(d.deal[k],0));for(const k in d.lt||{})if(STORY[k])b.lt[k]=num(d.lt[k],0);
- if(d.code)b.code={l:Math.min(5,Math.max(0,num(d.code.l,0)|0)),p:num(d.code.p,0)};if(d.shoot&&(['pa','q'].includes(d.shoot.k)||SPN[d.shoot.k]))b.shoot={h:logis(d.shoot.h),st:SETS[d.shoot.st]?d.shoot.st:undefined,t:clean(d.shoot.t),k:['pa','q'].includes(d.shoot.k)?d.shoot.k:+d.shoot.k,e:num(d.shoot.e,0),f:num(d.shoot.f,0),c:num(d.shoot.c,0)};if(d.spec&&SPN[d.spec.t])b.spec={t:+d.spec.t,e:num(d.spec.e,0)};if(d.defi)b.defi={e:num(d.defi.e,0),v:Math.min(520,num(d.defi.v,0)),w:d.defi.w?1:0};
+ {const q=d.sp,o=(q?.o||[]).filter(o=>SPB[o.b]?.m[o.l]).slice(0,3).map(o=>({b:+o.b,l:+o.l,s:num(o.s,0),f:Number.isFinite(o.f)?o.f:0}));if(o.length===3)b.sp={t:Math.min(now(),num(q.t,0)),v:num(q.v,1),o,h:(q.h||[]).filter(h=>SPB[h.b]?.m[h.l]).slice(-9).map(h=>({b:+h.b,l:+h.l,v:num(h.v,0)})),vpn:VP[q.vpn]?q.vpn:'',vu:q.vu?1:0}}
+ if(d.code)b.code={l:Math.min(5,Math.max(-2,d.code.l|0)),p:num(d.code.p,0)};if(d.shoot&&(['pa','q'].includes(d.shoot.k)||SPN[d.shoot.k]))b.shoot={h:logis(d.shoot.h),st:SETS[d.shoot.st]?d.shoot.st:undefined,t:clean(d.shoot.t),k:['pa','q'].includes(d.shoot.k)?d.shoot.k:+d.shoot.k,e:num(d.shoot.e,0),f:num(d.shoot.f,0),c:num(d.shoot.c,0)};if(d.spec&&SPN[d.spec.t])b.spec={t:+d.spec.t,e:num(d.spec.e,0)};if(d.defi)b.defi={e:num(d.defi.e,0),v:Math.min(520,num(d.defi.v,0)),w:d.defi.w?1:0};
  b.sched=(d.sched||[]).filter(x=>CR[x.i]).map(x=>({i:+x.i,at:num(x.at,0)})).slice(0,20);
  for(const k in d.rel||{})if(CR[k])b.rel[k]=num(d.rel[k],0);for(const k in d.ccd||{})if(CR[k])b.ccd[k]=num(d.ccd[k],0);
  for(const k in d.used||{})if(/^[a-zA-Z0-9]{1,12}$/.test(k))b.used[k]=num(d.used[k],0);
@@ -116,7 +115,7 @@ const b=DEF(),num=(x,y)=>Number.isFinite(+x)&&+x>=0?+x:y;for(const k in b){if(ty
  for(const k in d.seen||{})b.seen[k]=1;b.posts=(d.posts||[]).filter(p=>scOk(p.s)).map(p=>({s:p.s,q:num(p.q,1),f:num(p.f,0),c:String(p.c||'').slice(0,80),t:num(p.t,0),m:num(p.m,0)&1,...(Array.isArray(p.r)&&p.r.length>1?{r:p.r.slice(0,3).map(x=>Math.min(1,num(x,0)))}:{})})).slice(0,120);b.wp=Math.min(FONDS.length,b.wp|0);
  if(Array.isArray(d.ch)&&d.ch.length>1){R.remS=[15000,215000][Math.min(2,d.ch.length-1)-1];b.cash+=R.remS;for(const p of b.mt||[])p.q=0;for(const c of b.cols)c.ch=0}
  b.vlist=(d.vlist||[]).map(v=>({t:String(v.t),f:num(v.f,0),c:num(v.c,0),k:v.k?1:0,vh:v.vh===2?2:0,ia:v.ia===1||v.ia===2?v.ia:undefined,d:CR[v.d]?+v.d:undefined,th:scOk('M:'+v.th)?v.th:undefined,st:SETS[v.st]?v.st:undefined,q:0,e:num(v.e,0),h:Math.min(5,num(v.h,0)|0),m:['shock','duck','smile'].includes(v.m)?v.m:'smile'})).slice(0,60);
- const ST=x=>STY[x]?x:null,gp=(p,s0)=>p&&FORM[p.i]?{i:+p.i,h:logis(p.h),r:num(p.r,1),c:num(p.c,0),t:String(p.t).slice(0,90),s:ST(p.s)||s0,au:p.au?1:undefined,mo:p.mo?1:undefined,de:[.4,1.8].includes(p.de)?p.de:undefined,vr:p.vr?1:undefined,st:SETS[p.st]?p.st:undefined,qv:p.qv&&QST[p.qv.k]?{k:p.qv.k,pi:p.qv.pi==null?undefined:num(p.qv.pi,0),f:num(p.qv.f,0),c:num(p.qv.c,0)}:undefined,th:p.th&&scOk('M:'+p.th)?p.th:undefined,d:CR[p.d]?+p.d:undefined}:null;
+ const ST=x=>STY[x]?x:null,gp=(p,s0)=>p&&FORM[p.i]?{i:+p.i,h:logis(p.h),r:num(p.r,1),c:num(p.c,0),t:String(p.t).slice(0,90),s:ST(p.s)||s0,au:p.au?1:undefined,mo:p.mo?1:undefined,de:[.4,1.8].includes(p.de)?p.de:undefined,vr:p.vr?1:undefined,st:SETS[p.st]?p.st:undefined,qv:p.qv&&(QST[p.qv.k]||SPN[p.qv.sp])?{k:p.qv.k,sp:SPN[p.qv.sp]?+p.qv.sp:undefined,pi:p.qv.pi==null?undefined:num(p.qv.pi,0),f:num(p.qv.f,0),c:num(p.qv.c,0)}:undefined,th:p.th&&scOk('M:'+p.th)?p.th:undefined,d:CR[p.d]?+p.d:undefined}:null;
  if(Array.isArray(d.ch)&&d.ch.length)b.ch=d.ch.slice(0,1).map(c=>{const n=newCh(null,String(c.n||'').slice(0,18));n.co=COL[c.co]?+c.co:0;n.lg=LOGO[c.lg]?+c.lg:0;n.br=c.br?1:0;n.bv=num(c.bv,0);n.f=num(c.f,0);for(const k in n.x)n.x[k]=num(c.x?.[k],0);return n});
  const mt=Array.isArray(d.mt)?d.mt:[...(d.ch||[]).map((c,q)=>c?.p&&{...c.p,q}),d.prod&&{...d.prod,q:0}].filter(Boolean);   /* anciennes parties : une vidéo par chaîne */
  b.mt=mt.slice(0,MTMOI+MTEQ).map((p,i)=>{const x=gp(p,'humour');return x&&{...x,id:i+1,q:b.ch[p.q|0]?p.q|0:0}}).filter(Boolean);b.mtn=b.mt.length;

@@ -255,14 +255,34 @@ test('sur SkipAd, on tourne une vidéo et on voit le temps restant comme sur un 
   assert.deepEqual(erreurs, []);
 });
 
-test('l’onglet Créateurs de Ghosted est verrouillé, sans chiffre, puis s’ouvre', async () => {
+test('les créateurs s’invitent depuis SkipAd, une fois la fonction ouverte', async () => {
   const { page, erreurs, clic } = await ouvrir(partieAvancee());
-  await page.evaluate("document.getElementById('modal').innerHTML='';S.peak=6000;S.f={gf:6000,sa:0,en:0,ba:0};show('gh')");
-  await clic('[data-a="gtab:c"]');
-  assert.doesNotMatch(await page.locator('.verrou').innerText(), /\d/);
-  await page.evaluate("S.peak=10000;show('gh')");
-  assert.equal(await page.locator('.verrou').count(), 0);
+  await page.evaluate("document.getElementById('modal').innerHTML='';S.peak=6000;S.f={gf:6000,sa:1500,en:0,ba:0};show('sa')");
+  assert.equal(await page.locator('[data-a="creators"]').count(), 0);
+  await page.evaluate("S.peak=10000;show('sa')");
+  await clic('[data-a="creators"]');
   assert.ok(await page.locator('[data-a^="invite:"]').count() > 0);
+  await page.evaluate("colPret(0,'humour','A DEUX');demande(0,'A DEUX','D’ACCORD.')");
+  assert.ok(await page.locator('[data-a="colgo:0"]').count() === 1, 'la vidéo attend dans la liste');
+  assert.deepEqual(erreurs, []);
+});
+
+test('sponsors : verrouillés, puis trois offres de la même taille, signées ou bloquées', async () => {
+  const { page, erreurs, clic } = await ouvrir(partieAvancee());
+  await page.evaluate("document.getElementById('modal').innerHTML='';S.peak=6000;S.staff.agent=0;S.sp=null;storyTick=drTick=()=>{};show('gh')");
+  await clic('[data-a="gtab:s"]');
+  assert.equal(await page.locator('.spo').count(), 0); assert.doesNotMatch(await page.locator('.verrou').innerText(), /\d/);
+  await page.evaluate("S.peak=S.f.gf=6e5;S.seen.msI=1;S.cote=42;S.sp=spNeuf([0,2,3]);S.sp.o.forEach(o=>o.l=1);show('gh')");
+  const hauts = () => page.evaluate("[...new Set([...document.querySelectorAll('.spo')].map(e=>e.offsetHeight))].join()");
+  assert.equal(await page.locator('.spo').count(), 3); assert.equal(await hauts(), '212');
+  const avant = await page.evaluate('S.cash');
+  await clic('[data-a="spS:1"]');
+  assert.ok(await page.evaluate('S.cash') > avant); assert.equal(await page.locator('.sig').count(), 1);
+  assert.match(await page.locator('.fer').innerText(), /Incompatible avec Landfill Mode/); assert.equal(await hauts(), '212');
+  /* aucune marque ne dépasse de sa carte, même sur un petit téléphone */
+  await page.setViewportSize({ width: 360, height: 760 });
+  const trop = await page.evaluate("(()=>{const r=[];S.code={l:5,p:0};for(const f of[16e4,3e9]){S.peak=S.f.gf=f;for(let b=0;b<4;b++)for(let l=0;l<SPB[b].m.length;l++)for(const h of[[],[{b:0,l:2,v:1},{b:2,l:3,v:1}]]){S.sp=spNeuf([b]);S.sp.o[0].l=l;S.sp.h=h;show('gh');const e=document.querySelector('.spo'),q=e.querySelector('p').getBoundingClientRect(),z=e.querySelector('.spb').getBoundingClientRect();if(z.top<q.bottom-1||e.offsetHeight!==212||e.scrollHeight>212)r.push(spK(b,l)+Math.round(z.top-q.bottom))}}return r})()");
+  assert.deepEqual(trop, []);
   assert.deepEqual(erreurs, []);
 });
 

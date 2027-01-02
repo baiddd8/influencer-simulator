@@ -64,9 +64,6 @@ function auCol(){const l=CR.map((_,i)=>i).filter(i=>libre(i)&&!CP[i]?.no&&!CP[i]
 const lu=m=>R.app==='gh'&&R.thread===m.id;
 const optL=m=>m.o.map(([g,z],i)=>({i,o:MK[m.k].o[g][z]}));
 function auRep(m,x,o,ctx){m.s=x.i;m.a=x.i;const t=talk(m);m.a=null;m.log=[{me:t.me,rep:t.rep}];finishTalk(m,o,ctx)}
-function auAg(m){const c0=S.earned;if(CTR.has(m.k)){m.n=negNew(m);m.n.v*=auA();ctrStep(m,0)}else{const x=optL(m).filter(x=>x.o[1]>0&&x.o[2]>=-3&&!(x.o[3]<0)&&!x.o[5]).sort((a,b)=>b.o[1]-a.o[1])[0];if(!x)return m.cm0=1;const o=[...x.o];o[1]*=auA();auRep(m,x,o,'')}
- m.ctx="Signed by Agent Genhar. He kept his cut.";notify('@agent',MK[m.k].n+" : Genhar signed",'+'+eur(Math.max(0,S.earned-c0))+". You’d have gotten more negotiating yourself.",'gh')}
-const bonAd=m=>MK[m.k]?.ad&&m.a==null&&!m.n&&!m.nd&&!m.cm0&&!LOUCHE.has(m.k)&&!DLV[m.k]&&!/^(rv|vo|sa[A-Z]|ca[A-Z]|cb[A-Z])/.test(m.k);
 
 /* ---------- la boucle des gestes ---------- */
 function autoTick(dt,n=now()){const T=R.au=R.au||{},due=k=>{if(!auto(k)){T[k]=undefined;return 0}T[k]=(T[k]??auT(k))-dt;if(T[k]>0)return 0;T[k]=auT(k);return 1};
@@ -77,9 +74,7 @@ function autoTick(dt,n=now()){const T=R.au=R.au||{},due=k=>{if(!auto(k)){T[k]=un
  if(!R.mtA&&open_('sa')&&mtAttend()&&mtLibre()>0){mtPrend();if(R.app==='sa'&&libreE())show('sa')}
  if(!R.mtA&&open_('sa')&&R.live?.sp!=='zev'&&S.staff.mini&&mtLibre()>0&&due('monteur'))auVid();
  if(auto('photo')&&open_('en')&&S.film>=FILM()&&!R.sf&&due('photo'))auPhoto();
- if(on('col')&&!S.cols.some(c=>c.au)&&!S.crisis&&due('casting'))auCol();
- if(!R.anim&&!S.crisis&&!R.live&&!(T.gh>n)){T.gh=n+2e3;
-  if(auto('agent')&&adsN()<2){const m=S.msgs.find(m=>bonAd(m)&&n-m.at>auAt()*1e3&&!lu(m));if(m)auAg(m)}}}
+ if(on('col')&&!S.cols.some(c=>c.au)&&!S.crisis&&due('casting'))auCol();}
 
 /* ---------- ce que Humbled raconte ---------- */
 const sec=s=>s<10?fmt(s,1)+' s':dur(s).replace(' min 00',' min'),pct=x=>Math.round(x*100)+'\u00a0%';
@@ -98,7 +93,7 @@ const GESL={
  mini:"Picks an idea and a thumbnail for your free editors. Your own picks earn more.",
  modo:"Collects donations during your lives. No live? The donations wait for you.",
  cm:"Posts photos of you on Envy, even while you sleep.",
- agent:"Signs the good Ghosted sponsors if you don’t reply. Never the shady ones.",
+ agent:"Lands the long-term deals. Also signs the offers you forget, never the shady ones.",
  ferme:"400 phones clicking on your Goldfish videos.",
  algo:"Boosts whichever app is trending."};
 /* ce qu'une formation change dans le geste : [nom, valeur selon le niveau] */

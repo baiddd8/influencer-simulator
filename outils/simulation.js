@@ -6,7 +6,7 @@ const { chargerJeu, html } = require('../tests/charger');
 const PALIERS = [1e3, 1e4, 1e5, 1e6, 1e7, 1e8], NOMS = ['1 000', '10 000', '100 000', '1 million', '10 millions', '100 millions'];
 const PARTIES = +process.argv[2] || 7, MAX = 30 * 3600, PAS = 5;
 
-// clics par passage, vidéos à soi, part des dons ramassés, secondes entre deux lives, prix obtenu en négociant, embauche jusqu'à
+// clics par passage, vidéos à soi, part des dons ramassés, secondes entre deux lives, part des offres signées, embauche jusqu'à
 const PROFILS = [
   { nom: 'Joue bien', x: 'Clique, tourne ses vidéos, fait des photos, des lives et de bons contrats', clics: 6, videos: 6, photos: 1, dons: .6, live: 280, prix: 1 },
   { nom: 'Joue moyennement', x: 'Moitié moins de clics, une vidéo à la fois, rate la moitié des dons', clics: 3, videos: 1, photos: 1, dons: .3, live: 420, prix: .8 },
@@ -22,9 +22,9 @@ const ACHAT = `(()=>{const h=S.home<5&&S.peak>=2000?HOME[S.home+1][2]:0;if(h&&S.
  if(g&&g[0]<=S.cash*.5){S.cash-=g[0];S.gear[g[1]]++;return 1}return 0})()`;
 
 function partie(p, graine) {
-  const h = { t: 1.8e12, graine }, j = chargerJeu(null, h), temps = [], RANG = [1, 1, 1.25, 1.5, 1.9, 1.9];
+  const h = { t: 1.8e12, graine }, j = chargerJeu(null, h), temps = [];
   j(PREP);
-  let pub = 0, photo = 0;
+  let heure = 0;
   for (let t = 0, i = 0; t < MAX && i < PALIERS.length; t += PAS) {
     h.t = 1.8e12 + t * 1e3;
     const la = !p.loin || t % 600 < 180;
@@ -36,12 +36,9 @@ function partie(p, graine) {
       if(open_('ba')&&${t % p.live}===0)earn(livePool()*${p.dons}+rel('modo'));
       while(GOALS[S.goal]&&S.goal<30&&(GOALS[S.goal][1]()>=1||/Réponds|Tourne|vidéo|photos|live|livre|Donne|image|Irrép|restaurant/.test(GOALS[S.goal][0])))S.goal++
       S.plq=PLQ.filter(p=>S.peak>=p[0]).length;S.cols=[];S.msgs=[]}`);
-    const rang = j('tier()');
-    if (j('S.peak') > 150) {
-      pub += PAS;
-      if (pub >= 150 - rang * 15) { pub = 0; j(`if(S.peak>=CELEB)earn(fee(50,'sav')*${.57 * (.18 + rang * .09) * [0, .5, .57, .62, .6, .67][rang] * RANG[rang] * p.prix})`); }
-      if (rang >= 2 && (photo += PAS) >= 390) { photo = 0; j(`if(S.peak>=CELEB)earn(fee(${[0, 42, 42, 55, 70, 70][rang]},'sav')*${RANG[rang] * p.prix})`); }
-    }
+    /* les trois offres de l'heure : on signe d'abord celles qui paient le plus. Le boost Envy tient autour de 40 quand on fait des photos */
+    if (j('S.peak>=CELEB') && t >= heure) { heure = t + 3600; j(`{S.home=Math.max(1,S.home);S.seen.msI=1;S.cote=${p.photos ? 42 : 10};const v=S.sp?.v||0;S.sp=spNeuf();S.sp.v=v+1;
+      for(const o of [...S.sp.o].sort((a,b)=>spGain(b.b,b.l).c-spGain(a.b,a.l).c))if(Math.random()<${p.prix}&&!spVerrou(o))spSigne(o)}`); }
     if (!(p.stop && j('fans()') > p.stop)) for (let k = 0; k < 6 && j(ACHAT); k++);
     while (i < PALIERS.length && j('fans()') >= PALIERS[i]) { temps[i] = t; i++; }
   }

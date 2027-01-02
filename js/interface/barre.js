@@ -32,7 +32,7 @@ function hudQ(){const q=S.q,x=qs();if(!x||!HQ[q.k])return null;if(x.fin)return H
  if(x.j)return{...hnb('',qN(),x.n,'',x.j),...b,...(x.n>=1e3?{f:'p',s:fmt(qN())+' sur '+x.n.toLocaleString('fr-FR')+' vidéos'}:{}),...(q.e?{s:'Encore '+dur(Math.max(0,(q.e-now())/1e3))}:{})};
  if(x.w)return{...b,f:'t',v:x.w-(q.e-now())/1e3,n:x.w};
  if(x.prom)return{...hnb('',(q.pr||[]).filter(z=>z===2).length,(q.pr||[1]).length,'',''),...b};
- if(x.vid){const p=S.mt.find(p=>p.qv);if(p)return{...b,s:'En montage',f:'p',v:FORM[p.i][1]-p.r,n:FORM[p.i][1]};if(mtPlein())return{...hun('','',''),...b,s:'Attends une place libre'}}
+ if(x.vid){const p=S.mt.find(p=>p.qv&&p.qv.sp==null);if(p)return{...b,s:'En montage',f:'p',v:FORM[p.i][1]-p.r,n:FORM[p.i][1]};if(mtPlein())return{...hun('','',''),...b,s:'Attends une place libre'}}
  return{...hun('','',''),...b}}
 /* combien de vidéos du même genre comptent déjà, sur 3 : on regarde combien il en manque */
 const styN=()=>{const c=S.ch[0],x={...c.x},k=lean(c).k;for(let m=0;m<3;m++){if(cat({x}))return 3-m;for(const s in x)x[s]*=.85;x[k]++}return 0};

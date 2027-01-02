@@ -4,7 +4,6 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 function oldest(keys){const s=shuffle(keys).sort((a,b)=>(S.used[a]||0)-(S.used[b]||0));const k=pick(s.slice(0,Math.max(1,Math.ceil(s.filter(x=>(S.used[x]||0)===(S.used[s[0]]||0)).length>1?s.length/4:s.length/5))));S.used[k]=now();return k}
 const freshI=(p,a)=>+oldest(a.map((_,i)=>p+'z'+i)).split('z').pop();
 const fresh=(p,a)=>a[freshI(p,a)];
-const adsN=()=>S.ads.filter(x=>now()-x<6e5).length;
 function karma(d,w){d=kGain(d);const a=lvl(),k=S.karma;S.karma=Math.max(0,Math.min(100,S.karma+d));S.klog.unshift({w,d});S.klog.length=Math.min(8,S.klog.length);const b=lvl();if(a!==b&&on('va'))notify('va',"Reputation: "+LV[b].n,LV[b].d)}
 function spread(n){const o=PK.filter(open_),t=o.reduce((a,p)=>a+S.f[p]+1,0);o.forEach(p=>gain(p,n*(S.f[p]+1)/t))}
 /* vue d'un message */
@@ -68,7 +67,7 @@ function finishTalk(m,o,ctx){retient(m.k,m.o[m.s][0]);const F0=fans(),ad=MK[m.k]
  if(o[2])karma(o[2],'« '+o[0]+' » à '+n);
  if(o[5]&&!S.dirt.some(x=>x.w===o[5])){S.dirt.unshift({w:o[5],t:now()});S.dirt.length=Math.min(6,S.dirt.length)}
  for(const x of o[6]||''){if(x==='L')S.mood.L=now()+18e4;if(x==='F'){S.mood.F=now()+6e5;S.mood.P=0}if(x==='P'){S.mood.P=now()+6e5;S.mood.F=0}if(x==='R'||x==='N')S.later.push({k:m.k,t:x,at:now()+rnd(5,9)*6e4});if(x==='C'&&open_('en'))cote(12);EXT[x]&&fx.push(EXT[x][1])}
- if(c>0&&!S.sw)S.sw=swDe(m.k);if(ad&&c>0){S.bil.P++;S.ads.push(now());if(adsN()>=(has('agent',5)?4:3)){const z=lose(.5*lossM());karma(-3,"Ad overdose");fx.push("ad overdose: −"+fmt(z)+" followers, −3 karma")}}
+ if(c>0&&!S.sw)S.sw=swDe(m.k);if(ad&&c>0)S.bil.P++;
  if(m.log)m.ctx=ctx||'';m.fx=fx.join(' · ');if(/^en[A-Z]/.test(m.k))enzHook(m,lost);if(m.k==='vpn')S.vno=c>0?0:S.vno+1;HK[m.k]?.(m,m.o[m.s][0],c)}
 function negStep(m,a){const n=m.n,V=VOX[m.k],o0=MK[m.k].o[0][0],x=actX(n,a),T=(rep)=>m.log.push({me:say(a),rep});n.t++;
  if(a==='sign'){T(V[5]);return finishTalk(m,["Deal signed",n.v,n.k,0,'',n.d?o0[5]:undefined,n.x],o0[4])}
@@ -90,13 +89,12 @@ function push(m,quiet){S.msgs.unshift({id:'m'+now()+m.k,a:null,out:'',fx:'',...m
  /* tu lis déjà ce fil et tu avais répondu : le message arrive sous tes yeux */
  const cu=S.msgs.find(x=>x.id===R.thread);if(cu&&cu.a!=null&&!R.anim&&who1(cu)===who1(S.msgs[0]))openT(S.msgs[0])}
 function openT(m){R.thread=m.id;if(isG(m)&&m.a==null&&!m.log&&!(R.rd=R.rd||{})[m.id]){R.rd[m.id]=1;playOpen(m)}show('gh')}
-function msg(k){const ti=tier();if(!k){const ok=MSG.filter(m=>!inconnu(m.k)&&!(m.k==='vpn'&&S.deal.np)&&!(m.k==='cous'&&!S.staff.cousin)&&!(m.k==='card'&&(S.cans<4||S.deal.am))&&ti>=m.t[0]&&ti<=m.t[1]&&(!m.kr||S.karma>=m.kr[0]&&S.karma<=m.kr[1])&&!S.msgs.filter(x=>x.k!=='spa').some((x,i)=>x.k===m.k&&(x.a==null||i<14))),ads=ok.filter(m=>m.ad),oth=ok.filter(m=>!m.ad);
-  /* plus on est connu, plus les marques écrivent */
-  const pool=ads.length&&(Math.random()<.18+ti*.09||!oth.length)?ads:oth;if(!pool.length)return;k=oldest(pool.map(m=>m.k));if(S.staff.agent&&VNO[k]&&Math.random()<(k==='sav'||k==='luxe'?.12:.45))return vnoGo(k)}
+function msg(k){const ti=tier();if(!k){const ok=MSG.filter(m=>!inconnu(m.k)&&!(m.k==='vpn'&&S.deal.np)&&!(m.k==='cous'&&!S.staff.cousin)&&!(m.k==='card'&&(S.cans<4||S.deal.am))&&ti>=m.t[0]&&ti<=m.t[1]&&(!m.kr||S.karma>=m.kr[0]&&S.karma<=m.kr[1])&&!S.msgs.filter(x=>x.k!=='spa').some((x,i)=>x.k===m.k&&(x.a==null||i<14))),oth=ok.filter(m=>!m.ad);
+  /* les pubs sont dans l'onglet Sponsors : voir sponsors.js */
+  if(!oth.length)return;k=oldest(oth.map(m=>m.k))}
  const d=MK[k];push({k,x:freshI(k+'x',d.x),o:shuffle(d.o.map((g,i)=>[i,i===1&&NEG[k]!=null&&Math.random()<.7?NEG[k]-2:freshI(k+i,g)]))})}
 /* un créateur ne repropose rien pendant votre tournage, ni juste après : 45 minutes de pause, et seulement une fois la discussion d'après vidéo terminée */
 const relance=i=>!enCol(i)&&!S.cola.some(c=>c.i===i)&&!(now()-(S.der[i]||0)<COLCD)&&!S.apq.some(q=>MK[q.k]?.cr===i)&&!S.msgs.some(m=>m.a==null&&(m.k==='inv'?m.c===i:MK[m.k]?.cr===i));
-function invMsg(){const F=fans(),l=CR.map((_,i)=>i).filter(i=>!CP[i]?.no&&!(i===3&&S.pr.fall)&&(CR[i].f<F*3||CP[i]?.ouvert)&&CR[i].f>F*.004&&(i!==13||S.enz.st>=6)&&!(S.ccd[i]>now())&&!hot(i)&&relance(i));if(!l.length)return msg();if(Math.random()>yesP())return msg();push({k:'inv',c:pick(l),x:freshI('inv',INV),o:INVO.map((g,i)=>[i,freshI('io'+i,g)])})}
 function invAnswer(m,w){const c=CR[m.c];if(w==='no'){S.ccd[m.c]=now()+3e5;return"“No worries, maybe next time!”"}if(w==='rude'){karma(-4,"Snubbed "+c.n);S.ccd[m.c]=now()+COLCD;return"“Screenshot saved.”"}
  if(w==='pay'){if(Math.random()<.5){S.ccd[m.c]=now()+9e5;return"“Oh. I thought this was for fun.”"}const f=fee(40);earn(f);colPret(m.c,c.s,pick(CON[c.s]).replace('{c}',c.n));return"“OK for "+eur(f)+". But you’re bringing the chips.”"}
  colPret(m.c,c.s,pick(CON[c.s]).replace('{c}',c.n));return"“Awesome, I’m already outside your place.”"}

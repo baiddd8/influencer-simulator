@@ -65,13 +65,11 @@ test('une vidéo à la fois sans monteur, une de plus par monteur, et rien ne ra
   const q = jeu('S.mt[0].r'); jeu('mtTick(1)'); assert.ok(Math.abs(jeu('S.mt[0].r') - (q - 1)) < 1e-9, 'trois montages, même vitesse');
 });
 
-test('Genhar signe les bons sponsos, jamais les louches', () => {
+test('à la fin de l’heure, Genhar signe les offres oubliées, jamais les louches', () => {
   const jeu = chargerJeu();
-  jeu(partie(3e5, { agent: 1 }) + "for(const k of ['sav','casi','rug','land','mob','form']){msg(k);S.msgs[0].at=now()-36e5}");
-  jeu("for(let i=0;i<20;i++){R.au.gh=0;autoTick(1)}");
-  const etat = k => jeu(`S.msgs.find(m=>m.k==='${k}').a`);
-  assert.notEqual(etat('sav'), null);
-  for (const k of ['casi', 'rug', 'land', 'mob', 'form']) assert.equal(etat(k), null, k);
+  jeu(partie(3e5, { agent: 1 }) + "S.seen.msI=1;S.cote=50;S.sp=spNeuf([0,1,2]);S.sp.o.forEach(o=>o.l=1);const c0=S.cash,o0=S.sp.o;S.sp.t=now()-SPH-5;globalThis.Z={c0,o0};spTemps(now())");
+  assert.ok(jeu('Z.o0[0].s>0&&Z.o0[1].s>0')); assert.equal(jeu('Z.o0[2].s'), 0);
+  assert.ok(jeu('S.cash>Z.c0')); assert.equal(jeu('S.sp.v'), 2); assert.equal(jeu('S.sp.h.length'), 0, 'ce qu’il signe ne bloque rien');
 });
 
 test('le community manager publie sur Envy, et ne répond à personne', () => {

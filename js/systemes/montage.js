@@ -11,8 +11,10 @@ const colMoi=()=>S.cols.filter(c=>!c.mo);                              /* collab
 const mtAttend=()=>mtMoi().length||colMoi().length;       /* une vidéo ou une collab attend un monteur */
 function mtPrend(){let n=mtLibre();if(n<=0)return;for(const p of[...colMoi(),...mtMoi()])if(n-->0)p.mo=1;else break}
 /* une vidéo de quête (p.qv) prend une place et se coupe comme les autres ; elle rapporte au moins ce que rapporte une vidéo normale */
-const qvOn=()=>S.mt.some(p=>p.qv&&p.qv.pi==null)||S.shoot?.k==='q';
+const qvOn=()=>S.mt.some(p=>p.qv&&p.qv.sp==null&&p.qv.pi==null)||S.shoot?.k==='q';
 const qvG=()=>{const g=shootG(),v=vidGain(R.fmt,cur(),'humour');return{f:Math.max(g.f,v.f),c:Math.max(g.c,v.c)}};
+/* la vidéo d'une soirée de marque (p.qv.sp : laquelle) */
+const speG=t=>{const g=specG(t),v=vidGain(R.fmt,cur(),'humour');return{f:Math.max(g.f,v.f),c:Math.max(g.c,v.c)}};
 const mtNb=()=>S.staff.monteur||0;
 const mtMain=()=>1+mtNb();                   /* personnes qui montent, donc vidéos en même temps */
 const mtN=()=>S.mt.length+S.cols.length+(S.shoot?1:0);

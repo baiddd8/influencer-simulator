@@ -29,7 +29,7 @@ const AFT={15:()=>{S.mood.L=now()+18e4;notify('@fourchette','Fourchette t’a é
  7:()=>{S.mood.L=now()+18e4;const v=fee(45);earn(v);notify('@biceps','Toute l’équipe a des courbatures','La marque de protéines paie +'+eur(v)+'. Croissance ralentie 3 min.','gh')},
  5:()=>{if(open_('en'))cote(12);karma(2,'Vidéo avec Lola Positive')}};
 /* nouveaux effets affichés sur les choix */
-Object.assign(EXT,{Z:['pos','Abonnés ++++'],B:['neg','SkipAd bloqué 4 min'],J:['pos','argent en continu'],X:['neg','ferme la porte au rival'],C:['pos','cote Envy +'],W:['pos','efface tes casseroles'],V:['pos','Cabane paiera plus'],Y:['neg','Cabane paiera moins'],a:['pos','vidéo qui paie énormément'],b:['pos','vidéo pleine d’abonnés'],c:['pos','un peu des deux'],g:['neg','à tourner avant 15 min'],h:['neg','Goldfish interdit 3 min'],H:['neg','Goldfish interdit 6 min'],q:['pos','lives plus remplis'],t:['pos','tes vidéos rapportent plus longtemps']});
+Object.assign(EXT,{Z:['pos','Abonnés ++++'],B:['neg','SkipAd bloqué 4 min'],J:['pos','argent en continu'],X:['neg','ferme la porte au rival'],C:['pos','cote Envy +'],W:['pos','efface tes casseroles'],V:['pos','Cabane +10 %'],Y:['neg','Cabane −10 %'],a:['pos','vidéo qui paie énormément'],b:['pos','vidéo pleine d’abonnés'],c:['pos','un peu des deux'],g:['neg','à tourner avant 15 min'],h:['neg','Goldfish interdit 3 min'],H:['neg','Goldfish interdit 6 min'],q:['pos','lives plus remplis'],t:['pos','tes vidéos rapportent plus longtemps']});
 /* ce que chaque réponse déclenche : (message, numéro du choix, argent reçu, réponse) */
 const HK={};
 const PS=(k,i,x,o,say,f)=>{ST(k,CR[i].n,CR[i].h,x,o,say);MK[k].cr=i;if(f)HK[k]=f};

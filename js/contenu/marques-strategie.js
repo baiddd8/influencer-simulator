@@ -1,7 +1,7 @@
 /* ========== MARQUES À STRATÉGIE ========== */
 const BD=(k,n,c,ty,x,o,say,f)=>{ST(k,n,c,x,o,say);MK[k].ad=1;MK[k].ty=ty;if(f)HK[k]=f};
 /* ce que rapportent les contrats longs, en part de tes revenus */
-const DEALN={np:'Boréal VPN',am:'Amen',cb:'Cardiac Energy'};
+const DEALN={np:'Boréal VPN',am:'Amen',cb:'Cardiac Energy',co:'Console'};
 BD('npA','Boréal VPN','#2a5fd0','VPN',['Bonjour, Boréal VPN. On a vu que tu avais refusé Paranoïa. Deux fois. C’est exactement ce qu’on cherche.','Bonjour, Boréal VPN. Pas de cri, pas de cagoule. Juste un contrat propre, et longtemps.'],
  [['Signer sur la durée',0,1,-.4,'Chaque vidéo parle maintenant 45 secondes de serveurs. Calmement.',undefined,'J'],['Une seule vidéo, bien payée',110,-2,-.6,'Un beau chèque. Ils te rappelleront.'],['Refuser aussi',0,5,0,'Tu navigues à découvert. Fièrement.']],
  [['Sur la durée, ça me va','Parfait. Voici ton code promo. Tu vas beaucoup l’aimer. Tu vas le dire 900 fois.'],['Une vidéo, pas plus','Entendu. On reste joignables. De partout.'],['Non merci, je refuse tous les VPN','On respecte ça. On sait d’où tu écris, mais on respecte.']],
@@ -35,7 +35,7 @@ DEEP.caB={4:{r:'Ta tenue ? Il nous faut une pose, une danse et une bonne raison
 [['rvA','Colline Suprême','#c2502b',['Colline Suprême. Trois amis, une colline, beaucoup de cris. On te paie très cher pour quitter ta cabane un soir.','Colline Suprême. La saison est « brutale ». Le chèque aussi. Une vidéo ?']],
 ['rvB','Zone de Gêne','#4d5a3a',['Zone de Gêne. Nos soldats courent bizarrement mais ils paient bien. Une semaine chez nous ?','Zone de Gêne. La mise à jour pèse 900 Go. Notre offre aussi.']],
 ['rvC','Valeur Morale','#d13b4c',['Valeur Morale. Cinq contre cinq, et tout le monde s’insulte avec respect. On t’offre un pont d’or.','Valeur Morale. Notre jeu demande du talent. On te paie quand même.']]].forEach(([k,n,c,x])=>BD(k,n,c,'Jeu vidéo rival',x,
- [['Accepter leur gros chèque',230,-2,-.4,'Cabane Royale l’a appris. Une planche a été retirée de ta cabane.',undefined,'Y'],['Refuser et prévenir Cabane',0,1,-.2,'Cabane Royale a apprécié. Un étage de plus pour ton code.',undefined,'V'],['Jouer gratuitement, pour le plaisir',0,5,16,'Personne n’a compris. C’était suspect, mais joli.']],
+ [['Accepter leur gros chèque',230,-2,-.4,'Cabane Royale l’a appris : ton contrat perd 10 %.',undefined,'Y'],['Refuser et prévenir Cabane',0,1,-.2,'Cabane Royale a apprécié : ton contrat gagne 10 %.',undefined,'V'],['Jouer gratuitement, pour le plaisir',0,5,16,'Personne n’a compris. C’était suspect, mais joli.']],
  [['Vendu. Où est-ce qu’on signe ?','Ici. Et ne dis pas « cabane » pendant la vidéo.'],['Non, je suis fidèle à ma cabane','Une cabane. En bois. Contre un pont d’or. D’accord.'],['Je joue, mais sans contrat','Sans… contrat ? On doit appeler quelqu’un.']],
  (m,g)=>{if(!g)codeUp(-1);else if(g===1)codeUp(1)}));
 /* Volte-Face : la banque qui paie au lance-pierre… au premier message */
@@ -45,9 +45,9 @@ BD('voA','Volte-Face','#101418','Banque en ligne',['Hello ! Volte-Face, la banq
 NEG.voA=2;VOX.voA=['Négocier ? Attends… on peut faire beaucoup mieux, en fait.','On avait de la marge. On a TOUJOURS de la marge.','Tu vois, il suffisait de demander.','Bon, là c’est le vrai plafond. Celui en béton.','Trop, c’est trop. La carte en métal s’est pliée.','Signé ! Entre nous, au premier prix, on rigolait.'];
 /* Le Salon du Pixel : trois consoles, une seule soirée */
 BD('saA','Salon du Pixel','#1b7f86','Consoles',['Trois fabricants de consoles organisent leur soirée LE MÊME SOIR. Ils te veulent tous. Tu vas chez qui ?','Le Salon du Pixel ouvre. Trois badges à ton nom, trois soirées, un seul toi. Laquelle ?'],
- [['Mega Box',0,0,0,'Buffet énorme, chèque énorme. Il reste la vidéo à tourner sur SkipAd.',undefined,'ag'],['Funtime',0,0,0,'Tapis rouge et effets de fumée. Il reste la vidéo à tourner sur SkipAd.',undefined,'bg'],['Superbro',0,0,0,'On t’a offert un chapeau. Tu ne l’enlèves plus. Il reste la vidéo à tourner sur SkipAd.',undefined,'cg']],
+ [['Mega Box',0,0,0,'Buffet énorme, chèque énorme. Contrat longue durée signé. Il reste la vidéo à tourner sur SkipAd.',undefined,'ag'],['Funtime',0,0,0,'Tapis rouge et effets de fumée. Contrat longue durée signé. Il reste la vidéo à tourner sur SkipAd.',undefined,'bg'],['Superbro',0,0,0,'On t’a offert un chapeau. Tu ne l’enlèves plus. Contrat longue durée signé. Il reste la vidéo à tourner sur SkipAd.',undefined,'cg']],
  [['Je vais chez Mega Box','Ils t’envoient une voiture. Verte. Avec un abonnement mensuel.'],['Je vais chez Funtime','Très bien. Prévoyez d’être ému par un père barbu.'],['Je vais chez Superbro','Hourra ! La soirée finit à 21 h et il y a du jus.']],
- (m,g)=>{S.spec={t:g,e:now()+9e5};gameOn('co'+g)});
+ (m,g)=>{S.deal.co=[.18,.1,.14][g];S.pr.cons=g;S.spec={t:g,e:now()+9e5};gameOn('co'+g)});
 const SPN=[['Mega Box','J’AI PASSÉ LA NUIT CHEZ MEGA BOX',.15,1],['Funtime','LA SOIRÉE LA PLUS SECRÈTE DE FUNTIME',1,.15],['Superbro','ON M’A DONNÉ UN CHAPEAU ET JE PLEURE',.6,.6]];
 const specG=t=>({f:Math.max(fans()*.055,rateAll(0)*120)*SPN[t][2],c:Math.max(80,cashR()*420)*SPN[t][3]});
 /* trois marques de plus attirées par ta cote */
@@ -58,9 +58,9 @@ MQ('ctO',2,'Navigateur Fluo','#7a2bd6','Notre navigateur Internet clignote, chan
 Object.entries({frig:'Box repas',vpn:'VPN',form:'Formation en ligne',land:'Vêtements',mob:'Jeu mobile',card:'Boisson énergisante',rug:'Cryptomonnaie',casi:'Casino en ligne',sav:'Savon',luxe:'Mode de luxe',ctA:'Bougies',ctB:'Déco',ctC:'Gourdes',ctD:'Chaussettes',ctE:'Montres',ctF:'Hôtel',ctG:'Parfum',ctH:'Bagages',ctI:'Yachts',ctJ:'Villas',ctK:'Bijoux',ctL:'Jets privés',ctM:'Chaise de joueur',ctN:'Affiches en métal',ctO:'Navigateur Internet'}).forEach(([k,v])=>{if(MK[k])MK[k].ty=v});
 /* ---------- calendrier : qui peut t'écrire, et tous les combien de minutes ---------- */
 const STORY={
- npA:[12,()=>S.vno>=2&&!S.deal.np,1],cbA:[10,()=>S.cans>=4&&!S.deal.am&&!S.deal.cb,1],caA:[12,()=>S.peak>=1e5&&!S.code,1],lrA:[9,()=>S.news&&S.peak>=3500,1],eqA:[14,()=>S.dirt.length>=2&&on('va'),1],ftB:[99,()=>S.pr.ft===1&&!S.pr.fb,1],
- msA:[14,()=>S.peak>=1e4&&!S.pr.fall],pmA:[18,()=>S.tail.filter(x=>x.e>now()).length>=2],amA:[20,()=>S.peak>=8e3&&!S.deal.am&&!S.deal.cb],voA:[17,()=>S.peak>=15e3],pr0:[60,()=>S.peak>=PIFS],pr1:[60,()=>S.peak>=2e6],pr2:[60,()=>S.peak>=4e6],pr3:[60,()=>S.peak>=8e6],
- lpA:[15,()=>open_('en')],ccA:[15,()=>S.peak>=3e4],mcA:[16,()=>S.peak>=4e4],ftA:[20,()=>S.peak>=5e4&&mon('sa')&&!S.pr.ft],czA:[15,()=>open_('ba')&&S.peak>=6e4],saA:[32,()=>S.staff.agent&&S.peak>=15e4&&!S.spec&&!S.shoot],paA:[18,()=>S.peak>=2e5&&!S.shoot],mbA:[20,()=>S.peak>=3e5&&!S.defi],caB:[14,()=>S.code],rvA:[24,()=>S.code],rvB:[24,()=>S.code],rvC:[24,()=>S.code],dwA:[25,()=>S.peak>=2e6]};
+ npA:[12,()=>false],cbA:[10,()=>!!S.staff.agent&&!S.pr.bo&&S.cans>=4&&!S.deal.am&&!S.deal.cb,1],caA:[12,()=>!!S.staff.agent&&S.peak>=1e5&&!S.code,1],lrA:[9,()=>S.news&&S.peak>=3500,1],eqA:[14,()=>S.dirt.length>=2&&on('va'),1],ftB:[99,()=>S.pr.ft===1&&!S.pr.fb,1],
+ msA:[14,()=>S.peak>=1e4&&!S.pr.fall],pmA:[18,()=>S.tail.filter(x=>x.e>now()).length>=2],amA:[20,()=>!!S.staff.agent&&!S.pr.bo&&S.peak>=8e3&&!S.deal.am&&!S.deal.cb],voA:[17,()=>false],pr0:[60,()=>S.peak>=PIFS],pr1:[60,()=>S.peak>=2e6],pr2:[60,()=>S.peak>=4e6],pr3:[60,()=>S.peak>=8e6],
+ lpA:[15,()=>open_('en')],ccA:[15,()=>S.peak>=3e4],mcA:[16,()=>S.peak>=4e4],ftA:[20,()=>S.peak>=5e4&&mon('sa')&&!S.pr.ft],czA:[15,()=>open_('ba')&&S.peak>=6e4],saA:[32,()=>S.staff.agent&&S.peak>=15e4&&!S.spec&&!S.shoot&&!S.deal.co],paA:[18,()=>S.peak>=2e5&&!S.shoot],mbA:[20,()=>S.peak>=3e5&&!S.defi],caB:[14,()=>S.code],rvA:[24,()=>S.code],rvB:[24,()=>S.code],rvC:[24,()=>S.code],dwA:[25,()=>S.peak>=2e6]};
 /* avant 150 000 abonnés, personne ne te connaît : aucune marque n'écrit, et Baby Piscine ne te prend pas en photo */
 /* Pif et Rigolo ont 9 millions d'abonnés : ils ne nous écrivent pas avant notre premier million */
 const PIFS=1e6;
@@ -69,7 +69,7 @@ const CELEB=15e4,maOk=()=>!!S.staff.agent||!!S.seen.msI||S.home>=1&&dejaVu('msI'
  inconnu=k=>S.peak<CELEB&&(!!MK[k]?.ad||/^bp[A-Z]/.test(k))||(!!MK[k]?.ad||vKeys.has(k))&&!maOk();
 const ripe=k=>!inconnu(k)&&STORY[k][1]()&&now()-(S.lt[k]||0)>STORY[k][0]*6e4&&!S.msgs.some(m=>m.k===k&&m.a==null);
 function storyGo(k){S.lt[k]=now();if(k==='msA')S.pr.sy=(S.pr.sy||0)+1;if(MK[k].w)retient(k,0);push({k,x:k==='lrA'?S.news-1:XS[k]?.()??(k==='paA'?Math.random()*3|0:freshI(k+'x',MK[k].x)),o:shuffle([[0,0],[1,0],[2,0]])});if(k==='raP')push({k:'raB',x:0,o:shuffle([[0,0],[1,0],[2,0]])})}
-function codeUp(d){const c=S.code;if(!c)return;c.l=Math.max(0,Math.min(5,c.l+d));if(d<0)c.p=now()+3e5}
+function codeUp(d){const c=S.code;if(!c)return;c.l=Math.max(-2,Math.min(5,c.l+d))}
 /* un tournage qui occupe SkipAd se termine */
 /* h : le tournage spécial en cours, ou une vidéo de quête qui sort du montage (h.qk : sa quête, h.pi : sa promesse) */
 function shootEnd(h=S.shoot){const F=fans();if(h===S.shoot)S.shoot=null;const sa=!h.qk||h.qk===S.q?.k;gain('sa',h.f);if(typeof h.k==='number')evt('co'+h.k);S.ch[0].f+=h.f;/* une vidéo de quête ne paie que si SkipAd est monétisé ; une marque paie toujours */if(h.k==='q'&&!mon('sa'))h.c=0;if(h.c)earn(h.c,'sa');S.lastPost=now();chime();const qv=h.k==='q',pa=h.k==='pa',t=qv?h.t:pa?'QUI EST LE FAUX ? (avec {n})'.replace('{n}',S.name):SPN[h.k][1];
@@ -89,5 +89,4 @@ function storyTick(n){
  /* Le Retraité publie : une minute de silence pour tout le monde */
  if(S.peak>=3e5){if(!R.rtT)R.rtT=n+rnd(12,25)*6e4;if(n>R.rtT){R.rtT=n+rnd(25,40)*6e4;S.buffs.push({k:'rt',p:'*',m:.5,e:n+6e4});notify('va','Le Retraité a publié une vidéo','La première depuis trois ans. Personne ne regarde rien d’autre pendant 1 min.')}}
  if(!R.stT)R.stT=n+4e4;if(n<R.stT||S.peak<60||S.crisis||R.live)return;R.stT=n+15e3;if(S.msgs.filter(m=>m.a==null).length>=4||!R.maP&&n-(S.stL||0)<15e4)return;
- if(R.maP&&n>R.maP){R.maP=0;const q=MSG.filter(m=>m.ad&&!LOUCHE.has(m.k)&&!inconnu(m.k)&&tier()>=m.t[0]&&tier()<=m.t[1]);if(q.length)return msg(pick(q).k)}
  const l=Object.keys(STORY).filter(ripe);if(!l.length)return;const p=l.filter(k=>STORY[k][2]);S.stL=n;storyGo(l.includes('msI')?'msI':oldest(p.length?p:l))}

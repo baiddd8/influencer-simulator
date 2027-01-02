@@ -2,7 +2,7 @@
    L'essentiel d'un coup d'œil : qui, ce qu'elle fait en ce moment, ce qu'elle rapporte. Le reste est dans sa fiche. */
 const EMN={cousin:'Enzo',stage:"Intern",ferme:"Guy with 400 phones",monteur:"Editor",photo:'Camille',casting:"Casting agent",mini:"Thumbnail artist",modo:"Moderator",cm:'Community manager',agent:'Agent Genhar',algo:"Number 7"};
 /* son travail en quelques mots */
-const EMT={cousin:"Posts on Goldfish",stage:"Posts on Goldfish",ferme:"Clicks on Goldfish",monteur:"Edits the videos you pick",photo:"Takes photos",casting:"Sets up collabs",mini:"Comes up with ideas",modo:"Collects live donations",cm:"Posts on Envy",agent:"Signs the good sponsors",algo:"Gets the app trending"};
+const EMT={cousin:"Posts on Goldfish",stage:"Posts on Goldfish",ferme:"Clicks on Goldfish",monteur:"Edits the videos you pick",photo:"Takes photos",casting:"Sets up collabs",mini:"Comes up with ideas",modo:"Collects live donations",cm:"Posts on Envy",agent:"Hunts for big deals",algo:"Gets the app trending"};
 /* ce qu'elle fait maintenant */
 function emEtat(k){if(S.trs[k])return enRec(k)?S.staff[k]?"New hire on the way":"Arriving soon":"In training";if(S.nomo[k])return"On break";const m=mtLeurs().length;
  if(k==='monteur')return m?(m>1?`Editing ${Math.min(m,mtNb())} videos`:"Editing 1 video"):"Waiting for a video";
@@ -10,7 +10,6 @@ function emEtat(k){if(S.trs[k])return enRec(k)?S.staff[k]?"New hire on the way":
  if(k==='photo')return S.film>=FILM()?"Taking a photo":"Waiting for full storage";
  if(k==='modo')return R.live&&!R.live.sp?"Collecting donations":"Waiting for your next live";
  if(k==='casting')return S.cols.some(c=>c.au)?"Collab in progress":"Looking for a creator";
- if(k==='agent'&&adsN()>=2)return"Waiting, enough ads";
  return EMT[k]}
 T.eme=emEtat;
 /* l'appli où on le voit travailler */
