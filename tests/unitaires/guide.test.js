@@ -99,6 +99,11 @@ test('au début, une seule quête à la fois : Mamie attend le palier de Goldfis
   assert.equal(jeu('hudG().t'), 'Dépasse Papy Manette');
   assert.equal(jeu("S.msgs.some(m=>m.k==='gdK')"), false, 'pas de Mamie avant de l’avoir dépassé');
   jeu('S.f.gf=S.peak=gRiv().f+1;gChap1(now())');
+  assert.equal(jeu("S.msgs.some(m=>m.k==='gdK')"), false, 'la fête d’abord, la chaîne de Mamie après');
+  assert.equal(jeu('hudG().k'), 'smam');
+  jeu("S.msgs.find(m=>m.k==='mmA').a=0;qStart('mam')"); assert.equal(jeu('hudG().g'), 'qmam');
+  jeu("S.play+=300;gChap1(now())"); assert.equal(jeu("S.msgs.some(m=>m.k==='gdK')"), false);
+  jeu("S.q=null;S.qd.mam=1;gChap1(now())");
   assert.equal(jeu('hudG().k'), 'd8b');
   jeu("S.msgs.find(m=>m.k==='gdK').a=0;gChap1(now())");
   assert.equal(jeu('hudG().k'), 'd8'); assert.ok(jeu('gSkp()>fans()'), 'le but suivant est plus haut');
@@ -106,7 +111,7 @@ test('au début, une seule quête à la fois : Mamie attend le palier de Goldfis
   assert.equal(jeu("ripe('mmA')"), false, 'pas de mission pendant le premier chapitre');
   assert.equal(jeu("ripe('clA')||ripe('chA')"), false, 'le club et le chat attendent Mamie');
   const tours = n => { for (let i = 0; i < n; i++) jeu('S.play=S.gdN+1;gSuite(now())'); };
-  jeu('S.gd=10'); tours(3);
+  jeu("S.gd=10;S.qd={};delete S.lt.mmA;S.msgs=S.msgs.filter(m=>m.k!=='mmA')"); tours(3); /* une partie commencée avant : la fête arrive encore après la caméra */
   assert.equal(jeu("S.msgs.filter(m=>m.k==='mmA').length"), 1);
   assert.equal(jeu('hudS().k'), 'smam');
   assert.equal(jeu("S.msgs.some(m=>m.k==='g_en')"), false, 'Envy attend la fin de la mission');
@@ -165,8 +170,10 @@ test('Ratio arrive après Basement : Monsieur Sympa invite deux fois, puis son s
   jeu('S.msgs[0].a=2'); tour(); assert.ok(jeu("S.msgs.some(m=>m.k==='g_ra')"));
   assert.equal(jeu('enzBav()'), false, 'Enzo ne bavarde pas avant la dernière appli');
   jeu("S.seen.fra=S.seen.ora=1;R.app='ra';gTick(now())"); assert.equal(jeu('S.pr.fall'), 1);
-  assert.equal(jeu('GFAIT.ra()'), false); jeu('gTick(now())'); assert.ok(jeu('!!S.crisis'), 'puis on défend l’œuf');
-  assert.equal(jeu('enzBav()'), true);
+  jeu('gTick(now())'); assert.equal(jeu('!!S.crisis'), false, 'on laisse respirer'); assert.equal(jeu('S.feed.length'), 1, 'un seul sujet sur Ratio');
+  assert.equal(jeu('enzBav()'), false);
+  jeu("R.app='home';S.play+=601;gTick(now())"); assert.ok(jeu('!!S.crisis'), 'bien plus tard, on défend l’œuf');
+  assert.equal(jeu('S.msgs[0].k+hudS().k'), 'g_oesoe'); assert.equal(jeu('enzBav()'), true);
 });
 
 test('Enzo ne change pas de sujet tant que ce qu’il vient d’annoncer n’est pas fait', () => {
@@ -175,4 +182,26 @@ test('Enzo ne change pas de sujet tant que ce qu’il vient d’annoncer n’est
   const tour = () => jeu('S.play=S.gdN+1;gSuite(now())');
   tour(); assert.equal(jeu('S.msgs[0].k'), 'g_en'); jeu('S.cash=900'); tour(); tour();
   assert.equal(jeu("S.msgs.some(m=>m.k==='g_csta')"), false);
+});
+
+test('une vidéo de quête est une vidéo comme une autre : elle prend une place, se coupe, et fait avancer la quête', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';S.av={...AV0};S.gd=0;S.f.gf=S.peak=3e4;S.f.sa=2000;S.mon.gf=S.mon.sa=1;S.vids=5;S.cash=100;R.app='sa';show=sheet=notify=()=>{};A.haut=()=>{};gDit=()=>{};R.fmt=1;ideas(cur());qStart('tub')");
+  jeu("mtAdd({t:'UNE',s:'humour'});A.qvid()");
+  assert.equal(jeu('S.mt.length'), 1, 'pas de place : la quête attend');
+  assert.equal(jeu('hudQ().s'), 'Attends une place libre');
+  jeu('S.mt=[];A.qvid();A.qvid()'); assert.equal(jeu('S.mt.length'), 1); assert.equal(jeu('S.mt[0].qv.k'), 'tub'); assert.equal(jeu('mtPlein()'), true);
+  const r = jeu('S.mt[0].r'); jeu('A.cut()'); assert.ok(jeu('S.mt[0].r') < r, 'un appui l’accélère');
+  const f = jeu('fans()'); jeu('finish(S.mt[0])');
+  assert.equal(jeu('S.mt.length'), 0); assert.equal(jeu('S.q.s'), 1, 'la quête avance'); assert.ok(jeu('fans()') > f);
+  /* la quête a changé entre-temps : la vidéo sort, sans faire avancer une autre quête */
+  jeu("S.q=null;qStart('tub');A.qvid();S.q=null;qStart('cha');finish(S.mt[0])"); assert.equal(jeu('S.q.s'), 0);
+});
+
+test('le quad de Mamie : le prix n’est pas annoncé', () => {
+  const jeu = chargerJeu();
+  const t = jeu("S=DEF();S.name='t';S.av={...AV0};S.cash=800;push=(m)=>S.msgs.unshift({id:1,at:0,...m});push({k:'mmA',x:0,o:[[0,0],[1,0],[2,0]]});JSON.stringify(optsOf(S.msgs[0]))");
+  assert.doesNotMatch(t, /500\s*€/); assert.match(t, /−/);
+  assert.equal(jeu('optsOf(S.msgs[0]).filter(o=>!o.can).length'), 0);
+  assert.equal(jeu('S.cash=100;optsOf(S.msgs[0]).filter(o=>!o.can).length'), 1);
 });

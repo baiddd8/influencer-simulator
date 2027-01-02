@@ -7,8 +7,8 @@ const MSG=[
  [["This is my job now",0,1,0,"Okay. I still printed you a job listing at city hall."],["Tell the neighbor to subscribe",0,1,20,"She subscribed. So did her whole bridge club."]],
  [["Any lasagna left?",15,1,0,"Yes. And some cash under the plate, don’t tell your father."],["Can you lend me a little?",30,-1,0,"This is the last time. (It’s the fourth last time.)"]],
  [["I’m on a call",0,-2,0,"With who? You’re in the next room."],["That wasn’t me",0,-2,0,"You were wearing the sweater I knitted you."]]]},
-{k:'mumB',n:"Mom",c:'#c2477f',t:[1,3],x:["I liked all your videos. And I think I bought a pressure washer.","A man commented that you’re “cringe”. Is that a compliment?","I showed your channel to the baker. He said “oh”."],o:[
- [["Thanks Mom",0,3,0,"It arrives Thursday. The pressure washer."],["You’re my first fan",0,3,15,"She printed it and put it on the fridge."]],
+{k:'mumB',n:"Mom",c:'#c2477f',t:[1,3],x:["I liked all your videos. Twice. The second time, it took the hearts away.","A man commented that you’re “cringe”. Is that a compliment?","I showed your channel to the baker. He said “oh”."],o:[
+ [["Thanks Mom",0,3,0,"She replied with eleven hearts and a blurry photo of a roast."],["You’re my first fan",0,3,15,"She printed it and put it on the fridge."]],
  [["I’ll teach you how to use the app",0,2,0,"She went live by accident. 340 viewers. Solid."],["Do a video with me",0,1,40,"“MY MOM GRADES MY VIDEOS”: 4/20, but tons of views."]],
  [["Please stop commenting",0,-3,0,"Seen. (She commented anyway.)"],["I muted you",0,-4,-.3,"Screenshot posted. People are on your mom’s side."]]]},
 {k:'mumC',n:"Mom",c:'#c2477f',t:[3,5],x:["You never call anymore. Your agent told me you were “on a call”.","I had to stand in line to see you. At the mall. I’m your mother.","A lady asked for my autograph because I made you. I signed."],o:[

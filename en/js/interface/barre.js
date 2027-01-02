@@ -32,7 +32,7 @@ function hudQ(){const q=S.q,x=qs();if(!x||!HQ[q.k])return null;if(x.fin)return H
  if(x.j)return{...hnb('',qN(),x.n,'',x.j),...b,...(x.n>=1e3?{f:'p',s:fmt(qN())+" of "+x.n.toLocaleString("en-US")+" videos"}:{}),...(q.e?{s:"Left: "+dur(Math.max(0,(q.e-now())/1e3))}:{})};
  if(x.w)return{...b,f:'t',v:x.w-(q.e-now())/1e3,n:x.w};
  if(x.prom)return{...hnb('',(q.pr||[]).filter(z=>z===2).length,(q.pr||[1]).length,'',''),...b};
- if(x.vid&&S.shoot?.k==='q')return{...b,s:"Shoot in progress",f:'c',v:0,n:1};
+ if(x.vid){const p=S.mt.find(p=>p.qv);if(p)return{...b,s:"Editing",f:'p',v:FORM[p.i][1]-p.r,n:FORM[p.i][1]};if(mtPlein())return{...hun('','',''),...b,s:"Wait for a free spot"}}
  return{...hun('','',''),...b}}
 /* combien de vidéos du même genre comptent déjà, sur 3 : on regarde combien il en manque */
 const styN=()=>{const c=S.ch[0],x={...c.x},k=lean(c).k;for(let m=0;m<3;m++){if(cat({x}))return 3-m;for(const s in x)x[s]*=.85;x[k]++}return 0};
@@ -51,6 +51,7 @@ function hudG(){const s=S.gd,f=fans(),o=(g,x)=>({k:'d'+g,g:'d'+g,w:['enzo'],...x
  if(!S.staff.cousin)return gOn('hu')||hdit('g_3')?l(7,'hu','g_3',hRec('cousin',"Hire Enzo")||{t:"Hire Enzo",s:"On Humbled, €15"}):o('7a',{f:'p',t:"Keep posting",s:"With your new phone",v:s===7?Math.min(25,gdDep()):0,n:25});
  if(!hForme())return S.gev<GEV?o('7b',{...hnb("Enzo posts for you",S.gev,GEV,R.app==='gf'?"Just watch, no tapping":"Go see on Goldfish")}):o(7.3,hun("Train Enzo","On Humbled, "+eur(trCost('cousin'))));
  if(!S.vids&&s<9){if(on('sa')||S.seen.gmam&&f>=gSkp())return l(9,'sa','g_8',S.mt.length?{f:'p',t:"Your first video",s:"Editing",v:FORM[S.mt[0].i][1]-S.mt[0].r,n:FORM[S.mt[0].i][1]}:{t:"Your first video",s:"On SkipAd"});
+  if(!S.seen.gmam&&!hdit('gdK')){const q=hudQ();if(q)return q;if(gInv('mmA'))return{k:'smam',g:'smam',w:['maman'],...hun("Answer the group","Grandma’s birthday",'filG')}}
   return S.seen.gmam?o(8,hab("Your SkipAd channel",f,gSkp())):hdit('gdK')?o('8b',hun("Enzo texted you","Reply on Ghosted")):S.seen.ova?o('8r',hab("Pass "+gRiv().n,f,Math.ceil(gRiv().f))):f<gPal()?o('8a',hab("Grow your Goldfish",f,gPal())):l('8v','va','g_va',{t:"Check your rank",s:"On Vanity"})}
  return o(10,hach("A camera",GEAR.cam.c[0],'cam'))}
 /* les objectifs de la partie, dans le même ordre que GOALS */
@@ -60,12 +61,12 @@ const HG=[()=>hnb("Post 15 videos",S.taps,15,"On Goldfish",'gf'),()=>hach("Hire 
  ()=>S.peak>=5e4?hun("Your channel’s image","On SkipAd",'sa'):hab("Your channel’s image",S.peak,5e4),()=>hab("The silver plaque",S.peak,1e5),()=>hnb("A team of 12",staffN(),12,"On Humbled",'hu'),()=>hnb("75 karma",S.karma,75,"Become spotless",'ra'),()=>hlog(2,"The brick apartment"),()=>hab("The gold plaque",S.peak,1e6),()=>hpj(),()=>null,
  ()=>hnb("Film with 6 stars",Object.keys(S.rel).length,6,"6 different creators",'ghc'),()=>hlog(3,"The studio loft"),()=>hab("The diamond plaque",S.peak,1e7),()=>hpj(),()=>hab("Pass "+CR[10].n,fans(),CR[10].f),()=>hab("The ruby plaque",S.peak,1e8),()=>hpj(),()=>hab("Pass "+CR[11].n,fans(),CR[11].f),()=>hlog(5,"Your tower"),()=>hab("Dethrone the egg",fans(),CR[12].f)];
 /* après le premier chapitre, la capsule suit ce qu'Enzo est en train de présenter. Rien tant qu'il n'a pas écrit */
-function hudS(){if(S.gd!==GDF||!enzLa())return null;const k=gCur(),o=(g,x,w='enzo')=>({k:'s'+g,g:'s'+g,w:[w],...x}),dit=k=>S.msgs.some(m=>m.k===k);if(gInv('mmA'))return o('mam',hun("Answer the group","Grandma’s birthday",'filG'),'maman');if(gSta())return o('sta',hRec('stage',"An intern")||hach("An intern",price('stage'),'stage'));if(!k)return null;
+function hudS(){if(S.gd!==GDF||!enzLa())return null;const k=gCur(),o=(g,x,w='enzo')=>({k:'s'+g,g:'s'+g,w:[w],...x}),dit=k=>S.msgs.some(m=>m.k===k);if(S.crisis?.k==='oeuf')return o('oe',hun("Defend the egg","On Ratio",'ra'));if(gInv('mmA'))return o('mam',hun("Answer the group","Grandma’s birthday",'filG'),'maman');if(gSta())return o('sta',hRec('stage',"An intern")||hach("An intern",price('stage'),'stage'));if(!k)return null;
  if(k==='ev'){if(on('ev'))return o('ev',hun("Visit a home","On Oxybed",'ev'),'maman');if(dit('g_ev'))return{w:['maman'],...hlien('sev','ev','g_ev',{},"Mom")};const m=S.msgs.find(m=>m.k==='gdL');return m?m.a==null?o('gdL',hun("Mom texted you","Reply on Ghosted"),'maman'):null:o('pl',hnb("Grow the team",staffN(),HOME[0][3],"On Humbled",'rec'))}
  if(k==='col')return dit('g_col')?o(k,S.cola.length?hun("Film with someone","The video is waiting on SkipAd",'sa'):hun("Film with someone","You both win",'ghc')):null;if(!DL.includes(k)||!on(k)&&!dit('g_'+k))return null;
  if(!on(k))return{w:['enzo'],...hlien('s'+k,k,'g_'+k,{})};
- return k==='ra'?o(k,hun("Defend the egg","On Ratio",'ra')):k==='pj'?o(k,hun("Discover Bankrupt","We need a project",'pj')):k==='en'?S.pics?o('lum',{...hach("A lamp",GEAR.light.c[0],'ho'),a:'light'}):o(k,hun("Take a photo","On Envy",'en')):S.lives?o('mic',{...hach("A microphone",GEAR.mic.c[0],'ho'),a:'mic'}):o(k,hun("Go live","On Basement",'ba'))}
-const HSF={sta:()=>S.staff.stage>0,mam:()=>!gInv('mmA'),ev:()=>!!S.seen.oev,gdL:()=>S.msgs.find(m=>m.k==='gdL')?.a!=null,pl:()=>staffN()>=HOME[0][3],col:()=>S.colls>0||!!S.collab,ra:()=>GFAIT.ra(),pj:()=>GFAIT.pj(),en:()=>S.pics>0,lum:()=>S.gear.light>0,ba:()=>S.lives>0,mic:()=>S.gear.mic>0};
+ return k==='ra'?o(k,hun("Check Ratio","Mister Nice is in trouble",'ra')):k==='pj'?o(k,hun("Discover Bankrupt","We need a project",'pj')):k==='en'?S.pics?o('lum',{...hach("A lamp",GEAR.light.c[0],'ho'),a:'light'}):o(k,hun("Take a photo","On Envy",'en')):S.lives?o('mic',{...hach("A microphone",GEAR.mic.c[0],'ho'),a:'mic'}):o(k,hun("Go live","On Basement",'ba'))}
+const HSF={oe:()=>!S.crisis,sta:()=>S.staff.stage>0,mam:()=>!gInv('mmA'),ev:()=>!!S.seen.oev,gdL:()=>S.msgs.find(m=>m.k==='gdL')?.a!=null,pl:()=>staffN()>=HOME[0][3],col:()=>S.colls>0||!!S.collab,ra:()=>GFAIT.ra(),pj:()=>GFAIT.pj(),en:()=>S.pics>0,lum:()=>S.gear.light>0,ba:()=>S.lives>0,mic:()=>S.gear.mic>0};
 /* un objectif n'apparaît que s'il est faisable tout de suite : l'appli est là, et la fonction est ouverte */
 const HAP={2:'gh',3:'form',4:'ho',7:'sa',8:'sa',10:'en',11:'ev',13:'col',15:'ba',17:'ba',21:'ra',22:'ev',26:'col',27:'ev',34:'ev'},hOk=i=>i===25?0:HAP[i]&&!on(HAP[i])?0:GOALS[i][2]==='pj'?pjc()?S.peak<pjc().at||on('pj')&&(S.pj.s>=0||pjOpen()):0:i===9?1:i===14?on('en')&&S.peak<3e4:i===18?S.peak<5e4||on('brand'):1;
 /* une seule quête à la fois : d'abord ce qui presse, puis la mission, puis le projet, puis l'objectif. Un projet qui attend laisse sa place */

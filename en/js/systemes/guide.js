@@ -41,7 +41,7 @@ const gBut=x=>Math.max(1e4,Math.ceil(fans()*x/5e3)*5e3),gSkp=()=>S.gsk||1e4;
 const gRiv=()=>CR[S.gri]||CR[0],gPal=()=>S.gsm||5e3,
  /* les deux derniers seulement : au-delà, le suivant est à 120 000, bien trop loin. Il est alors déjà dépassé, et on enchaîne */
  gCible=()=>{S.gri=CR[0].f>fans()?0:1;const f=gRiv().f;S.gsm=Math.round(f*.7/100)*100;S.gsk=Math.max(gBut(1.5),Math.ceil(f*1.2/5e3)*5e3)};
-ST('gdK','Enzo','#2fa7c4',["Saturday is Grandma’s birthday!|I’m opening a SkipAd channel for her. REAL videos. Long ones and all."],[["Be jealous",0,0,0,''],["Ask for yours",0,0,0,''],["Think of Grandma",0,0,0,'']],
+ST('gdK','Enzo','#2fa7c4',["Grandma is VIRAL. People want to watch her blow out more candles.|So I opened her a SkipAd channel. REAL videos. Long ones and everything.|She already has more followers than you."],[["Be jealous",0,0,0,''],["Ask for yours",0,0,0,''],["Think of Grandma",0,0,0,'']],
  [["And why don’t I have one?","You’re too SMALL. Keep growing your Goldfish."],["I want one too","When you have more followers. Grandma has experience."],["Can she turn on a phone?","No. But she has more fans than you. Work on your Goldfish."]],'cousin');
 /* ---------- l'ancien message de Maman : gardé pour les parties commencées avant ---------- */
 ST('gdM',"Mom",'#c2477f',["Sweetie, the neighbor saw you dancing on the internet. Is everything okay?|Listen, Enzo is bored. Can you keep him busy? I’ll give you €15."],
@@ -119,6 +119,7 @@ ST('gdL',"Mom",'#c2477f',["Sweetie, I support you. But there are four of you in 
  [["Thanks Mom, I’ll pay you back","Sure, sure. And I’m a water aerobics champion."],["Keep your money, Mom","Oh. You’ve really grown up. Well, a little."],["We’ll whisper, I promise","I can HEAR you whispering."]],'maman');
 /* un drama : Enzo envoie le lien, il n'y a rien sur l'accueil */
 gMsg('dr',["Dude. I saw this on Ratio. You got CLASHED.","Your name is all over Ratio. And it’s not for your birthday.","Someone’s trashing you on Ratio. I replied “no.” Do better."],'',"View",()=>A.crisis());
+gMsg('oe',["Dude. The EGG. They’re going after the EGG now.|It followed Mister Nice. It did nothing. It’s an egg. Go defend it."],'',"Defend him",()=>A.crisis());
 gMsg('gf',["Honestly? We could be kings SO easily.|Install it. Quick. Before he posts again."],'gf',"Open",()=>A.open('gf'));
 gMsg('va',["You’re BLOWING UP! You’re about to pass Grandpa Gamepad!|He’s last in the ranking. But STILL.","You’re BLOWING UP! You’re about to pass Baby Pool!|Go, while there’s still splashing.","Go check the RANKING! You’re right behind. They can feel your breath.","The egg’s at the very top of the ranking. You’re at the very bottom. But you’re CLIMBING."],'va',"See the ranking",()=>A.open('va'));
 gMsg('emb',["I’ll post for you, no stress. Mostly during math class."]);
@@ -162,8 +163,9 @@ function gTick(n){if(S.gd&&S.staff.cousin)S.seen.fform=1;if(!S.gd){if(phone.data
  phone.classList.toggle('flou',!S.gear.cam);phone.classList.toggle('sombre',!S.gear.light);
  /* le club des petits est fini (ou on a dit non) : les créateurs s'ouvrent tout seuls */
  if(S.gd===GDF&&!on('col')&&clubFini()&&!$('modal').innerHTML){S.seen.fcol=1;chime();notify('gh',"The creators are here","Invite someone to film with you.",'ghc');if(R.app==='gh'&&!R.thread)show('gh')}
- /* à la première visite : l'affaire Monsieur Sympa, puis l'œuf se fait attaquer et on s'entraîne sur lui */
- if(R.app==='ra'&&on('ra')&&!S.seen.gdr&&!S.crisis&&!$('modal').innerHTML){if(S.pr.sy&&!S.pr.fall)sympaFall();else{S.seen.gdr=1;if(S.peak<DRA.min||S.pr.fall)oeDrama()}}gDoigt(n);if(gdDeb())gChap1(n);else gSuite(n)}
+ /* première visite de Ratio : l'affaire Monsieur Sympa, et rien d'autre. Dix minutes plus tard, l'œuf se fait attaquer et on s'entraîne sur lui (S.pr.oe : l'heure où ça arrive) */
+ if(R.app==='ra'&&on('ra')&&!S.seen.gdr&&!S.crisis&&!$('modal').innerHTML){S.seen.gdr=1;if(S.pr.sy&&!S.pr.fall){S.feed=[];sympaFall();S.pr.oe=S.play+600;S.gdN=S.play+180;S.stL=n+18e4;show('ra')}else if(S.peak<DRA.min)oeDrama()}
+ if(S.pr.oe&&S.play>S.pr.oe&&!S.crisis&&!S.q&&gLibre()&&!gLit()){S.pr.oe=0;oeDrama();gDit('oe')}gDoigt(n);if(gdDeb())gChap1(n);else gSuite(n)}
 function gChap1(n){const s=S.gd,g=GPAS[s];
  /* d'abord, comprendre Goldfish : on tape, les abonnés montent. Personne n'écrit avant */
  if(s===1){if(!S.gdT)S.gdT=S.play||.1;if(R.buzz>n)S.seen.bz=1;if(fans()>=GFANS&&gdDep()>GCALM&&!(R.buzz>n)&&(S.seen.bz||gdDep()>75))gPas(3);return}
@@ -183,7 +185,9 @@ function gChap1(n){const s=S.gd,g=GPAS[s];
  /* on approche du premier rival : Vanity. Le rival est dépassé : Enzo parle de Mamie, on répond, et le but suivant apparaît */
  if(s===8&&!S.seen.gmam&&!on('sa')){const m=S.msgs.find(m=>m.k==='gdK');if(!m){if(fans()<gPal()&&!S.seen.ova)return;const ok=gdDep()>6&&gLibre()&&!gLit()&&!R.dl&&R.app!=='va';
   if(!S.seen.ova){if(ok&&S.play>=(R.gx||0)){R.gx=S.play+GRE;const i=R.gz||0;R.gz=i+1;gDit('va',fans()>gRiv().f?3:i?2+i%2:S.gri?1:0)}return}
-  if(fans()>gRiv().f&&ok){S.gsk=Math.max(S.gsk,gBut(1.15));S.gdT=S.play;push({k:'gdK',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev('Enzo','enzo',MK.gdK.x[0].replace('|',' '))}}else if(m.a!=null&&!R.anim){S.seen.gmam=1;R.gx=R.gz=0;save()}else if(m.a==null&&gdDep()>125&&R.app!=='gh'){S.gdT=S.play-26;notify('@enzo','Enzo',"Hey. You didn’t answer about Grandma.",'fil:Enzo')}return}
+  /* la fête d'abord : le groupe de la famille, mille vidéos sur Goldfish, et Mamie qui devient virale */
+  if(!S.qd.mam){if(fans()>gRiv().f||S.lt.mmA){const g=gInv('mmA');if(g){if(n-g.at>6e4&&gdDep()>60&&R.app!=='gh'){S.gdT=S.play;notify('@maman',MK.mmA.n,"Sweetie, any ideas?",'filG:1')}}else if(!S.q&&ok){S.gdT=S.play;S.stL=n;storyGo('mmA')}}return}
+  if(fans()>gRiv().f&&ok){S.gsk=Math.max(S.gsk,gBut(1.15));S.gdT=S.play;push({k:'gdK',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev('Enzo','enzo',MK.gdK.x[0].replace('|',' '))}}else if(m.a!=null&&!R.anim){S.seen.gmam=1;R.gx=R.gz=0;save()}else if(m.a==null&&gdDep()>125&&R.app!=='gh'){S.gdT=S.play-26;notify('@enzo','Enzo',"Hey. About Grandma’s channel, you never answered.",'fil:Enzo')}return}
  if(s===8&&S.vids){S.cash+=GVID;return gPas(9)}
  if(s===9&&(S.gear.cam||gdDep()>GFLOU)){S.gdN=S.play+GDA;gPas(GDF);return gDit('fin')}
  /* pas encore fait : il réécrit de temps en temps, avec une autre phrase */

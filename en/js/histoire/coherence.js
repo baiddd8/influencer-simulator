@@ -85,7 +85,7 @@ const SPO=(()=>{const o=[];let a=0,b=0;while(a<SP0||b<LOLO.length){if(a<SP0)o.pu
 const IGN={t:120,max:5,min:5e3,fin:180};                   /* secondes de jeu pour répondre · messages ignorés avant la dispute · abonnés minimum · secondes avant qu'il parte seul */
 const esM=m=>m.k==='spa'&&!isV(m);
 /* les messages d'Enzo auxquels il faut réagir attendent la dernière appli */
-const enzBav=()=>!S.gd||DL.every(on);
+const enzBav=()=>!S.pr.oe&&(!S.gd||DL.every(on));
 function ignTick(dt){const z=S.enz;if(!enzBav()||z.st||!S.staff.cousin||R.live||S.crisis)return;
  if(z.res){const m=S.msgs.find(m=>m.k==='enR'&&m.a==null);if(!m)return;if(R.thread===m.id||R.anim)return;m.w=(m.w||0)+dt;if(m.w<IGN.fin)return;S.msgs=S.msgs.filter(x=>x!==m);spam('i9');return enzLeave('part')}
  for(const m of S.msgs)if(esM(m)&&m.r==null&&!m.ig){m.w=(m.w||0)+dt;if(m.w>=IGN.t){m.ig=1;z.ig=Math.min(S.peak>=IGN.min&&partOk()?IGN.max:IGN.max-1,z.ig+1)}}

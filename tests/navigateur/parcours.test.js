@@ -105,7 +105,15 @@ test('le premier chapitre avance étape par étape, avec un seul endroit pour to
   await page.waitForFunction('S.gd===8'); await page.evaluate('closeS();0'); await clic('#homebar'); await page.evaluate('S.play+=60;0');
   assert.equal(await page.evaluate('hudG().k'), 'd8a'); await page.evaluate('S.play+=10;S.f.gf=S.peak=gPal();0'); await installer('va', 'va');
   assert.equal(await page.evaluate("R.vtab+hudG().k"), 'cd8r'); await clic('#homebar'); await page.evaluate('S.play+=10;S.f.gf=S.peak=gRiv().f+1;0');
-  await page.waitForFunction("S.msgs.some(m=>m.k==='gdK')"); await page.evaluate("A.fil('Enzo');0");
+  /* la fête de Mamie : le groupe, mille vidéos, puis elle devient virale */
+  await page.waitForFunction("S.msgs.some(m=>m.k==='mmA')"); await page.evaluate("A.filG();0");
+  await page.waitForSelector('[data-a="answer:0"]', { timeout: 20000 }); await clic('[data-a="answer:0"]');
+  await page.waitForFunction("S.q?.k==='mam'", null, { timeout: 12000 }); await page.evaluate("show('gf');0");
+  await page.waitForFunction("/Filme la fête/.test(document.getElementById('hud').innerText)", null, { timeout: 9000 });
+  await page.evaluate('S.taps+=1000;0'); await page.waitForFunction("S.msgs.some(m=>m.k==='mmB')", null, { timeout: 9000 });
+  await page.evaluate("show('gh');A.thread(S.msgs.find(m=>m.k==='mmB').id);0"); await page.waitForSelector('[data-a="answer:0"]', { timeout: 20000 }); await clic('[data-a="answer:0"]');
+  await page.waitForFunction('S.qd.mam===1', null, { timeout: 15000 }); await page.evaluate("closeS();show('home');S.play+=10;0");
+  await page.waitForFunction("S.msgs.some(m=>m.k==='gdK')", null, { timeout: 9000 }); await page.evaluate("A.fil('Enzo');0");
   await page.waitForSelector('[data-a="answer:0"]', { timeout: 12000 }); await clic('[data-a="answer:0"]');
   await page.waitForFunction('!!S.seen.gmam', null, { timeout: 12000 });
   await page.evaluate("show('gf');0"); await page.waitForFunction("/SkipAd/.test(document.getElementById('hud').innerText)", null, { timeout: 9000 }); /* la quête d'avant est fêtée, puis l'objectif SkipAd arrive */

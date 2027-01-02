@@ -210,6 +210,7 @@ function drTick(dt,n){if(!on('ra'))return;const c=S.crisis;
  if(R.live||S.peak<DRA.min||$('modal').innerHTML||R.anim||S.q&&qs()?.live)return;
  if(S.glx||R.gl)return;                               /* un drama ne coupe pas Glaude */
  if(!S.seen.dr1){S.seen.dr1=1;return drStart('buzz',{b:0,h:38,mx:38})}
+ if(S.pr.oe)return;                                      /* on laisse respirer après Monsieur Sympa */
  if(!R.drT)R.drT=Math.max(R.crCd||0,n)+rnd(...DRA.base)*6e4*Math.max(.6,Math.min(1.8,S.karma/50));
  if(n>R.drT){R.drT=0;S.dirt.length&&Math.random()<.35+S.dirt.length*.1?crStart():drStart('buzz',{b:freshI('bz',BUZZ)})}}
 /* ---------- l'écran ---------- */

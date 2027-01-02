@@ -52,7 +52,7 @@ function vieRow(c){const v=vieOk();if(!v)return'';const g=vidGain(R.fmt,c,v.s);r
 /* les vidéos demandées par une quête sont dans la même liste que les autres, en premier. Pendant le montage, elles sont en haut de la page */
 const quI='<svg class="upv" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3h12l-2 4.500 2 4.500H8v10z" fill="currentColor"/></svg>';
 function queRow(c){let h='';const x=qs();
- if(x?.vid&&qApp()==='sa'&&!S.shoot){const g=shootG();h+=ideeV('qvid',{t:x.vid,q:1,sec:60,set:SETS[S.q.k]?S.q.k:undefined},{f:g.f,c:mon('sa')?g.c:0},'')}
+ if(x?.vid&&qApp()==='sa'&&!qvOn()&&!mtPlein()){const g=qvG();h+=ideeV('qvid',{t:x.vid,q:1,set:SETS[S.q.k]?S.q.k:undefined},{f:g.f,c:mon('sa')?g.c:0},'')}
  if(!mtPlein())for(const{x,q,n}of misAll('sa')){const v=misV(x);if(!S.mt.some(p=>p.th===v.th))h+=ideeV('filmM:'+q,{t:v.t,s:v.s,q:1,n:n+' / '+x.n,prop:v.th,duo:v.d},vidGain(R.fmt,c,v.s),'')}
  if(!mtPlein())S.cola.forEach((x,j)=>{h+=ideeV('colgo:'+j,{t:esc(x.t),s:x.s,q:1,lab:"Collab with "+CR[x.i].n,sec:COLT,duo:x.i},{f:x.pt?fans()*x.pt:colF(x.i,x.s,S.ch[x.ch]||S.ch[0]),c:0},'')});
  return h}

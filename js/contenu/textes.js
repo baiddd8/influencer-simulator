@@ -7,8 +7,8 @@ const MSG=[
  [['C’est mon métier maintenant',0,1,0,'D’accord. Je t’ai quand même imprimé une offre à la mairie.'],['Dis à la voisine de s’abonner',0,1,20,'Elle s’est abonnée. Son club de belote aussi.']],
  [['Il reste du gratin ?',15,1,0,'Oui. Et 1 billet sous l’assiette, ne dis rien à ton père.'],['Tu peux me prêter un peu ?',30,-1,0,'C’est la dernière fois. (C’est la quatrième dernière fois.)']],
  [['Je suis en call',0,-2,0,'Avec qui ? Tu es dans la chambre d’à côté.'],['C’était pas moi',0,-2,0,'Tu portais le pull que je t’ai tricoté.']]]},
-{k:'mumB',n:'Maman',c:'#c2477f',t:[1,3],x:['J’ai liké toutes tes vidéos. Et je crois que j’ai acheté un karcher.','Un monsieur commente que tu es « cringe ». C’est un compliment ?','J’ai montré ta chaîne au boulanger. Il a dit « ah ».'],o:[
- [['Merci maman',0,3,0,'Il arrive jeudi. Je parle du karcher.'],['Tu es ma première fan',0,3,15,'Elle l’a imprimé et mis sur le frigo.']],
+{k:'mumB',n:'Maman',c:'#c2477f',t:[1,3],x:['J’ai liké toutes tes vidéos. Deux fois. La deuxième fois, ça a enlevé les cœurs.','Un monsieur commente que tu es « cringe ». C’est un compliment ?','J’ai montré ta chaîne au boulanger. Il a dit « ah ».'],o:[
+ [['Merci maman',0,3,0,'Elle a répondu onze cœurs, et une photo floue d’un rôti.'],['Tu es ma première fan',0,3,15,'Elle l’a imprimé et mis sur le frigo.']],
  [['Je t’apprends à te servir de l’appli',0,2,0,'Elle a lancé un live par erreur. 340 spectateurs. Bon score.'],['Fais une vidéo avec moi',0,1,40,'« MA MÈRE NOTE MES VIDÉOS » : 4/20, mais très regardée.']],
  [['Arrête de commenter stp',0,-3,0,'Vu. (Elle a quand même commenté.)'],['Je t’ai mise en sourdine',0,-4,-.3,'Capture d’écran publiée. Les gens sont du côté de ta mère.']]]},
 {k:'mumC',n:'Maman',c:'#c2477f',t:[3,5],x:['Tu ne m’appelles plus. Ton agent m’a répondu que tu étais « en call ».','J’ai dû faire la queue pour te voir. Au centre commercial. Je suis ta mère.','Une dame m’a demandé un autographe parce que je t’ai fait. J’ai signé.'],o:[

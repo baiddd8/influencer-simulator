@@ -9,6 +9,9 @@ const mtLibre=()=>Math.min(MTEQ,mtNb())-mtLeurs().length-(S.collab?.mo?1:0);    
 /* un monteur ne choisit jamais : il prend d'abord une vidéo que tu as choisie */
 const mtAttend=()=>mtMoi().length||S.collab&&!S.collab.mo;       /* une vidéo ou une collab attend un monteur */
 function mtPrend(){let n=mtLibre();if(n<=0)return;if(S.collab&&!S.collab.mo){S.collab.mo=1;n--}for(const p of mtMoi())if(n-->0)p.mo=1;else break}
+/* une vidéo de quête (p.qv) prend une place et se coupe comme les autres ; elle rapporte au moins ce que rapporte une vidéo normale */
+const qvOn=()=>S.mt.some(p=>p.qv&&p.qv.pi==null)||S.shoot?.k==='q';
+const qvG=()=>{const g=shootG(),v=vidGain(R.fmt,cur(),'humour');return{f:Math.max(g.f,v.f),c:Math.max(g.c,v.c)}};
 const mtNb=()=>S.staff.monteur||0;
 const mtMain=()=>1+mtNb();                   /* personnes qui montent, donc vidéos en même temps */
 const mtN=()=>S.mt.length+(S.collab?1:0)+(S.shoot?1:0);

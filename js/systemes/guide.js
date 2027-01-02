@@ -41,7 +41,7 @@ const gBut=x=>Math.max(1e4,Math.ceil(fans()*x/5e3)*5e3),gSkp=()=>S.gsk||1e4;
 const gRiv=()=>CR[S.gri]||CR[0],gPal=()=>S.gsm||5e3,
  /* les deux derniers seulement : au-delà, le suivant est à 120 000, bien trop loin. Il est alors déjà dépassé, et on enchaîne */
  gCible=()=>{S.gri=CR[0].f>fans()?0:1;const f=gRiv().f;S.gsm=Math.round(f*.7/100)*100;S.gsk=Math.max(gBut(1.5),Math.ceil(f*1.2/5e3)*5e3)};
-ST('gdK','Enzo','#2fa7c4',['Samedi, c’est l’anniv de Mamie !|Je lui ouvre une chaîne SkipAd. Des VRAIES vidéos. Longues et tout.'],[['Être jaloux',0,0,0,''],['Demander la tienne',0,0,0,''],['Penser à Mamie',0,0,0,'']],
+ST('gdK','Enzo','#2fa7c4',['Mamie est VIRALE. Les gens veulent la voir souffler d’autres bougies.|Alors je lui ai ouvert une chaîne SkipAd. Des VRAIES vidéos. Longues et tout.|Elle a déjà plus d’abonnés que toi.'],[['Être jaloux',0,0,0,''],['Demander la tienne',0,0,0,''],['Penser à Mamie',0,0,0,'']],
  [['Et pourquoi moi j’en ai pas ?','T’es trop PETIT. Fais encore grimper ton Goldfish.'],['J’en veux une aussi','Quand t’auras plus d’abonnés. Mamie, elle, elle a de l’expérience.'],['Elle sait allumer un téléphone ?','Non. Mais elle a plus de fans que toi. Bosse ton Goldfish.']],'cousin');
 /* ---------- l'ancien message de Maman : gardé pour les parties commencées avant ---------- */
 ST('gdM','Maman','#c2477f',['Mon chéri, la voisine t’a vu danser sur Internet. Tout va bien ?|Dis, Enzo s’ennuie. Tu peux l’occuper ? Je te donne 15 €.'],
@@ -119,6 +119,7 @@ ST('gdL','Maman','#c2477f',['Mon chéri, je te soutiens. Mais vous êtes quatre 
  [['Merci maman, je te rembourserai','Oui, oui. Et moi je suis championne d’aquagym.'],['Garde tes sous, maman','Oh. Tu as bien grandi. Enfin, un peu.'],['Promis, on chuchote','Je vous ENTENDS chuchoter.']],'maman');
 /* un drama : Enzo envoie le lien, il n'y a rien sur l'accueil */
 gMsg('dr',['Mec. J’ai vu ça sur Ratio. On t’a CLASHÉ.','Ton nom est partout sur Ratio. Et c’est pas pour ton anniversaire.','Quelqu’un parle mal de toi sur Ratio. J’ai répondu « non ». Fais mieux.'],'','Voir',()=>A.crisis());
+gMsg('oe',['Mec. L’ŒUF. Ils s’en prennent à l’ŒUF maintenant.|Il suivait Monsieur Sympa. Il a rien fait. C’est un œuf. Va le défendre.'],'','Le défendre',()=>A.crisis());
 gMsg('gf',['Franchement ? On peut devenir les rois GRAVE facilement.|Installe. Vite. Avant qu’il poste encore.'],'gf','Ouvrir',()=>A.open('gf'));
 gMsg('va',['Tu montes de OUF ! Tu vas bientôt dépasser Papy Manette !|C’est le dernier du classement. Mais QUAND MÊME.','Tu montes de OUF ! Tu vas bientôt dépasser Baby Piscine !|Fonce, tant que ça barbote.','Va voir le CLASSEMENT ! T’es juste derrière. Il sent ton souffle.','L’œuf est tout en haut du classement. Toi, t’es tout en bas. Mais tu MONTES.'],'va','Voir le classement',()=>A.open('va'));
 gMsg('emb',['Je poste à ta place, tranquille. Surtout pendant les maths.']);
@@ -162,8 +163,9 @@ function gTick(n){if(S.gd&&S.staff.cousin)S.seen.fform=1;if(!S.gd){if(phone.data
  phone.classList.toggle('flou',!S.gear.cam);phone.classList.toggle('sombre',!S.gear.light);
  /* le club des petits est fini (ou on a dit non) : les créateurs s'ouvrent tout seuls */
  if(S.gd===GDF&&!on('col')&&clubFini()&&!$('modal').innerHTML){S.seen.fcol=1;chime();notify('gh','Les créateurs sont là','Invite quelqu’un à tourner avec toi.','ghc');if(R.app==='gh'&&!R.thread)show('gh')}
- /* à la première visite : l'affaire Monsieur Sympa, puis l'œuf se fait attaquer et on s'entraîne sur lui */
- if(R.app==='ra'&&on('ra')&&!S.seen.gdr&&!S.crisis&&!$('modal').innerHTML){if(S.pr.sy&&!S.pr.fall)sympaFall();else{S.seen.gdr=1;if(S.peak<DRA.min||S.pr.fall)oeDrama()}}gDoigt(n);if(gdDeb())gChap1(n);else gSuite(n)}
+ /* première visite de Ratio : l'affaire Monsieur Sympa, et rien d'autre. Dix minutes plus tard, l'œuf se fait attaquer et on s'entraîne sur lui (S.pr.oe : l'heure où ça arrive) */
+ if(R.app==='ra'&&on('ra')&&!S.seen.gdr&&!S.crisis&&!$('modal').innerHTML){S.seen.gdr=1;if(S.pr.sy&&!S.pr.fall){S.feed=[];sympaFall();S.pr.oe=S.play+600;S.gdN=S.play+180;S.stL=n+18e4;show('ra')}else if(S.peak<DRA.min)oeDrama()}
+ if(S.pr.oe&&S.play>S.pr.oe&&!S.crisis&&!S.q&&gLibre()&&!gLit()){S.pr.oe=0;oeDrama();gDit('oe')}gDoigt(n);if(gdDeb())gChap1(n);else gSuite(n)}
 function gChap1(n){const s=S.gd,g=GPAS[s];
  /* d'abord, comprendre Goldfish : on tape, les abonnés montent. Personne n'écrit avant */
  if(s===1){if(!S.gdT)S.gdT=S.play||.1;if(R.buzz>n)S.seen.bz=1;if(fans()>=GFANS&&gdDep()>GCALM&&!(R.buzz>n)&&(S.seen.bz||gdDep()>75))gPas(3);return}
@@ -183,7 +185,9 @@ function gChap1(n){const s=S.gd,g=GPAS[s];
  /* on approche du premier rival : Vanity. Le rival est dépassé : Enzo parle de Mamie, on répond, et le but suivant apparaît */
  if(s===8&&!S.seen.gmam&&!on('sa')){const m=S.msgs.find(m=>m.k==='gdK');if(!m){if(fans()<gPal()&&!S.seen.ova)return;const ok=gdDep()>6&&gLibre()&&!gLit()&&!R.dl&&R.app!=='va';
   if(!S.seen.ova){if(ok&&S.play>=(R.gx||0)){R.gx=S.play+GRE;const i=R.gz||0;R.gz=i+1;gDit('va',fans()>gRiv().f?3:i?2+i%2:S.gri?1:0)}return}
-  if(fans()>gRiv().f&&ok){S.gsk=Math.max(S.gsk,gBut(1.15));S.gdT=S.play;push({k:'gdK',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev('Enzo','enzo',MK.gdK.x[0].replace('|',' '))}}else if(m.a!=null&&!R.anim){S.seen.gmam=1;R.gx=R.gz=0;save()}else if(m.a==null&&gdDep()>125&&R.app!=='gh'){S.gdT=S.play-26;notify('@enzo','Enzo','Eh. Pour Mamie, t’as pas répondu.','fil:Enzo')}return}
+  /* la fête d'abord : le groupe de la famille, mille vidéos sur Goldfish, et Mamie qui devient virale */
+  if(!S.qd.mam){if(fans()>gRiv().f||S.lt.mmA){const g=gInv('mmA');if(g){if(n-g.at>6e4&&gdDep()>60&&R.app!=='gh'){S.gdT=S.play;notify('@maman',MK.mmA.n,'Mon chéri, tu as une idée ?','filG:1')}}else if(!S.q&&ok){S.gdT=S.play;S.stL=n;storyGo('mmA')}}return}
+  if(fans()>gRiv().f&&ok){S.gsk=Math.max(S.gsk,gBut(1.15));S.gdT=S.play;push({k:'gdK',x:0,o:shuffle([[0,0],[1,0],[2,0]])},1);gPrev('Enzo','enzo',MK.gdK.x[0].replace('|',' '))}}else if(m.a!=null&&!R.anim){S.seen.gmam=1;R.gx=R.gz=0;save()}else if(m.a==null&&gdDep()>125&&R.app!=='gh'){S.gdT=S.play-26;notify('@enzo','Enzo','Eh. Pour la chaîne de Mamie, t’as pas répondu.','fil:Enzo')}return}
  if(s===8&&S.vids){S.cash+=GVID;return gPas(9)}
  if(s===9&&(S.gear.cam||gdDep()>GFLOU)){S.gdN=S.play+GDA;gPas(GDF);return gDit('fin')}
  /* pas encore fait : il réécrit de temps en temps, avec une autre phrase */
