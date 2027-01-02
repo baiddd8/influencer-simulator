@@ -63,7 +63,7 @@ PS('ftC',10,["Dude. On my live they asked who’s legit in this business. I said
  [["I’m going live to say thank you","Go ahead. Not too loud, I’m lying down."],["I’m sending you a cushion. A real one.","A CUSHION. You know me by heart."],["I just showed you a button","Nobody else did."]],()=>{S.pr.fc=1});
 /* ---------- Presse-Agrume se souvient de tes demandes ---------- */
 MK.paA.x.push("Okay. You’ve written to me {sol} times. I kept them all, in a folder called “nice.” This time I’m the one asking, and I’d honestly love it: come shoot with me?","You asked me a lot, and I said no a lot. Politely, but still. Now I finally have THE idea, and it only works with you. It would really make my day. Are you in?");
-const XS={paA:()=>{if((S.pr.sol||0)>=2){S.pr.sk=S.pr.sol;S.pr.sol=0;return S.pr.sk>=3?3:4}return null}};
+const XS={msI:()=>S.home>=1?0:1,paA:()=>{if((S.pr.sol||0)>=2){S.pr.sk=S.pr.sol;S.pr.sol=0;return S.pr.sk>=3?3:4}return null}};
 /* ---------- tes proches réagissent à ce que tu fais ---------- */
 const EVW={H:()=>S.home>=1,L:()=>S.pj.i>=1,R:()=>rF(),M:()=>S.pj.i>=3,E:()=>S.enz.st>=1};
 const evS=k=>S.ev[k]||(EVW[k]?.()?1:0),evD=k=>()=>{S.ev[k]=2};

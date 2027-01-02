@@ -37,7 +37,7 @@ function partie(p, graine) {
       while(GOALS[S.goal]&&S.goal<30&&(GOALS[S.goal][1]()>=1||/Réponds|Tourne|vidéo|photos|live|livre|Donne|image|Irrép|restaurant/.test(GOALS[S.goal][0])))S.goal++
       S.plq=PLQ.filter(p=>S.peak>=p[0]).length;S.cols=[];S.msgs=[]}`);
     /* les trois offres de l'heure : on signe d'abord celles qui paient le plus. Le boost Envy tient autour de 40 quand on fait des photos */
-    if (j('S.peak>=CELEB') && t >= heure) { heure = t + 3600; j(`{S.home=Math.max(1,S.home);S.seen.msI=1;S.cote=${p.photos ? 42 : 10};const v=S.sp?.v||0;S.sp=spNeuf();S.sp.v=v+1;
+    if (j('S.peak>=SPMIN') && t >= heure) { heure = t + 3600; j(`{S.seen.msI=1;S.cote=${p.photos ? 42 : 10};const v=S.sp?.v||0;S.sp=spNeuf();S.sp.v=v+1;
       for(const o of [...S.sp.o].sort((a,b)=>spGain(b.b,b.l).c-spGain(a.b,a.l).c))if(Math.random()<${p.prix}&&!spVerrou(o))spSigne(o)}`); }
     if (!(p.stop && j('fans()') > p.stop)) for (let k = 0; k < 6 && j(ACHAT); k++);
     while (i < PALIERS.length && j('fans()') >= PALIERS[i]) { temps[i] = t; i++; }

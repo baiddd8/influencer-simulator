@@ -47,3 +47,11 @@ test('les sponsors survivent au rechargement, et une ancienne partie garde ses c
   jeu("{const d=JSON.parse(JSON.stringify(S));delete d.sp;d.deal={np:.12};adopt(d)}spTemps(now())");
   assert.equal(jeu('S.sp.vpn'), 'npA'); assert.ok(jeu("spLongs().some(x=>x[0]==='Boréal VPN')"));
 });
+
+test('les sponsors s’ouvrent à 20 000 abonnés : le message de Maman suffit, même sans réponse ni déménagement', () => {
+  const jeu = neuf(); jeu("S.seen={};S.staff={cousin:1};S.home=0;S.f.gf=S.peak=19999;S.msgs=[1,2,3,4].map(i=>({id:'x'+i,k:'fan1',a:null,x:0,o:[[0,0]],at:0}));spTemps(now())");
+  assert.equal(jeu('spOn()'), false); assert.equal(jeu("S.msgs.some(m=>m.k==='msI')"), false);
+  jeu('S.f.gf=S.peak=2e4;spTemps(now())'); assert.equal(jeu('S.msgs[0].k+S.msgs[0].x+S.msgs[0].a'), 'msI1null'); assert.equal(jeu('S.sp'), null, 'un petit temps avant les offres');
+  jeu('S.lt.msI-=26e3;spTemps(now())'); assert.equal(jeu('S.sp.o.length'), 3);
+  jeu('S.gd=10'); assert.ok(jeu("(()=>{for(let i=0;i<200;i++)if(spTire().some(o=>o.b===3))return 0;return 1})()"), 'pas d’exclusivité Envy sans Envy');
+});

@@ -7531,6 +7531,7 @@
 "⟨0⟩⟨1⟩Longue durée⟨2⟩⟨3⟩‹0›":"⟨0⟩⟨1⟩Long term⟨2⟩⟨3⟩‹0›",
 "⟨0⟩⟨1⟩‹0›⟨2⟩⟨3⟩⟨4⟩Il te faut Agent Genhar⟨5⟩⟨6⟩Lui seul décroche ces contrats.⟨7⟩⟨8⟩⟨9⟩Recruter⟨10⟩⟨11⟩":"⟨0⟩⟨1⟩‹0›⟨2⟩⟨3⟩⟨4⟩You need Agent Genhar⟨5⟩⟨6⟩Only he lands these deals.⟨7⟩⟨8⟩⟨9⟩Hire⟨10⟩⟨11⟩",
 "⟨0⟩⟨1⟩‹0›‹1›‹2›⟨2⟩⟨3⟩‹3›Sponsors verrouillés⟨4⟩⟨5⟩":"⟨0⟩⟨1⟩‹0›‹1›‹2›⟨2⟩⟨3⟩‹3›Sponsors locked⟨4⟩⟨5⟩",
+"⟨0⟩Maman lit tes mails. Les premières offres arrivent.⟨1⟩":"⟨0⟩Mom is reading your emails. The first offers are on their way.⟨1⟩",
 "⟨0⟩⟨1⟩Offres de l’heure⟨2⟩⟨3⟩Les prochaines dans ⟨4⟩⟨5⟩⟨6⟩⟨7⟩‹0›‹1›":"⟨0⟩⟨1⟩This hour’s offers⟨2⟩⟨3⟩Next ones in ⟨4⟩⟨5⟩⟨6⟩⟨7⟩‹0›‹1›",
 "⟨0⟩⟨1⟩⟨2⟩‹0›⟨3⟩⟨4⟩⟨5⟩Boost Envy⟨6⟩⟨7⟩⟨8⟩⟨9⟩⟨10⟩⟨11⟩‹2›⟨12⟩⟨13⟩⟨14⟩⟨15⟩":"⟨0⟩⟨1⟩⟨2⟩‹0›⟨3⟩⟨4⟩⟨5⟩Envy boost⟨6⟩⟨7⟩⟨8⟩⟨9⟩⟨10⟩⟨11⟩‹2›⟨12⟩⟨13⟩⟨14⟩⟨15⟩",
 "Il baisse : poste une photo.":"It’s dropping: post a photo.",
@@ -8901,6 +8902,7 @@
 "S:Édition {ed}. Tout le monde a signé une décharge.":"S:Edition {ed}. Everyone signed a waiver.",
 "S:Comme l’an dernier, mais avec un extincteur.":"S:Same as last year, but with a fire extinguisher.",
 "Coucou mon chéri. Ta chambre est bien calme. J’y mets le linge, et je parle un peu à ton lit.|Dis, je sais que tu ne lis jamais tes mails. Ce n’est pas grave, tu as tellement de travail.|Mais maintenant, des gens appellent À LA MAISON pour te parler. Je crois qu’ils veulent vendre des trucs.|Si tu veux, je lis tout pour toi. Je t’envoie juste l’important, et tu me dis oui ou non.":"Hello my darling. Your room is very quiet. I keep the laundry in there, and I talk to your bed a little.|Listen, I know you never read your emails. It’s all right, you work so hard.|But now people are calling THE HOUSE to talk to you. I think they want to sell things.|If you like, I’ll read everything for you. I’ll only send you the important ones, and you tell me yes or no.",
+"Mon chéri, je t’écris depuis la cuisine, pour ne pas te déranger. Je t’entends parler à ton téléphone à travers la porte.|Dis, je sais que tu ne lis jamais tes mails. Ce n’est pas grave, tu as tellement de travail.|Mais maintenant, des gens appellent À LA MAISON pour te parler. Je crois qu’ils veulent vendre des trucs.|Je note tout dans un cahier, et je te garde les meilleurs. Et sors de ta chambre, il y a du gratin.":"Sweetie, I’m writing to you from the kitchen so I don’t disturb you. I can hear you talking to your phone through the door.|Listen, I know you never read your emails. It’s fine, you work so much.|But now people are calling THE HOUSE to talk to you. I think they want to sell things.|I write everything down in a notebook, and I keep the best ones for you. And come out of your room, there’s gratin.",
 "Maman a acheté un cahier. Elle a écrit « Travail » dessus, avec un cœur.":"Mom bought a notebook. She wrote “Work” on it, with a heart.",
 "Jurer que tu lis tes mails":"Swear you read your emails",
 "Tu avais 4 812 mails non lus. Maman a commencé par les plus tristes.":"You had 4,812 unread emails. Mom started with the saddest ones.",
@@ -9602,4 +9604,5 @@
 "⟨0⟩⟨1⟩Vidéos en cours de montage⟨2⟩⟨3⟩‹0›‹1›‹2›‹3›⟨4⟩‹4›⟨5⟩":"⟨0⟩⟨1⟩Videos being edited⟨2⟩⟨3⟩‹0›‹1›‹2›‹3›⟨4⟩‹4›⟨5⟩",
 "⟨0⟩‹0›⟨1⟩‹1›⟨2⟩⟨3⟩‹2›⟨4⟩‹3›⟨5⟩⟨6⟩Fermer⟨7⟩":"⟨0⟩‹0›⟨1⟩‹1›⟨2⟩⟨3⟩‹2›⟨4⟩‹3›⟨5⟩⟨6⟩Close⟨7⟩",
 "Une collab à la fois. Tu n’as qu’un canapé.":"One collab at a time. You only have one sofa.",
-"⟨0⟩‹0›‹1›⟨1⟩‹2›‹3›‹4›‹5›⟨2⟩⟨3⟩⟨4⟩‹6›⟨5⟩Tourner une vidéo⟨6⟩‹7›⟨7⟩⟨8⟩⟨9⟩":"⟨0⟩‹0›‹1›⟨1⟩‹2›‹3›‹4›‹5›⟨2⟩⟨3⟩⟨4⟩‹6›⟨5⟩Shoot a video⟨6⟩‹7›⟨7⟩⟨8⟩⟨9⟩"}
+"⟨0⟩‹0›‹1›⟨1⟩‹2›‹3›‹4›‹5›⟨2⟩⟨3⟩⟨4⟩‹6›⟨5⟩Tourner une vidéo⟨6⟩‹7›⟨7⟩⟨8⟩⟨9⟩":"⟨0⟩‹0›‹1›⟨1⟩‹2›‹3›‹4›‹5›⟨2⟩⟨3⟩⟨4⟩‹6›⟨5⟩Shoot a video⟨6⟩‹7›⟨7⟩⟨8⟩⟨9⟩",
+"Maman lit tes mails. Les premières offres arrivent.":"Mom is reading your emails. The first offers are on their way."}

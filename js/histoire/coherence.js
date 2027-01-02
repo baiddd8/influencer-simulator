@@ -63,7 +63,7 @@ PS('ftC',10,['Mec. En live on m’a demandé qui est réglo dans ce milieu. J’
  [['Je passe en direct te dire merci','Vas-y. Parle pas trop fort, je suis allongé.'],['Je t’envoie un coussin. Un vrai.','UN COUSSIN. Tu me connais par cœur.'],['Je t’ai juste montré un bouton','Personne d’autre l’a fait.']],()=>{S.pr.fc=1});
 /* ---------- Presse-Agrume se souvient de tes demandes ---------- */
 MK.paA.x.push('Bon. Tu m’as écrit {sol} fois. Je les ai toutes gardées, dans un dossier qui s’appelle « gentil ». Cette fois, c’est moi qui demande, et ça me ferait vraiment kiffer : tu viens tourner avec moi ?','Tu m’as beaucoup sollicité, et j’ai beaucoup refusé. Poliment, mais quand même. Là j’ai enfin LA bonne idée, et elle ne marche qu’avec toi. Ça me ferait vraiment plaisir. Tu viens ?');
-const XS={paA:()=>{if((S.pr.sol||0)>=2){S.pr.sk=S.pr.sol;S.pr.sol=0;return S.pr.sk>=3?3:4}return null}};
+const XS={msI:()=>S.home>=1?0:1,paA:()=>{if((S.pr.sol||0)>=2){S.pr.sk=S.pr.sol;S.pr.sol=0;return S.pr.sk>=3?3:4}return null}};
 /* ---------- tes proches réagissent à ce que tu fais ---------- */
 const EVW={H:()=>S.home>=1,L:()=>S.pj.i>=1,R:()=>rF(),M:()=>S.pj.i>=3,E:()=>S.enz.st>=1};
 const evS=k=>S.ev[k]||(EVW[k]?.()?1:0),evD=k=>()=>{S.ev[k]=2};

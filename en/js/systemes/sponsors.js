@@ -14,12 +14,12 @@ const SPF=[0,0,3e5,1e6],SPB5={npA:5e5,mob:3e5},SPH=36e5,SPEX=[30,40,60,80,40,40]
 /* Paranoïa (louche) arrive tôt, Boréal (sérieux, paie le double) à 500 000 abonnés : signer l'un ferme l'autre pour toujours */
 const VP={npA:'vpn',vpn:'npA'},SPQ={npA:"Hello, Boreal VPN. No shouting, no ski mask. Just a clean contract."};
 const spK=(b,l)=>SPB[b].m[l],spM=(b,l)=>MK[spK(b,l)];
-/* les sponsors s'ouvrent quand Maman a proposé son aide (ou que Genhar est là) */
-const spOn=()=>S.peak>=CELEB&&maOk();
+/* les sponsors s'ouvrent à 20 000 abonnés, dès que Maman a écrit (ou que Genhar est là) */
+const spOn=()=>S.peak>=SPMIN&&maOk();
 /* les marques possibles d'une famille. Boréal fermé se montre une seule fois */
 function spPeut(b){const q=S.sp,l=SPB[b].m.map((k,i)=>i).filter(i=>S.peak>=(i>3?SPB5[spK(b,i)]||0:SPF[i])),mx=l.filter(i=>i<4).length;
  return l.filter(i=>{const k=spK(b,i);return(i>3||i>mx-4)&&!(q?.vpn&&VP[k]&&k!==q.vpn&&(q.vu||k==='vpn'))})}
-function spTire(f){const q=S.sp;return(f||shuffle([0,1,2,3]).slice(0,3)).map(b=>{const d=q?.o.find(o=>o.b===b)?.l,c=spPeut(b).filter(x=>x!==d),l=c.length?pick(c):0;if(q?.vpn==='vpn'&&spK(b,l)==='npA')q.vu=1;return{b,l,s:0,f:0}})}
+function spTire(f){const q=S.sp;return(f||shuffle(open_('en')?[0,1,2,3]:[0,1,2]).slice(0,3)).map(b=>{const d=q?.o.find(o=>o.b===b)?.l,c=spPeut(b).filter(x=>x!==d),l=c.length?pick(c):0;if(q?.vpn==='vpn'&&spK(b,l)==='npA')q.vu=1;return{b,l,s:0,f:0}})}
 const spNeuf=f=>({t:now(),v:1,o:spTire(f),h:[],vpn:S.sp?.vpn||(S.deal.np?'npA':''),vu:S.sp?.vu||0});
 /* le boost : ×1 à ×2 selon la cote Envy. Toutes paient un peu mieux avec la notoriété (SPM) */
 const fois=c=>'×'+String(1+Math.round(c/10)/10).slice(0,3).replace('.',','),spX=()=>1+Math.round(S.cote/10)/10;
@@ -39,8 +39,8 @@ function spSigne(o,part=1){const g=spGain(o.b,o.l),k=spK(o.b,o.l);g.c*=part;o.s=
 function spGenhar(){if(!auto('agent'))return;let c=0;for(const o of S.sp.o)if(!o.s&&o.b!==2&&!VP[spK(o.b,o.l)]&&!spVerrou(o))c+=spSigne(o,auA()).c;if(c)notify('@agent',"Genhar signed for you",'+'+eur(c)+". You would have made more signing it yourself.",'sp')}
 let spCo=-1,spEC=-1;
 const spVu=()=>R.app==='gh'&&R.gtab==='s'&&!R.thread&&!$('modal').innerHTML;
-function spTemps(n){if(!spOn())return;const q=S.sp;
- if(!q){if(R.maP&&n<R.maP)return;R.maP=0;S.sp=spNeuf();notify('gh',"Sponsors are open","Three offers are waiting for you in Ghosted.",'sp');if(spVu())show('gh');return}
+function spTemps(n){if(!spOn()){if(!S.crisis&&!R.live&&ripe('msI'))storyGo('msI');return}const q=S.sp;
+ if(!q){if(n-(S.lt.msI||0)<25e3)return;S.sp=spNeuf();notify('gh',"Sponsors are open","Three offers are waiting for you in Ghosted.",'sp');if(spVu())show('gh');return}
  if(n-q.t>=SPH){spGenhar();q.t=n-(n-q.t)%SPH;q.v++;q.o=spTire();notify('gh',"3 new offers","They stay for one hour.",'sp');if(spVu())show('gh')}
  const k=spX();if(k!==spCo){spCo=k;if(spVu())show('gh')}
  if(R.app==='en'&&spEC!==S.cote){spEC=S.cote;const e=view.querySelector('.spe2');if(e)e.outerHTML=spoE()}}
@@ -52,7 +52,7 @@ const spAb=f=>f?`<i class="po ${f<0?'neg':'pos'}">${f<0?'−':'+'}${fmt(Math.abs
 const spKa=k=>{const v=Math.abs(kGain(k));return k?`<i class="po ${k<0?'neg':'pos'}">${k<0?'−':'+'}${v.toLocaleString("en-US",{maximumFractionDigits:1})}${pic('ka')}</i>`:''};
 /* une seule forme pour tous les états : mêmes places, même hauteur */
 function spCarte(o,i){const B=SPB[o.b],m=spM(o.b,o.l),v=o.s?null:spVerrou(o),g=o.s?null:spGain(o.b,o.l),k=spK(o.b,o.l);
- const tete=`<div class="spl">${v?`<span class="spa">${v[0]}</span>`:spLogo(m.n,B.c)}<div><div class="lig"><small>${o.b===3?m.ty:B.n+' · '+m.ty}</small>${o.s?'':`<i class="po env">${o.b===3?"Envy exclusive":'Envy '+fois(S.cote)}</i>`}</div><b>${m.n}</b></div></div><p>« ${SPQ[k]||nmx(m.x[0])} »</p>`;
+ const tete=`<div class="spl">${v?`<span class="spa">${v[0]}</span>`:spLogo(m.n,B.c)}<div><div class="lig"><small>${o.b===3?m.ty:B.n+' · '+m.ty}</small>${o.s||!open_('en')?'':`<i class="po env">${o.b===3?"Envy exclusive":'Envy '+fois(S.cote)}</i>`}</div><b>${m.n}</b></div></div><p>« ${SPQ[k]||nmx(m.x[0])} »</p>`;
  const prix=o.s?`<i class="po pos">+${eur(o.s)}</i>${spAb(o.f)}`:`<i class="po pos">+${eur(g.c)}</i>${spAb(g.f)}${spKa(g.k)}${v?`<u></u><i class="po rai">${v[0]}${v[1]}</i>`:B.no!=null?`<i class="po blq">${CADN}Blocks ${SPB[B.no].n}</i>`:''}`;
  const geste=o.s?"<span class=\"ok2\">✓ Signed</span>":v?v[2]?`<button class="btn" data-a="${v[2]}">${v[3]}</button>`:'':`<button class="btn" data-a="spS:${i}">Sign</button>`;
  return`<div class="spo ${o.s?'sig':v?'fer':o.b===3?'exc':''}">${tete}<div class="spb"><span class="oxp">${prix}</span>${geste}</div></div>`}
@@ -64,7 +64,7 @@ const spLongs=()=>[S.code&&["Shack Royale",'#6a3fd0',codeV(),"Signing with a riv
 const spPc=v=>'+'+Math.round(v*100)+'%';
 function spLong(){const l=spLongs();return`<div class="sph4"><h3>Long term</h3></div>${S.staff.agent||l.length?`<div class="lgd">${l.map((x,i)=>`<button data-a="spL:${i}">${spLogo(x[0],x[1])}<span>${x[0]}</span>${x[2]?`<i class="po pos">${spPc(x[2])}</i>`:''}</button>`).join('')}${'<div class="lbr"><u>+</u></div>'.repeat(Math.max(0,3-l.length))}</div>`:`<div class="lgv"><span class="av" style="overflow:hidden">${mug('agent')}</span><div><b>You need Agent Genhar</b><small>Only he lands these deals.</small></div><button class="btn" data-a="to:hu">Hire</button></div>`}`}
 function spoH(){if(!spOn())return`<div class="verrou"><div class="pair">${spLogo('S','#1f6ae0')}${spLogo('F','#c2570c')}${spLogo('L','#a3213f')}</div><b>${CADN}Sponsors locked</b></div>`;
- if(!S.sp)S.sp=spNeuf();return`<div class="sph4"><h3>This hour’s offers</h3><span>Next ones in <b data-t="spt"></b></span></div>${S.sp.o.map(spCarte).join('')}${spLong()}`}
+ if(!S.sp)return"<p class=\"note\" style=\"margin-top:14px\">Mom is reading your emails. The first offers are on their way.</p>";return`<div class="sph4"><h3>This hour’s offers</h3><span>Next ones in <b data-t="spt"></b></span></div>${S.sp.o.map(spCarte).join('')}${spLong()}`}
 /* sur Envy : le boost, qui monte à chaque photo */
 const spoE=()=>`<button class="spe2" data-a="spGh"><div class="spz"><strong>${fois(S.cote)}</strong><div><b>Envy boost</b><div class="cbar"><i style="width:${Math.max(3,S.cote)}%"></i></div><small>${now()-S.lastPic>18e4&&S.cote>cMin()?"It’s dropping: post a photo.":spOn()?"Your sponsors pay "+fois(S.cote)+'.':"Every photo raises it."}</small></div></div></button>`;
 

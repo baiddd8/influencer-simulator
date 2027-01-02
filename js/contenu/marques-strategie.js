@@ -64,8 +64,8 @@ const STORY={
 /* avant 150 000 abonnés, personne ne te connaît : aucune marque n'écrit, et Baby Piscine ne te prend pas en photo */
 /* Pif et Rigolo ont 9 millions d'abonnés : ils ne nous écrivent pas avant notre premier million */
 const PIFS=1e6;
-const CELEB=15e4,maOk=()=>!!S.staff.agent||!!S.seen.msI||S.home>=1&&dejaVu('msI'),
- /* les sponsors passent par Maman : elle le propose elle-même, une fois que tu as quitté sa maison */
+const CELEB=15e4,/* les sponsors, eux, commencent à 20 000 */SPMIN=2e4,maOk=()=>!!S.staff.agent||!!S.seen.msI||!!S.lt.msI||dejaVu('msI'),
+ /* les sponsors passent par Maman : elle l'annonce elle-même. Son message suffit, pas besoin d'y répondre */
  inconnu=k=>S.peak<CELEB&&(!!MK[k]?.ad||/^bp[A-Z]/.test(k))||(!!MK[k]?.ad||vKeys.has(k))&&!maOk();
 const ripe=k=>!inconnu(k)&&STORY[k][1]()&&now()-(S.lt[k]||0)>STORY[k][0]*6e4&&!S.msgs.some(m=>m.k===k&&m.a==null);
 function storyGo(k){S.lt[k]=now();if(k==='msA')S.pr.sy=(S.pr.sy||0)+1;if(MK[k].w)retient(k,0);push({k,x:k==='lrA'?S.news-1:XS[k]?.()??(k==='paA'?Math.random()*3|0:freshI(k+'x',MK[k].x)),o:shuffle([[0,0],[1,0],[2,0]])});if(k==='raP')push({k:'raB',x:0,o:shuffle([[0,0],[1,0],[2,0]])})}
@@ -88,5 +88,5 @@ function storyTick(n){
  if(!S.pr.fall&&S.peak>=1e6&&!S.crisis&&!R.live)sympaFall();
  /* Le Retraité publie : une minute de silence pour tout le monde */
  if(S.peak>=3e5){if(!R.rtT)R.rtT=n+rnd(12,25)*6e4;if(n>R.rtT){R.rtT=n+rnd(25,40)*6e4;S.buffs.push({k:'rt',p:'*',m:.5,e:n+6e4});notify('va','Le Retraité a publié une vidéo','La première depuis trois ans. Personne ne regarde rien d’autre pendant 1 min.')}}
- if(!R.stT)R.stT=n+4e4;if(n<R.stT||S.peak<60||S.crisis||R.live)return;R.stT=n+15e3;if(S.msgs.filter(m=>m.a==null).length>=4||!R.maP&&n-(S.stL||0)<15e4)return;
+ if(!R.stT)R.stT=n+4e4;if(n<R.stT||S.peak<60||S.crisis||R.live)return;R.stT=n+15e3;if(S.msgs.filter(m=>m.a==null).length>=4||n-(S.stL||0)<15e4)return;
  const l=Object.keys(STORY).filter(ripe);if(!l.length)return;const p=l.filter(k=>STORY[k][2]);S.stL=n;storyGo(l.includes('msI')?'msI':oldest(p.length?p:l))}
