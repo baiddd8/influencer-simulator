@@ -39,7 +39,7 @@ function enzHook(m,lost){const z=S.enz,j=m.o[m.s][0],k=m.k;
  if(k==='enO'){z.lost+=lost;z.next=later(3,5);return}
  if(k==='enM'){if(j===2){z.next=later(4,6);z.no=1}else{z.st=5;z.next=later(1)}return}
  if(k==='enF'){z.f=ENF[j];enzShoot()}}
-function enzShoot(){const z=S.enz;if(S.collab||!z.f)return;S.collab={h:S.home,i:B,s:'humour',t:["WE TELL EACH OTHER EVERYTHING","THE GREAT BANANA BATTLE","THE PEACE GRATIN"][ENF.indexOf(z.f)]||"WE TELL EACH OTHER EVERYTHING",ok:1,ch:bestCh('humour'),r:COLT,z:z.f};z.f=0;S.lastPost=now()}
+function enzShoot(){const z=S.enz;if(!z.f)return;S.cols.push({h:S.home,i:B,s:'humour',t:["WE TELL EACH OTHER EVERYTHING","THE GREAT BANANA BATTLE","THE PEACE GRATIN"][ENF.indexOf(z.f)]||"WE TELL EACH OTHER EVERYTHING",ok:1,ch:bestCh('humour'),r:COLT,z:z.f});z.f=0;S.lastPost=now()}
 function enzLeave(way){const z=S.enz;if(z.st)return;z.way=way;z.st=1;z.kept=way==='vire'?0:Math.max(z.kept,S.tr.cousin||0);gAdieu(way);S.staff.cousin=0;S.tr.cousin=0;S.ts.cousin=0;delete S.trs.cousin;S.msgs=S.msgs.filter(m=>!(/^enA/.test(m.k)&&m.a==null));z.next=later(ENZ.lance);if(z.kept)notify('hu',"Enzo is gone","He left you his notes: you keep your training bonuses.")}
 const enzMsg=(k,x=0)=>{if(!S.msgs.some(m=>m.k===k&&m.a==null))push({k,x,o:shuffle([[0,0],[1,0],[2,0]])})};
 /* Banane Studio grandit très vite, toujours un peu plus haut que toi, jusqu'aux retrouvailles */
@@ -47,10 +47,10 @@ function enzGrow(){const z=S.enz;if(!dash())return;if(z.st>=6){S.cf[B]=(S.cf[B]|
 function enzTick(n){const z=S.enz;
  if(!z.st&&S.staff.cousin){if(!z.res&&enzBav()&&on('fire')&&partOk()&&z.a<5){if(!z.next)z.next=n+rnd(1.5,3)*6e4;else if(n>z.next){z.next=later(...ENZ.agace);enzMsg('enA'+(++z.a))}}return}
  if(!(R.enzT>n)){R.enzT=n+5e3;enzGrow()}
- if(z.f&&!S.collab)enzShoot();
- if(!z.next&&z.st>=3&&z.st<6&&!z.f&&!S.collab?.z&&!R.anim&&!S.msgs.some(m=>/^en/.test(m.k)&&m.a==null))z.next=later(2); /* filet de sécurité : l'histoire ne reste jamais bloquée */
+ if(z.f)enzShoot();
+ if(!z.next&&z.st>=3&&z.st<6&&!z.f&&!S.cols.some(c=>c.z)&&!R.anim&&!S.msgs.some(m=>/^en/.test(m.k)&&m.a==null))z.next=later(2); /* filet de sécurité : l'histoire ne reste jamais bloquée */
  if(!z.next||n<z.next||S.crisis)return;
  if(z.st===1){z.st=2;z.t0=n;z.next=0;enzGrow();chime();notify('va',"New in the rankings","Banana Studio, the channel run by Enzo and his buddy Lolo.");enzMsg('enL',z.way==='aide'?1:0);return}
  if(z.st===3){z.next=0;enzMsg('enD'+(z.d+1));return}
  if(z.st===4){z.next=0;enzMsg('enM',z.no?1:0);return}
- if(z.st===5&&!z.f&&!(S.collab?.z)){z.next=0;enzMsg('enF')}}
+ if(z.st===5&&!z.f&&!S.cols.some(c=>c.z)){z.next=0;enzMsg('enF')}}

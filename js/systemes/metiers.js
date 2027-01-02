@@ -59,7 +59,7 @@ function auDon(){const l=R.live,e=view.querySelector('#stage .don'),h=mon('ba');
 /* ---------- collabs ---------- */
 function auCol(){const l=CR.map((_,i)=>i).filter(i=>libre(i)&&!CP[i]?.no&&!CP[i]?.p&&i!==13&&!(i===3&&S.pr.fall)&&!(S.ccd[i]>now())&&!hot(i)&&CR[i].rk<=.06),v=i=>colF(i,CR[i].s,S.ch[bestCh(CR[i].s)]);if(!l.length)return;
  const i=pick(l.sort((a,b)=>v(b)-v(a)).slice(0,3)),s=CR[i].s;if(Math.random()>yesP()){S.ccd[i]=now()+3e5;return}
- startCol(i,s,pick(CON[s]).replace('{c}',CR[i].n));S.collab.au=1;notify('sa','Tournage avec '+CR[i].n,'Ton agent de casting a tout organisé.')}
+ startCol(i,s,pick(CON[s]).replace('{c}',CR[i].n));S.cols.at(-1).au=1;notify('sa','Tournage avec '+CR[i].n,'Ton agent de casting a tout organisé.')}
 /* ---------- Ghosted ---------- */
 const lu=m=>R.app==='gh'&&R.thread===m.id;
 const optL=m=>m.o.map(([g,z],i)=>({i,o:MK[m.k].o[g][z]}));
@@ -77,7 +77,7 @@ function autoTick(dt,n=now()){const T=R.au=R.au||{},due=k=>{if(!auto(k)){T[k]=un
  if(!R.mtA&&open_('sa')&&mtAttend()&&mtLibre()>0){mtPrend();if(R.app==='sa'&&libreE())show('sa')}
  if(!R.mtA&&open_('sa')&&R.live?.sp!=='zev'&&S.staff.mini&&mtLibre()>0&&due('monteur'))auVid();
  if(auto('photo')&&open_('en')&&S.film>=FILM()&&!R.sf&&due('photo'))auPhoto();
- if(on('col')&&!S.collab&&!S.crisis&&due('casting'))auCol();
+ if(on('col')&&!S.cols.some(c=>c.au)&&!S.crisis&&due('casting'))auCol();
  if(!R.anim&&!S.crisis&&!R.live&&!(T.gh>n)){T.gh=n+2e3;
   if(auto('agent')&&adsN()<2){const m=S.msgs.find(m=>bonAd(m)&&n-m.at>auAt()*1e3&&!lu(m));if(m)auAg(m)}}}
 

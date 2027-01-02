@@ -9,7 +9,7 @@ function emEtat(k){if(S.trs[k])return enRec(k)?S.staff[k]?'Une recrue arrive':'A
  if(k==='mini')return!S.staff.monteur?'Attend un monteur':mtLibre()>0?'Cherche une idée':'Tous les monteurs sont pris';
  if(k==='photo')return S.film>=FILM()?'Prend une photo':'Attend un stockage plein';
  if(k==='modo')return R.live&&!R.live.sp?'Ramasse les dons':'Attend ton prochain live';
- if(k==='casting')return S.collab?'Collab en cours':'Cherche un créateur';
+ if(k==='casting')return S.cols.some(c=>c.au)?'Collab en cours':'Cherche un créateur';
  if(k==='agent'&&adsN()>=2)return'Attend, assez de pubs';
  return EMT[k]}
 T.eme=emEtat;

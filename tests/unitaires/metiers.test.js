@@ -123,7 +123,7 @@ test('un créateur ne repropose pas de collab pendant ni juste après la vôtre'
   const jeu = chargerJeu();
   jeu("S=DEF();S.name='t';gain('gf',1e6);startCol(4,'défi','x')");
   assert.equal(jeu('relance(4)'), false);
-  jeu('colEnd(1);S.apq=[];S.msgs=[]');
+  jeu('colEnd(S.cols[0],1);S.apq=[];S.msgs=[]');
   assert.equal(jeu('relance(4)'), false);
   jeu('S.der[4]=now()-COLCD-1');
   assert.equal(jeu('relance(4)'), true);
@@ -142,10 +142,10 @@ test('un déménagement ne change pas le décor des vidéos déjà tournées', (
   const jeu = chargerJeu();
   jeu(partie(1e5, {}) + "S.home=1;mtAdd({i:1,t:'a',s:'humour'});startCol(0,'humour','c');S.home=3");
   assert.equal(jeu('S.mt[0].h'), 1);
-  assert.equal(jeu('S.collab.h'), 1);
+  assert.equal(jeu('S.cols[0].h'), 1);
   jeu('adopt(JSON.parse(JSON.stringify(S)))');
   assert.equal(jeu('S.mt[0].h'), 1);
-  assert.equal(jeu('S.collab.h'), 1);
+  assert.equal(jeu('S.cols[0].h'), 1);
   jeu('finish(S.mt[0],1)');
   assert.equal(jeu('S.vlist[0].h'), 1);
 });
@@ -153,10 +153,10 @@ test('un déménagement ne change pas le décor des vidéos déjà tournées', (
 test('une collab passe aussi par un monteur libre, avant tes autres vidéos', () => {
   const jeu = chargerJeu();
   jeu(partie(1e5, { monteur: 1 }) + "startCol(0,'humour','c');mtAdd({i:1,t:'a',s:'humour'})");
-  assert.equal(jeu('S.collab.mo'), 1);
+  assert.equal(jeu('S.cols[0].mo'), 1);
   assert.equal(jeu('mtMoi().length'), 1);
   assert.equal(jeu('mtLibre()'), 0);
-  jeu('colEnd(1)');
+  jeu('colEnd(S.cols[0],1)');
   passer(jeu, 1);
   assert.equal(jeu('S.mt[0].mo'), 1);
 });

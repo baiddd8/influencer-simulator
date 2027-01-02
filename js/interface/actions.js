@@ -49,7 +49,7 @@ const A={
  foot(_,ev,e){const l=R.live;if(l?.sp!=='foot')return;const atk=e.dataset.v==='1',X=parseFloat(e.style.left)/100*$('stage').clientWidth,Y=parseFloat(e.style.top)/100*$('stage').clientHeight;e.remove();if(atk){if(Math.random()<.09+.021*Math.max(0,l.at)){l.a++;chime();float(X,Y,'BUT !','#ffd23e');chatLine(pick(NM),'BUUUUUT','#ffd23e')}else{beep(420,.06);float(X,Y,pick(['Poteau !','À côté','Dans le public','Sur un pigeon']),'#fff')}}else if(Math.random()<Math.max(.03,.16-.012*l.df)){l.b++;beep(150,.3);float(X,Y,'Aïe…','#ff8a8a')}else{beep(800,.06);float(X,Y,'Arrêté !','#9fe8b0')}},
  special(){if(stuck())return;if(!S.spec||S.shoot)return;const t_=S.spec.t;S.shoot={h:S.home,e:now()+9e4,k:t_,st:'co'+t_,...specG(t_)};S.spec=null;chime();show('sa')},
  filmM(q){const m=misAll('sa').find(z=>z.q===+q);if(stuck()||!m||mtPlein()||S.mt.some(p=>p.th&&p.th===misCode(m.x)))return;mtAdd(misV(m.x));beep(500);A.haut()},
- colgo(j){const c=S.cola[+j];if(stuck()||!c||mtPlein())return;if(S.collab)return no('Une collab à la fois. Tu n’as qu’un canapé.');S.cola.splice(+j,1);startCol(c.i,c.s,c.t,c.ch);if(c.pt)S.collab.pt=c.pt;beep(620);A.haut()},
+ colgo(j){const c=S.cola[+j];if(stuck()||!c||mtPlein())return;S.cola.splice(+j,1);startCol(c.i,c.s,c.t,c.ch);if(c.pt)S.cols.at(-1).pt=c.pt;beep(620);A.haut()},
  filmV(){const v=vieOk();if(stuck()||!v||mtPlein())return;mtAdd({t:v.t,s:v.s,vr:1,st:v.ev});S.sj=null;S.sjT=now()+(S.vq.length?0:24e4);beep(620);A.haut()},
  film(i){const c=cur(),x=c.id[i];if(stuck()||!x||mtPlein())return;mtAdd({t:x.t,s:x.s});ideas(c);beep(500);A.haut()},
  haut(){show('sa');const l=view.querySelector('.scr,.list');if(l)l.scrollTop=0},

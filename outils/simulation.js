@@ -35,7 +35,7 @@ function partie(p, graine) {
       if(${p.photos}&&${t % 40}===0&&open_('en')&&S.film){S.film--;gain('en',picGain(1.8))}
       if(open_('ba')&&${t % p.live}===0)earn(livePool()*${p.dons}+rel('modo'));
       while(GOALS[S.goal]&&S.goal<30&&(GOALS[S.goal][1]()>=1||/Réponds|Tourne|vidéo|photos|live|livre|Donne|image|Irrép|restaurant/.test(GOALS[S.goal][0])))S.goal++
-      S.plq=PLQ.filter(p=>S.peak>=p[0]).length;S.collab=null;S.msgs=[]}`);
+      S.plq=PLQ.filter(p=>S.peak>=p[0]).length;S.cols=[];S.msgs=[]}`);
     const rang = j('tier()');
     if (j('S.peak') > 150) {
       pub += PAS;

@@ -9,7 +9,7 @@ function emEtat(k){if(S.trs[k])return enRec(k)?S.staff[k]?"New hire on the way":
  if(k==='mini')return!S.staff.monteur?"Waiting for an editor":mtLibre()>0?"Looking for an idea":"All editors are busy";
  if(k==='photo')return S.film>=FILM()?"Taking a photo":"Waiting for full storage";
  if(k==='modo')return R.live&&!R.live.sp?"Collecting donations":"Waiting for your next live";
- if(k==='casting')return S.collab?"Collab in progress":"Looking for a creator";
+ if(k==='casting')return S.cols.some(c=>c.au)?"Collab in progress":"Looking for a creator";
  if(k==='agent'&&adsN()>=2)return"Waiting, enough ads";
  return EMT[k]}
 T.eme=emEtat;

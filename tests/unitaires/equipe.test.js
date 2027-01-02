@@ -58,10 +58,21 @@ test('Pif et Rigolo n’écrivent pas avant le premier million', () => {
 test('une collab acceptée attend sur SkipAd, on la lance quand on veut, et elle survit au rechargement', () => {
   const jeu = chargerJeu();
   jeu("S=DEF();S.name='t';gain('gf',1e6);S.peak=1e6;colPret(5,'humour','À DEUX');save()");
-  assert.equal(jeu('S.collab'), null); assert.equal(jeu('colBloc(5)'), true); assert.equal(jeu('colBloc(0)'), false);
+  assert.equal(jeu('S.cols.length'), 0); assert.equal(jeu('colBloc(5)'), true); assert.equal(jeu('colBloc(0)'), false);
   const b = chargerJeu(JSON.parse(jeu('localStorage.getItem("influsim2")')));
   assert.equal(b('S.cola[0].i'), 5);
   b("show=()=>{};A.haut=()=>{};A.colgo(0)");
-  assert.equal(b('S.collab.i'), 5); assert.equal(b('S.cola.length'), 0);
+  assert.equal(b('S.cols[0].i'), 5); assert.equal(b('S.cola.length'), 0);
   assert.equal(b('mtPlein()'), true, 'elle prend une place de montage');
+});
+
+test('plusieurs collabs se tournent en même temps, une par place de montage', () => {
+  const jeu = chargerJeu();
+  jeu("S=DEF();S.name='t';gain('gf',1e6);S.peak=1e6;S.staff.monteur=1;show=notify=()=>{};A.haut=()=>{};colPret(5,'humour','UN');colPret(0,'humour','DEUX');colPret(2,'humour','TROIS');A.colgo(0);A.colgo(0);A.colgo(0)");
+  assert.equal(jeu('S.cols.map(c=>c.i).join()'), '5,0'); assert.equal(jeu('S.cola.length'), 1, 'plus de place : la troisième attend');
+  jeu('S.cols[0].r=50;mtTick(60)');
+  assert.equal(jeu('S.cols.map(c=>c.i).join()'), '0'); assert.equal(jeu('S.vlist[0].t'), 'UN'); assert.equal(jeu('S.colls'), 1);
+  jeu('A.colgo(0);adopt(JSON.parse(JSON.stringify(S)))'); assert.equal(jeu('S.cols.length'), 2);
+  /* une sauvegarde d'avant n'a qu'une collab, dans S.collab */
+  jeu("{const d=JSON.parse(JSON.stringify(S));d.collab=d.cols[0];delete d.cols;adopt(d)}"); assert.equal(jeu('S.cols.length'), 1);
 });

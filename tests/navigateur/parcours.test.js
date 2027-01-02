@@ -498,7 +498,7 @@ test('Glaude fait s’affoler le bocal, publie une vidéo, et la canette accél�
   assert.equal(h[0], '012'.repeat(5));
   assert.ok(h[1] > 200 && h[1] < 290, String(h));
   /* SkipAd : un appui, une vidéo finie */
-  await page.evaluate("S.buffs=[];S.staff={};S.mt=[];S.collab=null;mtAdd({t:'A',s:'humour',i:2});mtAdd({t:'B',s:'humour',i:2});A.card(1);show('sa')");
+  await page.evaluate("S.buffs=[];S.staff={};S.mt=[];S.cols=[];mtAdd({t:'A',s:'humour',i:2});mtAdd({t:'B',s:'humour',i:2});A.card(1);show('sa')");
   await page.locator('.player').click(); await page.waitForFunction('S.mt.length===1', null, { timeout: 3000 });
   await page.waitForTimeout(150);
   await page.locator('.player').click(); await page.waitForFunction('S.mt.length===0', null, { timeout: 3000 });
@@ -518,7 +518,7 @@ test('Glaude fait s’affoler le bocal, publie une vidéo, et la canette accél�
   await page.locator('.obt').tap(); await page.waitForTimeout(260); await page.locator('.obt').tap();
   assert.equal(await page.evaluate('S.posts.length'), n + 2);
   /* une vidéo en montage est publiée par Glaude */
-  await page.evaluate("S.buffs=[];S.mt=[];S.collab=null;S.staff={};mtAdd({t:'AUTRE',s:'humour',i:1});mtAdd({t:'MA VIDÉO',s:'humour',i:2});R.gl={t0:now(),f:0,c:0,k:0};(()=>{const e=document.createElement('div');e.id='gla';e.innerHTML='<div class=glb><svg></svg><b id=glt></b></div><div id=gld></div>';phone.append(e)})();R.glR=0;GLF.sa();0");
+  await page.evaluate("S.buffs=[];S.mt=[];S.cols=[];S.staff={};mtAdd({t:'AUTRE',s:'humour',i:1});mtAdd({t:'MA VIDÉO',s:'humour',i:2});R.gl={t0:now(),f:0,c:0,k:0};(()=>{const e=document.createElement('div');e.id='gla';e.innerHTML='<div class=glb><svg></svg><b id=glt></b></div><div id=gld></div>';phone.append(e)})();R.glR=0;GLF.sa();0");
   await page.waitForSelector('.glpub', { timeout: 12000 });
   assert.equal(await page.evaluate("S.mt.length+' '+S.vlist.slice(0,2).some(v=>v.t.startsWith('MA VIDÉO'))"), '0 true');
   /* ses messages restent dans Ghosted après un rechargement, et sur Ratio il répond avec le vrai bouton */
@@ -593,7 +593,7 @@ test('Oxybed : la photo zoome sur les détails, sans personnage, et le bouton fa
 
 test('SkipAd : le temps gagné s’affiche au-dessus du temps, et la fin des coupes est écrite', async () => {
   const { page, erreurs } = await ouvrir(partieAvancee());
-  await page.evaluate("storyTick=drTick=notify=()=>{};document.getElementById('modal').innerHTML='';S.mt=[];S.collab=null;S.staff.monteur=0;S.deal.cb=0;{const p=mtAdd({t:'ESSAI',s:'humour',i:1});p.c=FORM[1][1]*.4-.2}show('sa')");
+  await page.evaluate("storyTick=drTick=notify=()=>{};document.getElementById('modal').innerHTML='';S.mt=[];S.cols=[];S.staff.monteur=0;S.deal.cb=0;{const p=mtAdd({t:'ESSAI',s:'humour',i:1});p.c=FORM[1][1]*.4-.2}show('sa')");
   const r = await page.evaluate("(()=>{const c=mtSel().c;view.querySelector('.player').click();return [mtSel().c>c,canOn(),view.querySelectorAll('.moins b').length,R.app].join()})()");
   assert.equal(r, 'true,false,1,sa');
   await page.waitForFunction("view.querySelector('.player .stop').textContent==='Tu ne peux plus couper'", null, { timeout: 3000 });
@@ -602,9 +602,9 @@ test('SkipAd : le temps gagné s’affiche au-dessus du temps, et la fin des cou
 
 test('SkipAd : on passe d’une vidéo à une vidéo de quête ou à une collab, sans que la page remonte', async () => {
   const { page, erreurs } = await ouvrir(partieAvancee());
-  await page.evaluate("storyTick=drTick=notify=()=>{};document.getElementById('modal').innerHTML='';S.mt=[];S.collab=null;S.staff.monteur=3;R.au={};mtAdd({t:'UNE',s:'humour',i:2});startCol(5,'humour','DEUX');S.shoot={h:0,k:'q',t:'TROIS',e:now()+6e4,f:1,c:0};show('sa');view.querySelector('.scr').scrollTop=90");
+  await page.evaluate("storyTick=drTick=notify=()=>{};document.getElementById('modal').innerHTML='';S.mt=[];S.cols=[];S.staff.monteur=3;R.au={};mtAdd({t:'UNE',s:'humour',i:2});startCol(5,'humour','DEUX');S.shoot={h:0,k:'q',t:'TROIS',e:now()+6e4,f:1,c:0};show('sa');view.querySelector('.scr').scrollTop=90");
   const y = await page.evaluate("view.querySelector('.scr').scrollTop"); assert.ok(y > 0);
-  for (const [a, t] of [['shoot', 'TROIS'], ['col', 'DEUX']]) {
+  for (const [a, t] of [['shoot', 'TROIS'], ['c5', 'DEUX']]) {
     await page.evaluate(a => document.querySelector(`[data-a="mtsel:${a}"]`).click(), a);
     assert.equal(await page.locator('.tit b').innerText(), t);
     assert.equal(await page.evaluate("view.querySelector('.scr').scrollTop"), y);

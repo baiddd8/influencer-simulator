@@ -7,7 +7,7 @@ const hot=i=>S.hot[i]>now();
 function drift(k=1){for(let q=0;q<k;q++)CR.forEach((c,i)=>{if(i===13)return;const g=i===12?c.b:c.b*(1+Math.min(.3,S.play/36e3*.2)),w=i===12||i===16?.0006:.004;S.cf[i]=c.f*(1+rnd(-w,w)+(1-c.f/g)*(hot(i)?0:.006))})}
 function ranks(quiet){const F=fans();CR.forEach((c,i)=>{if(i===13)return;const a=c.f>F?1:0,b=S.ab[i];if(b==null)S.ab[i]=a;else if(a!==b&&(a?c.f>F*1.01:1)){S.ab[i]=a;if(!quiet&&on('va')&&!(R.rk?.[i]>now())){R.rk={...R.rk,[i]:now()+3e5};if(a)notify('va',c.n+" passes you again",fmt(c.f)+" followers vs. "+fmt(F));else notify('va',"You passed "+c.n,on('col')?"You can now invite them into your videos.":"One less ahead of you.")}}})}
 /* un créateur tombe : ses abonnés s'effondrent, et tu es éclaboussé si vous avez tourné ensemble */
-function fall(i,mine){const c=CR[i],w=fresh('why',WHY);const f0=c.f;S.cf[i]=c.f*rnd(.45,.7);S.hot[i]=now()+HOT;if(S.collab?.i===i&&!mine){S.collab=null}if(!mine)S.cola=S.cola.filter(c=>c.i!==i);ranks();
+function fall(i,mine){const c=CR[i],w=fresh('why',WHY);const f0=c.f;S.cf[i]=c.f*rnd(.45,.7);S.hot[i]=now()+HOT;if(!mine)for(const k of['cols','cola'])S[k]=S[k].filter(c=>c.i!==i);ranks();
  feed(Math.random()<.4&&i!==1?1:'S',(Math.random()<.5?"We checked everything: ":"Well, it’s out. ")+c.n+' '+w,{i:mine?undefined:i,e:"Followers: "+c.n+' −'+Math.round((1-S.cf[i]/f0)*100)+'%',rp:[[i,FEL[freshI('fl',FEL)]],...reacs(2,[i,1],.3)]});
  if(mine)drStart('col',{i,w});else notify('ra',"Drama: "+c.n,"Turns out "+c.n+' '+w+'.')}
 /* ---------- chaînes ---------- */
